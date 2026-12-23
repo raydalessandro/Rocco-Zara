@@ -2,9 +2,8 @@
 import { passoCustode } from "../../../cel/cast/custode/posa";
 import { passoLince } from "../../../cel/cast/lince/posa";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { type Attore, NOTTE, argine, linceFerma, ombra, pausa, pelo, scena, zaraFerma } from "./comune";
+import { gira, type Attore, argine, linceFerma, pausa, pelo, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s12");
 const [lenta, aspetta, sifara, dopo] = b;
@@ -17,13 +16,11 @@ const cammino = (t: number) => 62 * Math.min(t, VICINI + 0.2);
 const xc = (t: number) => XC + 62 * (VICINI + 0.2) - cammino(t);
 const PIENA = 0.7;
 
-export const regia: Regia = {
+export const regia = gira("s12", {
   luogo: "rive_basse",
-  fondale: "notteTempesta",
   cielo: 9,
   tagli: [{ fino: VICINI, primoPiano: false }, { fino: LEI, fuoco: "terra", primoPiano: false }, { fino: 99, fuoco: "terra", primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [3560, 930, 0.8], a: [3380, 940, 0.92], morbida: true }, { da: [3180, 975, 1.3], a: [3180, 980, 1.4], morbida: true }, { da: [3120, 960, 1.25], a: [3120, 960, 1.38], morbida: true }]), i.mondo),
-  luce: () => NOTTE,
   meteo: () => ({ vento: 0.4, piena: PIENA }),
   attori(i): Attore[] {
     const { t } = i;
@@ -50,5 +47,4 @@ export const regia: Regia = {
     const dietro = i.taglio.n ? [] : [corre(2560, 390, 2, -0.6, "cucciolo"), corre(2560, 340, 4, -2.4), corre(4720, -270, 5, 2.6)];
     return [...dietro, zara, custode, ...(i.taglio.n ? [] : [{ chi: "lontra", x: 3700 - 70 * t, y: pelo(PIENA) + 4, posa: { nuota: 1, seme: 2, yaw: -1.05, testaYaw: -0.95 } }])];
   },
-  ombre: (i) => [ombra(xc(i.q), argine(xc(i.q)) + 8, 240), ombra(XZ, argine(XZ) + 8, 200)],
-};
+}, { gesti: [{ chi: "zara", gesto: "dubbio", su: "E si farà", dopo: -0.5 }, { chi: "zara", gesto: "capisce", su: "Dopo", dopo: 0.5 }] });

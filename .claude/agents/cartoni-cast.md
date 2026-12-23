@@ -18,8 +18,9 @@ Un personaggio entra una volta e resta per tutta la saga.
 
 ## Sempre
 
-- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti), `docs/STILE_CARTONI.md`
-  e `docs/CEL.md`.
+- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi la scheda, `docs/STILE_CARTONI.md` e, in `docs/CEL.md`, «Come nasce un arto», «Prima di consegnare» e «Trappole».
+  Il resto solo se serve. I tuoi file sono in `docs/REPARTI_CARTONI.md`.
+- Un personaggio, o una posa nuova, entra in scena solo dopo la verifica del metodo («I cancelli»).
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
 - Guarda davvero quello che consegni, fermo e in movimento, e allega le immagini.
-- Branch e PR, `npm run check` verde; il merge è di Ray.
+- Branch e PR, `npm run check` verde; per le unioni vale il metodo.

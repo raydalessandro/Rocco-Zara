@@ -4,10 +4,10 @@ import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import type { PosaZara } from "../../../cel/cast/zara/posa";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { CIELO, MONDO, TERRA, X_ZARA, ciglia, ombraZara, quando, rocco, zara } from "./incontro";
+import { luceDi, rigira } from "./rigiro";
 
 const YAW = -0.95;
 const DI_SPALLE = { x: 1180, y: 1290 } as const;
@@ -35,7 +35,7 @@ function lei(i: Istante): { x: number; posa: PosaZara } {
   const siede = rampa(i.t, resta + 0.15, resta + 1.05);
   const guardaVia = rampa(i.t, via + 0.1, via + 0.45) * (1 - rampa(i.t, resta - 0.75, resta - 0.3));
   return {
-    x: X_ZARA - 46 * tira,
+    x: X_ZARA - 12 * tira,
     posa: {
       inPiedi: (1 - giu * 0.72) * (1 - siede),
       acquattata: giu * 0.72,
@@ -57,7 +57,7 @@ function lei(i: Istante): { x: number; posa: PosaZara } {
   };
 }
 
-export const regia: Regia = dopoAttesa("s11", {
+export const regia: Regia = rigira(dopoAttesa("s11", {
   luogo: "soglia",
   cielo: CIELO,
   mondoDa: MONDO - 10,
@@ -70,7 +70,7 @@ export const regia: Regia = dopoAttesa("s11", {
       ]),
       i.mondo,
     ),
-  luce: () => LUCI.giorno,
+  luce: luceDi("s11"),
   attori(i) {
     const z = lei(i);
     if (i.taglio.n) return [zara(z.x, z.posa)];
@@ -84,4 +84,6 @@ export const regia: Regia = dopoAttesa("s11", {
     const r = masso(i, i.q);
     return i.taglio.n ? ombraZara(z.x, TERRA, 250) : [...ombraZara(DI_SPALLE.x, DI_SPALLE.y, 230), ...ombraSotto(r.x, r.y, YAW, r.scala)];
   },
-});
+}), [
+  { chi: "zara", gesto: "fierezza", su: "non le ascoltò", dopo: 0.5 },
+]);

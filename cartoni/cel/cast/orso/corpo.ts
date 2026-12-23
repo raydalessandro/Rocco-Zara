@@ -102,6 +102,11 @@ function dovePosa(posa: PosaTozzo, M: Razza): Record<"davanti" | "dietro", numbe
   const k = clamp(posa.ritta ?? 1);
   const va = passo ? clamp(ampiezza) : 0;
   const fase = passo / TAU;
+  /** dove la vuole il terreno (`piante`) */
+  const posata = (q: number[], z: "a" | "d", d: number): number[] => {
+    const v = posa.piante?.[`${z}${d > 0 ? "s" : "d"}`];
+    return v ? [q[0] + v[0], q[1] + v[1], q[2] + v[2]] : q;
+  };
   return {
     davanti: LATI.map((d, i) => {
       const pf = piede(fase + (d < 0 ? 0.5 : 0) + 0.18, 0.62, M.falcata, M.alza);
@@ -110,13 +115,13 @@ function dovePosa(posa: PosaTozzo, M: Razza): Record<"davanti" | "dietro", numbe
       const riposo = [M.riposo[0] * d + Math.sin(TAU * fase) * 4 * va, M.riposo[1], M.riposo[2] - (piede(fase + (d < 0 ? 0.5 : 0), 0.5, 30, 0).z || 0) * va];
       const m = mani?.[i];
       const r = m ? riposo.map((v, j) => lerp(v, m[j], opera)) : riposo;
-      return r.map((v, j) => lerp(terra[j], v, k));
+      return posata(r.map((v, j) => lerp(terra[j], v, k)), "a", d);
     }),
     dietro: LATI.map((d) => {
       const f0 = piede(fase + (d < 0 ? 0 : 0.5), 0.62, M.falcata * lerp(1, 0.5, k), M.alza * lerp(1, 0.7, k));
       const A = M.dietro.piede;
       const p = [0, 1, 2].map((j) => lerp(A[0][j], A[1][j], k) * (j ? 1 : d));
-      return [p[0], p[1] + f0.y * va, p[2] + f0.z * va];
+      return posata([p[0], p[1] + f0.y * va, p[2] + f0.z * va], "d", d);
     }),
   };
 }
@@ -131,7 +136,7 @@ export function appoggiTozzo({ x, y, s }: Posto, posa: PosaTozzo, M: Razza): App
     const posata = quali === "dietro" ? lerp(a[1], b[1], k) : lerp(a[1], -r, k);
     const suola = Math.max(0, posata + r * 0.95);
     const q = V.pro([p[0], suola, p[2] + r * 0.6]);
-    return { zampa: `${quali === "davanti" ? "a" : "d"}${LATI[i] > 0 ? "s" : "d"}`, x: q[0], y: q[1], r: r * 1.5 * q[3], carico: clamp(1 - Math.max(0, posata - p[1] - 2) / 14) };
+    return { zampa: `${quali === "davanti" ? "a" : "d"}${LATI[i] > 0 ? "s" : "d"}`, x: q[0], y: q[1], r: r * 1.5 * q[3], carico: clamp(1 - Math.max(0, posata - p[1] - 2) / 14), alta: (posata - p[1]) * q[3] };
   }));
   const [, gy, gz, gr] = M.ritta[0];
   if (k > 0.5 && -gy < gr + 8) {

@@ -3,7 +3,9 @@ import { cammina, fermo, ombraSotto } from "../../../cel/cast/rocco/moto";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { MATTINO, att, cenno, ciglia, linceSta, ombraDi, quando, zaraVa } from "./vespro";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm } from "../../../film/colori";
+import { att, cenno, ciglia, linceSta, luceLago, ombraDi, quando, zaraVa } from "./vespro";
 
 const YAW = 1.1;
 const Y = 1272;
@@ -17,8 +19,11 @@ const lei = (i: Istante) => {
   return { x: 1500 + w.dx, w };
 };
 
-export const regia: Regia = {
+export const regia: Regia = recita({
   luogo: "vespro_riva",
+  fondale: fondaleFilm("ep02", "s04"),
+  peso: true,
+  inerzia: true,
   cielo: 1,
   tagli: [{ fino: 3.55, primoPiano: false }, { fino: 5.55, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera(i) {
@@ -26,7 +31,7 @@ export const regia: Regia = {
     const c = respiro(perTaglio(i, [{ da: [-20, 1050, 1.0], a: [140, 1050, 1.06] }, { da: [LINCE - 60, 1000, 1.5], a: [LINCE - 60, 1000, 1.58] }, { da: [30, 1060, 1.75], a: [50, 1050, 1.85] }]), i.mondo);
     return i.taglio.n === 1 ? c : { ...c, x: c.x + z };
   },
-  luce: () => MATTINO,
+  luce: (i) => luceLago(i, "s04"),
   meteo: () => ({ vento: 0.25, nebbia: 0.3, luccichii: 0.3 }),
   attori(i) {
     const r = lui(i);
@@ -47,4 +52,4 @@ export const regia: Regia = {
     ];
   },
   ombre: (i) => (i.taglio.n === 1 ? [ombraDi(LINCE, 1268)] : [...ombraSotto(lui(i).x, Y - 14, YAW), ombraDi(lei(i).x, Y + 16, 215), ombraDi(LINCE, 1268), ombraDi(2440, 1240)]),
-};
+});

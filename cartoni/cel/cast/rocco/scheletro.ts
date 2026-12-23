@@ -232,16 +232,19 @@ export function scheletro({ x, y, s: intera, t = 0 }: Pick<Posto, "x" | "y" | "s
     const p = m ? piede(zampa, passo) : { z: 0, alza: 0, piega: 0, peso: 0 };
     const sua = davanti && lato === inVista;
     const suaDietro = !davanti && lato === inVista;
-    const z = (davanti ? 62 + pianta * 26 - siede * 20 : lerp(-156 - pianta * 24, -46, aTerra)) + p.z + (sua ? avanti + nocca * 6 + tesa * 152 : 0) - (suaDietro ? arretra : 0);
-    const alza = p.alza + (sua ? zampaAlta * 52 + nocca * 12 + gradino + tesa * 72 : 0) + (suaDietro ? arretraAlta : 0);
+    // dove la vuole il terreno
+    const via = posa.piante?.[zampa];
+    const zVia = via ? via[2] : 0;
+    const z = (davanti ? 62 + pianta * 26 - siede * 20 : lerp(-156 - pianta * 24, -46, aTerra)) + p.z + zVia + (sua ? avanti + nocca * 6 + tesa * 152 : 0) - (suaDietro ? arretra : 0);
+    const alza = p.alza - (via ? via[1] : 0) + (sua ? zampaAlta * 52 + nocca * 12 + gradino + tesa * 72 : 0) + (suaDietro ? arretraAlta : 0);
     const piega = p.piega + (sua ? clamp(zampaAlta) * 0.45 + nocca * 1.05 - tesa * 0.4 : 0);
     const largo = davanti ? 68 : lerp(66, 112, aTerra);
-    const poggia: Tre = [lato * largo * (1 + pianta * 0.3 - raccolto * 0.28), suolo(z) - alza, z];
+    const poggia: Tre = [lato * largo * (1 + pianta * 0.3 - raccolto * 0.28) + (via ? via[0] : 0), suolo(z) - alza, z];
     // si piega facendo perno sulla punta; se la punta sale, sul tallone
     const perno = [0, 0, piega > 0 ? 52 : -40];
     // da seduto i piedi di dietro guardano un poco in fuori
     const fuori = davanti ? 0 : lato * 0.4 * aTerra * (1 - raccolto * 0.6);
-    const inPiedi = piega - (alza > 0 ? 0 : salita);
+    const inPiedi = piega - (alza - (via ? -via[1] : 0) > 0 ? 0 : salita);
     const ferma = piu(piu(poggia, perno), giraY(giraX([CAVIGLIA[0], CAVIGLIA[1], CAVIGLIA[2] - perno[2]], inPiedi), fuori));
     // piegata sotto di sé: il polso a terra, il piede dietro con la pianta in su
     const sotto = davanti ? piegate * (sua ? 1 - tesa : 1) : 0;

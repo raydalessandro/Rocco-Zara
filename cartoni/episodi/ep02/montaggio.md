@@ -52,3 +52,25 @@ Se una voce si rifà e cambia durata, questi punti si rimisurano sull'audio fini
 | s13 | lo schiocco dell'acqua | il tuffo del martin pescatore |
 | s21 | la zampa sulla corda | lo strappo, su «colpetto secco» |
 | s23 | i due colpetti; il legno | Brénta sul bordo; le zampe di Zara che lo sentono |
+
+## Il colore
+
+La mappa del film (`docs/COLORI_FILM.md`) con tre cose dell'episodio, scritte in `cel/vespro.ts` e nelle scene:
+
+- **L'alone del sole è al 40%** (`luceLago`). All'alba e al tramonto sta sopra alle figure e sbiadisce chi è da quella parte: Zara
+  diventava beige, ed è lei l'accento.
+- **Il colore se ne va coi remi** (s16), non con lo stacco; nel silenzio non scende sotto 0,82, così lei resta arancione.
+- **Torna con «la solitudine se ne andò»** (s20), prima del nodo.
+
+## Il secondo giro
+
+| Che cosa | Dove |
+|---|---|
+| volti (`recita`), peso, coda che resta indietro | tutte; un gesto con un nome solo dove una parola cambia qualcosa |
+| il salto col motore (`salta`, `posaSalto`) | s12: atterra a poppa, e Brénta si vede sempre |
+| Rocco tagliato a metà di un occhio: o tutto o solo la schiena | s14, s16-s20, s22, s23 |
+| restano in quadro tutti e due quando si parla a tutti e due | s19, s22, s25 |
+| i due vanno via avvicinandosi, e le zampe di Zara non scivolano | s26 |
+| lo scafo visto da dietro | s14, corretto nell'inserto barca |
+
+In barca Brénta, Zara e Rocco hanno `appoggia: false`: il pelo dell'acqua è vicino alla loro `y`, e il motore li crederebbe a terra.

@@ -8,6 +8,7 @@
 
 import type { Appoggi, Appoggio, Attore, Fotogramma, Orma, PesoFigura, Regia } from "./contratti";
 import { TAU, clamp } from "./numeri";
+import { posata } from "./pianta";
 import { DISEGNI, type Scena, fotogrammaA } from "./ripresa";
 
 /** Quello che serve sapere di chi è in scena e di dov'è, per nome. */
@@ -16,6 +17,8 @@ export interface Terreno {
   piedi: Readonly<Record<string, { appoggi: Appoggi; scala: number } | undefined>>;
   /** l'altezza del terreno di ogni luogo (`luogo.terra`) */
   terra: Readonly<Record<string, ((x: number) => number) | undefined>>;
+  /** dove si può posare, nei luoghi che hanno dei vuoti (`luogo.tratti`) */
+  tratti?: Readonly<Record<string, readonly { da: number; a: number }[] | undefined>>;
 }
 
 /** Oltre questa distanza dal terreno del luogo non è a terra: sta su un ramo, in barca, in volo. */
@@ -25,7 +28,12 @@ const PASSO = 130;
 /** Quante impronte si tengono in un fotogramma: le ultime. */
 const IMPRONTE = 160;
 
+/** Chi ha già le zampe sul terreno (`regia.terreno`, pianta.ts): dove tocca è deciso guardando tutto il taglio. */
+const POSATE = new WeakMap<Attore, PesoFigura>();
+
 function figura(a: Attore, f: Fotogramma, T: Terreno): PesoFigura {
+  const gia = POSATE.get(a);
+  if (gia) return gia;
   const terra = T.terra[f.luogo];
   const aTerra = a.appoggia ?? (a.finoA === undefined && !a.riflesso?.solo && !!terra && Math.abs(a.y - terra(a.x)) < VICINO);
   if (!aTerra) return { aTerra: false, inclina: 0, appoggi: [] };
@@ -42,7 +50,7 @@ function figura(a: Attore, f: Fotogramma, T: Terreno): PesoFigura {
 
 const figure = (f: Fotogramma, T: Terreno): PesoFigura[] => f.attori.map((a) => figura(a, f, T));
 
-type Ripresa = Pick<Scena, "id" | "durata" | "voci">;
+type Ripresa = Pick<Scena, "id" | "durata" | "voci"> & Partial<Pick<Scena, "coda">>;
 /** Il taglio di un istante: come in ripresa.ts. */
 const taglioA = (regia: Regia, t: number): number => {
   const n = regia.tagli.findIndex((x) => t < x.fino - 1e-6);
@@ -115,9 +123,9 @@ function finisceBene(out: number[], suo: readonly number[]): number[] {
   return Math.abs(strada) < 1e-6 ? out : out.map((v) => v + (manca * (v - out[0])) / strada);
 }
 
-/** Tutta la scena, taglio per taglio (chi esce in dissolvenza compreso), coi passi che non scivolano. Chiave: `${taglio}/${fotogramma}`. */
-function passi(tutti: readonly Fotogramma[], regia: Regia, T: Terreno): Map<string, (number | undefined)[]> {
-  const out = new Map<string, (number | undefined)[]>();
+/** Le figure di ogni taglio (chi esce in dissolvenza compreso), a file di fotogrammi con gli stessi personaggi. `k`: il fotogramma della scena. */
+function file(tutti: readonly Fotogramma[], regia: Regia): { n: number; pezzo: { k: number; f: Fotogramma }[] }[] {
+  const out: { n: number; pezzo: { k: number; f: Fotogramma }[] }[] = [];
   const perTaglio = new Map<number, { k: number; f: Fotogramma }[]>();
   const metti = (n: number, k: number, f: Fotogramma) => perTaglio.set(n, [...(perTaglio.get(n) ?? []), { k, f }]);
   tutti.forEach((f, k) => {
@@ -131,14 +139,55 @@ function passi(tutti: readonly Fotogramma[], regia: Regia, T: Terreno): Map<stri
     const fila = (f: Fotogramma) => f.attori.map((a) => a.chi).join();
     for (let i = 1; i <= L.length; i++) {
       if (i < L.length && fila(L[i].f) === fila(L[da].f)) continue;
-      const pezzo = L.slice(da, i);
-      const ff = pezzo.map((x) => x.f);
-      const colonne = ff[0].attori.map((a, j) => (T.piedi[a.chi] && ff.some((f) => f.attori[j].posa.passo) ? alPasso(ff, j, T) : undefined));
-      pezzo.forEach(({ k }, r) => out.set(`${n}/${k}`, colonne.map((c) => c?.[r])));
+      out.push({ n, pezzo: L.slice(da, i) });
       da = i;
     }
   }
   return out;
+}
+/** Tutta la scena coi passi che non scivolano. Chiave: `${taglio}/${fotogramma}`. */
+function passi(tutti: readonly Fotogramma[], regia: Regia, T: Terreno): Map<string, (number | undefined)[]> {
+  const out = new Map<string, (number | undefined)[]>();
+  for (const { n, pezzo } of file(tutti, regia)) {
+    const ff = pezzo.map((x) => x.f);
+    const colonne = ff[0].attori.map((a, j) => (T.piedi[a.chi] && ff.some((f) => f.attori[j].posa.passo) ? alPasso(ff, j, T) : undefined));
+    pezzo.forEach(({ k }, r) => out.set(`${n}/${k}`, colonne.map((c) => c?.[r])));
+  }
+  return out;
+}
+
+/** Le figure con le zampe sul terreno: al posto di quelle della regia, taglio per taglio. */
+function piantate(tutti: readonly Fotogramma[], regia: Regia, T: Terreno): Fotogramma[] {
+  const nuovi = new Map<Attore, Attore>();
+  for (const { pezzo } of file(tutti, regia)) {
+    pezzo[0].f.attori.forEach((_, j) => {
+      // chi si stacca da terra a metà (un salto) spezza la fila
+      const fila = pezzo.map(({ f }) => ({ f, a: f.attori[j] }));
+      let da = 0;
+      for (let i = 1; i <= fila.length; i++) {
+        if (i < fila.length && (fila[i].a.appoggia === false) === (fila[da].a.appoggia === false) && fila[i].f.luogo === fila[da].f.luogo) continue;
+        const L = fila.slice(da, i);
+        posata(L.map((x) => x.f), L.map((x) => x.a), T)?.forEach((p, r) => {
+          nuovi.set(L[r].a, p.attore);
+          POSATE.set(p.attore, p.peso);
+        });
+        da = i;
+      }
+    });
+  }
+  const con = (f: Fotogramma): Fotogramma => ({ ...f, attori: f.attori.map((a) => nuovi.get(a) ?? a), ...(f.uscente ? { uscente: { ...f.uscente, quadro: con(f.uscente.quadro) } } : {}) });
+  return tutti.map(con);
+}
+/** Tutta la scena con le zampe sul terreno: si decide guardando fino in fondo, quindi si fa una volta per tutta la scena. */
+const INTERE = new WeakMap<Regia, Map<string, Fotogramma[]>>();
+function intera(regia: Regia, s: Ripresa, T: Terreno, a: number): Fotogramma[] {
+  const fine = Math.max(a, Math.round(s.durata * DISEGNI) + (s.coda ?? 0));
+  const mie = INTERE.get(regia) ?? new Map<string, Fotogramma[]>();
+  INTERE.set(regia, mie);
+  const chiave = `${s.id}/${s.durata}/${fine}`;
+  const fatta = mie.get(chiave) ?? piantate(corretta(regia, s, (fine - 1) / DISEGNI, T), regia, T);
+  mie.set(chiave, fatta);
+  return fatta.slice(0, a);
 }
 
 /** La scena dall'inizio fino ad `a` secondi, coi passi corretti. */
@@ -184,7 +233,7 @@ function tracce(ff: readonly Fotogramma[], T: Terreno): Traccia[] {
 /** I fotogrammi da `da` ad `a` (esclusi, come `fotogrammi` di ripresa.ts), col peso. */
 export function conPeso(regia: Regia, s: Ripresa, T: Terreno, da: number, a: number): Fotogramma[] {
   if (a <= da) return [];
-  const tutti = corretta(regia, s, (a - 1) / DISEGNI, T);
+  const tutti = regia.terreno ? intera(regia, s, T, a) : corretta(regia, s, (a - 1) / DISEGNI, T);
   const storia = tracce(tutti, T);
   const uno = (f: Fotogramma): Fotogramma => {
     const mezzo = 1100 / f.camera.z;
@@ -192,7 +241,7 @@ export function conPeso(regia: Regia, s: Ripresa, T: Terreno, da: number, a: num
       .filter((o) => o.t < f.t && o.luogo === f.luogo && Math.abs(o.x - f.camera.x) < mezzo)
       .slice(-IMPRONTE)
       .map(({ x, y, r }) => ({ x, y, r }));
-    return { ...f, peso: { figure: figure(f, T), orme }, ...(f.uscente ? { uscente: { ...f.uscente, quadro: uno(f.uscente.quadro) } } : {}) };
+    return { ...f, peso: { figure: figure(f, T), orme, ...(regia.terreno ? { terreno: true } : {}) }, ...(f.uscente ? { uscente: { ...f.uscente, quadro: uno(f.uscente.quadro) } } : {}) };
   };
   return tutti.slice(da).map(uno);
 }
@@ -240,4 +289,48 @@ export function scivolate(regia: Regia, s: Ripresa, T: Terreno, corrette = false
   }
   for (const k of [...ferme.keys()]) chiudi(k);
   return out;
+}
+
+export interface Malferma {
+  t: number;
+  chi: string;
+  zampa: string;
+  /** "scivola": si sposta mentre regge; "stacca": regge ma non tocca (o affonda); "vuoto": regge dove non c'è niente */
+  che: "scivola" | "stacca" | "vuoto";
+  px: number;
+}
+/**
+ * La prova delle zampe sul terreno, sui fotogrammi già pesati: dove sono DISEGNATE quelle che dovrebbero reggere.
+ * Di ogni zampa e di ogni difetto resta il punto peggiore, taglio per taglio.
+ */
+export function malferme(ff: readonly Fotogramma[], regia: Pick<Regia, "tagli">, T: Terreno, tolleranza = 8): Malferma[] {
+  const peggio = new Map<string, Malferma>();
+  const prima = new Map<string, { k: number; n: number; x: number; y: number }>();
+  ff.forEach((f, k) => {
+    const n = taglioA(regia as Regia, f.t);
+    f.attori.forEach((a, j) => {
+      const p = T.piedi[a.chi];
+      const peso = f.peso?.figure[j];
+      if (!p || !peso?.aTerra || !a.posa.piante) return;
+      const ora = p.appoggi({ x: a.x, y: a.y, s: p.scala * (a.scala ?? 1), t: f.q }, a.posa);
+      const tratti = T.tratti?.[f.luogo];
+      for (const q of peso.appoggi ?? []) {
+        if (!q.zampa || q.carico < 0.999) continue;
+        const v = ora.find((w) => w.zampa === q.zampa);
+        if (!v) continue;
+        const id = `${n}/${j}/${q.zampa}`;
+        const [x, y] = [v.x, v.y - (v.alta ?? 0) + peso.inclina * (v.x - a.x)];
+        const segna = (che: Malferma["che"], px: number) => {
+          const c = `${id}/${che}`;
+          if (px > tolleranza && px > (peggio.get(c)?.px ?? 0)) peggio.set(c, { t: f.t, chi: a.chi, zampa: q.zampa!, che, px: Math.round(px) });
+        };
+        const u = prima.get(id);
+        if (u && u.k === k - 1) segna("scivola", Math.hypot(x - u.x, y - u.y));
+        segna("stacca", Math.abs(y - q.y));
+        if (tratti && !tratti.some((r) => x >= r.da && x <= r.a)) segna("vuoto", Math.min(...tratti.map((r) => Math.max(r.da - x, x - r.a))) + tolleranza);
+        prima.set(id, { k, n, x, y });
+      }
+    });
+  });
+  return [...peggio.values()].sort((a, b) => a.t - b.t);
 }

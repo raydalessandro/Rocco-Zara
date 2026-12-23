@@ -2,9 +2,8 @@
 import { nellAcqua } from "../../../cel/cast/rocco/moto";
 import { TANE, VARCO } from "../../../cel/luoghi/rive_basse";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { type Attore, NOTTE, argine, ombra, pausa, pelo, scena, zaraFerma } from "./comune";
+import { gira, type Attore, argine, pausa, pelo, scena, zaraFerma } from "./comune";
 import { diTraverso } from "./s13";
 
 const { b } = scena("s14");
@@ -15,9 +14,8 @@ const PIENA = 0.86;
 const XZ = 4560;
 const RIVA = [3330, 3700, 4080];
 
-export const regia: Regia = {
+export const regia = gira("s14", {
   luogo: "rive_basse",
-  fondale: "notteTempesta",
   cielo: 9,
   tagli: [{ fino: TESTA, primoPiano: false }, { fino: CORRE, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
@@ -29,7 +27,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => NOTTE,
   meteo: () => ({ vento: 0.3, piena: PIENA }),
   attori(i): Attore[] {
     const { t } = i;
@@ -54,6 +51,5 @@ export const regia: Regia = {
       { chi: "lontra", x: TANE[1].x - 80, y: y + 3 * ondeggia(t, 4), posa: { nuota: 1, seme: 4, yaw: -0.6, testaYaw: -0.8, chiuso: batti(t, [2.4]) } },
     ];
   },
-  ombre: (i) => i.taglio.n === 1 ? [] : [...RIVA.map((x) => ombra(x, argine(x), 90)), ombra(XZ, argine(XZ) + 8, 200)],
   cose: () => [{ tipo: "spruzzi", piano: "dietro", dati: { x: VARCO.x + 60, y: pelo(PIENA) - 150, largo: 900, alto: 180, forza: 1, seme: 9 } }],
-};
+}, { gesti: [{ chi: "zara", gesto: "sollievo", su: "TIENE", dopo: 0.6 }] });
