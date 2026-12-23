@@ -9,11 +9,11 @@ import type { PosaCustode } from "../../../cel/cast/custode/posa";
 import type { PosaFolaga } from "../../../cel/cast/folaga";
 import type { PosaLince } from "../../../cel/cast/lince/posa";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
-import type { PosaZara } from "../../../cel/cast/zara/posa";
+import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import { type Barca, type Dove, barca } from "../../../cel/inserti/barca/bordo";
-import type { Attore, Istante } from "../../../cel/motore/contratti";
+import type { Attore, Istante, OmbraATerra } from "../../../cel/motore/contratti";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
-import { TAU, ondeggia, rampa } from "../../../cel/motore/numeri";
+import { TAU, clamp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { ciglia, quando, roccoSta, zaraSta } from "../../ep01/cel/incontro";
 
 export { ciglia, quando, roccoSta, zaraSta };
@@ -62,5 +62,16 @@ export const equipaggio = (b: Barca, pose: { rocco: PosaRocco; zara: PosaZara; b
   att("zara", b.posto(POSTI.zara, -40, 0), pose.zara),
 ];
 
-/** Il respiro lento di chi dorme. */
-export const sonno = (mondo: number, ogni = 4.4): number => Math.sin((mondo / ogni) * TAU);
+/** L'ombra sotto chi è più piccolo di Rocco (per lui c'è `ombraSotto`). */
+export const ombraDi = (x: number, y: number, a = 200, forza = 0.5): OmbraATerra => ({ x, y: y + 9, a, b: a * 0.15, forza });
+
+/** Zara che cammina da ferma a ferma: la strada fatta e la posa delle zampe. `yaw` dice da che parte. */
+export function zaraVa(t: number, da: number, durata: number, strada: number, yaw: number): { dx: number; posa: Pick<PosaZara, "yaw" | "inPiedi" | "passo" | "ampiezza"> } {
+  const u = clamp((t - da) / durata);
+  // parte piano, tiene, frena
+  const k = 0.18;
+  const f = u < k ? (u * u) / (2 * k) : u < 1 - k ? u - k / 2 : 1 - k - ((1 - u) * (1 - u)) / (2 * k);
+  const fatta = (strada * f) / (1 - k);
+  const vivo = rampa(u, 0, 0.12) * (1 - rampa(u, 0.86, 1));
+  return { dx: Math.sign(yaw) * fatta, posa: { yaw, inPiedi: 1, passo: u > 0 && u < 1 ? passoZara(fatta / Math.abs(Math.sin(yaw))) + 0.001 : 0, ampiezza: vivo } };
+}
