@@ -33,7 +33,8 @@
   (ognuno apre e chiude sul nero, il volume è lo stesso per tutti), un capitolo per
   episodio; `--stagione` tutte le puntate di fila, il film lungo.
 - **La durata** è un cancello leggero: con le voci un episodio sta tra 3′ e 7′ (test),
-  mirando a 5′ (`DURATA_EPISODIO` in `motore/serie.ts`). Fatti: ep01 4′10″, ep02 6′48″
+  mirando a 5′ (`DURATA_EPISODIO` in `motore/serie.ts`). Fatti: ep01 6′17″ (v2 con
+  l'adattamento: la prima versione, che diceva il 40% della prosa, stava in 4′10″), ep02 6′48″
   (c'è la ninna-nanna intera, un minuto), ep03 6′35″ (la prosa è quasi tutta dialogo:
   le didascalie sono scelte, e il resto lo dicono le immagini), ep04 6′34″ (19 pagine
   fitte: anche qui le didascalie sono scelte). Con ep04 la puntata 1 ha i suoi quattro
@@ -132,6 +133,42 @@ Quello che la prosa **dice** non si contraddice: se la regia ha bisogno di uno s
 (es. il canneto «verso sud», che ha costretto ad allungare il canneto fino al piede
 della collina), lo si **segnala** nel consuntivo.
 
+### L'adattamento: il secondo cancello
+
+> Ray, 25/10/2026: il cartone può citare, oltre alla prosa alla lettera, frasi
+> **riscritte per il cartone**, se stanno in un file di adattamento per episodio
+> approvato da lui. La prosa del libro non si tocca.
+
+**Il file**: `cartoni/episodi/<id>/adattamento.md` (il parser è `motore/adattamento.ts`).
+In testa `stato: proposta | approvato` e, quando è approvato, `approvato: Ray · AAAA-MM-GG`;
+poi, per pagina, le riscritture:
+
+```
+## Pagina 4
+### s07                      ← l'inquadratura (informativa: può ripetersi)
+- prosa: «Nell'involto di foglie, legato stretto, Zara portava la corda di Toraki.»
+- cartone: «Nell'involto di foglie Zara portava la corda di Toraki, suo fratello.»
+- perché: chi ascolta deve sapere subito chi è Toraki.
+```
+
+**Il criterio** (per tutti gli episodi): la voce non ripete quello che l'immagine già
+dice; un periodo per respiro; i *battiti* (le battute, il patto, la chiusura) restano
+alla lettera; niente fatti nuovi, niente battute nuove, niente morali (CARTA_VOCE §3);
+il passato remoto della favola resta; i nomi si ripetono un poco più spesso, perché chi
+ascolta non torna indietro a rileggere. Nel file stanno **solo le riscritture**: le frasi
+citate alla lettera stanno nel copione come sempre.
+
+**Il flusso**: l'orchestratrice (o l'animatore) scrive la proposta → Ray la legge e, se
+va, mette `stato: approvato` con la riga `approvato:` → la CI diventa verde → merge. Il
+test (`test/cartoni.episodi.test.ts`) tiene il cancello: una didascalia è una citazione
+della prosa **oppure** una frase `cartone` dell'adattamento della stessa pagina, e in
+questo caso l'adattamento dev'essere `approvato` (se è `proposta` il test lo dice, con
+le frasi citate). L'adattamento stesso resta ancorato alla prosa (ogni `prosa` alla
+lettera nella sua pagina, con un `perché`) e non porta nomi reali. Una frase `cartone`
+nel copione è una didascalia come le altre: `chi` sulle «», ≤ 22 caratteri/s, al più
+tre righe. Quando un copione passa a citare l'adattamento, le riprese della narratrice
+da rifare le dice il test delle riprese (`narra.ts --solo sNN,…`).
+
 ### Ingombri (per non far pestare i pupazzi)
 
 A scala 1: Rocco va da −178 (coda) a +313 (muso) attorno al centro; Zara da −160
@@ -163,6 +200,62 @@ toccano davvero — e il suono (`sasso`) cade sugli istanti degli appoggi (`tocc
 chi le sta davanti, e al suo turno va all'orlo di buon passo, poi salta (`inCoda` e
 `portatrice` nel copione di ep04); arrivata in fondo non si ferma sull'ultimo appoggio
 (si ammucchierebbero): prosegue al passo.
+
+### Il peso nel passo, l'anticipazione, la vita da fermi (il motore lo fa da sé)
+
+Il corpo non è rigido: il molleggio è del **bacino**, mai dei piedi a terra
+(`molleggio` in `cast/anatomia.ts`: due appoggi per ciclo; Rocco sprofonda di colpo
+sull'appoggio e si solleva nella spinta — alto 7, durezza 0,55, «a sasso»; Zara è
+elastica — alto 5, durezza 1; Cervara 4/0,9; le linci 4,4/0,9), il **tronco beccheggia**
+in fase col ciclo (`beccheggio`: Rocco 1,6°, Zara 2,5°, Cervara 2°), la **testa segue un
+quarto di ciclo dopo** (il collo porta il molleggio in ritardo di 0,125 di ciclo, e la
+testa il beccheggio), **coda e orecchie fanno follow-through** (`catenaInseguitrice`: ogni
+segmento insegue il precedente con un ritardo e una sovraelongazione crescenti verso la
+punta — la coda di Zara è 11 segmenti con 0,035 ciclo di ritardo l'uno nel passo, 0,1 s
+da ferma; le orecchie seguono la testa con 0,2 di ciclo). Nel galoppo di Zara il corpo si
+**allunga in aria** (+7 %, il dorso si spiana) e si **raccoglie all'appoggio** (si accorcia
+di 26, il dorso si inarca): squash & stretch, leggero, naturalistico.
+
+**Anticipazione e assestamento** (`anticipo`, `assesto`, `molla` in `motore/tempo.ts`,
+riesportati da `scene/regia.ts`; puri, 0..1): prima di uno scatto ci si raccoglie —
+la posa `carica` (0..1) di Zara e Cervara piega le zampe, abbassa il dorso, porta le
+orecchie indietro: `carica: anticipo(t, t0, 0.5)`; all'arrivo si cede e si torna:
+`assesto(t, t1, 0.8)` (una molla smorzata). E **di default**, dove la posa fonde fermo e
+corsa/passo con `verso`, il motore mette da sé un cedimento di 6 unità a metà fusione
+(una raccolta prima di partire, un assestamento all'arrivo): gli episodi girati ne
+beneficiano senza copione.
+
+**La vita da fermi** (`motore/vita.ts`, seminata per istanza con `semeCiglia` o l'id:
+due pupazzi non vanno mai in sincrono): lo sguardo che si sposta a scatti rari e torna
+(`saccade`, ogni 4–9 s, ±0,25–0,6 di pupilla), le ciglia che battono a tempi loro e a
+volte due volte (`battito`, ogni 2,5–6 s), un'orecchia che gira verso un suono
+(`orecchioCheGira`, ogni 3–8 s), il peso che passa da una zampa all'altra ogni 6–10 s
+(`pesoSulleZampe`: il bacino di 3 unità, la zampa si piega da sé con l'IK), la coda che
+si muove da sola a tratti (`codaDaSola`; Zara: la punta frusta più spesso se è tesa),
+il respiro un poco irregolare (`respiro`), e in Rocco le narici che si aprono col fiato.
+Sono piccoli: il canone è lento, non nervoso.
+
+**Il mondo reagisce.** `R()` e `Z()` del palcoscenico registrano da soli il loro
+**passaggio** (`OpzPalco.passaggi`: x, raggio, forza, verso) e `piegaErba`
+(`scene/meteo.ts`) apre l'erba e il canneto attorno: le lame davanti si piegano via, dietro
+resta uno strascico più lungo che torna su (`pieghaDiPassaggio`); chi è messo in scena a
+mano (Cervara, le linci) si registra con `passaggi` di `OpzScena` (`passaggio(x, raggio,
+forza, verso)` in `regia.ts`). Sotto i passi di Rocco la **polvere** (`polvere` in
+`regia.ts`: a ogni appoggio uno sbuffo basso che si allarga e sbiadisce lungo l'appoggio,
+seminato per piede e per passo; nulla con pioggia o fango, `polvere: false` sull'acqua).
+Nella corsa forte di Zara (ampiezza > 0,5) le **scie** (`scia`: pochi tratti dietro le
+zampe e lungo il dorso; `scie: false` per toglierle) e, quando la camera la insegue da
+vicino (zoom ≥ 1,3), gli **steli stirati** di primo piano (`steliStirati`, p = 1,7; o
+`stirati` di `OpzScena`).
+
+**La camera non è mai del tutto ferma** (`cameraViva` in `motore/montaggio.ts`, su
+`vitaCamera` di `motore/vita.ts`): una deriva di ±4–6 px su due cicli incommensurabili
+di 7–11 s seminati dall'id dell'inquadratura, e un respiro di zoom dello 0,3–0,5 %, sul
+tempo **vero** (con le voci la storia rallenta, la camera respira lo stesso). Si spegne
+da sola quando la camera già corre (si misura su un fotogramma prima: a 30 px/s è a metà,
+in un carrello sparisce) e con `cam.fissa: true`. Negli inserti in macro (tutti i livelli a
+schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna` con una
+`Defs` sonda: il palcoscenico si risparmia la pittura.
 
 ## 2. I pupazzi (`cartoni/cast/`)
 
@@ -205,6 +298,11 @@ chi le sta davanti, e al suo turno va all'orlo di buon passo, poi salta (`inCoda
   cambiano un fotogramma degli episodi girati (le impronte di ep01–ep03 si confrontano
   con `main`). Un comprimario senza scheda disegnata si fa dalla sua scheda di
   `saga/bible/comprimari/` e si segnala.
+- **Come si muovono** (tranche «pupazzi e camera vivi»): il peso nel passo, il
+  follow-through di coda e orecchie, la posa `carica` (Zara, Cervara), la vita da fermi
+  seminata (`semeCiglia`), le scie (`scie`) e la polvere (`polvere`) sono del motore e
+  valgono per tutti gli episodi, senza toccare i copioni: §1, «Il peso nel passo». Gli
+  ingombri non crescono (Rocco +7 in altezza nel passo, Zara +2 in larghezza: entro il 2 %).
 
 ## 3. Il palco (`cartoni/scene/`) e i luoghi (`cartoni/luoghi/`)
 
@@ -221,6 +319,29 @@ chi le sta davanti, e al suo turno va all'orlo di buon passo, poi salta (`inCoda
   **allineati al mondo** (passi fissi o a potenze di due): niente sfarfallii.
 - Meteo e luce sono parametri (`Meteo`, `LUCI`), interpolabili nel tempo
   (`mescolaLuce`): il vento che gira a ep01 p.13 è `versoVento` da +1 a −1.
+- **Il palco vivo** (mai cartoon-flat, STILE_VISIVO §1-§3): tre cose che un fondale
+  piatto non ha, tutte nel kit e quindi in ogni episodio senza toccare i copioni.
+  *Profondità*: le **nuvole stanno nel mondo** (`nuvole`: due strati a parallasse,
+  p 0,04 e 0,09, seminati su tutta l'ascissa; camere diverse vedono cieli diversi,
+  le panoramiche le vedono scorrere, lo stesso punto rivede lo stesso cielo; derivano
+  col vento; il fondo prende la luce bassa al tramonto e all'alba); le **colline a
+  strati** (`collineLontane`: crinali morbidi, versante in ombra, alberi in silhouette,
+  il piede che sfuma nell'aria, il velo di foschia bassa) e il **bosco in silhouette**
+  (`boscoLontano`) tra i monti e il suolo — la Soglia ne ha tre (p 0,45 / 0,6 / 0,75),
+  il Lago del Vespro le sponde dietro il villaggio (p 0,4); e il **primo piano
+  sfocato** (`primoPiano: true | "erba" | "foglie"`: gli steli, o i rami con le foglie
+  larghe del POV basso di Zara; il livello porta un `feGaussianBlur` solo suo —
+  `filtroSfocatura` — mai su tutto il fotogramma). *Luce*: il suolo ha un **lato in
+  luce e uno in ombra** (dalla pendenza e da `luce.lato`, un gradiente lungo il
+  profilo, campioni allineati al mondo), le pennellate stanno a fasce che seguono il
+  profilo (più fitte e lunghe verso la camera), e **tutto porta ombra** (`ombraPortata`:
+  ellisse morbida dal lato opposto a `luce.lato`, lunga con `radenza`, con
+  `forzaOmbra`; rocce, pietre, alberi, cespugli, canne e i pupazzi — di notte un velo
+  appena). *Materia*: chiazze d'erba fisse nel mondo, fiori radi da vicino, la terra
+  nuda al piede delle rocce; i cespugli in tre archetipi seminati col lato in luce;
+  il pulviscolo nella luce radente (`pulviscolo`: niente raggi né aloni). Costo: un
+  fotogramma di ep01 è cresciuto di ~1,4× in SVG, ep04 di ~1,1× (misurato sui
+  provini a 960): il dettaglio sta vicino alla camera.
 - **I luoghi fatti**: `soglia.ts` (ep01: la Soglia di Spondalta) e `rivalba.ts`, il
   Lago del Vespro: `ORLO` (ep02: l'orlo di Rivalba, la riva dei villaggi — il molo basso,
   le barche a secco, le reti stese, il masso del Custode, la tana di canne, il ciglio col
@@ -472,6 +593,12 @@ chi le sta davanti, e al suo turno va all'orlo di buon passo, poi salta (`inCoda
 - **La prosa cambia** → il test delle citazioni diventa rosso: si aggiorna la
   didascalia (o si toglie), non si "aggiusta" il test. Se c'è la narrazione, il test
   delle riprese dice quali pezzi rifare (`narra.ts --solo`).
+- **Una frase della prosa, letta ad alta voce, non regge** (troppo lunga, un «lei» che
+  all'orecchio non si sa chi è) → non si riscrive nel copione: la riscrittura va in
+  `episodi/<id>/adattamento.md` (§1, «L'adattamento»), e il copione la cita solo quando
+  Ray l'ha approvata. Finché è `proposta`, l'unico test rosso ammesso è quello che lo
+  dice; se la prosa cambia sotto, anche l'adattamento diventa rosso (la sua `prosa` non
+  è più alla lettera) e si aggiorna, mai a mano nel copione.
 - **La scheda cambia colore** → il test delle ancore è rosso: si aggiorna la costante
   del pupazzo (che è una copia dichiarata, non una seconda fonte).
 - **Una voce a schermo non c'è in prosa** (serve una battuta nuova) → non la si

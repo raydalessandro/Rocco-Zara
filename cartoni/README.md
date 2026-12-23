@@ -14,8 +14,10 @@ Due cose separate, che viaggiano in due pacchetti:
   la narrazione registrata. Ognuno si aggiunge quando c'è, e i test lo trovano da soli.
 
 Episodi fatti:
-- **ep01 — Due mondi** (`episodi/ep01/`): 26 inquadrature dalle 19 pagine della sua
-  prosa (`saga/prosa/ep01.md`), 4′10″ con le voci.
+- **ep01 — Due mondi** (`episodi/ep01/`): 28 inquadrature dalle 19 pagine della sua
+  prosa (`saga/prosa/ep01.md`), 6′17″ con le voci (v2, 26/10/2026: la voce segue il
+  bambino che ascolta — il copione cita anche l'adattamento approvato da Ray,
+  `episodi/ep01/adattamento.md`, e dice di più della prosa).
 - **ep02 — Il regno senza riflesso** (`episodi/ep02/`): 35 inquadrature dalle 16 pagine
   (`saga/prosa/ep02.md`), 6′48″ con le voci — il Lago del Vespro, Brénta la barcaiola,
   le linci, il Custode, e la ninna-nanna della Prima Tigre cantata.
@@ -120,13 +122,18 @@ python3 cartoni/render/ascolta.py --episodio ep02    # si capisce? un riconoscit
 
 ```
 cartoni/
-  motore/      il tempo (easing, tracce), il caso SEMINATO, la penna SVG, la luce,
-               la camera a parallasse, il montaggio (stacchi, dissolvenze, nero),
+  motore/      il tempo (easing, tracce, la molla, l'anticipo), il caso SEMINATO, la
+               penna SVG, la luce, la camera a parallasse, la vita piccola (saccadi,
+               battiti, orecchie, peso, coda; la camera che respira), il montaggio
+               (stacchi, dissolvenze, nero, la camera viva),
                le didascalie (Fraunces, a capo bilanciato), la parola (chi parla,
                sillabe italiane), la voce (piano delle battute, bocche, tempi),
                la serie (le puntate, dal grafo della saga)
-  scene/       il palco: il kit di pennelli (cielo, temporale, monti, terreno, erba,
-               canneto, pioggia), gli oggetti (rocce, lastre, rami, alberi d'autunno),
+  scene/       il palco: il kit di pennelli (cielo e nuvole nel mondo, temporale,
+               monti, colline a strati e boschi nella foschia, terreno col lato in
+               luce e in ombra, erba, cespugli, canneto, ombre portate, primo piano
+               sfocato, pulviscolo, pioggia), gli oggetti (rocce, lastre, rami,
+               alberi d'autunno),
                il lago (barche e remi, il dondolio, cerchi d'acqua, moli, palafitte,
                reti, la tana di canne, i Massi del Consiglio, il gorgo, i riflessi, la
                custodia del pegno), la piena (l'acqua alta davanti a tutto, dove il suolo
@@ -157,10 +164,13 @@ cartoni/
 
 ## Le regole (blindate da `test/cartoni.motore.test.ts` e `test/cartoni.episodi.test.ts`)
 
-1. **Le didascalie sono citazioni.** Ogni parola a schermo viene *alla lettera* dalla
-   pagina di prosa dichiarata. Il cartone mette in scena la prosa, non la riscrive
-   (la prosa è cancello umano). Nessuna battuta nuova, nemmeno in grammelot: il
-   grammelot *suona* una battuta che la prosa ha già.
+1. **Le didascalie sono citazioni — della prosa, o dell'adattamento approvato da Ray.**
+   Ogni parola a schermo viene *alla lettera* dalla pagina di prosa dichiarata, oppure
+   è una frase «cartone» di `episodi/<id>/adattamento.md` (le riscritture per la voce,
+   accanto alla frase della prosa da cui vengono, col perché: il secondo cancello
+   umano, vale solo con `stato: approvato`). Il cartone mette in scena la prosa, non
+   la riscrive da solo (la prosa è cancello umano). Nessuna battuta nuova, nemmeno in
+   grammelot: il grammelot *suona* una battuta che la prosa ha già.
 2. **I colori vengono dalle schede.** Le «ancore colore» di `saga/bible/*.md` sono la
    fonte; i pupazzi le leggono (test: se la scheda cambia, il test lo dice).
 3. **Morfologia di reference = vincolo.** Il corno storto di Rocco (virgola, mai uncino),
@@ -182,6 +192,11 @@ cartoni/
    per sempre; mai due ruoli con la stessa voce (test su `voce/voce.json`).
 9. **La serie.** Ogni episodio sta in una puntata (dal grafo), col titolo della sua
    prosa, e con le voci dura tra 3′ e 7′ (si mira a 5′).
+10. **I pupazzi e la camera sono vivi.** Il peso sta nel bacino e nel tronco (i piedi a
+   terra restano fermi), coda e orecchie inseguono, da fermi si guarda, si batte le ciglia
+   e si cambia zampa a tempi propri (seminati), il mondo reagisce (l'erba si apre, la
+   polvere, le scie) e la camera deriva appena anche da ferma — tutto nel motore, per
+   tutti gli episodi, senza copione (test; `docs/ANIMATORE.md` §1).
 
 ## Il cancello
 

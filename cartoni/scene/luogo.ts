@@ -107,6 +107,18 @@ export interface Piena {
   crollo?: number;
 }
 
+/**
+ * Chi passa piega l'erba: un passaggio è dove sta un pupazzo adesso (x del palco, p=1),
+ * quanto è largo, quanto pesa (0..1) e da che parte va. Le lame davanti si aprono via da
+ * lui, quelle dietro restano piegate un tratto e tornano (`piegaErba` in scene/meteo.ts).
+ */
+export interface Passaggio {
+  x: number;
+  raggio: number;
+  forza: number;
+  verso: 1 | -1;
+}
+
 /** Le opzioni di un palco a un tempo t: chi lo guarda, con che luce e che tempo. */
 export interface OpzPalco {
   luogo: Luogo;
@@ -133,8 +145,11 @@ export interface OpzPalco {
    * `riflesso` (l'altezza a schermo, 0..1), il disco rimandato dall'acqua («vera due volte»).
    */
   luna?: { a: readonly [number, number]; r?: number; riflesso?: number };
-  /** Disegna l'erba di primo piano (p>1). */
-  primoPiano?: boolean;
+  /**
+   * Il primo piano (p>1), sfocato: `true` o "erba" gli steli alti; "foglie" i rami
+   * con le foglie larghe che sfrecciano (il POV basso e veloce di Zara).
+   */
+  primoPiano?: boolean | "erba" | "foglie";
   /** Mostra le mandrie lontane (dove il luogo ne ha). */
   mandrie?: boolean;
   /** Vapore di tepore sulla pietra (alba fredda). */
@@ -145,6 +160,8 @@ export interface OpzPalco {
   telo?: { colpo?: number; respiro?: number };
   /** La piena (ep04): l'acqua vicina più alta, davanti a tutto il piano dei personaggi. */
   piena?: Piena;
+  /** Chi sta passando sul palco adesso (l'erba si apre al passaggio). */
+  passaggi?: readonly Passaggio[];
 }
 
 /** Quota da un profilo: Hermite con tangenti alla Catmull-Rom (x non uniformi). */
