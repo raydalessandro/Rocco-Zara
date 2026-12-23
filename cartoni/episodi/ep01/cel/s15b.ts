@@ -3,9 +3,9 @@ import { cammina, ombraSotto } from "../../../cel/cast/rocco/moto";
 import { passoZara } from "../../../cel/cast/zara/posa";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
 import { FINE_PASSI, RIVA, canneAttorno, ombraZara, quando, rocco, roccoSta, zara, zaraSta } from "./incontro";
+import { luceDi, rigira } from "./rigiro";
 
 const YAW = -1.1;
 const DAVANTI = 2;
@@ -141,7 +141,7 @@ function inFila(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia_riva",
   cielo: 1,
   mondoDa: 103,
@@ -161,7 +161,7 @@ export const regia: Regia = {
       i.mondo,
     );
   },
-  luce: () => LUCI.giorno,
+  luce: luceDi("s15b"),
   attori: (i) => (i.taglio.n < DAVANTI ? insieme(i) : inFila(i)),
   ombre(i) {
     if (i.taglio.n >= DAVANTI) {
@@ -190,4 +190,8 @@ export const regia: Regia = {
     }
     return canne;
   },
-};
+}, [
+  { chi: "rocco", gesto: "imbarazzo", su: "offese", forza: 0.6 },
+  { chi: "rocco", gesto: "capisce", su: "passi tu", dopo: 0.5, forza: 0.6 },
+  { chi: "zara", gesto: "tenerezza", su: "forse due", dopo: 0.3 },
+]);

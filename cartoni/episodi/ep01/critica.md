@@ -67,3 +67,16 @@ copione, la regia e la musica della partenza.
 
 Montato nuovo: 7′02″ (421,7 s). Guardati quattro fotogrammi per ogni passaggio e uno ogni 3,5 secondi di tutto l'episodio;
 suono e immagine insieme in otto scene, scarto zero. Non ascoltato.
+
+## Quarto giro, 23/12/2026: tutto rigirato con volti, peso, inerzia e colori
+
+- **Tutte le 28 scene** passano da `rigiro.ts`: volti (`recita`, gesti agganciati alle parole), `peso` e `inerzia`.
+- **Luce dalla mappa del film** (`luceFilm`) nelle scene di giorno e nella tempesta; tengono la loro s15c, s18, s19, s25, s26.
+- **s14 «Sei piccola»**: l'inquadratura nuova di docs/INQUADRATURE.md. Le altre inquadrature sono quelle che piacevano.
+- **Scatti corretti con `--sonde`**: s10 (la discesa di Cècca), s11, s12, s13 (i passi lunghi), s14 (la coda che si alza),
+  s25 e s26 (Rocco scivolava fino a 392 px: `cammina` dà un passo che cresce con la prospettiva, `diFianco` lo toglie).
+- **s25**: i passi di Rocco si sentono anche nell'ultimo campo lungo, prima camminava muto.
+- **s05 e s08**: l'ombra di Zara cadeva sulla roccia che le sta davanti; tolta (`appoggia: false`).
+- **Scatti che restano, voluti o piccoli**: s03 (la frenata), s11 e s14 (Zara che si siede), s12 (il CRACK),
+  s15b (Zara che si gira), s18 (Rocco che si pianta).
+- **Nessun salto aggiunto**: in ep01 Zara non salta mai, e inventarlo cambiava la storia.

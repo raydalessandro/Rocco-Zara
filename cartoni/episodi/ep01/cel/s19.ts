@@ -4,6 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { quando } from "./incontro";
 import { CONCA, PIANTATO, RIPARATA, att, ciglia, lampoPrima, nottePiu, ombreRiparo, roccoRipara, zaraRiparata } from "./tempesta";
+import { rigira } from "./rigiro";
 
 const lontano = (i: Istante) => lampoPrima(i.t, i.battute[1].da + 0.1, 0.35);
 /** Il vento che si stanca. */
@@ -53,7 +54,7 @@ function lei(i: Istante): Attore {
   );
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia_conca",
   fondale: "notteTempesta",
   cielo: 1,
@@ -72,4 +73,7 @@ export const regia: Regia = {
   meteo: (i) => ({ vento: [0.7, 0.5, 0.35][i.taglio.n], verso: -1, pioggia: lerp(0.6, 0.25, rampa(i.t, 0, i.durata)), lampo: lontano(i) }),
   attori: (i) => [lui(i), lei(i)],
   ombre: ombreRiparo,
-};
+}, [
+  { chi: "rocco", gesto: "tenerezza", su: "al sicuro", dopo: 0.8 },
+  { chi: "zara", gesto: "imbarazzo", su: "al sicuro", dopo: 0.9, forza: 0.6 },
+]);

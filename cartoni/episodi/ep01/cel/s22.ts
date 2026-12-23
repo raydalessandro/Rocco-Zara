@@ -4,6 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { RIVA_Y, R_RIVA, Z_RIVA, att, ombre, roccoSta, zaraSta } from "./tempesta";
+import { GIORNO, rigira } from "./rigiro";
 
 function attori(i: Istante): Attore[] {
   const { t } = i;
@@ -31,7 +32,7 @@ function attori(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia_riva",
   fondale: "albaLavata",
   cielo: 1,
@@ -45,8 +46,11 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => mescolaLuce(LUCI.albaLavata, LUCI.giorno, 0.45),
+  luce: () => mescolaLuce(LUCI.albaLavata, GIORNO, 0.45),
   meteo: () => ({ vento: 0.2, luccichii: 0.8 }),
   attori,
   ombre: () => ombre(R_RIVA, RIVA_Y, Z_RIVA),
-};
+}, [
+  { chi: "rocco", gesto: "dubbio", su: "La conosci" },
+  { chi: "rocco", gesto: "capisce", su: "conosce noi", dopo: 0.4, forza: 0.5 },
+]);
