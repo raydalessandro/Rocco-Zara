@@ -45,11 +45,12 @@ const RIPRESE: Record<string, Prova> = {
       luogo: "soglia_conca", fondale: "notteTempesta", cielo: 1, tagli: tutto, camera: (i) => respiro(camTra([1480, 920, 0.8], [1420, 950, 0.95], i.taglio.u, true), i.mondo * 2),
       luce: (i) => conLampo(LUCI.notteTempesta, lampo(i.t, 3.4)),
       meteo: (i) => ({ vento: 1, verso: -1, pioggia: 1, lampo: lampo(i.t, 3.4), saetta: { x: 0.86, seme: 4 } }),
-      attori: (i) => [zara(i, 950, 1190, { testaPitch: -0.1, orecchie: [0.5, 0.5] }), rocco(i, 1640, 1190, { orecchie: [0.6, 0.6] })],
-      ombre: ombre([[950, 1202, 250], [1640, 1206, 440]]),
+      attori: (i) => [zara(i, 985, 1190, { testaPitch: -0.1, orecchie: [0.5, 0.5] }), rocco(i, 1690, 1190, { orecchie: [0.6, 0.6] })],
+      ombre: ombre([[985, 1202, 250], [1690, 1206, 440]]),
     },
   },
   lavata: { durata: 5, regia: { ...nessuno, luogo: "soglia_conca", fondale: "albaLavata", cielo: 6, tagli: tutto, camera: (i) => camTra([1700, 980, 0.86], [1830, 1110, 1.6], i.taglio.u, true), luce: () => LUCI.albaLavata, meteo: () => ({ vento: 0.2, nebbia: 0.25, luccichii: 1 }) } },
+  luccichii: { durata: 5, regia: { ...nessuno, luogo: "soglia_riva", fondale: "albaLavata", cielo: 4, tagli: tutto, camera: (i) => camTra([1500, 960, 0.72], [1640, 980, 0.8], i.taglio.u, true), luce: () => LUCI.albaLavata, meteo: (i) => ({ vento: 0.15, nebbia: 0.2, luccichii: rampa(i.t, 0.5, 2.5) }) } },
   tramonto: { durata: 6, regia: { ...nessuno, luogo: "soglia", fondale: "tramonto", cielo: 3, tagli: tutto, camera: (i) => camTra([1620, 900, 0.86], [1500, 860, 0.67], i.taglio.u, true), luce: () => LUCI.tramonto, meteo: () => ({ vento: 0.4, luccichii: 0.7 }) } },
 };
 

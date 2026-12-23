@@ -29,7 +29,10 @@ export function colorePrato(luce: NomeLuce, w: number, V: Verdi): ColorePrato {
   };
 }
 
-export type Pianta = Omit<Campo, "colore" | "punta">;
+export type Pianta = Omit<Campo, "colore" | "punta"> & {
+  /** dove la pioggia non batte */
+  coperto?(x: number, y: number): boolean;
+};
 /** L'erba viva di un luogo: si semina una volta per luce, si disegna dietro e davanti alle figure. */
 export function prateria(w: number, V: Verdi, K: Pianta) {
   const seminati = new Map<NomeLuce, ReturnType<typeof semina>>();
@@ -42,7 +45,7 @@ export function prateria(w: number, V: Verdi, K: Pianta) {
   return {
     dietro(pn: Penna, f: Fotogramma): void {
       erba(pn, f, fili(f.fondale), "dietro");
-      schizzi(pn, f, alto, K.fondo);
+      schizzi(pn, f, alto, K.fondo, K.coperto);
     },
     davanti(pn: Penna, f: Fotogramma): void {
       erba(pn, f, fili(f.fondale), "davanti");

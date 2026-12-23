@@ -3,7 +3,7 @@
 
 import type { Luogo, NomeLuce } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { TAU, clamp, curva, dado, mix, rgba } from "../../motore/numeri";
+import { type P, TAU, clamp, curva, dado, mix, rgba } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
 import { ciuffi } from "../soglia/comune/ciuffi";
 import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
@@ -11,7 +11,7 @@ import { dipingiLontano, lontanoVivo } from "../soglia/comune/lontano";
 import { type Masso, alPiede, stendiErba, masso } from "../soglia/comune/natura";
 import { type Verdi, colorePrato, prateria } from "../soglia/comune/prateria";
 import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
-import { aria, cieloVivo } from "../soglia/comune/tempesta";
+import { ariaCon, cieloVivo, gocciola } from "../soglia/comune/tempesta";
 
 const W = 3200;
 const H = 1700;
@@ -24,7 +24,11 @@ const alto = (x: number) => TERRA - 66 - 60 * Math.pow(clamp(Math.abs(x - 1600) 
 /** La pietra: piatta, mezzo affondata. Le figure stanno appena dietro il suo bordo. */
 export const PIETRA = { x: 1660, y: 1262, a: 330, b: 52, spessore: 20 } as const;
 /** Il bordo di roccia: chi si ripara sta attorno a x, sotto il tetto (che è alto fino a `tetto`). */
-export const RIPARO = { x: 930, y: TERRA, tetto: 690 } as const;
+export const RIPARO = { x: 985, y: TERRA, tetto: 580 } as const;
+/** Dove non piove: dal tetto a terra, aperto verso destra. */
+export const ASCIUTTO: readonly P[] = [[742, 590], [900, 574], [1290, 568], [1330, 640], [1336, 1262], [736, 1262]];
+/** L'orlo del tetto, da cui gocciola. */
+const ORLO: readonly P[] = [[1176, 582], [1203, 583], [1229, 581], [1248, 580], [1266, 577], [1279, 571]];
 
 const VERDI: Verdi = { ombra: "#5f8248", sole: "#a9a84c", fondo: "#476a3a", secco: "#c9bd66", punta: "#ecec9c" };
 const VERDI_ORLO: Verdi = { ombra: "#6a8a50", sole: "#b4ae56", fondo: "#5a7c44", secco: "#cfc070", punta: "#ecec9c" };
@@ -32,7 +36,8 @@ const sullaPietra = (x: number, y: number) => ((x - PIETRA.x) / (PIETRA.a + 26))
 const prato = prateria(W, VERDI, {
   da: 0, a: W, alto, fondo: 1660, fitto: 13, h: [26, 84], seme: 97,
   fiori: { quanti: 0.04, colori: ["#fffaf0", "#a9a4e6"] },
-  libero: (x, y) => sullaPietra(x, y) || (x > 420 && x < 1180 && y < 1236),
+  libero: (x, y) => sullaPietra(x, y) || (x > 420 && x < 1230 && y < 1236),
+  coperto: (x, y) => x > 736 && x < 1330 && y < 1262,
 });
 const VISTA = { w: W, h: H, or: OR, riva: 1560 };
 
@@ -104,10 +109,10 @@ function pietra(c: CanvasRenderingContext2D, luce: NomeLuce): void {
 }
 
 /** Il riparo: in fondo la parete in ombra, davanti il masso grande che si sporge a tettoia. */
-const FONDO: Masso = { x: 880, y: TERRA + 4, w: 270, h: 420, seme: 55, sagoma: [[-1, 0], [-0.9, 0.6], [-0.4, 0.95], [0.5, 0.98], [0.86, 0.7], [0.74, 0.36], [0.92, 0]] };
+const FONDO: Masso = { x: 880, y: TERRA + 4, w: 290, h: 650, seme: 55, sagoma: [[-1, 0], [-1, 0.6], [-0.9, 0.98], [0.4, 1], [1.08, 0.99], [0.96, 0.84], [0.82, 0.66], [0.72, 0.4], [0.78, 0.16], [0.96, 0]] };
 const MASSO: Masso = {
-  x: 700, y: TERRA + 22, w: 520, h: 600, seme: 58, muschio: 0.8,
-  sagoma: [[-1, 0], [-1.02, 0.3], [-0.86, 0.62], [-0.6, 0.78], [-0.42, 0.95], [0.02, 1], [0.38, 0.9], [0.62, 0.86], [0.9, 0.72], [1, 0.6], [0.93, 0.53], [0.6, 0.56], [0.3, 0.53], [0.1, 0.44], [0.02, 0.24], [0.06, 0]],
+  x: 700, y: TERRA + 22, w: 520, h: 780, seme: 58, muschio: 0.8,
+  sagoma: [[-1, 0], [-1.02, 0.26], [-0.92, 0.55], [-0.7, 0.72], [-0.5, 0.9], [-0.1, 0.99], [0.3, 1], [0.62, 0.95], [0.9, 0.93], [1.08, 0.88], [1.13, 0.835], [1.04, 0.806], [0.8, 0.808], [0.5, 0.816], [0.24, 0.8], [0.1, 0.72], [0.05, 0.5], [-0.01, 0.26], [0.03, 0]],
 };
 const PIEDI: Masso[] = [
   { x: 330, y: TERRA + 34, w: 150, h: 130, seme: 62 },
@@ -150,21 +155,21 @@ export const luogo: Luogo = {
         stendiErba(c, { w: W, h: H, alto, colore, seme: 107 });
         // sotto la tettoia è buio e la terra è nuda
         const r = dado(119);
-        for (let i = 0; i < 460; i++) {
-          const x = 930 + (r() + r() - 1) * 330;
+        for (let i = 0; i < 520; i++) {
+          const x = 960 + (r() + r() - 1) * 340;
           const y = TERRA + 6 + (r() + r() - 1) * 34;
           pennellata(c, x, y, 40 + r() * 50, 8 + r() * 6, (r() - 0.5) * 0.2, tono(l)(mix("#6d5c48", bagnato > 0.7 ? "#4a4540" : "#8f7c5e", r())), r, 0.5);
         }
-        const fondo = contesto(tela(700, 520));
-        fondo.translate(-560, -720);
+        const fondo = contesto(tela(700, 740));
+        fondo.translate(-560, -500);
         masso(fondo, l, { ...FONDO, muschio: 0 });
         fondo.globalCompositeOperation = "source-atop";
-        const g = fondo.createLinearGradient(0, 780, 0, 1200);
-        g.addColorStop(0, "rgba(34,36,52,.66)");
-        g.addColorStop(1, "rgba(34,36,52,.36)");
+        const g = fondo.createLinearGradient(0, 560, 0, 1200);
+        g.addColorStop(0, "rgba(30,32,48,.76)");
+        g.addColorStop(1, "rgba(34,36,52,.46)");
         fondo.fillStyle = g;
-        fondo.fillRect(560, 720, 700, 520);
-        c.drawImage(fondo.canvas, 560, 720);
+        fondo.fillRect(560, 500, 700, 740);
+        c.drawImage(fondo.canvas, 560, 500);
         masso(c, l, { ...MASSO, bagnato });
         for (const m of PIEDI) {
           masso(c, l, { ...m, bagnato });
@@ -179,7 +184,10 @@ export const luogo: Luogo = {
       vivo: prato.dietro,
     },
   ],
-  vivo: prato.davanti,
-  aria,
+  vivo(pn, f) {
+    prato.davanti(pn, f);
+    gocciola(pn, f, ORLO, TERRA + 10);
+  },
+  aria: ariaCon(ASCIUTTO),
   primoPiano: ciuffi(["#48693a", "#7f8c42", "#dccf7c"], 12),
 };

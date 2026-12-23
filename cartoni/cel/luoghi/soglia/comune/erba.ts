@@ -3,7 +3,7 @@
 // piantata, si corica nel vento e si schiaccia sotto chi ci cammina.
 
 import type { Fotogramma, Penna } from "../../../motore/contratti";
-import { TAU, clamp, dado, mix, rgba } from "../../../motore/numeri";
+import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
 import type { ColorePrato, Quota } from "./natura";
 import { piega, raffica, tempoAria } from "./vento";
 
@@ -80,6 +80,9 @@ export function semina(K: Campo): Filo[] {
 /** Quanto è largo il passo di ognuno, nell'erba. */
 const PIEDE: Record<string, number> = { rocco: 330, zara: 170 };
 
+/** Il ramo per terra: da dove a dove arriva, attorno al suo punto (x, y). */
+const RAMO = { x: 1835, y: 1258, da: -225, a: 205 };
+
 /** Disegna i fili che stanno dietro (o davanti) a chi è in scena. */
 export function erba({ c }: Penna, f: Fotogramma, L: readonly Filo[], dove: "dietro" | "davanti"): void {
   const t = tempoAria(f);
@@ -88,6 +91,8 @@ export function erba({ c }: Penna, f: Fotogramma, L: readonly Filo[], dove: "die
   const y0 = f.camera.y - 540 / f.camera.z - 20;
   const y1 = f.camera.y + 540 / f.camera.z + 150;
   const chi = f.attori.map((a) => ({ x: a.x, y: a.y, r: (PIEDE[a.chi] ?? 80) * (a.scala ?? 1) }));
+  // un ramo posato davanti ai piedi ha schiacciato l'erba che gli starebbe sopra: si deve vedere se è intero
+  const rami = dove === "davanti" ? f.cose.filter((q) => q.tipo === "ramo").map((q) => ({ ...RAMO, ...(q.dati as { x?: number; y?: number }) })) : [];
   // la linea dei piedi: chi è piantato più in basso sta davanti
   const piedi = chi.length ? Math.max(...chi.map((a) => a.y)) + 4 : 1e9;
   for (const e of L) {
@@ -105,6 +110,13 @@ export function erba({ c }: Penna, f: Fotogramma, L: readonly Filo[], dove: "die
         h *= 1 - 0.42 * p;
       }
     }
+    for (const q of rami) {
+      if (e.y < q.y - 10 || e.y > q.y + 90) continue;
+      // ai due capi i fili tornano alti, e il ramo resta posato nel prato
+      const sotto = liscio((e.x - q.x - q.da) / 50) * liscio((q.x + q.a - e.x) / 50);
+      h = lerp(h, Math.min(h, Math.max(0, e.y - q.y - 9 - 5 * Math.sin(e.fase))), sotto);
+    }
+    if (rami.length && h < 5) continue;
     a = clamp(a, -1.45, 1.45);
     const tx = e.x + Math.sin(a) * h;
     const ty = e.y - Math.cos(a) * h;
