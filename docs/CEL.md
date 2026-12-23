@@ -1,0 +1,85 @@
+# CEL — il motore nuovo dei cartoni: contratti, comandi, trappole
+
+> Per chiunque lavori in `cartoni/cel/` o scriva la regia di una scena. Lo stile è in
+> `docs/STILE_CARTONI.md`. I campi, uno per uno, sono commentati in
+> `cartoni/cel/motore/contratti.ts`: quella è la fonte, qui c'è come si usano.
+
+## Come è fatto
+
+```
+regia (funzione pura del tempo) → fotogramma (solo dati) → disegno (canvas in Chromium) → ffmpeg
+```
+
+| Dove | Che cosa | Come lo si chiama |
+|---|---|---|
+| `cartoni/cel/motore/` | contratti, camera, luci, inchiostro, palco | si importa |
+| `cartoni/cel/cast/<id>/index.ts` | un pupazzo: `export const pupazzo` | `attori: [{ chi: "<id>", … }]` |
+| `cartoni/cel/cast/<id>/posa.ts` | quello che sa fare in più di `PosaBase` | |
+| `cartoni/cel/luoghi/<id>/index.ts` | un luogo a strati: `export const luogo` | `luogo: "<id>"` |
+| `cartoni/cel/inserti/<id>.ts` | un oggetto o un effetto: `export const inserto` | `cose: () => [{ tipo: "<id>", dati }]` |
+| `cartoni/episodi/<ep>/cel/<scena>.ts` | la regia di **una** scena: `export const regia` | nome = id nel copione |
+| `prova.ts`, `cartoni/cel/prove/` | pagine di prova: `export const prova` | `--prova <file>` |
+
+Non c'è nessun registro da aggiornare: un file col nome giusto si trova da solo. Così più persone
+lavorano insieme senza toccare gli stessi file.
+
+**La promessa dei contratti.** I campi che ci sono non cambiano nome né significato; se ne aggiungono
+di nuovi solo facoltativi. Serve qualcosa in `motore/`? Si chiede a chi cura il motore.
+
+## Comandi
+
+```bash
+export PLAYWRIGHT_MODULE=/percorso/playwright CHROME_PATH=/percorso/chrome   # se non sono nei posti soliti
+
+npm run cartone:cel -- --episodio ep01 --elenco                    # le scene, e a che punto sono
+npm run cartone:cel -- --episodio ep01 --scena s12 --foglio 12     # 12 fotogrammi su un foglio: il modo più svelto di guardare
+npm run cartone:cel -- --episodio ep01 --scena s12 --fermo 9.8     # un fotogramma
+npm run cartone:cel -- --episodio ep01 --scena s12 --da 8 --a 11 --larghezza 960   # un ritaglio, con le voci
+npm run cartone:cel -- --episodio ep01 --scena s12                 # la scena intera, 1080p
+npm run cartone:cel -- --episodio ep01 --monta --scena s12,s13,s14 # cuce scene di fila
+npm run cartone:cel -- --episodio ep01 --monta                     # l'episodio (vuole la regia di tutte le scene)
+npm run cartone:cel -- --prova cartoni/cel/cast/zara/prova.ts --foglio 16
+```
+
+Tutto esce in `cartoni/out/cel/`, che non va in git. Una scena si rigira solo se cambiano i suoi dati
+o i disegni che usa. A 1080p, su quattro processori, un secondo di cartone costa circa 3,5 secondi.
+
+## La regia di una scena
+
+```ts
+export const regia: Regia = {
+  luogo: "soglia",
+  tagli: [{ fino: 3.2 }, { fino: 99, fuoco: "figure" }],   // l'ultimo dura fino in fondo
+  camera: (i) => camTra([1500, 800, 0.74], [1500, 795, 0.8], i.taglio.u),
+  luce: () => LUCI.giorno,
+  attori: (i) => [{ chi: "zara", x: 1130, y: 1190, posa: { bocca: i.bocca("zara"), sorriso: rampa(i.t, i.battute[1].da, i.battute[1].da + 0.4) } }],
+};
+```
+
+- **Le azioni si agganciano alle battute** (`i.battute[n].da`), non a secondi scritti a mano: quando
+  arriva una voce definitiva i tempi cambiano, e la recitazione la segue. La durata della scena è
+  `i.durata`. Le tre scene della prova (s12, s13, s14) hanno ancora secondi a mano: sono da rifare così.
+- **Ogni scena sta in piedi da sola**: non sa che cosa c'era prima. Quello che più scene hanno in comune
+  (posizioni, pose di partenza) sta in un file accanto, come `cartoni/episodi/ep01/cel/incontro.ts`.
+- **Stacchi, dissolvenze e neri tra una scena e l'altra** sono nel copione (`entrata`) e li fa il
+  montaggio. Prima di una dissolvenza la scena gira qualche fotogramma in più (la coda): la regia deve
+  reggere un poco oltre `i.durata`.
+- **Le sei luci** sono in `cartoni/cel/motore/luci.ts`. Si passa dall'una all'altra con `mescolaLuce`.
+
+## Prima di consegnare
+
+1. `npx vitest run test/cartoni.cel.test.ts`: tagli dentro la scena, numeri veri, bocca che si muove
+   quando si parla, occhi aperti sull'attacco di una battuta, file che esistono.
+2. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
+3. `npm run check`.
+
+## Trappole
+
+- Niente `Math.random`, `Date` o `performance.now`: il caso è `dado(seme)`.
+- Un fotogramma è fatto di soli dati: niente funzioni o tele dentro `posa` e `dati`.
+- Dentro `attori` il tempo `i.t` va già a 12 al secondo; in tutto il resto a 24. Per una cosa o
+  un'ombra legata a un personaggio si usa `i.q`, così si muovono insieme.
+- `ombraAddosso.x` è a schermo (0…1920), tutto il resto è nel mondo del luogo.
+- La grandezza dei personaggi sta in `pupazzo.scala`: la proporzione tra loro non si ritocca nelle scene.
+- Le luci tingono il luogo «di giorno»: per una notte o un'alba vera il luogo dipinge la sua versione
+  (`strato.dipingi(luce)`) e la scena la sceglie con `fondale`.

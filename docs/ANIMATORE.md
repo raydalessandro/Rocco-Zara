@@ -4,6 +4,11 @@
 > come si scrive un copione animato, come si aggiunge un pupazzo, un luogo o una voce,
 > come si gira, si consegna e si monta. Il panorama della corsia è in `cartoni/README.md`.
 
+> **Dal 23/12/2026 i cartoni si rifanno col motore nuovo, `cartoni/cel/`**: contratti, comandi e
+> trappole in `docs/CEL.md`, lo stile in `docs/STILE_CARTONI.md`. Di questo documento restano
+> validi la serie, il copione, l'adattamento, le voci e la musica; i pupazzi, i luoghi e il render
+> descritti qui sono quelli della prima versione (gli episodi già girati).
+
 ## La serie (la visione)
 
 > Ray, 26/9/2026: tutta la stagione a cartoni, per farla vedere ai bambini — di fila,

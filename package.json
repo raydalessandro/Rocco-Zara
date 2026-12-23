@@ -16,6 +16,7 @@
     "cartone:voce": "tsx cartoni/render/narra.ts",
     "cartone:nuovo": "tsx cartoni/render/nuovo.ts",
     "cartone:monta": "tsx cartoni/render/monta.ts",
+    "cartone:cel": "tsx cartoni/cel/gira.ts",
     "test:watch": "vitest",
     "test:engine": "vitest run test/engine.parity.test.ts",
     "test:reference": "vitest run test/reference.test.ts",
