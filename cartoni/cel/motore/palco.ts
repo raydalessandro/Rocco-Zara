@@ -40,6 +40,8 @@ export class Palco {
   private readonly filo: CanvasRenderingContext2D;
   private readonly maschera: CanvasRenderingContext2D;
   private readonly piccola: CanvasRenderingContext2D;
+  /** il quadro che esce in una dissolvenza: si fa solo se serve */
+  private uscente?: CanvasRenderingContext2D;
   private readonly dipinti = new Map<string, Dipinto[]>();
   private readonly ciuffi = new Map<string, HTMLCanvasElement | null>();
   /** pixel veri per pixel del quadro 1920×1080 */
@@ -195,6 +197,26 @@ export class Palco {
 
   disegna(f: Fotogramma): void {
     const { X } = this;
+    if (f.uscente) {
+      this.quadro(f.uscente.quadro);
+      this.uscente ??= contesto(tela(this.canvas.width, this.canvas.height));
+      this.uscente.globalCompositeOperation = "copy";
+      this.uscente.drawImage(this.canvas, 0, 0);
+    }
+    this.quadro(f);
+    if (f.uscente && this.uscente) {
+      X.setTransform(1, 0, 0, 1, 0, 0);
+      X.globalAlpha = clamp(f.uscente.forza);
+      X.drawImage(this.uscente.canvas, 0, 0);
+      X.globalAlpha = 1;
+      this.schermo(X);
+    }
+    for (const ti of f.titoli ?? []) this.titolo(ti);
+  }
+
+  /** Tutto il quadro di un taglio, titoli esclusi. */
+  private quadro(f: Fotogramma): void {
+    const { X } = this;
     const L = this.luogo(f.luogo);
     const strati = this.prepara(f);
     const vicino = f.fuoco === "figure";
@@ -277,7 +299,6 @@ export class Palco {
       X.fillRect(0, 0, W, H);
       X.globalAlpha = 1;
     }
-    for (const ti of f.titoli ?? []) this.titolo(ti);
   }
 
   /** Un titolo, sopra a tutto: una velatura che lo stacca dal cielo, e le righe con la loro ombra. */

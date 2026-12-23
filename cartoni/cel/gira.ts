@@ -82,7 +82,9 @@ async function regiaDi(ep: string, s: Scena): Promise<Regia | null> {
 
 // ---------------------------------------------------------------- i disegni --
 /** Impacchetta solo i pupazzi, i luoghi e gli inserti che questi fotogrammi usano. */
-async function disegni(ff: Fotogramma[]): Promise<string> {
+async function disegni(tutti: Fotogramma[]): Promise<string> {
+  // in una dissolvenza si disegna anche il taglio che esce
+  const ff = tutti.flatMap((f) => (f.uscente ? [f, f.uscente.quadro] : [f]));
   const nomi = (x: Iterable<string>) => [...new Set(x)].sort();
   const gruppi = [
     { campo: "cast", export: "pupazzo", nomi: nomi(ff.flatMap((f) => f.attori.map((a) => a.chi))), dove: (n: string) => [`cast/${n}/index.ts`] },
