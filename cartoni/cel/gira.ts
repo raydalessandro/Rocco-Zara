@@ -12,6 +12,7 @@
 //   (con --monta esce <ep>_film.mp4; si rigirano solo le scene che cambiano). Poi li unisce render/monta.ts --film.
 //   Con --peso le figure pesano anche se la regia non lo chiede (`peso: true`): per vedere prima e dopo.
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --zampe [--scena s25]    non gira niente: dice quali zampe scivolano, e quanto (con --peso: dopo la correzione)
+//   npx tsx cartoni/cel/gira.ts --episodio ep01 --sonde [--scena s14]    non gira niente: dice dove una figura salta da un disegno all'altro, e le zampe che scivolano di più
 //   npx tsx cartoni/cel/gira.ts --prova cartoni/cel/cast/zara/prova.ts   una pagina di prova (con --foglio, --fermo…)
 //
 // Come funziona: la regia della scena (episodi/<id>/cel/<scena>.ts) si valuta qui e
@@ -36,9 +37,10 @@ import { type Episodio, perVersione } from "../motore/montaggio";
 import type { Battute, Narrazione } from "../motore/voce";
 import { conLeVoci } from "../player/cartone";
 import { apriChromium } from "../render/gira.mjs";
-import type { Appoggi, Fotogramma, Luogo, Prova, Pupazzo, Regia } from "./motore/contratti";
+import type { Appoggi, Fotogramma, Luogo, Prova, Punti, Pupazzo, Regia } from "./motore/contratti";
 import { type Terreno, conPeso, scivolate } from "./motore/peso";
 import { FPS, type Scena, difetti, fotogrammi, scene } from "./motore/ripresa";
+import { type Corpi, scatti } from "./motore/sonde";
 
 const RADICE = resolve(__dirname, "../..");
 const FUORI = join(RADICE, "cartoni/out/cel");
@@ -146,6 +148,18 @@ async function terreno(ff: Fotogramma[]): Promise<Terreno> {
     T.terra[l] = (x) => luogo.terra(x);
   }
   return T;
+}
+/** I punti del corpo di chi li sa dire (`cast/<id>/punti.ts`). */
+async function corpi(ff: Fotogramma[]): Promise<Corpi> {
+  const C: Record<string, Corpi[string]> = {};
+  for (const chi of new Set(ff.flatMap((f) => f.attori.map((a) => a.chi)))) {
+    const cartella = join(RADICE, "cartoni/cel/cast", chi);
+    if (!existsSync(join(cartella, "punti.ts"))) continue;
+    const { punti } = (await import(pathToFileURL(join(cartella, "punti.ts")).href)) as { punti: Punti };
+    const { pupazzo } = (await import(pathToFileURL(join(cartella, "index.ts")).href)) as { pupazzo: Pupazzo };
+    C[chi] = { punti, scala: pupazzo.scala };
+  }
+  return C;
 }
 const PESO = flag("peso");
 /** I fotogrammi da dipingere: fatti dalla regia, e col peso se lo chiede lei o la riga di comando. */
@@ -415,6 +429,19 @@ async function main(): Promise<void> {
       const via = scivolate(regia, s, await terreno(fotogrammi(regia, s)), PESO || regia.peso);
       for (const v of via) console.log(`${s.id}  ${v.chi} ${v.zampa}  ${v.da.toFixed(1)}–${v.a.toFixed(1)}s  ${v.px} px`);
       if (!via.length) console.log(`${s.id}  ferme`);
+    }
+    return;
+  }
+  if (flag("sonde")) {
+    for (const s of tutte.filter((s) => nomi.includes(s.id))) {
+      const regia = await regiaDi(ep, s);
+      if (!regia) continue;
+      const ff = await daDipingere(regia, s, 0, s.fotogrammi);
+      const salti = scatti(ff, regia, await corpi(ff));
+      for (const v of salti) console.log(`${s.id}  ${v.t.toFixed(2)}s  ${v.chi} salta: ${v.punto} ${v.px} px${v.voluto ? ` (voluto: ${v.voluto})` : ""}`);
+      const via = scivolate(regia, s, await terreno(ff), PESO || regia.peso, 40);
+      for (const v of via) console.log(`${s.id}  ${v.da.toFixed(2)}–${v.a.toFixed(2)}s  ${v.chi} scivola: ${v.zampa} ${v.px} px`);
+      if (!salti.length && !via.length) console.log(`${s.id}  pulita`);
     }
     return;
   }
