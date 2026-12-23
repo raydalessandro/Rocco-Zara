@@ -75,7 +75,7 @@ export const regia: Regia = rigira(dopoAttesa("s21", {
       [[P.x - 80, P.y - 60, 2.1], [P.x - 70, P.y - 65, 2.25]],
       [[2830, 890, 0.7], [2850, 890, 0.73]],
       [[Z_RIVA - 30, 965, 1.6], [Z_RIVA - 60, 945, 1.75]],
-      [[1230, 930, 1.1], [1420, 870, 0.82]],
+      [[1100, 930, 1.1], [1420, 870, 0.82]],
     ] as const;
     if (n < VIA) {
       const [a, b] = mosse[n];
@@ -87,8 +87,9 @@ export const regia: Regia = rigira(dopoAttesa("s21", {
   },
   luce: (i) => mescolaLuce(LUCI.albaLavata, GIORNO, i.taglio.n < LAGO ? 0.15 : 0.15 + 0.3 * rampa(i.t, i.battute[2].da, i.battute[2].da + 2.5)),
   meteo: (i) => ({ vento: 0.18, nebbia: 0.2, luccichii: i.taglio.n < LAGO ? 0.1 : 0.1 + 0.9 * rampa(i.t, i.battute[2].da, quando(i.battute[2], "mille")) }),
-  attori: (i) => [gazza(i), ...iDue(i)],
-  ombre: () => ombre(R_RIVA, RIVA_Y, Z_RIVA),
+  // sull'involto c'è solo lei: gli altri due entrerebbero a pezzi, dai bordi
+  attori: (i) => (i.taglio.n === INVOLTO ? iDue(i).slice(1) : [gazza(i), ...iDue(i)]),
+  ombre: (i) => (i.taglio.n === INVOLTO ? [] : ombre(R_RIVA, RIVA_Y, Z_RIVA)),
 }), [
   { chi: "zara", gesto: "allerta", su: "poi l'involto" },
 ]);
