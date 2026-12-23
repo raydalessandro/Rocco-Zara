@@ -16,7 +16,7 @@ export const TIENE = { ...POSE.regge, yaw: -1.15, testaYaw: -1.05, testaPitch: 0
 export const R = { x: MAESTRO.x + 20 - dove(TIENE, "base").x, y: MOLO.piedi + 40 };
 export const CAMERA = { x: 2900, y: 890, z: 0.7 };
 /** Quanta giornata è passata, 0 alba … 1 sole alto. */
-const giornata = (i: Istante) => clamp((i.t - 1.2) / (i.dur - 2.6));
+const giornata = (i: Istante) => clamp((i.t - 1.2) / (i.durata - 2.6));
 function attori(i: Istante): Attore[] {
   const { t } = i;
   const g = giornata(i);
