@@ -144,3 +144,10 @@ Si mettono tra le `cose` dell'inquadratura. Dove non è detto altro `(x, y)` è 
 * `scaglia_cera {x, y, scala, fatto, punta}`: alta 560. Non si chiama `scaglia` perché quella è la verde di ep06.
 * `basto {x, y, scala, giu}`: `scala` è la stessa dell'attore mulo.
 * `sbuffo {x, y, u, grande, verso}`: `u` in secondi dall'urto, dura tre secondi.
+
+**Ep10, aggiunti dopo**
+
+* `fascio_erba {x, y, scala, gira}`: `(x, y)` è il suo mezzo, a terra; largo 220, le punte a destra.
+* `filo_fumo {x, y, alto, largo, forza}`: il fiato della crepa. Con `forza` cresce, da niente a pieno.
+* `coda_serpe {x, y, u, scala}`: su `anguicorte_lastra` al centro del luogo, `u` da 0 a 1 in sei o sette secondi. Il corpo sale
+  oltre il bordo alto del quadro, così la testa non si vede mai: la camera deve stare a z 0,8 o più vicina.
