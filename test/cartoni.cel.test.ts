@@ -56,6 +56,25 @@ describe("cel · il motore", () => {
     expect(fotogrammaA({ ...BASE, tagli: [{ fino: 1 }, { fino: 99 }] }, S, 1.5).camera.z).toBeCloseTo(1.5);
   });
 
+  it("un taglio con sfuma: quello di prima va avanti sotto e se ne va piano; senza, stacco netto", () => {
+    const con: Regia = { ...BASE, tagli: [{ fino: 1, fuoco: "terra" }, { fino: 99, sfuma: 0.5 }] };
+    const senza: Regia = { ...con, tagli: [{ fino: 1, fuoco: "terra" }, { fino: 99 }] };
+    const meta = fotogrammaA(con, S, 1.25);
+    expect(meta.uscente?.forza).toBeCloseTo(0.5);
+    expect([meta.fuoco, meta.uscente?.quadro.fuoco]).toEqual(["tutto", "terra"]);
+    expect(meta.uscente?.quadro.t).toBe(1.25);
+    // chi esce non si ferma: il suo conto arriva a 1 alla fine della dissolvenza
+    expect(meta.uscente?.quadro.camera.z).toBeCloseTo(1 + 1.25 / 1.5);
+    // chi entra è uguale a prima, e fuori dalla dissolvenza non resta niente
+    const { uscente: _, ...entra } = meta;
+    expect(entra).toEqual(fotogrammaA(senza, S, 1.25));
+    expect(fotogrammaA(con, S, 1.5)).toEqual(fotogrammaA(senza, S, 1.5));
+    expect("uscente" in fotogrammaA(senza, S, 1.1)).toBe(false);
+    expect(difetti(con, S)).toEqual([]);
+    expect(difetti({ ...con, tagli: [{ fino: 1 }, { fino: 99, sfuma: 1.4 }] }, S).join()).toMatch(/sfuma per 1.4s, ma dura 1.0s/);
+    expect(difetti({ ...con, tagli: [{ fino: 1, sfuma: 0.3 }, { fino: 99 }] }, S).join()).toMatch(/copione/);
+  });
+
   it("la bocca si muove solo mentre si parla", () => {
     expect(boccaDi(S.voci, "zara", 0.3)).toBe(0);
     expect(boccaDi(S.voci, "zara", 0.7)).toBeGreaterThan(0.6);
@@ -69,6 +88,13 @@ describe("cel · il motore", () => {
     expect(difetti({ ...BASE, tagli: [{ fino: 3 }, { fino: 4 }] }, S).join()).toMatch(/dura 2\.0s/);
     expect(difetti({ ...BASE, camera: () => ({ x: NaN, y: 0, z: 1 }) }, S)).toHaveLength(1);
     expect(difetti({ ...BASE, camera: () => ({ x: 0, y: 0, z: 0 }) }, S).join()).toMatch(/zoom/);
+  });
+
+  it("il riflesso è solo dati, e un numero rotto si vede", () => {
+    const con = (sfuma: number): Regia => ({ ...BASE, attori: (i) => BASE.attori(i).map((a) => ({ ...a, riflesso: { y: 900, sfuma } })) });
+    expect(fotogrammaA(con(0.4), S, 0.7).attori[0].riflesso).toEqual({ y: 900, sfuma: 0.4 });
+    expect(difetti(con(0.4), S)).toEqual([]);
+    expect(difetti(con(NaN), S).join()).toMatch(/riflesso.sfuma non è un numero/);
   });
 
   it("il tempo che fa: brezza se la regia non dice niente, e basta dire quello che cambia", () => {
@@ -112,8 +138,8 @@ describe("cel · il motore", () => {
 });
 
 describe("cel · le luci", () => {
-  it("ci sono tutte e sei, con colori scritti per intero", () => {
-    expect(Object.keys(LUCI).sort()).toEqual(["albaFredda", "albaLavata", "giorno", "notteTempesta", "tardoPomeriggio", "tramonto"]);
+  it("ci sono tutte, con colori scritti per intero", () => {
+    expect(Object.keys(LUCI).sort()).toEqual(["albaFredda", "albaLavata", "giorno", "notteLuna", "notteTempesta", "tardoPomeriggio", "tramonto"]);
     const colori = (L: Luce) => [L.ombra, L.filo.colore, L.tinta.alto, L.tinta.mezzo, L.tinta.basso, L.alone.colore];
     for (const L of Object.values(LUCI)) for (const c of colori(L)) expect(c).toMatch(/^#[0-9a-f]{6}$/);
   });

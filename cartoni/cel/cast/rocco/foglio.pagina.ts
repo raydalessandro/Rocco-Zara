@@ -5,7 +5,7 @@ import { LUCI } from "../../motore/luci";
 import { TAU } from "../../motore/numeri";
 import { ANCORE } from "./colori";
 import { pupazzo } from "./index";
-import { POSE } from "./moto";
+import { POSE, dorme } from "./moto";
 import type { PosaRocco } from "./posa";
 
 const W = 1620;
@@ -36,6 +36,14 @@ const GESTI: [string, PosaRocco, number?][] = [
   ["visto dal basso", POSE.dalBasso],
   ["va controvento", { yaw: -1.35, testaYaw: -1.3, testaPitch: 0.32, passo: 1.7, vento: 0.7, orecchie: [0.6, 0.6], chiuso: 0.25, collo: 20 }],
 ];
+const RIPOSO: [string, PosaRocco, number?][] = [
+  ["seduto", POSE.seduto],
+  ["seduto, di spalle", { ...POSE.seduto, yaw: 2.85, testaYaw: 2.6 }],
+  ["in barca, fermo", POSE.inBarca],
+  ["dorme in piedi", { ...dorme(1), fiato: 0 }],
+  ["fango a metà", { ...POSE.infangato, fango: 0.5 }],
+  ["diventato riva", POSE.infangato],
+];
 
 (globalThis as unknown as { foglio: () => string }).foglio = () => {
   const righe = [
@@ -46,6 +54,8 @@ const GESTI: [string, PosaRocco, number?][] = [
     { titolo: "Gesti", h: 600, voci: GESTI.slice(0, 3), s: 0.72 },
     { titolo: "", h: 540, voci: GESTI.slice(3, 6), s: 0.72 },
     { titolo: "", h: 630, voci: GESTI.slice(6), s: 0.72 },
+    { titolo: "Riposo e fango", h: 640, voci: RIPOSO.slice(0, 3), s: 0.72 },
+    { titolo: "", h: 560, voci: RIPOSO.slice(3), s: 0.72 },
   ];
   const H = righe.reduce((a, r) => a + r.h, 0) + 190;
   const k = tela(W, H);

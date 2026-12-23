@@ -1,10 +1,10 @@
-// Le sei luci, due secondi l'una: mezzo passaggio e mezza ferma. Per tarare LUCI e i fondali.
+// Tutte le luci, due secondi l'una: mezzo passaggio e mezza ferma. Per tarare LUCI e i fondali.
 //   npm run cartone:cel -- --prova cartoni/cel/prove/luci.ts --foglio 12
 import type { NomeLuce, Prova } from "../motore/contratti";
 import { LUCI, mescolaLuce } from "../motore/luci";
 import { rampa } from "../motore/numeri";
 
-const GIRO: NomeLuce[] = ["albaFredda", "giorno", "tardoPomeriggio", "tramonto", "notteTempesta", "albaLavata"];
+const GIRO: NomeLuce[] = ["albaFredda", "giorno", "tardoPomeriggio", "tramonto", "notteTempesta", "albaLavata", "notteLuna"];
 
 export const prova: Prova = {
   durata: GIRO.length * 2,

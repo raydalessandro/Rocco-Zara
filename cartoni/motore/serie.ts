@@ -27,9 +27,10 @@ export interface Puntata {
 }
 
 /**
- * Quanto dura un episodio, con le voci (secondi): si mira a ~5′ e la durata
- * di ogni episodio la dà la regia del film (cartoni/film/ritmo.md); sotto i 3′ o sopra gli
- * 8′30″ il test degli episodi si ferma.
+ * Quanto dura un episodio, con le voci (secondi). `mira` è la misura delle puntate da ~20′;
+ * `min` e `max` sono i limiti che il test degli episodi controlla. Il massimo è 8′30″ perché
+ * i due film (Ray, 23/12/2026) vogliono respiro e passaggi lenti: quanto dura ognuno lo dice
+ * la mappa in cartoni/film/ritmo.md.
  */
 export const DURATA_EPISODIO = { mira: 300, min: 180, max: 510 } as const;
 

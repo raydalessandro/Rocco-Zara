@@ -64,12 +64,18 @@ export const regia: Regia = {
 - **Stacchi, dissolvenze e neri tra una scena e l'altra** sono nel copione (`entrata`) e li fa il
   montaggio. Prima di una dissolvenza la scena gira qualche fotogramma in più (la coda): la regia deve
   reggere un poco oltre `i.durata`.
-- **Le sei luci** sono in `cartoni/cel/motore/luci.ts`. Si passa dall'una all'altra con `mescolaLuce`.
+- **Le luci** sono in `cartoni/cel/motore/luci.ts`. Si passa dall'una all'altra con `mescolaLuce`.
 
 - **Il tempo che fa** è `meteo: (i) => ({ pioggia: 0.6, vento: 0.8 })`: lo dice la regia, lo dipinge il luogo. Senza,
   c'è una brezza. `cielo` sceglie il disegno delle nuvole (senza, ogni scena ha il suo).
+- **Un passaggio sfumato dentro la scena** (cambia il giorno, l'ora, la luce) è `sfuma` sul taglio in cui si entra:
+  `{ fino: 17.7, sfuma: 1.2 }`. Il taglio di prima va avanti sotto per quei secondi, e tempi e voci non cambiano: per
+  questo il suo `i.taglio.u` arriva a 1 quando la dissolvenza finisce. Fra due scene c'è `entrata`, nel copione.
 - **Chi sta in una barca o nell'acqua** ha `finoA`: sotto quella quota y del mondo non si disegna. Il taglio è dritto,
   quindi davanti ci vuole qualcosa che lo copra (lo scafo, il pelo dell'acqua).
+- **Un riflesso nell'acqua** è `riflesso` sull'attore: `{ y: 870, sfuma: 0.4 }` lo capovolge sotto quella quota; senza `y`
+  l'acqua è vista dall'alto, da chi ci si specchia, e la figura resta dritta. `sfuma` e `onda` possono cambiare nel
+  tempo, `solo: true` lascia il riflesso senza la figura. Prova: `cartoni/cel/prove/riflesso.ts`.
 - **I titoli di testa e di coda** sono nel copione (`titoli`) e li mette il motore, sopra a tutto. La regia non fa
   niente: lascia solo un cielo libero dove cadono le righe. Per cambiarne le parole o i tempi si cambia il copione.
 

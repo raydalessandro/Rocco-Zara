@@ -27,7 +27,7 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   // s07-s09: le zampe che suonano, quelle che no, il camoscio
   { da: "s10", a: "s10", ritardo: 6, brano: { id: "due-mondi", sezione: "sottovoce", vol: 0.28, entra: 1.5, esce: 2.5 } },
   // la sera; quando arriva Rocco la musica smette
-  { da: "s11", a: "s11", ritardo: 1, brano: { id: "acqua-e-notte", sezione: "ricordo", vol: 0.38, entra: 1.5, esce: 3 } },
+  { da: "s11a", a: "s11b", ritardo: 1, brano: { id: "acqua-e-notte", sezione: "ricordo", vol: 0.38, entra: 1.5, esce: 3 } },
   { da: "s13", a: "s13", ritardo: 1.3, brano: { id: "acqua-e-notte", sezione: "riva", vol: 0.32, entra: 1.5, esce: 3 } },
   { da: "s14", a: "s14", bpm: 62, accordi: ["G", "D", "Bm", "A"], bpa: 4, arpa: "rado", melodia: CERVARA.slice(0, 12), attacco: 1, vel: 0.55 },
   { da: "s15a", a: "s15b", ritardo: 1.3, brano: { id: "acqua-e-notte", sezione: "lume", vol: 0.34, entra: 1.5, esce: 3 } },

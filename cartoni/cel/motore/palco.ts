@@ -1,17 +1,19 @@
 // cartoni/cel/motore/palco.ts — dal fotogramma (dati) al quadro dipinto.
 //
-// L'ordine: strati del luogo per parallasse (con le cose lontane in mezzo) → ombre
-// a terra → figure, ognuna sulla sua tela col filo di luce → cose davanti, erba,
+// L'ordine: strati del luogo per parallasse (con le cose lontane in mezzo) → riflessi
+// nell'acqua → ombre a terra → figure, ognuna sulla sua tela col filo di luce → cose davanti, erba,
 // ciuffi sfocati → aria (raggi, polline) → tinta e alone della luce → morbidezza
 // e bordi → velo → titoli. Gira solo nel browser.
 
-import type { Attore, Camera, Fotogramma, Inserto, Luce, Luogo, Penna, Pupazzo, Strato, TitoloInQuadro } from "./contratti";
+import type { Attore, Camera, Fotogramma, Inserto, Luce, Luogo, Penna, Pupazzo, Riflesso, Strato, TitoloInQuadro } from "./contratti";
 import { FONT } from "../../motore/didascalie";
 import { contesto, tela } from "./inchiostro";
 import { TAU, clamp, dado, lerp, rgba } from "./numeri";
 
 const W = 1920;
 const H = 1080;
+/** quanto si accorcia una figura riflessa nell'acqua */
+const SCHIACCIA = 0.9;
 
 /** I disegni che servono, per nome (li mette insieme gira.ts, dalle cartelle). */
 export interface Disegni {
@@ -40,6 +42,8 @@ export class Palco {
   private readonly filo: CanvasRenderingContext2D;
   private readonly maschera: CanvasRenderingContext2D;
   private readonly piccola: CanvasRenderingContext2D;
+  /** il quadro che esce in una dissolvenza: si fa solo se serve */
+  private uscente?: CanvasRenderingContext2D;
   private readonly dipinti = new Map<string, Dipinto[]>();
   private readonly ciuffi = new Map<string, HTMLCanvasElement | null>();
   /** pixel veri per pixel del quadro 1920×1080 */
@@ -118,15 +122,26 @@ export class Palco {
     if (s.deriva && cx + hw > m.w) this.X.drawImage(img, (cx - hw - m.w) * ix, (cy - hh) * iy, 2 * hw * ix, 2 * hh * iy, 0, 0, W, H);
   }
 
-  private attore(a: Attore, f: Fotogramma, L: Luogo, w: number): void {
+  /**
+   * Disegna un personaggio, da solo, sulla tela delle figure. Con `acqua` lo mette dove, girando
+   * poi la tela sottosopra, cade il suo riflesso: chi disegna i pezzi vuole sempre il mondo dritto.
+   */
+  private figurina(a: Attore, f: Fotogramma, L: Luogo, w: number, acqua?: number): void {
     const pu = this.disegni.cast[a.chi];
     if (!pu) throw new Error(`personaggio sconosciuto: ${a.chi}`);
-    const { figura: F, filo: R, X } = this;
-    const { width: pw, height: ph } = this.canvas;
+    const F = this.figura;
     F.setTransform(1, 0, 0, 1, 0, 0);
-    F.clearRect(0, 0, pw, ph);
+    F.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.mondo(F, f.camera, L);
     F.save();
+    if (acqua !== undefined) {
+      const { x, y, z } = f.camera;
+      const { k } = this;
+      F.setTransform(z * k, 0, 0, z * k * SCHIACCIA, (W / 2 - x * z) * k, (H / 2 - (acqua * (1 + SCHIACCIA) - y) * z) * k);
+      F.beginPath();
+      F.rect(-1e5, -1e5, 2e5, acqua + 1e5);
+      F.clip();
+    }
     if (a.finoA !== undefined) {
       F.beginPath();
       F.rect(-1e5, -1e5, 2e5, a.finoA + 1e5);
@@ -134,6 +149,49 @@ export class Palco {
     }
     pu.disegna(this.penna(F, f.luce, w), { x: a.x, y: a.y, s: pu.scala * (a.scala ?? 1), t: f.q }, a.posa);
     F.restore();
+  }
+
+  /** L'immagine nell'acqua: niente filo di luce, i bordi che si perdono, un tremolio a strisce. */
+  private riflesso(a: Attore, r: Riflesso, f: Fotogramma, L: Luogo, w: number): void {
+    const forza = clamp(r.forza ?? 0.75);
+    if (forza <= 0) return;
+    this.figurina(a, f, L, w, r.y);
+    const { figura: F, filo: R, X, k } = this;
+    const { width: pw, height: ph } = this.canvas;
+    const { z, y: cy } = f.camera;
+    const sfuma = clamp(r.sfuma);
+    R.save();
+    if (r.y !== undefined) R.setTransform(1, 0, 0, -1, 0, ph);
+    // dentro si sfoca poco, sui bordi molto: si perde il contorno prima della faccia
+    R.globalCompositeOperation = "copy";
+    R.filter = sfuma > 0 ? `blur(${sfuma * 7 * z * k}px)` : "none";
+    R.drawImage(F.canvas, 0, 0);
+    if (sfuma > 0) {
+      R.globalCompositeOperation = "destination-in";
+      for (const q of [26, 14]) {
+        R.filter = `blur(${sfuma * q * z * k}px)`;
+        R.drawImage(F.canvas, 0, 0);
+      }
+    }
+    R.restore();
+    const onda = clamp(r.onda ?? 0.25) * 16 * z * k;
+    const passo = Math.max(1, Math.round(3 * k));
+    X.setTransform(1, 0, 0, 1, 0, 0);
+    X.globalAlpha = forza;
+    for (let y = 0; y < ph; y += passo) {
+      // le onde stanno nel mondo, non sullo schermo: se la camera si muove restano al loro posto
+      const q = cy + (y / k - H / 2) / z;
+      const dx = onda * (Math.sin(q * 0.05 + f.mondo * 1.5) * 0.65 + Math.sin(q * 0.117 - f.mondo * 2.3) * 0.35);
+      const h = Math.min(passo, ph - y);
+      X.drawImage(R.canvas, 0, y, pw, h, dx, y, pw, h);
+    }
+    X.globalAlpha = 1;
+  }
+
+  private attore(a: Attore, f: Fotogramma, L: Luogo, w: number): void {
+    this.figurina(a, f, L, w);
+    const { figura: F, filo: R, X } = this;
+    const { width: pw, height: ph } = this.canvas;
     this.schermo(F);
     if (a.ombraAddosso) {
       const o = a.ombraAddosso;
@@ -195,6 +253,26 @@ export class Palco {
 
   disegna(f: Fotogramma): void {
     const { X } = this;
+    if (f.uscente) {
+      this.quadro(f.uscente.quadro);
+      this.uscente ??= contesto(tela(this.canvas.width, this.canvas.height));
+      this.uscente.globalCompositeOperation = "copy";
+      this.uscente.drawImage(this.canvas, 0, 0);
+    }
+    this.quadro(f);
+    if (f.uscente && this.uscente) {
+      X.setTransform(1, 0, 0, 1, 0, 0);
+      X.globalAlpha = clamp(f.uscente.forza);
+      X.drawImage(this.uscente.canvas, 0, 0);
+      X.globalAlpha = 1;
+      this.schermo(X);
+    }
+    for (const ti of f.titoli ?? []) this.titolo(ti);
+  }
+
+  /** Tutto il quadro di un taglio, titoli esclusi. */
+  private quadro(f: Fotogramma): void {
+    const { X } = this;
     const L = this.luogo(f.luogo);
     const strati = this.prepara(f);
     const vicino = f.fuoco === "figure";
@@ -216,6 +294,7 @@ export class Palco {
       }
       p = s.p;
     }
+    for (const a of f.attori) if (a.riflesso) this.riflesso(a, a.riflesso, f, L, w);
 
     X.save();
     this.mondo(X, f.camera, L);
@@ -237,7 +316,7 @@ export class Palco {
     X.restore();
 
     this.cose(f, L, w, "dietro");
-    for (const a of f.attori) this.attore(a, f, L, w);
+    for (const a of f.attori) if (!a.riflesso?.solo) this.attore(a, f, L, w);
     this.cose(f, L, w, "davanti");
     if (!vicino && L.vivo) {
       X.save();
@@ -277,7 +356,6 @@ export class Palco {
       X.fillRect(0, 0, W, H);
       X.globalAlpha = 1;
     }
-    for (const ti of f.titoli ?? []) this.titolo(ti);
   }
 
   /** Un titolo, sopra a tutto: una velatura che lo stacca dal cielo, e le righe con la loro ombra. */

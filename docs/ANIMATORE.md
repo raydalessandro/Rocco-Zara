@@ -89,7 +89,8 @@
 
 Un episodio nuovo nasce dalla sua prosa approvata con
 `npx tsx cartoni/render/nuovo.ts --episodio epNN` (un'inquadratura per pagina, le
-frasi della pagina pronte da citare, due pupazzi fermi sul palco): da lì si fa regia.
+frasi della pagina pronte da citare). Le immagini si fanno poi scena per scena in
+`cartoni/episodi/epNN/cel/` ([`CEL.md`](CEL.md)).
 
 ## 1. Il copione (`cartoni/episodi/<id>/copione.ts`)
 
@@ -105,7 +106,7 @@ Un episodio è una lista di **inquadrature**. Ognuna dichiara:
 | `titoli` | testa e coda (non citazioni) | niente nomi reali |
 | `suoni` | effetti a tempo locale (`nome`, `vol`, `durata`, `ritmo`) | il `ritmo` dei passi viene dall'andatura in scena |
 | `ambiente` | `vento`, `pioggia`, `lago` per la colonna d'ambiente; `grilli` (ep03), `rane` e `corrente` (ep04) dove servono | — |
-| `disegna(t, defs, v)` | restituisce `{ cam, livelli, velo? }` | funzione **pura** di `t` |
+| `disegna(t, defs, v)` | restituisce `{ cam, livelli, velo? }` | funzione **pura** di `t`; solo nella prima versione: da ep05 le immagini stanno in `cel/` e qui non si mette |
 
 Il terzo argomento `v` (InScena) porta la scena viva: `v.bocca("zara")` è la bocca di
 chi sta parlando adesso (0..1, dalle sillabe della sua battuta), `v.t` il **tempo vero**
@@ -628,7 +629,7 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
   scrive qui: si chiede al prosatore / a Ray.
 - **Una battuta ha troppa voce per la sua scena** (la storia rallenta sotto ~0,5×) →
   si allunga l'inquadratura nel copione o si sposta la didascalia, non si accorcia la voce.
-- **Un episodio esce dalla forbice** (sotto 3′ o sopra 7′ con le voci) → si rivede la
+- **Un episodio esce dalla forbice** (sotto 3′ o sopra 8′30″ con le voci) → si rivede la
   regia (quante pagine per inquadratura, quanto dura il silenzio), non la forbice.
 - **La saga cambia forma** (un volume fuso a tre capitoli, un episodio spostato) → la
   serie segue il grafo da sola; il test «quattro per puntata» e la tabella della serie
