@@ -133,7 +133,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     }
   };
   // da davanti le orecchie spuntano da dietro il cranio; di lato e di spalle quella vicina gli sta sopra
-  const davanti = (d: number) => passa(cambio(H.gira([d * 0.75, 0, -0.4])[2], -0.12, 0.16, 0.02, posa.occhio));
+  const davanti = (d: number) => passa(cambio(H.gira([d * 0.75, 0, -0.4])[2], 0.01, 0.05, 0.02, posa.occhio));
   const quanto = (d: number) => (d < 0 ? orecchie[0] : orecchie[1]);
   const lati = [-1, 1].sort((a, b) => H.gira([a, 0, 0])[2] - H.gira([b, 0, 0])[2]);
   for (const d of lati) if (davanti(d).dietro) orecchio(pn, d, quanto(d));
@@ -165,7 +165,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       },
     });
   };
-  const cornoDavanti = passa(cambio(H.gira([0, -0.1, 1])[2], -0.16, 0.16, -0.05, posa.occhio));
+  const cornoDavanti = passa(cambio(H.gira([0, -0.1, 1])[2], -0.1, 0, -0.05, posa.occhio));
   if (cornoDavanti.dietro) corno(pn);
 
   // ------------------------------------------------------------ cranio e muso

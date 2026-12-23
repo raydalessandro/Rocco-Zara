@@ -194,7 +194,8 @@ function semina(): Pianta[] {
     const z = Math.sin(a) * d;
     if (x < riva(z) + 60 || Math.abs(x - sentiero(z)) < 46 + r() * 34) continue;
     const t = clamp(Math.round(oro(x, z) * (tinte - 1) + (r() - 0.5) * 1.6), 0, tinte - 1);
-    const h = 34 + 50 * Math.pow(r(), 1.4) + 22 * clamp(onda(x * 2, z * 2));
+    // verso l'orlo del prato l'erba si abbassa fino a sparire: da in alto non si deve vedere dove finisce
+    const h = (34 + 50 * Math.pow(r(), 1.4) + 22 * clamp(onda(x * 2, z * 2))) * Math.sqrt(clamp((3300 - d) / 1300));
     P.push({ x, z, h, img: r() < 0.05 ? fiori[t][(r() * 3) | 0] : erbe[t][(r() * 4) | 0], molle: 0.22, fase: r() * TAU });
   }
   // le canne sulla riva

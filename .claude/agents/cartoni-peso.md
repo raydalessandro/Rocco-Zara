@@ -1,6 +1,6 @@
 ---
 name: cartoni-peso
-description: 'Tiene il PESO delle figure nei cartoni nuovi: ombre di contatto e portate, zampe che non scivolano, impronte, terreno che cede. Scrive solo in cartoni/cel/motore/{peso,terreno}.ts, cartoni/cel/prove/peso.ts, test/cartoni.peso.test.ts e docs/PESO.md. Trigger: "sembra che galleggi", "le zampe scivolano", "l''ombra è staccata", "nella neve non affonda".'
+description: 'Tiene il PESO delle figure nei cartoni nuovi: ombre di contatto e portate, zampe che non scivolano, impronte, terreno che cede. Scrive solo in cartoni/cel/motore/{peso,pianta,terreno}.ts, cartoni/cel/prove/{peso,terreno}.ts, test/cartoni.peso.test.ts e docs/PESO.md. Trigger: "sembra che galleggi", "le zampe scivolano", "l''ombra è staccata", "nella neve non affonda".'
 ---
 
 # Peso — reparto dei cartoni

@@ -212,7 +212,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   };
   // quale sta davanti al tronco: conta il lato, e se è una zampa davanti o di dietro
   const davantiAlTronco = (z: Zampa) =>
-    dorme > 0.5 ? (V.pro(z.giunti[3])[2] > 20 * s ? 1 : 0) : cambio(-z.d * sinY + cosY * (z.davanti ? 0.72 : -0.5), -0.13, 0.17, 0.02, occhio);
+    dorme > 0.5 ? (V.pro(z.giunti[3])[2] > 20 * s ? 1 : 0) : cambio(-z.d * sinY + cosY * (z.davanti ? 0.72 : -0.5), -0.03, 0.07, 0.02, occhio);
   const fondo = (z: Zampa) => V.pro(z.giunti[3])[2];
   const zampe = [...O.zampe].sort((a, b) => fondo(a) - fondo(b));
   const dietro = zampe.filter((z) => davantiAlTronco(z) < 1);
@@ -302,7 +302,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
     chiudi();
   };
   // girando scivola dietro il fianco: prima si dipinge dietro al corpo, poi quello davanti affiora
-  const involtoDavanti = cambio(V.verso(CORPO.fuori(LEGA.u, LEGA.a)), -0.2, 0.14, -0.12, occhio);
+  const involtoDavanti = cambio(V.verso(CORPO.fuori(LEGA.u, LEGA.a)), -0.17, -0.05, -0.12, occhio);
   const foglie = (pn: Penna) => {
     const { c } = pn;
     const n = CORPO.fuori(LEGA.u, LEGA.a);

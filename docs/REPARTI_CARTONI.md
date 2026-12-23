@@ -10,8 +10,8 @@
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i due file del peso), `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
-| Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,terreno}.ts`, `cartoni/cel/prove/peso.ts`, `docs/PESO.md` (come le figure stanno per terra) |
+| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso), `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
+| Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,pianta,terreno}.ts`, `cartoni/cel/prove/{peso,terreno}.ts`, `docs/PESO.md` (come le figure stanno per terra) |
 | Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
 | | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |

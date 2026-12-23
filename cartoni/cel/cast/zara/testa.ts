@@ -284,7 +284,7 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
   const testaYaw = Math.atan2(H.gira([0, 0, 1])[0], guarda);
   const lon = Math.sin(testaYaw) < 0 ? -1 : 1;
   // quello lontano sta dietro la testa; quello vicino le passa davanti quando si gira di lato
-  const vicino = (d: number) => passa(cambio(z([d * 0.9, -0.3, -0.45]), 0.14, 0.42, 0.28, posa.occhio));
+  const vicino = (d: number) => passa(cambio(z([d * 0.9, -0.3, -0.45]), 0.23, 0.33, 0.28, posa.occhio));
   const orecchi = (sopra: boolean) => {
     for (const d of [lon, -lon]) {
       const q = vicino(d);

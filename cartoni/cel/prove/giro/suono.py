@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mette sotto la prova del giro le voci di ep01 (ai tempi di tempi.json) e la musica che le lascia passare.
+"""Mette sotto la prova del giro le voci di ep01 (ai tempi scritti accanto) e la musica che le lascia passare.
 
     python3 cartoni/cel/prove/giro/suono.py <video muto> <musica> <uscita.mp4> [--musica-da 0]
 """
@@ -16,9 +16,10 @@ a.add_argument("video")
 a.add_argument("musica")
 a.add_argument("uscita")
 a.add_argument("--musica-da", type=float, default=0)
+a.add_argument("--tempi", default="tempi.json", help="i tempi della prova: tempi.json o set.json")
 o = a.parse_args()
 
-tempi = json.loads((QUI / "tempi.json").read_text())
+tempi = json.loads((QUI / o.tempi).read_text())
 clip = json.loads((VOCE / "battute.json").read_text())["clip"]
 durata = tempi["durata"]
 ingressi = ["-i", o.video, "-ss", str(o.musica_da), "-i", o.musica]

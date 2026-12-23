@@ -98,9 +98,12 @@ export function campo(e: Emozione, su: readonly [Soggetto] | readonly [Soggetto,
 /** Uno in faccia, visto dalla parte dell'altro: con la sua spalla in quadro, o senza. */
 function difaccia(nome: string, e: Emozione, chi: Soggetto, altro: Soggetto, lato: 1 | -1, conSpalla: boolean, s: Scelte): Mossa {
   const F = EMOZIONI[e];
-  const { testa = conSpalla ? Math.min(0.34, F.testa) : F.testa, sopra = conSpalla ? 60 : 0, alto = conSpalla ? 0.42 : F.su, stringe = conSpalla ? 1.04 : F.stringe, fuori = conSpalla ? 20 : 32 } = s;
+  const { testa = conSpalla ? Math.min(0.34, F.testa) : F.testa, sopra = conSpalla ? 60 : 0, alto = conSpalla ? 0.42 : F.su, stringe = conSpalla ? 1.04 : F.stringe } = s;
+  const fra = Math.hypot(chi.x - altro.x, chi.z - altro.z);
+  // più chi è voltato è grande e vicino, più la camera gli gira attorno per non averlo davanti
+  const fuori = s.fuori ?? (conSpalla ? Math.min(40, Math.max(14, Math.atan((altro.testa * 1.1) / fra) / G)) : 32);
   // per tenere la spalla la camera sta dietro a chi è voltato, e la grandezza la fa la lente
-  const dietro = Math.hypot(chi.x - altro.x, chi.z - altro.z) + altro.testa * 3.4;
+  const dietro = fra + altro.testa * 3.4;
   const lente = s.lente ?? (conSpalla ? Math.min(3200, Math.max(1500, (testa * 1080 * dietro) / chi.testa)) : 2400);
   const d = conSpalla ? dietro : (chi.testa * lente) / (testa * 1080);
   const giro = verso([chi.x, chi.z], [altro.x, altro.z]) - lato * fuori * G;
@@ -127,7 +130,7 @@ export const linea = (a: Soggetto, b: Soggetto, lato: 1 | -1 = 1) => {
 };
 
 /** Da una mossa a un'altra mossa: la camera viaggia. */
-const da = (nome: string, m: Mossa, a: (o: Obiettivo, u: number) => Obiettivo): Mossa => ({ ...m, nome, a: (u) => a(m.a(0.5), piano(u)) });
+const da = (nome: string, m: Mossa, a: (o: Obiettivo, u: number) => Obiettivo): Mossa => ({ ...m, nome, a: (u) => a(m.a(u), piano(u)) });
 
 /** Il carrello: la camera scorre di lato di `px`, senza girarsi. */
 export const carrello = (m: Mossa, px: number): Mossa =>

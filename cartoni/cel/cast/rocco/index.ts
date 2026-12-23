@@ -35,7 +35,7 @@ function rocco(pn: Penna, posto: Posto, posa: PosaRocco): void {
         }
       : C;
   // una zampa che passa di là lo fa in qualche grado, non in un fotogramma
-  const davanti = (o: Osso) => cambio(o.vicina, -0.13, 0.13, 0, posa.occhio);
+  const davanti = (o: Osso) => cambio(o.vicina, -0.05, 0.05, 0, posa.occhio);
   const vicine = S.ossa.filter((o) => davanti(o) > 0);
   const T = passa(S.testaDavanti);
   const K = passa(S.codaDavanti);
