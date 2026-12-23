@@ -8,7 +8,7 @@ const [peso, tu] = b;
 const LEI = pausa(peso, tu);
 const P = MASSI[0];
 const XC = P.x + 128;
-const XZ = P.x - 385;
+const XZ = P.x - 430;
 const VAI = quando(tu, "Vai");
 
 export const regia = gira("s20", {
