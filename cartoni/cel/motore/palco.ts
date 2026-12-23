@@ -263,7 +263,7 @@ export class Palco {
   }
 
   /** Le ombre a terra: quella portata, che si allunga via dalla luce, e il buio sotto ogni zampa. */
-  private ombreVere(f: Fotogramma, posate: readonly (Posata | null)[]): void {
+  private ombreVere(f: Fotogramma, L: Luogo, posate: readonly (Posata | null)[]): void {
     const { X } = this;
     const O = (this.ombre ??= contesto(tela(OMBRE.w, OMBRE.h)));
     const { x, y, z } = f.camera;
@@ -305,12 +305,42 @@ export class Palco {
       sottoIlCorpo(O, p.appoggi);
       for (const v of p.appoggi) contatto(O, v);
     });
+    if (f.peso!.terreno) this.senzaOmbra(L);
     this.tingiOmbre(coloreOmbra(f.luce));
     this.schermo(X);
     X.save();
     X.globalCompositeOperation = "multiply";
     X.drawImage(O.canvas, 0, 0, W, H);
     X.restore();
+  }
+
+  /** Tra un sasso e l'altro, e sopra il loro dorso, non c'è niente su cui cada un'ombra. */
+  private senzaOmbra({ tratti, terra }: Luogo): void {
+    if (!tratti) return;
+    const O = this.ombre!;
+    O.save();
+    O.globalCompositeOperation = "destination-out";
+    for (let n = 1; n < tratti.length; n++) {
+      const [da, a] = [tratti[n - 1].a, tratti[n].da];
+      if (a - da < 20) continue; // due gradini accostati: tra loro non c'è vuoto
+      const G = O.createLinearGradient(da - 6, 0, a + 6, 0);
+      const bordo = Math.min(0.45, 34 / (a - da + 12));
+      for (const [u, k] of [[0, 0], [bordo, 1], [1 - bordo, 1], [1, 0]]) G.addColorStop(u, `rgba(0,0,0,${k})`);
+      O.fillStyle = G;
+      O.fillRect(da - 6, -4000, a - da + 12, 9000);
+    }
+    // il dorso sta un poco sopra la linea su cui si cammina
+    O.fillStyle = "rgba(0,0,0,0.5)";
+    for (const { da, a } of tratti) {
+      for (const sopra of [30, 38, 46, 54]) {
+        O.beginPath();
+        O.moveTo(da, -4000);
+        for (let u = 0; u <= 1; u += 0.125) O.lineTo(lerp(da, a, u), terra(lerp(da, a, u)) - sopra);
+        O.lineTo(a, -4000);
+        O.fill();
+      }
+    }
+    O.restore();
   }
 
   private tingiOmbre(colore: string): void {
@@ -500,7 +530,7 @@ export class Palco {
 
     if (f.peso) {
       this.cede(f, L, strati);
-      this.ombreVere(f, posate);
+      this.ombreVere(f, L, posate);
     }
     // col peso le ellissi messe a mano sotto le figure non servono più: resta quello che è ombra di altro
     const diQualcuno = (o: OmbraATerra) => f.attori.some((a, n) => posate[n] && Math.abs(a.x - o.x) < o.a + 80 && Math.abs(a.y - o.y) < 90);

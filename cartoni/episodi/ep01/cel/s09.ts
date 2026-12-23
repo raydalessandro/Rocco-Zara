@@ -4,11 +4,11 @@ import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { luogo } from "../../../cel/luoghi/soglia_aperto";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, liscio, rampa } from "../../../cel/motore/numeri";
 import { ciglia, quando } from "./incontro";
 import { VEDETTA, VENTO, inCammino } from "./lontano";
 import { ombra, vita, zara } from "./zara_sola";
+import { luceDi, rigira } from "./rigiro";
 
 const YAW = -1.15;
 const X = 3000;
@@ -42,7 +42,7 @@ function lui(i: Istante, t: number): Attore & { posa: PosaRocco } {
   return inCammino(t, c, X - fine, posa);
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia_aperto",
   cielo: 3,
   tagli: [
@@ -61,7 +61,7 @@ export const regia: Regia = {
     return respiro(camTra([X - 170, y - 560, 1.5], [X - 220, y - 560, 1.6], u, true), i.mondo);
   },
   // la stessa ora su lui e su lei: si stanno guardando adesso
-  luce: () => LUCI.giorno,
+  luce: luceDi("s09"),
   meteo: () => VENTO,
   attori(i) {
     if (i.taglio.n < 3) return [lui(i, i.t)];
@@ -74,4 +74,7 @@ export const regia: Regia = {
     const l = lui(i, i.q);
     return ombraSotto(l.x, luogo.terra(l.x), YAW, l.scala);
   },
-};
+}, [
+  { chi: "rocco", gesto: "imbarazzo", su: "girava la testa", dopo: 0.3 },
+  { chi: "zara", gesto: "dubbio", su: "non vuole mostrare", dopo: -0.4 },
+]);

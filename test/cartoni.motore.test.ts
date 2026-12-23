@@ -20,6 +20,7 @@ import { VOCI } from "../cartoni/cast/voci";
 import { ZARA_ANCORE } from "../cartoni/cast/zara";
 import { wav } from "../cartoni/audio/colonna";
 import { ambiente, effetto } from "../cartoni/audio/effetti";
+import { riprese } from "../cartoni/audio/narratrice";
 import { suonaBattuta } from "../cartoni/audio/grammelot";
 import { Bus, SR, arpa } from "../cartoni/audio/sintesi";
 import { SOGLIA } from "../cartoni/luoghi/soglia";
@@ -183,6 +184,29 @@ describe("cartoni — determinismo", () => {
     const riprende = suona((t) => ({ rane: t < 1.5 ? 0 : 1 }));
     expect(uguali(riprende, base, 0, Math.floor(1.5 * SR))).toBe(true);
     expect(uguali(riprende, base, Math.floor(1.6 * SR))).toBe(false);
+  });
+
+  it("l'eco di una battuta (ep06): prima che torni non cambia niente, poi la voce torna più piano; e l'evviva dall'acqua è più piano di quello in piazza", () => {
+    const voce = Float32Array.from({ length: Math.floor(0.4 * SR) }, (_, i) => 0.3 * Math.sin((2 * Math.PI * 440 * i) / SR));
+    const e = { q: "s01", tg: 0.2, durata: 0.4, tipo: "battuta" as const, chi: "fagotto", testo: "Trovata!", didascalia: 0, segmento: 0, clip: { file: "a.ogg", durata: 0.4, testo: "Trovata!" } };
+    const suona = (eco?: { dopo: number; forza: number }) => {
+      const b = new Bus(3);
+      riprese(b, [{ ...e, ...(eco ? { eco } : {}) }], new Map([["a.ogg", voce]]));
+      return b.l;
+    };
+    const energia = (x: Float32Array, da: number, a: number) => x.slice(Math.floor(da * SR), Math.floor(a * SR)).reduce((s, v) => s + v * v, 0);
+    const senza = suona();
+    const con = suona({ dopo: 1, forza: 0.5 });
+    expect(energia(con, 0, 1.15)).toBeCloseTo(energia(senza, 0, 1.15), 6);
+    expect(energia(con, 1.2, 1.6)).toBeGreaterThan(energia(senza, 1.2, 1.6) * 2);
+    expect(energia(con, 1.2, 1.6)).toBeLessThan(energia(con, 0.2, 0.6));
+    const grido = (nome: string) => {
+      const b = new Bus(2);
+      effetto(b, nome, 0.1);
+      return energia(b.l, 0, 2);
+    };
+    expect(grido("evviva-eco")).toBeGreaterThan(0);
+    expect(grido("evviva-eco")).toBeLessThan(grido("evviva") / 2);
   });
 
   it("la colonna sonora è deterministica (strumenti, effetti, grammelot)", () => {

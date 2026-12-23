@@ -3,6 +3,8 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, curva, lerp, palla, terna } from "../../motore/numeri";
+import { attacca, esce } from "../lontra/attacchi";
+import { Tubo } from "../zara/pelle";
 import type { PosaMarmotta } from "./posa";
 
 const MM = { pelo: "#a17f57", scuro: "#6a4f3b", pancia: "#cfa468", muso: "#e2d2b2", naso: "#3a2a26", ink: "#38261d", denti: "#f3e6c4", bocca: "#74302f" };
@@ -21,6 +23,10 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
   const petto = tra([0, -46, 42, 34], [0, -120 - f * 9, 6, 31 + f * 3]);
   const b = (p: P, r = p[3]) => palla(B, p, r * (1 + resp * 0.012));
   const verso = (p: P) => B.gira(p)[2];
+  // le spalle sono del tronco: stanno nella sua sagoma, col suo pelo
+  const spalle = [-1, 1].map((d) => tra([d * 20, -46, 40, 20], [d * 19, -112 - f * 8, 8, 17]));
+  const massa = [groppa, vita, petto, ...[0.33, 0.67].flatMap((u) => [[groppa, vita], [vita, petto]].map(([p, q]) => p.map((v, i) => lerp(v, q[i], u)))), ...spalle];
+  const V = { pro: B.pro, verso, s };
   const pezzi: { z: number; fai: () => void }[] = [];
 
   // coda folta, punta scura
@@ -49,14 +55,16 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
         const F = new Forma().gusci([b([d * 27, -10, z0 + 16], 12), b([d * 30, -9, z0 + 48], 12.5)]);
         pezzo(pn, F, { base: MM.scuro, w, ink: MM.ink, luce: [3 * s, -4 * s], deco: (c) => dita(c, [d * 30, -10, z0 + 60]) });
         const G = new Forma().gusci([b([d * 27, -36, z0 + 2], 27), b([d * 30, -20, z0 + 14], 20)]);
-        pezzo(pn, G, { base: MM.pelo, w, ink: MM.ink, luce: [6 * s, -7 * s] });
+        // la coscia nasce dal fianco: in alto niente contorno
+        const g = B.pro([d * 27, -36, z0 + 2]);
+        pezzo(pn, G, { base: MM.pelo, w, ink: MM.ink, luce: [6 * s, -7 * s], sfuma: [g[0], g[1] - 27 * s, g[0], g[1] - 2 * s] });
       },
     });
   // tronco
   pezzi.push({
     z: 0,
     fai: () => {
-      const F = new Forma().gusci([b(groppa), b(vita)]).gusci([b(vita), b(petto)]);
+      const F = new Forma().gusci([b(groppa), b(vita)]).gusci([b(vita), b(petto)]).gusci([b(spalle[0])]).gusci([b(spalle[1])]);
       // i ciuffi sui fianchi
       for (const d of [-1, 1])
         for (const u of [0.15, 0.5, 0.85]) {
@@ -76,7 +84,7 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
           const D = tra([0, -40, 72], [0, -136, 30]);
           if (verso([0, 0, 1]) > -0.2) {
             c.fillStyle = MM.pancia;
-            c.fill(new Forma().catena([b([A[0], A[1], A[2] - 12], 25), b([C[0], C[1], C[2] - 12], 27), b([D[0], D[1], D[2] - 12], 21)]).p);
+            c.fill(new Forma().catena([b([A[0], A[1], A[2] - 12], 25), b([C[0], C[1], C[2] - 12], 27), b([D[0], D[1], D[2] - 12], 16)]).p);
           }
           for (const [px, u] of [[-10, 0.35], [9, 0.55], [-4, 0.75], [14, 0.2]]) {
             const q = [px, lerp(A[1], D[1], u), lerp(A[2], D[2], u) + 6];
@@ -87,32 +95,29 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
     },
   });
   // zampe davanti: a terra, o raccolte sul petto
-  for (const d of [-1, 1])
-    pezzi.push({
-      z: verso([d * 26, 0, 20 + 10 * k]) * 2 + 30,
-      fai: () => {
-        const sp = tra([d * 22, -46, 44], [d * 26, -112 - f * 8, 14]);
-        const go = tra([d * 25, -24, 46], [d * 34, -86 - f * 5, 26]);
-        const ma = tra([d * 25, -8, 54], [d * 15, -84 - f * 7, 46]);
-        const F = new Forma().arto([b(sp, 14), b(go, 11), b(ma, 9)]).gusci([b(ma, 9.5), b([ma[0] - d * 2 * k, ma[1] + 5 * k, ma[2] + 7], 8.5)]);
-        const a = B.pro(sp);
-        pezzo(pn, F, {
-          base: MM.pelo,
-          w,
-          ink: MM.ink,
-          luce: [4 * s, -4 * s],
-          sfuma: [a[0], a[1] - 10 * s, a[0], a[1] + 14 * s],
-          deco: (c) => {
-            const q = B.pro([ma[0], ma[1] + 3, ma[2] + 5]);
-            c.fillStyle = MM.scuro;
-            c.beginPath();
-            c.arc(q[0], q[1], 11 * s, 0, TAU);
-            c.fill();
-            dita(c, [ma[0] - d * 2 * k, ma[1] + 6 * k, ma[2] + 11]);
-          },
-        });
+  for (const [i, d] of [-1, 1].entries()) {
+    const sp = spalle[i];
+    const go = tra([d * 25, -24, 46], [d * 33, -86 - f * 5, 26]);
+    const ma = tra([d * 25, -8, 54], [d * 15, -84 - f * 7, 46]);
+    const A = attacca(V, massa, new Tubo([[...sp.slice(0, 3), 15], [...go, 12], [...ma, 9.5]], [0, 0, 1], 9).C);
+    for (const F of [A.sotto, A.sopra]) F?.gusci([b(ma, 9.5), b([ma[0] - d * 2 * k, ma[1] + 5 * k, ma[2] + 7], 8.5)]);
+    const o = {
+      base: MM.pelo,
+      w,
+      ink: MM.ink,
+      luce: [4 * s, -4 * s],
+      deco: (c: CanvasRenderingContext2D) => {
+        const q = B.pro([ma[0], ma[1] + 3, ma[2] + 5]);
+        c.fillStyle = MM.scuro;
+        c.beginPath();
+        c.arc(q[0], q[1], 11 * s, 0, TAU);
+        c.fill();
+        dita(c, [ma[0] - d * 2 * k, ma[1] + 6 * k, ma[2] + 11]);
       },
-    });
+    };
+    if (!A.nasce) pezzi.push({ z: -30, fai: () => pezzo(pn, A.sotto, o) });
+    pezzi.push({ z: verso([d * 26, 0, 20 + 10 * k]) * 2 + 30, fai: () => esce(pn, A, o) });
+  }
   // testa
   const no = B.pro([petto[0], petto[1] - lerp(24, 36, k) - f * 3, petto[2] + lerp(34, 10, k)]);
   const H = terna([no[0], no[1], no[2]], { yaw: testaYaw, pitch: testaPitch - f * 0.3, roll: testaRoll, s: s * 1.14 });

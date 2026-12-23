@@ -14,7 +14,7 @@ export const appoggi: Appoggi<PosaZara> = ({ x, y, s, t }, posa) => {
   /** una sfera del corpo: quanto manca perché tocchi */
   const tocca = ([a, b, c, r]: readonly number[], largo: number) => {
     const q = V.pro([a, 0, c]);
-    return { x: q[0], y: q[1], r: r * largo * q[3], carico: clamp(1 - Math.max(0, -(b + r) - 2) / STACCO) };
+    return { x: q[0], y: q[1], r: r * largo * q[3], carico: clamp(1 - Math.max(0, -(b + r) - 2) / STACCO), alta: -(b + r) * q[3] };
   };
   return [
     ...O.zampe.map((z) => {

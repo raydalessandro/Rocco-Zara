@@ -20,7 +20,8 @@ Tieni il respiro lungo: quello che un episodio da solo non può vedere.
 
 ## Sempre
 
-- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti) e `docs/STILE_CARTONI.md`.
+- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi `docs/REGIA_FILM.md` e `docs/COLORI_FILM.md`.
+  Il resto solo se serve. I tuoi file sono in `docs/REPARTI_CARTONI.md`.
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
 - La prosa non si tocca: se una frase non regge nel film, lo segnali all'adattamento.
-- Branch e PR, `npm run check` verde; il merge è di Ray.
+- Branch e PR, `npm run check` verde; per le unioni vale il metodo.

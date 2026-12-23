@@ -157,6 +157,18 @@ export function riprese(
     }
     const v = voci[e.chi];
     livella(x, 0.11 * (v?.vol ?? 1));
+    if (e.eco) {
+      // il posto risponde: la battuta torna intera, ogni volta più piano e più sorda
+      let torna = x;
+      let g = e.eco.forza;
+      for (let k = 1; k <= (e.eco.volte ?? 1); k++, g *= e.eco.forza) {
+        torna = Float32Array.from(torna);
+        mensola(torna, 1800, -9, true);
+        ritocca(torna, [{ tipo: "taglia-bassi", f: 260 }]);
+        const i1 = i0 + Math.round(e.eco.dopo * k * SR);
+        for (let i = 0; i < torna.length; i++) ricordi.add(i1 + i, torna[i] * g, -(v?.pan ?? 0));
+      }
+    }
     const eco = v?.eco ?? 0;
     if (eco > 0) {
       // il ricordo: un'eco lontana

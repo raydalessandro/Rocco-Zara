@@ -46,7 +46,7 @@ const SULLA_TESTA: readonly P[] = (() => {
   return Q.filter(([lon, lat]) => lat > 52 || Math.abs(lon) > 100 - lat * 0.55);
 })();
 
-function razza(posa: PosaRiccio): Razza {
+export function razza(posa: PosaRiccio): Razza {
   const d = dado((posa.seme ?? 0) + 5);
   const capo = !!posa.capo;
   const aculeo = capo ? "#6a4f38" : mix("#6a4f38", "#544a42", d());

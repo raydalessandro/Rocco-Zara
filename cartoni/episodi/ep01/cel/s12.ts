@@ -2,14 +2,14 @@
 import { POSE } from "../../../cel/cast/rocco/moto";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa, scatto } from "../../../cel/motore/numeri";
 import { CIELO, MONDO, RAMO, X_ROCCO, X_ZARA, ombreDeiDue, quando, rocco, roccoSta, zara, zaraSta } from "./incontro";
+import { luceDi, rigira } from "./rigiro";
 
 /** Il colpo nella colonna sonora sta al 18% della didascalia, che comincia 0,3 s prima della voce e finisce 0,3 s dopo. */
 const crack = (i: Istante) => lerp(i.battute[1].da - 0.3, i.battute[1].a + 0.3, 0.18);
 /** Prima del passo Rocco è mezzo metro più indietro. */
-const xRocco = (i: Istante, t: number) => X_ROCCO + 70 * (1 - rampa(t, crack(i) - 0.75, crack(i) - 0.05));
+const xRocco = (i: Istante, t: number) => X_ROCCO + 24 * (1 - rampa(t, crack(i) - 0.75, crack(i) - 0.05));
 /** Alle zampe lei gli è venuta sotto, a guardare: si bara tra uno stacco e l'altro, come sul set. */
 const xZara = (i: Istante) => X_ZARA + (i.taglio.n === 1 ? 190 : 0);
 
@@ -34,7 +34,7 @@ function lui(i: Istante) {
     E.avanti = 14 * su;
     return E;
   }
-  if (t < scusa.da - 0.35) {
+  if (i.taglio.n < 5) {
     // il sussulto; poi gli uccelli
     const su = rampa(t, K + 1.4, K + 2.0);
     const s = scatto(t, K, 0.6);
@@ -106,10 +106,11 @@ function lei(i: Istante) {
   return E;
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia",
   cielo: CIELO,
   mondoDa: MONDO,
+  voluti: [{ da: 9.2, a: 9.5, perche: "il CRACK del ramo: la testa sobbalza" }],
   tagli: [
     { fino: 3.75 },
     { fino: 5.75, fuoco: "terra", primoPiano: false },
@@ -135,7 +136,7 @@ export const regia: Regia = {
       ),
       i.mondo,
     ),
-  luce: () => LUCI.giorno,
+  luce: luceDi("s12"),
   attori(i): Attore[] {
     const r = rocco(xRocco(i, i.t), lui(i));
     const z = zara(xZara(i), lei(i));
@@ -150,4 +151,7 @@ export const regia: Regia = {
     ];
     return i.taglio.n < 4 ? cose : [{ tipo: "stormo", piano: "lontano" as const, p: 0.5, dati: { u: i.t - crack(i) - 0.3 } }, ...cose];
   },
-};
+}, [
+  { chi: "zara", gesto: "sollievo", su: "agli uccelli", dopo: 0.3 },
+  { chi: "rocco", gesto: "imbarazzo", su: "e un po'", dopo: 0.3, forza: 0.7 },
+]);
