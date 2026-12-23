@@ -150,14 +150,14 @@ export function fiato({ c }: Penna, S: Scheletro, u: number): void {
   const da = H.pro([0, 62, 165]);
   const v = H.gira([0, 0.25, 1]);
   const s = H.s;
-  const forza = 0.95 * liscio(clamp(u / 0.18)) * (1 - liscio(clamp((u - 0.35) / 0.65)));
+  const forza = 0.5 * liscio(clamp(u / 0.18)) * (1 - liscio(clamp((u - 0.35) / 0.65)));
   if (forza <= 0) return;
   const r = dado(11);
   for (let i = 0; i < 7; i++) {
     const via = (22 + u * 120 + i * 7 * u) * s;
-    const x = da[0] + v[0] * via + (r() - 0.5) * 60 * u * s;
-    const y = da[1] + v[1] * via * 0.6 - u * u * 46 * s + (r() - 0.5) * 44 * u * s;
-    const a = (16 + u * (40 + r() * 26)) * s;
+    const x = da[0] + v[0] * via + (r() - 0.5) * (26 + 60 * u) * s;
+    const y = da[1] + v[1] * via * 0.6 - u * u * 46 * s + (r() - 0.5) * (20 + 44 * u) * s;
+    const a = (22 + u * (40 + r() * 26)) * s;
     const g = c.createRadialGradient(x, y, 0, x, y, a);
     g.addColorStop(0, `rgba(238,243,250,${forza * 0.6})`);
     g.addColorStop(1, "rgba(238,243,250,0)");

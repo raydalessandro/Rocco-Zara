@@ -7,8 +7,9 @@ import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, curva3, lerp, mix, ondeggia, palla } from "../../motore/numeri";
 import { ANCORE, type Colori, FANGO, INK, OMBRA, PIEGA } from "./colori";
+import { cigliaGelate, pietra } from "./inverno";
 import type { PosaRocco } from "./posa";
-import type { Spazio } from "./scheletro";
+import { type Spazio, corno as ossoDelCorno } from "./scheletro";
 
 const norma = (a: P): number[] => {
   const l = Math.hypot(a[0], a[1], a[2]) || 1;
@@ -18,18 +19,6 @@ const croce = (a: P, b: P): number[] => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] 
 
 /** Da che parte gira un contorno a schermo (il segno dell'area). */
 const verso = (P: readonly P[]): number => P.reduce((a, p, i) => a + p[0] * P[(i + 1) % P.length][1] - P[(i + 1) % P.length][0] * p[1], 0);
-
-/**
- * Il corno storto: base larga sul naso, inclinato di ~20° verso la SUA sinistra, la punta che
- * si raddrizza verso l'alto. Una virgola, mai un uncino. [x, y, z, raggio]
- */
-export const CORNO: readonly P[] = [
-  [0, 30, 144, 27],
-  [8, 11, 159, 22.5],
-  [17, -8, 168, 16.5],
-  [24, -27, 171, 10],
-  [27, -46, 169, 3.2],
-];
 
 export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: number): void {
   const { c, w } = pn;
@@ -46,7 +35,11 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     bagnato = 0,
     vento = 0,
     fango = 0,
+    cucciolo = 0,
+    brina = 0,
+    pietra: sassi = 0,
   } = posa;
+  const CORNO = ossoDelCorno(cucciolo);
   const s = H.s;
   // il fango sale dal basso: agli occhi arriva per ultimo
   const infangato = clamp((fango - 0.62) / 0.15);
@@ -118,7 +111,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
           c.fill(G);
           c.restore();
         } else tratto(c, [A(2, 6, -36), A(-3, 40, -40), A(-4, 74, -36)], w * 0.9, PIEGA);
-        C.addosso?.(c);
+        C.sulleOrecchie?.(c);
       },
     });
     // l'orlo di setole corte
@@ -151,7 +144,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       ombra: "rgb(184,158,146)",
       deco: (c) => {
         // gli anelli di crescita, solo alla base
-        for (const [x, y, z, r] of [
+        for (const [x, y, z, r] of cucciolo > 0.5 ? [] : [
           [1, 25, 147, 26],
           [4, 17, 154, 24],
           [8, 8, 160, 21.5],
@@ -162,6 +155,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
           if (giro.length > 2) tratto(c, giro, w * 0.8, "rgba(104,78,52,.6)");
         }
         C.addosso?.(c);
+        if (sassi > 0) pietra(H, CORNO, sassi)(c);
         if (bagnato > 0) tratto(c, CORNO.slice(1, 4).map(([x, y, z, r]) => H.pro([x + r * 0.35, y, z + r * 0.8])), 5 * s, `rgba(255,255,255,${0.6 * bagnato})`);
       },
     });
@@ -341,6 +335,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     if (H.gira([d, 0, 0])[2] < 0 || n < 0.5) dentro(fai);
     else fai();
   }
+  if (brina > 0) dentro(() => cigliaGelate(pn, H, brina, chiuso, pena));
   if (!cornoDietro) corno();
   for (const d of lati) if (davanti(d)) orecchio(d, quanto(d));
 }
