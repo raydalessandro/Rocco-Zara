@@ -94,6 +94,8 @@ export const regia: Regia = {
 
 ## Prima di consegnare
 
+0. Se hai toccato il motore: `test/cartoni.confine.test.ts`. Il motore non importa e non nomina personaggi, luoghi o episodi: chi
+   vuole una cosa speciale per un personaggio la mette nel pupazzo, o chiede al motore un campo che valga per tutti.
 1. `npx vitest run test/cartoni.cel.test.ts`: tagli dentro la scena, numeri veri, bocca che si muove
    quando si parla, occhi aperti sull'attacco di una battuta, file che esistono.
 2. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.

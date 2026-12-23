@@ -1,0 +1,32 @@
+# QUADERNO_CARTONI.md — che cosa impariamo, episodio per episodio
+
+> Tenuto da `cartoni-motore`. Lo scopo di Ray (23/12/2026) è un **sistema di produzione** che si riusa cambiando solo il
+> contenuto: «usiamo questa esperienza di Rocco e Zara per imparare». Qui stanno solo i fatti che servono a chi farà il
+> prossimo episodio o il prossimo film. A episodio finito: una riga in tabella e, se c'è, una lezione. Chi monta l'episodio la detta.
+
+## Gli episodi
+
+| Ep | Scene | Dura | Riusato | Inventato | Render | Lavoro |
+|---|---|---|---|---|---|---|
+| 01 | 28 | 6′43″, poi 7′02″ coi passaggi più lenti | solo voci, audio e montaggio della prima versione | motore, Rocco, Zara, Cècca, martin pescatore, marmotta, la Soglia in sei punti | circa 30′ (1080p, 4 processori) | circa 4 ore dal motore al primo montato intero, coi reparti in parallelo; 8 correzioni in un giro |
+
+*Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
+
+## Che cosa è del motore e che cosa è della storia
+
+- **Motore**, si porta in un altro film: `cartoni/cel/motore/`, `cartoni/motore/`, `cartoni/audio/`, `gira.ts`.
+- **Storia**, si rifà: `cartoni/cel/{cast,luoghi,inserti}/`, `cartoni/episodi/`, le voci, `serie.ts`, `temi.ts`.
+- Il confine lo controlla `test/cartoni.confine.test.ts`. La separazione in un progetto suo si fa a primo film finito.
+
+## Lezioni
+
+- **Prima le voci, poi le immagini.** I tempi li dà la voce registrata: se cambia, si spostano gesti, tagli e suoni.
+- **24 disegni al secondo.** Con 12 le figure andavano a scatti sotto una camera a 24, e Ray lo ha visto subito.
+- **Se cambia il luogo, l'ora o la luce si sfuma**, circa 2 secondi, e la voce aspetta. In ep01 erano stacchi, e si è dovuto rigirare tutto.
+- **Un fermo immagine non basta.** Teste tagliate, code staccate e uccelli che spuntano da una testa si trovano guardando il montato intero:
+  il critico li ha trovati, i test no.
+- **Ogni modifica al motore fa rigirare tutte le scene una volta.** Le aggiunte si raccolgono e si uniscono prima del giro finale, non durante.
+- **La memoria del render.** Ogni scena lasciava aperta la pagina di quella prima, e a metà episodio il browser cadeva. Ora si chiude: su cinque
+  scene di prova il picco è sceso da 7,9 a 4,3 GB.
+- **Chiedere un campo, non un'eccezione.** Riflesso, dissolvenza e taglio in un altro luogo sono nati per una scena sola, ma scritti per
+  tutti: ora servono anche agli altri episodi.
