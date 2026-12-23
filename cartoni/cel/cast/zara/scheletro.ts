@@ -320,6 +320,7 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
   // ---- la coda: parte dalla groppa, qualunque cosa faccia la groppa
   const G = T[0];
   const alta = clamp(coda, 0, 1.25);
+  const salto = meno(G, M((p) => p.tronco[0]));
   const sei = (C: V[]) => (C.length === 7 ? C.slice(1) : C);
   const C = CODA_ALTA.map((q, i) => {
     let r = mescola([
@@ -328,6 +329,8 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
       [DORME.coda[i], kd],
       [sei(SEDUTA.coda)[i], ks],
     ]);
+    // la groppa la porta con sé: tutta all'attacco, meno verso la punta
+    r = r.map((v, j) => v + salto[j] * lerp(1, 0.45, i / 5));
     r = r.map((v, j) => lerp(v, G[j] + q[j], alta));
     const libera = i / 5;
     const onda = Math.sin(t * 1.5 - i * 0.75) * libera;
