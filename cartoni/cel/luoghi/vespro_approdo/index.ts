@@ -13,7 +13,7 @@ import { aria } from "../soglia/comune/tempesta";
 import { conRiflesso } from "../vespro/comune/acqua";
 import { acquaVicina, fondoDelLago } from "../vespro/comune/base";
 import { palafitta, passerella } from "../vespro/comune/legni";
-import { type MassoTondo, bagnasciuga, ghiaia, massoTondo } from "../vespro/comune/sassi";
+import { type MassoTondo, bagnasciuga, contorno, ghiaia, massoTondo } from "../vespro/comune/sassi";
 
 const W = 4800;
 const H = 1800;
@@ -25,7 +25,6 @@ const TERRA = 1262;
 export const PUNTA = { x: 1700 } as const;
 const riva = (x: number) => 1196 + 480 * Math.pow(clamp((1980 - x) / 640), 1.7) - 46 * clamp((x - 2200) / 2200) + Math.sin(x * 0.006) * 10 + Math.sin(x * 0.015) * 5;
 
-const VICINA: Specchio = { or: 1040, fondo: 1700, da: () => 0, a: (y) => (y < 1190 ? W : 1980 - 640 * Math.pow(clamp((y - 1196) / 480), 1 / 1.7)), seme: 801, n: 440, scala: 1.1, mille: 5 };
 const CANNE: Canneto = { da: 3960, a: 4800, y: [1070, 1140], h: [340, 580], n: 300, seme: 803, specchio: 90, fitto: (x) => clamp((x - 3960) / 260) * (0.7 + 0.3 * Math.sin(x * 0.013)) };
 const MASSI: MassoTondo[] = [
   { x: 1500, y: 1392, w: 220, h: 104, seme: 805, acqua: true },
@@ -35,6 +34,7 @@ const MASSI: MassoTondo[] = [
   { x: 3560, y: 1208, w: 420, h: 220, seme: 813 },
   { x: 3850, y: 1230, w: 190, h: 90, seme: 815 },
 ];
+const VICINA: Specchio = { or: 1040, fondo: 1700, da: () => 0, a: (y) => (y < 1190 ? W : 1980 - 640 * Math.pow(clamp((y - 1196) / 480), 1 / 1.7)), seme: 801, n: 440, scala: 1.1, mille: 5, davanti: MASSI.map(contorno) };
 
 export const luogo: Luogo = {
   id: "vespro_approdo",
