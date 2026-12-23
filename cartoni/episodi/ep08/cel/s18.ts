@@ -6,6 +6,7 @@ import type { Attore, Camera, Istante, Regia } from "../../../cel/motore/contrat
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { lerp, liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, LITE, da, rocco, sta, tra, uno, zara } from "./comune";
 
 const camera = (i: Istante): Camera => respiro(camTra([1610, 900, 0.62], [1610, 900, 0.64], i.t / i.durata), i.mondo);
@@ -40,7 +41,7 @@ function attori(i: Istante): Attore[] {
     zara(i, LITE.zara - 640, LITE.y + 30, { yaw: tra(-1.2, 0.95, volta), inPiedi: 1, ampiezza: 0.8 * Math.sin(Math.PI * volta), passo: volta * Math.PI * 2 + 0.001, testaYaw: tra(-1.6, 1.15, volta), testaPitch: tra(0.16, -0.02, volta), orecchie: [tra(0.45, -0.1, sente), tra(0.45, -0.1, sente)], coda: tra(0.35, 0.8, volta), sorpresa: 0.4 * volta * (1 - casa), sorriso: tra(-0.3, 0.1, casa), gx: 0.3 * volta }, { scala: 0.8 }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s18"),
     luogo: "pietre_incise",
@@ -51,4 +52,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: 0.7 },
-);
+), { seme: 3 });

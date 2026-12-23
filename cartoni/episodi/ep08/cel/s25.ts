@@ -6,6 +6,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, PORTA, da, dice, rocco, sta, tra, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
@@ -29,7 +30,7 @@ function cose(i: Istante): Cosa[] {
   const spegni = rampa(i.t, dice(i, "E la Conca") + 0.4, i.durata - 0.6);
   return [{ tipo: "lumi", dati: { dove: FINESTRE, accesi: 4 - 3.4 * spegni, lume: 5 } }];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s25"),
     luogo: "forterocca_porta",
@@ -41,4 +42,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "rocco", gesto: "sollievo", su: "tornò a dormire", dopo: 0.4 }], vita: 0.8 },
-);
+));

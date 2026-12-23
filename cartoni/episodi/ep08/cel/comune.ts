@@ -13,7 +13,12 @@ import { colori, sta } from "../../ep07/cel/comune";
 export { alPasso, da, dice, rocco, sta, tra, va, zara } from "../../ep07/cel/comune";
 
 /** Fondale e luce di ogni scena vengono dalla mappa dei colori del film. */
-export const FILM = colori("ep08", 1);
+const FILM_INTERO = colori("ep08", 1);
+/** I colori del film, con l'alone del sole abbassato: sta sopra alle figure, e a piena forza sbiadisce chi ci siede sotto. */
+export const FILM = (scena: string) => {
+  const { luce, ...resto } = FILM_INTERO(scena);
+  return { ...resto, luce: (i: Istante) => { const l = luce(i); return { ...l, alone: { ...l.alone, forza: 0.4 * l.alone.forza } }; } };
+};
 
 // ---------------------------------------------------------------- la gente --
 const PASSI = {

@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, sta, tra } from "./comune";
 import { fila } from "./fila";
 
@@ -16,7 +17,7 @@ function attori(i: Istante): Attore[] {
   const guarda = liscio(da(i, "un inverno", 0.5, 1));
   return [sta(i, "montanaro", 1, x, salita.terra?.(x) ?? 1230, { yaw: 0.7, testaYaw: tra(0.75, 0.6, su), testaPitch: tra(0.02, 0.16, su) - 0.3 * guarda, gx: 0.3, gy: tra(0.1, -0.5, guarda), conta, zoccoloSu: su, sorriso: 0.08 }, { bocca: "" })];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s06"),
     luogo: "salita_pietre",
@@ -27,4 +28,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: 0.8 },
-);
+));

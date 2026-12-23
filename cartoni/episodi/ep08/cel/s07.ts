@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, dice, tra, va } from "./comune";
 import { fila } from "./fila";
 
@@ -37,7 +38,7 @@ const quadro = (k: number) => {
   const x = k === 2 ? TAPPA[2] - 310 : TAPPA[k];
   return { da: [x, alto, 0.64], a: [x, alto, 0.64] } as const;
 };
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s07"),
     luogo: "salita_pietre",
@@ -48,4 +49,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: 0.7 },
-);
+), { quanto: 0.7, seme: 5 });

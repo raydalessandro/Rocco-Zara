@@ -6,6 +6,7 @@ import type { Attore, Istante, OmbraATerra, Regia } from "../../../cel/motore/co
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, dice, sta, tra } from "./comune";
 
 /** I piedi del falco sul palo. */
@@ -53,7 +54,7 @@ function ombre(i: Istante): OmbraATerra[] {
   if (u <= 0 || u >= 1) return [];
   return [{ x: tra(900, 3300, u), y: 1360, a: 300, b: 46, forza: 0.7 * Math.min(1, 6 * u, 6 * (1 - u)) }];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s05"),
     luogo: "forterocca_piazza",
@@ -74,4 +75,4 @@ export const regia: Regia = recita(
     ombre,
   },
   { gesti: [{ chi: "leonessa", gesto: "fierezza", su: "Non il dovuto", dopo: 0.2 }] },
-);
+), { senza: ["uccelli"] });

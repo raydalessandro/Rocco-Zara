@@ -4,6 +4,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { inTondo } from "../../../cel/cast/artiglio/posa";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, rocco, sta, tra, va, zara } from "./comune";
 import { fila } from "./fila";
 
@@ -25,7 +26,7 @@ function attori(i: Istante): Attore[] {
     ...fila(i, 2650 + m.d, 0, { scala: 0.42, strada: m.d, vivo: m.vivo, terra: () => 1262, posa: (k) => ({ testaYaw: tra(1.1, 0.5 + 0.12 * (k % 3), Math.max(0, 1 - m.vivo)), testaPitch: k ? -0.06 : 0.12 }) }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s12"),
     luogo: "pietre_incise",
@@ -36,4 +37,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: 0.7 },
-);
+));
