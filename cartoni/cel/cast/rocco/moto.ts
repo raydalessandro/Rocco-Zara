@@ -3,7 +3,7 @@
 // Chi fa la regia parte da qui: le pose si mescolano con `...` e si ritoccano campo per campo.
 
 import type { OmbraATerra } from "../../motore/contratti";
-import { TAU, clamp, lerp, ondeggia } from "../../motore/numeri";
+import { TAU, clamp, lerp, liscio, ondeggia } from "../../motore/numeri";
 import type { PosaRocco } from "./posa";
 import { APPOGGIO, FALCATA } from "./scheletro";
 
@@ -101,7 +101,83 @@ export const POSE = {
   cornoMostrato: { yaw: -0.85, testaYaw: -0.38, testaPitch: -0.1, sorriso: 0.75, orecchie: [0, 0], pup: 0.55, collo: -8 },
   misura: { yaw: -0.85, testaYaw: -0.7, testaPitch: 0.26, nocca: 1, gx: -0.2, gy: 0.7, sorriso: 0.1, pena: 0.3, orecchie: [0.1, 0.1] },
   dalBasso: { yaw: -0.6, testaYaw: -0.5, testaPitch: 0.34, basso: 1, gy: 0.5, sorriso: 0.15 },
+  /** seduto a terra; di spalle: yaw 2.7 (il muso segue da solo) */
+  seduto: { yaw: -0.85, testaYaw: -0.7, testaPitch: 0.1, siede: 1, sorriso: 0.25, orecchie: [0.05, 0.05] },
+  /** al centro della barca: stretto, rigido, non osa respirare (niente `resp`; parla solo la bocca) */
+  inBarca: { yaw: -0.7, testaYaw: -0.55, testaPitch: 0.02, siede: 1, raccolto: 1, sorriso: -0.1, pena: 0.45, pup: 0.36, orecchie: [0.12, 0.12] },
+  /** tiene su una passerella con la schiena */
+  regge: { yaw: -1.2, testaYaw: -1.05, testaPitch: 0.3, pianta: 0.8, collo: 30, sorriso: 0.2, orecchie: [0.4, 0.4] },
+  /** di traverso nel varco: la corrente gli sbatte sul fianco che si vede */
+  traverso: { yaw: -1.3, testaYaw: -1.1, testaPitch: 0.16, pianta: 1, spinta: 0.7, acqua: 150, corrente: 1, bagnato: 1, sorriso: -0.2, pena: 0.3, chiuso: 0.2, orecchie: [0.6, 0.6] },
+  /** l'acqua quasi sopra: restano il dorso e il muso, tenuto alto */
+  sommerso: { yaw: -1.3, testaYaw: -1.15, testaPitch: -0.36, pianta: 1, spinta: 0.45, acqua: 256, corrente: 0.7, bagnato: 1, sorriso: -0.3, pena: 0.7, chiuso: 0.3, orecchie: [0.7, 0.7], collo: -60 },
+  /** all'alba, diventato riva: fango dappertutto */
+  infangato: { yaw: -0.95, testaYaw: -0.7, testaPitch: 0.24, pianta: 0.7, fango: 1, sorriso: 0.1, pena: 0.4, chiuso: 0.25, orecchie: [0.55, 0.55] },
 } satisfies Record<string, PosaRocco>;
+
+/** Dorme in piedi: il respiro lungo, il muso che scende, un orecchio che resta di guardia, il fiato nel freddo. */
+export const dorme = (t: number, yaw = -0.85): PosaRocco => {
+  const ciclo = 5.6;
+  const u = ((t % ciclo) + ciclo) % ciclo / ciclo;
+  // inspira in due quinti del tempo, poi lascia andare piano
+  const resp = u < 0.4 ? -Math.cos((u / 0.4) * Math.PI) : Math.cos(((u - 0.4) / 0.6) * Math.PI);
+  const scatto = ((t + 2.2) % 9) / 0.45;
+  return {
+    yaw,
+    testaYaw: yaw * 0.9,
+    testaPitch: 0.46 - 0.035 * resp,
+    testaRoll: 0.04,
+    collo: 46 - 5 * resp,
+    chiuso: 1,
+    sorriso: 0.12,
+    resp: resp * 1.8,
+    orecchie: [0.62 - 0.03 * resp, 0.5 - 0.03 * resp - (scatto < 1 ? Math.sin(scatto * Math.PI) * 0.3 : 0)],
+    fiato: u > 0.45 ? clamp((u - 0.45) / 0.5) : 0,
+  };
+};
+
+export interface Saggio {
+  posa: Pick<PosaRocco, "avanti" | "gradino" | "zampaAlta" | "testaPitch" | "gy">;
+  /** quanto carica, 0…1: di qui la barca prende quanto scendere */
+  peso: number;
+}
+/**
+ * La trattativa: appoggia una zampa su qualcosa che cede, e la ritira. `alto` è il bordo (px) e
+ * `cede` quanto scende sotto il suo peso: la zampa scende con lui. Dura 2,8 secondi da `da`.
+ * `testaPitch` è da SOMMARE a quella della posa.
+ */
+export function saggia(t: number, { da, alto, cede = 0 }: { da: number; alto: number; cede?: number }): Saggio {
+  const u = t - da;
+  const va = liscio(clamp(u / 0.8)) - liscio(clamp((u - 1.9) / 0.8));
+  const arco = Math.sin(clamp(u / 0.8) * Math.PI) + Math.sin(clamp((u - 1.9) / 0.8) * Math.PI);
+  const peso = liscio(clamp((u - 0.75) / 0.5)) - liscio(clamp((u - 1.55) / 0.35));
+  return {
+    posa: { avanti: 74 * va, gradino: Math.max(0, alto * va - cede * peso), zampaAlta: 0.55 * Math.max(0, arco), testaPitch: 0.16 * va + 0.05 * peso, gy: 0.7 * va },
+    peso,
+  };
+}
+
+/**
+ * Esce dal fango a fatica, un fianco alla volta: due strappi, uno per lato, e in mezzo riprende fiato.
+ * `affonda` è quanto ci sta dentro all'inizio (px di `acqua`) e `resta` quanto alla fine. Vuole `nellAcqua` per la y.
+ */
+export function esce(t: number, { da, durata = 4, affonda = 150, resta = 0 }: { da: number; durata?: number; affonda?: number; resta?: number }): Pick<PosaRocco, "acqua" | "spinta" | "testaPitch" | "pianta" | "fango"> {
+  const u = clamp((t - da) / durata);
+  const strappo = (a: number, b: number) => liscio(clamp((u - a) / (b - a)));
+  const [uno, due] = [strappo(0.08, 0.4), strappo(0.58, 0.92)];
+  const sforzo = Math.sin(uno * Math.PI) + Math.sin(due * Math.PI);
+  return {
+    acqua: lerp(affonda, resta, 0.55 * uno + 0.45 * due),
+    // prima pesa di qua e tira su di là, poi il contrario
+    spinta: 1.1 * (Math.sin(uno * Math.PI) - Math.sin(due * Math.PI)),
+    testaPitch: 0.24 + 0.2 * sforzo - 0.12 * due,
+    pianta: 0.8 * (1 - 0.5 * due),
+    fango: 1,
+  };
+}
+
+/** Dove metterlo (la y dell'attore) perché il pelo dell'acqua gli resti fermo mentre sale o scende `acqua`. */
+export const nellAcqua = (pelo: number, posa: PosaRocco, scala = 1): number => pelo + (posa.acqua ?? 0) * SCALA * scala;
 
 /** L'ombra a terra sotto di lui, giusta per come è girato. */
 export const ombraSotto = (x: number, y: number, yaw = -0.85, scala = 1, forza = 0.6): OmbraATerra[] => {

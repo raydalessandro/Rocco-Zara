@@ -11,7 +11,10 @@ export interface Colori {
   unghia: string;
   corno: string;
   dentro: string;
+  /** quello che gli sta addosso (il fango): si dipinge per ultimo dentro ogni pezzo */
+  addosso?: (c: CanvasRenderingContext2D) => void;
 }
+export const FANGO = { scuro: "#6f5b47", chiaro: "#8f7a5f", fondo: "#54453a" } as const;
 export const INK = "#35291f";
 /** La piega della pelle: inchiostro leggero. */
 export const PIEGA = "rgba(62,48,38,.62)";
