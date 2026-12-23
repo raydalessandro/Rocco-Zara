@@ -102,8 +102,12 @@ export const regia: Regia = {
    vuole una cosa speciale per un personaggio la mette nel pupazzo, o chiede al motore un campo che valga per tutti.
 1. `npx vitest run test/cartoni.cel.test.ts`: tagli dentro la scena, numeri veri, bocca che si muove
    quando si parla, occhi aperti sull'attacco di una battuta, file che esistono.
-2. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
-3. `npm run check`.
+2. `npx tsx cartoni/cel/gira.ts --episodio ep01 --sonde --scena s14`: in pochi secondi, senza girare, dice dove una figura salta da
+   un disegno all'altro e quali zampe scivolano oltre 40 px. Uno scatto voluto si dichiara nella regia,
+   `voluti: [{ da: 9.2, a: 9.5, perche: "il crac del ramo" }]`: resta scritto, ma si sa che è giusto. Vede il corpo di chi ha
+   `cast/<id>/punti.ts` (Rocco e Zara); degli altri vede solo se si spostano di colpo. Non vede le figure che si toccano.
+3. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
+4. `npm run check`.
 
 ## Trappole
 

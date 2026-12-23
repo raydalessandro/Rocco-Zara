@@ -7,7 +7,7 @@ import { TAU, clamp, lerp, liscio, ondeggia } from "../../motore/numeri";
 import type { PosaRocco } from "./posa";
 import { APPOGGIO, FALCATA, corno, scheletro, taglia } from "./scheletro";
 
-const SCALA = 1.65;
+export const SCALA = 1.65;
 /**
  * Il momento del ciclo da cui si parte e in cui ci si ferma: tutte e quattro le zampe a terra, e
  * quella davanti che si vede appena posata in avanti (la sua destra tocca mezzo ciclo dopo la sinistra).
