@@ -23,6 +23,8 @@ export interface Ala {
   remiganti: number;
   colori: { base: string; penne: string; ink: string; /** il cuore chiaro delle remiganti */ specchio?: string; spalla?: string; filo: string };
   w: number;
+  /** una remigante di un altro colore, contando dalla punta (0…): il segno di Artiglio */
+  diversa?: { quale: number; colore: string };
 }
 
 /** Dal tempo al battito: giù svelta, su più lenta. `fase` in giri. */
@@ -90,6 +92,7 @@ export function alaAperta(pn: Penna, T: Terna, o: Ala): void {
     });
   };
   disegna(piume, C.base, C.specchio);
+  if (o.diversa) disegna([piume[n - 1 - o.diversa.quale]], o.diversa.colore);
   disegna(interne, C.penne);
   // le copritrici: il bordo davanti, pieno
   const B = new Forma().arto([cerchio(-4, corda * 0.12, corda * 0.2), cerchio(L * 0.5, corda * 0.12, corda * 0.19), cerchio(L, corda * 0.1, corda * 0.15), cerchio(L + mano * 0.28, corda * 0.12, corda * 0.06)], 4);
