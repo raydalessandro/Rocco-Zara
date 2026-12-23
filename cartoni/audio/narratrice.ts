@@ -19,7 +19,15 @@ export interface Calore {
   stanza: number;
   /** volume relativo della narratrice */
   vol?: number;
+  /** il timbro da correggere (voce ovattata, carica di bassi…): filtri in fila, prima di scaldarla */
+  timbro?: readonly Ritocco[];
 }
+
+/** Un ritocco del timbro: taglia sotto `f`, alza/abbassa intorno a `f` (`q` stretta), o tutto sopra `f`. */
+export type Ritocco =
+  | { tipo: "taglia-bassi"; f: number }
+  | { tipo: "campana"; f: number; db: number; q: number }
+  | { tipo: "acuti"; f: number; db: number };
 
 export const CALORE_BASE: Calore = { bassi: 2.5, alti: -2, stanza: 0.12, vol: 1 };
 
@@ -58,6 +66,45 @@ function mensola(x: Float32Array, f: number, db: number, alto: boolean): void {
     y2 = y1;
     y1 = y;
     x[i] = y;
+  }
+}
+
+/** Un biquad (forma diretta I) sul posto. */
+function biquad(x: Float32Array, b: readonly number[], a: readonly number[]): void {
+  const [b0, b1, b2] = b.map((v) => v / a[0]);
+  const a1 = a[1] / a[0];
+  const a2 = a[2] / a[0];
+  let x1 = 0;
+  let x2 = 0;
+  let y1 = 0;
+  let y2 = 0;
+  for (let i = 0; i < x.length; i++) {
+    const y = b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+    x2 = x1;
+    x1 = x[i];
+    y2 = y1;
+    y1 = y;
+    x[i] = y;
+  }
+}
+
+/** Corregge il timbro di una ripresa (la lunghezza non cambia: i tempi restano quelli). */
+export function ritocca(x: Float32Array, timbro: readonly Ritocco[]): void {
+  for (const r of timbro) {
+    if (r.tipo === "acuti") {
+      mensola(x, r.f, r.db, true);
+      continue;
+    }
+    const w = (2 * Math.PI * r.f) / SR;
+    const c = Math.cos(w);
+    if (r.tipo === "taglia-bassi") {
+      const al = Math.sin(w) / Math.SQRT2;
+      biquad(x, [(1 + c) / 2, -(1 + c), (1 + c) / 2], [1 + al, -2 * c, 1 - al]);
+    } else {
+      const A = Math.pow(10, r.db / 40);
+      const al = Math.sin(w) / (2 * r.q);
+      biquad(x, [1 + al * A, -2 * c, 1 - al * A], [1 + al / A, -2 * c, 1 - al / A]);
+    }
   }
 }
 
@@ -101,6 +148,7 @@ export function riprese(
     const x = Float32Array.from(src);
     const i0 = Math.round(e.tg * SR);
     if (e.tipo === "narrazione") {
+      ritocca(x, calore.timbro ?? []);
       mensola(x, 220, calore.bassi, false);
       mensola(x, 5200, calore.alti, true);
       livella(x, 0.11 * (calore.vol ?? 1) * (e.pensiero ? 0.88 : 1));

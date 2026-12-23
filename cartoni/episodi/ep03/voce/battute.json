@@ -6,14 +6,14 @@
    "impronta": "d1dbd3fd"
   },
   "rocco": {
-   "voce": "nicola-grande",
-   "stato": "provino",
-   "impronta": "4dc6fc0c"
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
   },
   "zara": {
-   "voce": "sara-ragazza",
-   "stato": "provino",
-   "impronta": "502042fd"
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
   }
  },
  "clip": {
@@ -115,35 +115,35 @@
   },
   "s15/0/0": {
    "chi": "rocco",
-   "voce": "nicola-grande",
+   "voce": "qwen-rocco",
    "testo": "Ecco,",
-   "durata": 0.653,
+   "durata": 0.39,
    "file": "s15-0-0.ogg",
-   "bocca": "03688740348875310"
+   "bocca": "6883076530"
   },
   "s15/0/2": {
    "chi": "rocco",
-   "voce": "nicola-grande",
+   "voce": "qwen-rocco",
    "testo": "Lui è l'acqua. Voi due siete ancora pioggia.",
-   "durata": 2.797,
+   "durata": 3.542,
    "file": "s15-0-2.ogg",
-   "bocca": "3788888877777750011876578758888664861787864388867603388766544455555430"
+   "bocca": "00026888888700777765200433300000000000000000000057887557787634436741766437765046321142100"
   },
   "s20/0/0": {
    "chi": "zara",
-   "voce": "sara-ragazza",
+   "voce": "qwen-zara",
    "testo": "E com'è?",
-   "durata": 0.808,
+   "durata": 0.576,
    "file": "s20-0-0.ogg",
-   "bocca": "078604788888876666400"
+   "bocca": "587105888888610"
   },
   "s20/2/0": {
    "chi": "zara",
-   "voce": "sara-ragazza",
+   "voce": "qwen-zara",
    "testo": "Nascere col posto già pronto.",
-   "durata": 1.948,
+   "durata": 1.903,
    "file": "s20-2-0.ogg",
-   "bocca": "4888865468786178710788421875578702777888603555400"
+   "bocca": "488876566877217760068863048653876007887774045520"
   }
  }
 }

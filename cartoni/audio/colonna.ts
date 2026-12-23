@@ -94,7 +94,8 @@ export function colonna(ep: Episodio, o: OpzColonna): Bus {
 
   const out = new Bus(tot);
   if (o.voci && o.voci.parlato.length) {
-    // la musica cala di ~8 dB sotto la narratrice (~5 sotto il grammelot), gli effetti di ~2, l'ambiente di ~3
+    // sotto la narratrice la musica cala di ~8 dB, gli effetti di ~9 e l'ambiente di ~10 (sotto una battuta
+    // ~4, ~4 e ~5): passi e vento forti sotto una voce sembrano un disturbo della voce
     const d = posto(o.voci.parlato, out.n);
     const gm = o.volMusica ?? 1;
     const gf = o.volEffetti ?? 0.9;
@@ -104,8 +105,8 @@ export function colonna(ep: Episodio, o: OpzColonna): Bus {
     for (let i = 0; i < out.n; i++) {
       const k = d[i];
       const m = gm * (1 - 0.6 * k);
-      const f = gf * (1 - 0.22 * k);
-      const a = ga * (1 - 0.3 * k);
+      const f = gf * (1 - 0.65 * k);
+      const a = ga * (1 - 0.68 * k);
       out.l[i] = (i < musicaR.n ? musicaR.l[i] * m : 0) + (i < fxR.n ? fxR.l[i] * f : 0) + (i < amb.n ? amb.l[i] * a : 0) + (i < vb.n ? vb.l[i] * gv : 0);
       out.r[i] = (i < musicaR.n ? musicaR.r[i] * m : 0) + (i < fxR.n ? fxR.r[i] * f : 0) + (i < amb.n ? amb.r[i] * a : 0) + (i < vb.n ? vb.r[i] * gv : 0);
     }
