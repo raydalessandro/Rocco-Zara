@@ -500,6 +500,47 @@ export function effetto(bus: Bus, nome: string, t: number, vol = 1, durata?: num
       }
       break;
     }
+    case "evviva":
+    case "evviva-eco": {
+      // una piazza che grida insieme, corto e senza parole (ep06, p.12: «un evviva corto, e poi l'eco
+      // che lo riporta, raddoppiato»): sedici gole, ognuna col suo tono, che sale e si apre da «i» ad «a».
+      // `evviva-eco` è lo stesso grido che torna dall'acqua: due volte di fila, più sordo e più piano
+      const eco = nome === "evviva-eco";
+      const d = durata ?? 0.95;
+      const n = idx(d);
+      const gole = casoN(fnv1a32("evviva"));
+      for (let c = 0; c < 16; c++) {
+        const f0 = gole.tra(125, 330);
+        const statura = 0.88 + (f0 - 125) / 900;
+        const chiusa = [new PassaBanda(330 * statura, 4), new PassaBanda(2100 * statura, 7)];
+        const aperta = [new PassaBanda(780 * statura, 4), new PassaBanda(1250 * statura, 6), new PassaBanda(2700 * statura, 8)];
+        const pan = gole.tra(-0.75, 0.75);
+        const ritardo = gole.tra(0, 0.09);
+        const lungo = gole.tra(0.8, 1);
+        const v = gole.tra(0.6, 1) * vol * (eco ? 0.05 : 0.13);
+        const suono = new Float32Array(n);
+        let fase = gole();
+        let sordo = 0;
+        for (let i = 0; i < n; i++) {
+          const u = i / (n * lungo);
+          if (u >= 1) break;
+          fase += (f0 * (0.86 + 0.34 * Math.sin(Math.PI * Math.min(1, u * 0.8 + 0.08))) * (1 + 0.012 * Math.sin((i / SR) * 36 + c))) / SR;
+          const p = fase % 1;
+          const gola = (p < 0.12 ? 1 - p / 0.06 : -1 + (p - 0.12) * 2.27) + (gole() - 0.5) * 0.5;
+          const k = Math.min(1, Math.max(0, (u - 0.18) / 0.16)); // da «i» ad «a»
+          const y =
+            (chiusa[0].passa(gola) + 0.5 * chiusa[1].passa(gola)) * (1 - k) +
+            (aperta[0].passa(gola) + 0.8 * aperta[1].passa(gola) + 0.35 * aperta[2].passa(gola)) * k;
+          sordo += (y - sordo) * (eco ? 0.11 : 0.6);
+          suono[i] = sordo * Math.min(1, u * 14, (1 - u) * 3.2) * v;
+        }
+        for (const [dopo, forza] of eco ? ([[0, 1], [0.42, 0.7]] as const) : ([[0, 1]] as const)) {
+          const i0 = idx(t + ritardo + dopo);
+          for (let i = 0; i < n; i++) bus.add(i0 + i, suono[i] * forza, eco ? pan * 0.4 : pan);
+        }
+      }
+      break;
+    }
     default:
       break;
   }

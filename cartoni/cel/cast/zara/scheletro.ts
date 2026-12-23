@@ -267,6 +267,31 @@ const CAMMINO = { appoggio: 0.62, lunga: 85, alta: 24, sfasi: [0, 0.25, 0.5, 0.7
 const LEGGERO = { appoggio: 0.78, lunga: 62.4, alta: 27, sfasi: [0, 0.25, 0.5, 0.75] };
 const CORSA = { appoggio: 0.34, lunga: 150, alta: 42, sfasi: [0, 0.46, 0.1, 0.58] };
 
+/** Quanto può restare indietro la punta (unità di Zara), e quanto si può storcere un osso (in parti della sua lunghezza). */
+const TIRA = 70;
+const PIEGA = 0.75;
+/** La coda che resta indietro: poco all'attacco, tutta in punta, senza mai allungarsi, ribaltarsi o entrare in terra. */
+function tirata(ossa: V[], tira: readonly (readonly number[])[], yaw: number, quanto: number): void {
+  const n = ossa.length - 1;
+  const via = ossa.map((_, i): number[] => {
+    const [dx, dy] = tira[i] ?? [0, 0];
+    const d = Math.hypot(dx, dy);
+    const f = d > 1e-6 ? (quanto * (i / n) ** 1.5 * TIRA * Math.tanh(d / TIRA)) / d : 0;
+    return [dx * f * Math.cos(yaw), dy * f, dx * f * Math.sin(yaw)];
+  });
+  const suoi = ossa.map((q, i) => (i ? meno(q, ossa[i - 1]) : [0, 0, 0]));
+  for (let i = 1; i <= n; i++) {
+    const l = Math.hypot(...suoi[i]) || 1;
+    const storce = meno(via[i], via[i - 1]);
+    // un osso si piega meno di quanto è lungo: se no la punta si ribalta da un disegno all'altro
+    const d = Math.hypot(...storce) || 1;
+    const v = piu(suoi[i], storce, (PIEGA * l * Math.tanh(d / (PIEGA * l))) / d);
+    const q = piu(ossa[i - 1], v, l / (Math.hypot(...v) || 1));
+    q[1] = Math.min(q[1], -13.5);
+    ossa[i] = [...q, ossa[i][3]];
+  }
+}
+
 export function scheletro(posa: PosaZara, t: number): Scheletro {
   const { inPiedi = 0, acquattata = 0, dorme = 0, sporge = 0, storta = 0, corsa = 0, leggero = 0, sulPosto = 0, passo = 0, ampiezza = 1, frena = 0 } = posa;
   const { gonfia: g = 0, schiaccia = 0, alza = 0, annoda = 0, giro = 0, tocca = 0, scorre = 0, posato = 0, collo = 0, coda = 0, resp = 0, yaw = 0.62 } = posa;
@@ -446,6 +471,7 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
   const seduta0 = mescola([[G.slice(0, 3), 1 - avvolta * (1 - alta)], [SEDUTA.coda[0], avvolta * (1 - alta)]]);
   const r = (u: number) => lerp(15.5, 12.5, u) * (1 + g * 0.4);
   const codaOssa = [[...seduta0, 16], ...C.map((q, i) => [...q, r(i / 5)])];
+  if (posa.tira) tirata(codaOssa, posa.tira, yaw, 1 - (ks + kd) * (1 - alta));
 
   return { tronco: T, zampe, coda: codaOssa, nuca: T[6], daToccare, cenno: Math.cos(2 * TAU * (fase - 0.2)) * 0.05 * va * (1 - kc) + Math.sin(TAU * (fase - 0.5)) * 0.1 * va * kc };
 }

@@ -21,6 +21,8 @@ export interface DatiZampeBrenta {
   scala?: number;
 }
 const Z = { pelo: "#4a382a", pelle: "#7b5d49", riga: "#d9c9a6", unghia: "#cbb793", ink: "#241913" };
+/** Lo spago verde della rete: lo stesso del suo nodo in corda.ts. */
+const SPAGO = { fibra: "#6f9187", scura: "#466259", chiara: "#aac6ba", ink: "#24322f" };
 const CO = { fibra: "#b59a68", scura: "#80683d", chiara: "#dcc692", ink: "#3b2a1c" };
 
 /** Di quanto si tende la corda nello strappo, 0…1: serve a chi disegna la corda. */
@@ -67,7 +69,7 @@ function zampa(pn: Penna, x: number, y: number, angolo: number, s: number, alza:
 
 /** Il capo di rete: sottile, ritorto. */
 function capo(pn: Penna, Q: readonly P[], r: number): void {
-  pezzo(pn, new Forma().catena(Q.map((q) => [q[0], q[1], r])), { base: CO.fibra, ink: CO.ink, luce: [0, -r * 0.55], deco: (c) => {
+  pezzo(pn, new Forma().catena(Q.map((q) => [q[0], q[1], r])), { base: SPAGO.fibra, ink: SPAGO.ink, luce: [0, -r * 0.55], deco: (c) => {
     let via = 0;
     for (let i = 1; i < Q.length; i++) {
       const [a, b] = [Q[i - 1], Q[i]];
@@ -77,8 +79,8 @@ function capo(pn: Penna, Q: readonly P[], r: number): void {
       via = 0;
       const [dx, dy] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
       const p = (u: number, v: number): P => [b[0] + dx * u - dy * v, b[1] + dy * u + dx * v];
-      tratto(c, [p(-r * 0.6, r), p(0, 0), p(r * 0.6, -r)], r * 0.24, CO.scura, [0.6, 0.6]);
-      tratto(c, [p(-r * 0.1, r * 0.4), p(r * 0.5, -r * 0.6)], r * 0.22, CO.chiara);
+      tratto(c, [p(-r * 0.6, r), p(0, 0), p(r * 0.6, -r)], r * 0.24, SPAGO.scura, [0.6, 0.6]);
+      tratto(c, [p(-r * 0.1, r * 0.4), p(r * 0.5, -r * 0.6)], r * 0.22, SPAGO.chiara);
     }
   } });
 }

@@ -21,7 +21,7 @@
 //    alle loro didascalie.
 
 import { caso } from "./caso";
-import type { Didascalia, Titolo } from "./didascalie";
+import type { Didascalia, Eco, Titolo } from "./didascalie";
 import type { Episodio, Inquadratura, InScena, Suono } from "./montaggio";
 import { type Attacco, type Vocale, segmenta, sillabe } from "./parola";
 import { clamp, smooth } from "./tempo";
@@ -365,6 +365,8 @@ export interface EventoVoce {
   pensiero?: boolean;
   piano?: PianoBattuta;
   clip?: Ripresa;
+  /** il posto risponde (solo le battute registrate) */
+  eco?: Eco;
 }
 
 /** Come scorre il tempo di un'inquadratura: nodi (tempo vero, tempo della storia). */
@@ -507,7 +509,7 @@ export function conVoce(ep: Episodio, o: OpzVoce): EpisodioConVoce {
             tv += lettura(p) + (lettereMute > 0 ? (avanzo * p.testo.length) / lettereMute : 0) + respiro;
             continue;
           }
-          eventi.push({ q: q.id, tg: 0, t: tv, durata: p.durata, tipo: p.tipo, chi: p.chi, testo: p.testo, didascalia: i, segmento: p.segmento, pensiero: d.pensiero, piano: p.piano, clip: p.clip });
+          eventi.push({ q: q.id, tg: 0, t: tv, durata: p.durata, tipo: p.tipo, chi: p.chi, testo: p.testo, didascalia: i, segmento: p.segmento, pensiero: d.pensiero, piano: p.piano, clip: p.clip, ...(d.eco && p.tipo === "battuta" ? { eco: d.eco } : {}) });
           tv += p.durata + respiro;
         }
       }
