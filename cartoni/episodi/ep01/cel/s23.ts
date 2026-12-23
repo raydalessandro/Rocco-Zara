@@ -3,6 +3,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { CONCA, R_PIETRA, Z_PIETRA, att, ombre, roccoSta, zaraSta } from "./tempesta";
 
 const TAVOLA = { x: 1600, y: 850 } as const;
@@ -20,7 +21,7 @@ function attori(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s23", {
   luogo: "soglia_conca",
   cielo: 2,
   mondoDa: 350,
@@ -40,4 +41,4 @@ export const regia: Regia = {
           { tipo: "corda", dati: { x: TAVOLA.x, y: TAVOLA.y + 130 } },
         ],
   ombre: (i) => (i.taglio.n ? ombre(R_PIETRA, CONCA, Z_PIETRA) : []),
-};
+});
