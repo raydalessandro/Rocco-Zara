@@ -127,6 +127,11 @@ export class Palco {
     F.clearRect(0, 0, pw, ph);
     this.mondo(F, f.camera, L);
     F.save();
+    if (a.finoA !== undefined) {
+      F.beginPath();
+      F.rect(-1e5, -1e5, 2e5, a.finoA + 1e5);
+      F.clip();
+    }
     pu.disegna(this.penna(F, f.luce, w), { x: a.x, y: a.y, s: pu.scala * (a.scala ?? 1), t: f.q }, a.posa);
     F.restore();
     this.schermo(F);
