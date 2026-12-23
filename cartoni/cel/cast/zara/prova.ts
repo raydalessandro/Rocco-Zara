@@ -276,6 +276,65 @@ const PEZZI: Pezzo[] = [
       };
     },
   },
+  // il passo sul posto: il peso va, la zampa si posa dov'era
+  {
+    dura: 4.4,
+    camera: (t, d) => piano({ x: 1200, y: 960, z: 1.35 }, { x: 1210, y: 955, z: 1.45 }, t / d),
+    fa(t) {
+      const va = rampa(t, 0.4, 0.8) * (1 - rampa(t, 3.8, 4.2));
+      return {
+        x: 1200,
+        posa: {
+          inPiedi: 1,
+          leggero: 1,
+          sulPosto: 1,
+          ampiezza: va,
+          passo: 0.001 + Math.max(0, t - 0.4) * 2.6,
+          yaw: 1.2,
+          testaYaw: 1,
+          testaPitch: 0.16 * va,
+          gy: 0.3 * va,
+          orecchie: [0.15, 0.15],
+          chiuso: batti(t, [1.7, 4]),
+          resp: Math.sin(t * 2),
+        },
+      };
+    },
+  },
+  // la zampa scorre su un bordo e si ferma; un orecchio si alza, poi l'altro
+  {
+    dura: 4.6,
+    camera: (t, d) => piano({ x: 1230, y: 940, z: 1.4 }, { x: 1235, y: 935, z: 1.5 }, t / d),
+    fa(t) {
+      const va = rampa(t, 0.3, 0.9);
+      const trova = rampa(t, 2.6, 2.9);
+      return {
+        x: 1200,
+        posa: {
+          tocca: va,
+          scorre: lerp(-1, 0.9, rampa(t, 1, 2.6)),
+          yaw: 0.75,
+          testaYaw: 0.65,
+          testaPitch: 0.36 * va,
+          gx: 0.25,
+          gy: 0.55 * va,
+          sorpresa: 0.25 * trova,
+          orecchie: [lerp(0.55, -0.25, rampa(t, 3, 3.2)), lerp(0.55, -0.25, rampa(t, 3.6, 3.8))],
+          chiuso: batti(t, [0.4, 2]),
+          resp: Math.sin(t * 2),
+        },
+      };
+    },
+  },
+  // dorme, e nel sonno la zampa va a posarsi sull'involto
+  {
+    dura: 4.4,
+    camera: (t, d) => piano({ x: 1170, y: 985, z: 1.75 }, { x: 1150, y: 990, z: 2 }, t / d),
+    fa: (t) => ({
+      x: 1200,
+      posa: { dorme: 1, posato: 1, tocca: rampa(t, 1.2, 2.5), yaw: -0.8, testaYaw: -0.45, orecchie: [0.3, 0.3], resp: Math.sin(t * 1.4) * 1.7 },
+    }),
+  },
 ];
 
 const inizi = PEZZI.map((_, i) => PEZZI.slice(0, i).reduce((s, p) => s + p.dura, 0));
