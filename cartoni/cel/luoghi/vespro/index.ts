@@ -8,6 +8,7 @@ import { ciuffi } from "../soglia/comune/ciuffi";
 import { nebbia } from "../soglia/comune/lago";
 import { type Masso, alPiede, masso, profilo, stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { ERBA } from "../soglia/comune/suolo";
 import { tono } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { conRiflesso } from "./comune/acqua";
@@ -35,6 +36,7 @@ export const luogo: Luogo = {
   id: "vespro",
   misura: { w: W, h: H, cx: 2100, cy: 900, z0: 0.66, zMin: 0.61 },
   terra: () => TERRA,
+  suolo: ERBA,
   strati: [
     ...fondoDelLago({ w: W, h: H, or: OR }),
     {

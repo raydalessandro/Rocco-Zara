@@ -1,0 +1,265 @@
+{
+ "voci": {
+  "tasso": {
+   "voce": "lewis-tasso",
+   "stato": "provino",
+   "impronta": "6472461b"
+  },
+  "giurato": {
+   "voce": "onyx-giurato",
+   "stato": "provino",
+   "impronta": "23fd734f"
+  },
+  "sorcio": {
+   "voce": "puck-sorcio",
+   "stato": "provino",
+   "impronta": "20a688a8"
+  },
+  "leonessa": {
+   "voce": "dora-leonessa",
+   "stato": "provino",
+   "impronta": "edd9a1b7"
+  },
+  "riccio": {
+   "voce": "santa-riccio",
+   "stato": "provino",
+   "impronta": "0a8c8b45"
+  },
+  "rocco": {
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
+  },
+  "zara": {
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
+  }
+ },
+ "clip": {
+  "s03/1/0": {
+   "chi": "tasso",
+   "voce": "lewis-tasso",
+   "testo": "per il bene della Conca",
+   "durata": 1.716,
+   "file": "s03-1-0.ogg",
+   "bocca": "1887887536888877774687776034776555333532100"
+  },
+  "s04/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Questa la porto io,",
+   "durata": 1.034,
+   "file": "s04-0-0.ogg",
+   "bocca": "35886538786068506777764310"
+  },
+  "s06/0/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "Forestieri,",
+   "durata": 1.071,
+   "file": "s06-0-0.ogg",
+   "bocca": "068878864004888888864544310"
+  },
+  "s06/1/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "Qui non si giura con chi passa. Chi vuole restare, dà.",
+   "durata": 3.783,
+   "file": "s06-1-0.ogg",
+   "bocca": "00888888855786556888788305777512760077766334331554431000147645788877865754301777765664365554310"
+  },
+  "s06/2/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "Chi dà, vale.",
+   "durata": 1.182,
+   "file": "s06-2-0.ogg",
+   "bocca": "016875588888885448776666554300"
+  },
+  "s07/1/0": {
+   "chi": "sorcio",
+   "voce": "puck-sorcio",
+   "testo": "un professionista come me—",
+   "durata": 1.621,
+   "file": "s07-1-0.ogg",
+   "bocca": "47883888508755687888540770388877776643210"
+  },
+  "s11/1/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Grande,",
+   "durata": 0.84,
+   "file": "s11-1-0.ogg",
+   "bocca": "047888888885776653200"
+  },
+  "s11/2/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Noi della Conca non abbiamo muri da spingere. Abbiamo pesi da capire.",
+   "durata": 4.799,
+   "file": "s11-2-0.ogg",
+   "bocca": "178887388788500478886327866677787537877777778867637656630467775645344420000000000875488888700288866663860255004555143100"
+  },
+  "s14/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Scusa,",
+   "durata": 0.581,
+   "file": "s14-0-0.ogg",
+   "bocca": "046478887655520"
+  },
+  "s14/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Volevo—",
+   "durata": 0.563,
+   "file": "s14-1-0.ogg",
+   "bocca": "036778887888620"
+  },
+  "s16/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Rompere è dare al contrario,",
+   "durata": 1.863,
+   "file": "s16-1-0.ogg",
+   "bocca": "58888888048776777656877676630488806576553455520"
+  },
+  "s16/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Qui contano quello che dai. Conteranno anche questo.",
+   "durata": 3.759,
+   "file": "s16-2-0.ogg",
+   "bocca": "0585002777830778860387778527755765443100000000000000000000017880776777888777844730275422005410"
+  },
+  "s17/0/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Noi della Conca non buttiamo la forza,",
+   "durata": 2.74,
+   "file": "s17-0-0.ogg",
+   "bocca": "278888748877883033888833576446777875760448877777762006777300465443200"
+  },
+  "s17/1/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "La mettiamo alla prova al contrario.",
+   "durata": 2.389,
+   "file": "s17-1-0.ogg",
+   "bocca": "068888830065787888777777750056886488750257760356776244432200"
+  },
+  "s17/2/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Ripara.",
+   "durata": 0.881,
+   "file": "s17-2-0.ogg",
+   "bocca": "06788307877876766554100"
+  },
+  "s17/3/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Io? Ma io—",
+   "durata": 2.055,
+   "file": "s17-3-0.ogg",
+   "bocca": "2678887500000000000000000000000001677788887755432000"
+  },
+  "s18/0/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Non serve la tua spinta. Serve la tua pazienza.",
+   "durata": 3.629,
+   "file": "s18-0-0.ogg",
+   "bocca": "1788884558876588787104788644302677760155544200000233887648878720378822750143777774132443210"
+  },
+  "s18/1/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Il palo maestro va tenuto fermo mezza giornata, mentre si lega. Fermo. Solo fermo.",
+   "durata": 6.135,
+   "file": "s18-1-0.ogg",
+   "bocca": "2760088878888878855035847870177886066200885687777777745675256753677774015555677714476554766777426533000000000000288867776651000024556887872107876135443200"
+  },
+  "s18/2/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Vediamo se il grande sa fare il minimo.",
+   "durata": 2.555,
+   "file": "s18-2-0.ogg",
+   "bocca": "0885368888888655577540477887867655577500088746776677777665443210"
+  },
+  "s19/0/0": {
+   "chi": "tasso",
+   "voce": "lewis-tasso",
+   "testo": "Per il bene della Conca,",
+   "durata": 1.716,
+   "file": "s19-0-0.ogg",
+   "bocca": "1887887536888877774687776034776555333532100"
+  },
+  "s19/1/0": {
+   "chi": "tasso",
+   "voce": "lewis-tasso",
+   "testo": "Qualcuno dovrebbe pur tenere d'occhio i forestieri. Mi offro. Volontario, s'intende.",
+   "durata": 5.83,
+   "file": "s19-1-0.ogg",
+   "bocca": "11887136888875875788658712488640387888677538871011676326666650277666345200000000005888888532215555100000036888887238877635565466467650566555534300"
+  },
+  "s20/1/0": {
+   "chi": "riccio",
+   "voce": "santa-riccio",
+   "testo": "Fermo il grosso! Leghiamo noi!",
+   "durata": 1.856,
+   "file": "s20-1-0.ogg",
+   "bocca": "00887688864687885566476147854887777777776654310"
+  },
+  "s21/0/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Grande e basta,",
+   "durata": 1.39,
+   "file": "s21-0-0.ogg",
+   "bocca": "14788888888788886438776455305543320"
+  },
+  "s21/2/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Grande,",
+   "durata": 0.507,
+   "file": "s21-2-0.ogg",
+   "bocca": "1788775444420"
+  },
+  "s21/3/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Vediamo per cosa.",
+   "durata": 1.03,
+   "file": "s21-3-0.ogg",
+   "bocca": "37867888885585056764444310"
+  },
+  "s22/0/0": {
+   "chi": "riccio",
+   "voce": "santa-riccio",
+   "testo": "Prova!",
+   "durata": 0.629,
+   "file": "s22-0-0.ogg",
+   "bocca": "5658888857765400"
+  },
+  "s23/0/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Il comune registra: il danno è reso,",
+   "durata": 2.841,
+   "file": "s23-0-0.ogg",
+   "bocca": "077404788888888667633556655400366530000576424888787777666246776443332100"
+  },
+  "s23/1/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Reso non è giurato.",
+   "durata": 1.682,
+   "file": "s23-1-0.ogg",
+   "bocca": "0558888657878888876775154677688860024433200"
+  }
+ }
+}

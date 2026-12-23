@@ -36,6 +36,7 @@ export const luogo: Luogo = {
   id: "soglia",
   misura: { w: W, h: H, cx: 1500, cy: 860, z0: 0.66, zMin: 0.645 },
   terra: () => TERRA,
+  suolo: { tipo: "erba" },
   strati: [
     { id: "cielo", p: 0.12, dipingi: (l) => dipingiCielo(l, { w: W, h: H, or: OR }) },
     { id: "nuvole", p: 0.2, deriva: 3.2, dipingi: (l, n) => dipingiNuvole(l, n, { w: W, h: H, or: OR }), vivo: (pn, f) => cieloVivo(pn, f, { w: W, or: OR }) },

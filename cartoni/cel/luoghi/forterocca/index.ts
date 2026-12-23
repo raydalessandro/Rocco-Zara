@@ -7,6 +7,7 @@ import { ciuffi } from "../soglia/comune/ciuffi";
 import { nebbia } from "../soglia/comune/lago";
 import { alPiede, stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { aria } from "../soglia/comune/tempesta";
 import { type MassoTondo, massoTondo } from "../vespro/comune/sassi";
 import { type Citta, citta, cittaViva } from "./comune/citta";
@@ -36,12 +37,15 @@ const MASSI: MassoTondo[] = [
   { x: 4520, y: 1190, w: 420, h: 250, seme: 2113 },
   { x: 4150, y: 1196, w: 190, h: 90, seme: 2115 },
 ];
-const prato = prateria(W, VERDI_CONCA, { da: 0, a: W, alto, fondo: 1790, fitto: 9, h: [20, 64], seme: 2121, libero: (_x, y) => y > 1205 && y < 1480, fiori: { quanti: 0.012, colori: ["#fff6e0"] } });
+/** Dove l'erba non cresce. */
+const nuda = (_x: number, y: number) => y > 1205 && y < 1480;
+const prato = prateria(W, VERDI_CONCA, { da: 0, a: W, alto, fondo: 1790, fitto: 9, h: [20, 64], seme: 2121, libero: nuda, fiori: { quanti: 0.012, colori: ["#fff6e0"] } });
 
 export const luogo: Luogo = {
   id: "forterocca",
   misura: { w: W, h: H, cx: 2600, cy: 900, z0: 0.66, zMin: 0.61 },
   terra: () => TERRA,
+  suolo: erbaTranne(nuda),
   strati: [
     ...fondoDeiMonti({ w: W, h: H, or: 620, alti: 520, seme: 1, neve: 0.42 }),
     {

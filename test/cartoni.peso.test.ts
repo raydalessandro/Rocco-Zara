@@ -1,0 +1,96 @@
+// test/cartoni.peso.test.ts — il peso delle figure: appoggi, impronte, passo (bozza: la prende in carico la corsia testing).
+
+import { describe, expect, it } from "vitest";
+import { appoggi as rocco } from "../cartoni/cel/cast/rocco/appoggi";
+import { appoggi as zara } from "../cartoni/cel/cast/zara/appoggi";
+import type { Appoggi, Attore, Regia } from "../cartoni/cel/motore/contratti";
+import { LUCI } from "../cartoni/cel/motore/luci";
+import { type Terreno, conPeso, scivolate } from "../cartoni/cel/motore/peso";
+import { DISEGNI, fotogrammaA } from "../cartoni/cel/motore/ripresa";
+import { affonda } from "../cartoni/cel/motore/terreno";
+
+/** Due zampe che si alternano: a passo giusto, mezzo giro porta avanti di 100. */
+const bipede: Appoggi = ({ x, y, s }, posa) =>
+  [0, Math.PI].map((sfasa, n) => {
+    const u = ((((posa.passo ?? 0) + sfasa) / (2 * Math.PI)) % 1 + 1) % 1;
+    const regge = u < 0.5;
+    return { zampa: `z${n}`, x: x + (regge ? 50 - u * 200 : -50 + (u - 0.5) * 200) * s, y, r: 20, carico: regge ? 1 : 0 };
+  });
+const T: Terreno = {
+  piedi: { tizio: { appoggi: bipede, scala: 1 } },
+  terra: { piano: () => 1000, salita: (x) => 1000 - x * 0.1 },
+};
+const S = { id: "sXX", durata: 3, voci: [] };
+/** cammina a 200 px al secondo, col passo `ritmo` volte quello giusto */
+const cammina = (ritmo: number, altro: Partial<Attore> = {}, luogo = "piano"): Regia => ({
+  luogo,
+  tagli: [{ fino: 99 }],
+  camera: () => ({ x: 300, y: 900, z: 1 }),
+  luce: () => LUCI.giorno,
+  attori: (i): Attore[] => [{ chi: "tizio", x: i.t * 200, y: 1000, posa: { passo: 0.1 + i.t * 2 * Math.PI * ritmo }, ...altro }],
+});
+const N = S.durata * DISEGNI;
+const peggio = (r: Regia, corrette: boolean) => Math.max(0, ...scivolate(r, S, T, corrette, 0).map((v) => v.px));
+
+describe("cartoni — il peso", () => {
+  it("chi va al passo giusto non scivola; chi pattina sì, e la correzione lo ferma senza cambiargli strada", () => {
+    expect(peggio(cammina(1), false)).toBeLessThanOrEqual(1);
+    const r = cammina(0.7);
+    expect(peggio(r, false)).toBeGreaterThan(20);
+    expect(peggio(r, true)).toBeLessThan(peggio(r, false) / 3);
+    conPeso(r, S, T, 0, N).forEach((f, k) => expect(f.attori[0].x).toBe(fotogrammaA(r, S, k / DISEGNI).attori[0].x));
+  });
+
+  it("un fotogramma è lo stesso da qualunque punto si cominci, ed è fatto solo di dati", () => {
+    const r = cammina(0.7);
+    const tutti = conPeso(r, S, T, 0, N);
+    // il passo si corregge guardando la scena fin lì: a parità di fine, l'inizio non conta
+    expect(conPeso(r, S, T, 40, N)).toEqual(tutti.slice(40));
+    expect(JSON.parse(JSON.stringify(tutti[40]))).toEqual(tutti[40]);
+  });
+
+  it("le impronte restano dietro, e crescono camminando", () => {
+    const ff = conPeso(cammina(1), S, T, 0, N);
+    expect(ff[0].peso?.orme).toEqual([]);
+    expect(ff[N - 1].peso!.orme.length).toBeGreaterThan(ff[20].peso!.orme.length);
+    for (const o of ff[N - 1].peso!.orme) expect(o.x).toBeLessThan(ff[N - 1].attori[0].x + 60);
+  });
+
+  it("chi vola o sta nell'acqua non pesa, e `appoggia` ha l'ultima parola", () => {
+    const aTerra = (a: Partial<Attore>) => conPeso(cammina(1, a), S, T, 0, 1)[0].peso!.figure[0].aTerra;
+    expect(aTerra({})).toBe(true);
+    expect(aTerra({ y: 500 })).toBe(false);
+    expect(aTerra({ finoA: 980 })).toBe(false);
+    expect(aTerra({ y: 500, appoggia: true })).toBe(true);
+    expect(aTerra({ appoggia: false })).toBe(false);
+  });
+
+  it("in salita le zampe seguono il terreno", () => {
+    expect(conPeso(cammina(1, {}, "salita"), S, T, 0, 1)[0].peso!.figure[0].inclina).toBeCloseTo(-0.1);
+  });
+
+  it.each([["rocco", rocco], ["zara", zara]] as const)("%s: quattro zampe col loro nome, a terra vicino a dove sta", (_, appoggi) => {
+    const zampe = appoggi({ x: 1000, y: 1000, s: 1.5, t: 0 }, { inPiedi: 1 } as never).filter((q) => q.zampa);
+    expect(new Set(zampe.map((q) => q.zampa)).size).toBe(4);
+    for (const q of zampe) {
+      expect([q.x, q.y, q.r, q.carico].every(Number.isFinite)).toBe(true);
+      expect(Math.abs(q.y - 1000)).toBeLessThan(150);
+      expect(q.carico).toBeGreaterThan(0.5);
+    }
+  });
+
+  it("la zampa affonda in neve, fango e acqua, non sul duro; e il taglio è fatto di numeri veri", () => {
+    const zampe = rocco({ x: 0, y: 0, s: 1.65, t: 0 }, { yaw: 1.1 } as never);
+    const tagli = (tipo: "neve" | "fango" | "acqua" | "duro" | "erba") => {
+      const punti: number[][] = [];
+      const tela = new Proxy({}, { get: (_, k) => (...v: number[]) => void (k === "lineTo" && punti.push(v)), set: () => true });
+      affonda(tela as CanvasRenderingContext2D, zampe, () => ({ tipo }));
+      return punti;
+    };
+    for (const tipo of ["neve", "fango", "acqua"] as const) {
+      expect(tagli(tipo).length, tipo).toBeGreaterThan(20);
+      expect(tagli(tipo).flat().every(Number.isFinite), tipo).toBe(true);
+    }
+    expect([...tagli("duro"), ...tagli("erba")]).toEqual([]);
+  });
+});

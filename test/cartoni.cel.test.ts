@@ -162,6 +162,13 @@ describe("cel · le luci", () => {
     expect(m.tinta.mezzo).toBe(tramonto.tinta.mezzo); // il giorno non ha tinta: non la schiarisce
     expect(m.tinta.forza).toBeCloseTo(tramonto.tinta.forza / 2);
   });
+
+  it("il colore che resta si mescola, e chi non lo chiede non se lo trova", () => {
+    const { giorno, tramonto } = LUCI;
+    expect(mescolaLuce(giorno, tramonto, 0.5)).not.toHaveProperty("satura");
+    expect(mescolaLuce(giorno, { ...tramonto, satura: 0.6 }, 0.5).satura).toBeCloseTo(0.8);
+    expect(mescolaLuce({ ...giorno, satura: 0.6 }, tramonto, 0.25).satura).toBeCloseTo(0.7);
+  });
 });
 
 describe("cel · i confini", () => {

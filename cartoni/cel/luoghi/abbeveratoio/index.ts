@@ -7,6 +7,7 @@ import { clamp, dado, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
 import { stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { tempoAria } from "../soglia/comune/vento";
@@ -24,7 +25,9 @@ export const CONTO = { da: 1560, a: 3100, alto: 520, basso: 990 } as const;
 const VASCA = { da: 1420, a: 3240, orlo: 1070, base: 1300 } as const;
 /** La goccia: ogni quanto cade, in secondi. */
 export const GOCCIA = { x: 2930, y0: 1010, ogni: 2.4 } as const;
-const erba = prateria(W, PRIMAVERA, { da: 0, a: W, alto: () => 1190, fondo: 1790, fitto: 12, h: [18, 50], seme: 5301, libero: (x, y) => (x > VASCA.da - 60 && x < VASCA.a + 60 && y < 1330) || y > 1470, fiori: { quanti: 0.05, colori: ["#fff6e0", "#f2cf4e"] } });
+/** Dove l'erba non cresce. */
+const nuda = (x: number, y: number) => (x > VASCA.da - 60 && x < VASCA.a + 60 && y < 1330) || y > 1470;
+const erba = prateria(W, PRIMAVERA, { da: 0, a: W, alto: () => 1190, fondo: 1790, fitto: 12, h: [18, 50], seme: 5301, libero: nuda, fiori: { quanti: 0.05, colori: ["#fff6e0", "#f2cf4e"] } });
 
 function conto(c: CanvasRenderingContext2D, l: NomeLuce): void {
   const t = tono(l);
@@ -62,6 +65,7 @@ export const luogo: Luogo = {
   id: "abbeveratoio",
   misura: { w: W, h: H, cx: 2330, cy: 920, z0: 0.7, zMin: 0.61 },
   terra: () => TERRA,
+  suolo: erbaTranne(nuda),
   strati: [
     ...distesa({ w: W, h: H, or: 760, seme: 5, nubi: 5, vie: [[-100, 70, 3, W + 100, 50, 3], [600, 0, 0.6, 1700, 640, 24]], mandrie: true }),
     {

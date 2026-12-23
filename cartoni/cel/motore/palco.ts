@@ -1,19 +1,34 @@
 // cartoni/cel/motore/palco.ts — dal fotogramma (dati) al quadro dipinto.
 //
+// Con `f.peso` (motore/peso.ts, terreno.ts) sotto le figure ci sono le loro ombre vere e il terreno cede.
+//
 // L'ordine: strati del luogo per parallasse (con le cose lontane in mezzo) → riflessi
 // nell'acqua → ombre a terra → figure, ognuna sulla sua tela col filo di luce → cose davanti, erba,
 // ciuffi sfocati → aria (raggi, polline) → tinta e alone della luce → morbidezza
 // e bordi → velo → titoli. Gira solo nel browser.
 
-import type { Attore, Camera, Fotogramma, Inserto, Luce, Luogo, Penna, Pupazzo, Riflesso, Strato, TitoloInQuadro } from "./contratti";
+import type { Appoggio, Attore, Camera, Fotogramma, Inserto, Luce, Luogo, OmbraATerra, Penna, PesoFigura, Pupazzo, Riflesso, Strato, Suolo, TitoloInQuadro } from "./contratti";
 import { FONT } from "../../motore/didascalie";
 import { contesto, tela } from "./inchiostro";
-import { TAU, clamp, dado, lerp, rgba } from "./numeri";
+import { TAU, clamp, dado, lerp, mix, rgba } from "./numeri";
+import { Colori, affonda, coloreOmbra, contatto, orma, perColore, piediDallaSagoma, portata, sotto, sottoIlCorpo } from "./terreno";
 
 const W = 1920;
 const H = 1080;
 /** quanto si accorcia una figura riflessa nell'acqua */
 const SCHIACCIA = 0.9;
+/** la tela delle ombre a terra: piccola, tanto sono morbide */
+const OMBRE = { w: 640, h: 360 };
+/** la sagoma di una figura per la sua ombra: vede il doppio del quadro, così chi è a metà fuori ha l'ombra intera */
+const SAGOMA = { w: 720, h: 405, largo: 2 };
+const DURO: Suolo = { tipo: "duro" };
+
+/** Una figura a terra, pronta da posare: la sua sagoma e dove tocca. */
+interface Posata {
+  sagoma: CanvasRenderingContext2D;
+  /** quanto è alta (px del mondo) */
+  alta: number;
+}
 
 /** I disegni che servono, per nome (li mette insieme gira.ts, dalle cartelle). */
 export interface Disegni {
@@ -42,6 +57,12 @@ export class Palco {
   private readonly filo: CanvasRenderingContext2D;
   private readonly maschera: CanvasRenderingContext2D;
   private readonly piccola: CanvasRenderingContext2D;
+  /** solo col peso: le ombre a terra, e una sagoma per figura */
+  private ombre?: CanvasRenderingContext2D;
+  private readonly sagome: CanvasRenderingContext2D[] = [];
+  /** la maschera delle sagome, della loro misura: i pupazzi si fidano che le due tele siano uguali */
+  private mascherina?: CanvasRenderingContext2D;
+  private readonly tinte = new Map<Dipinto, Colori>();
   /** il quadro che esce in una dissolvenza: si fa solo se serve */
   private uscente?: CanvasRenderingContext2D;
   private readonly dipinti = new Map<string, Dipinto[]>();
@@ -126,7 +147,7 @@ export class Palco {
    * Disegna un personaggio, da solo, sulla tela delle figure. Con `acqua` lo mette dove, girando
    * poi la tela sottosopra, cade il suo riflesso: chi disegna i pezzi vuole sempre il mondo dritto.
    */
-  private figurina(a: Attore, f: Fotogramma, L: Luogo, w: number, acqua?: number): void {
+  private figurina(a: Attore, f: Fotogramma, L: Luogo, w: number, acqua?: number, inclina = 0): void {
     const pu = this.disegni.cast[a.chi];
     if (!pu) throw new Error(`personaggio sconosciuto: ${a.chi}`);
     const F = this.figura;
@@ -142,6 +163,8 @@ export class Palco {
       F.rect(-1e5, -1e5, 2e5, acqua + 1e5);
       F.clip();
     }
+    // il pendio: le zampe seguono il terreno e le gambe restano dritte
+    if (inclina) F.transform(1, inclina, 0, 1, 0, -inclina * a.x);
     if (a.finoA !== undefined) {
       F.beginPath();
       F.rect(-1e5, -1e5, 2e5, a.finoA + 1e5);
@@ -188,9 +211,177 @@ export class Palco {
     X.globalAlpha = 1;
   }
 
-  private attore(a: Attore, f: Fotogramma, L: Luogo, w: number): void {
-    this.figurina(a, f, L, w);
+  // -------------------------------------------------------------- il peso --
+  /** Le sagome di chi è a terra, e le zampe di chi non le dichiara. Prima degli strati: l'erba deve saperlo. */
+  private posa(f: Fotogramma, w: number): (Posata | null)[] {
+    const P = f.peso;
+    if (!P) return [];
+    return f.attori.map((a, n) => {
+      const p = P.figure[n];
+      const pu = this.disegni.cast[a.chi];
+      if (!p?.aTerra || !pu) return null;
+      const S = (this.sagome[n] ??= tela(SAGOMA.w, SAGOMA.h).getContext("2d", { willReadFrequently: true })!);
+      const { x, y, z } = f.camera;
+      const k = (z * SAGOMA.w) / (W * SAGOMA.largo);
+      const [ox, oy] = [SAGOMA.w / 2 - x * k, SAGOMA.h / 2 - y * k];
+      S.setTransform(1, 0, 0, 1, 0, 0);
+      S.clearRect(0, 0, SAGOMA.w, SAGOMA.h);
+      S.setTransform(k, 0, 0, k, ox, oy);
+      S.save();
+      if (p.inclina) S.transform(1, p.inclina, 0, 1, 0, -p.inclina * a.x);
+      pu.disegna({ c: S, maschera: (this.mascherina ??= contesto(tela(SAGOMA.w, SAGOMA.h))), luce: f.luce, w }, { x: a.x, y: a.y, s: pu.scala * (a.scala ?? 1), t: f.q }, a.posa);
+      S.restore();
+      const visti = piediDallaSagoma(S.getImageData(0, 0, SAGOMA.w, SAGOMA.h).data, SAGOMA.w, SAGOMA.h);
+      p.appoggi ??= visti.appoggi.map((q) => ({ x: (q.x - ox) / k, y: (q.y - oy) / k, r: q.r / k, carico: q.carico }));
+      return { sagoma: S, alta: visti.alto / k };
+    });
+  }
+
+  private suolo(L: Luogo, x: number, y: number): Suolo {
+    return (typeof L.suolo === "function" ? L.suolo(x, y) : L.suolo) ?? DURO;
+  }
+
+  /** I colori di uno strato dipinto, letti una volta. */
+  private coloriDi(d: Dipinto): Colori {
+    let t = this.tinte.get(d);
+    if (!t) {
+      const c = tela(160, 90).getContext("2d", { willReadFrequently: true })!;
+      c.imageSmoothingQuality = "high";
+      c.drawImage(d.sfocato, 0, 0, 160, 90);
+      this.tinte.set(d, (t = new Colori(c.getImageData(0, 0, 160, 90).data, 160, 90)));
+    }
+    return t;
+  }
+  /** Di che colore è il terreno in un punto del mondo. */
+  private coloreSuolo(strati: readonly Dipinto[], L: Luogo, x: number, y: number): string {
+    for (const d of [...strati].reverse()) {
+      if (d.p !== 1) continue;
+      const c = this.coloriDi(d).a(x / L.misura.w, y / L.misura.h);
+      if (c) return c;
+    }
+    return "#8a8a80";
+  }
+
+  /** Le ombre a terra: quella portata, che si allunga via dalla luce, e il buio sotto ogni zampa. */
+  private ombreVere(f: Fotogramma, posate: readonly (Posata | null)[]): void {
+    const { X } = this;
+    const O = (this.ombre ??= contesto(tela(OMBRE.w, OMBRE.h)));
+    const { x, y, z } = f.camera;
+    const k = (z * OMBRE.w) / W;
+    const { lunga, forza, morbida } = portata(f.luce);
+    const vicino = f.fuoco === "figure" ? 1.6 : 1;
+    O.setTransform(1, 0, 0, 1, 0, 0);
+    O.clearRect(0, 0, OMBRE.w, OMBRE.h);
+    const nelMondo = () => O.setTransform(k, 0, 0, k, OMBRE.w / 2 - x * k, OMBRE.h / 2 - y * k);
+    f.attori.forEach((a, n) => {
+      const q = posate[n];
+      const p = f.peso!.figure[n];
+      if (!q) return;
+      const piedi = p.appoggi ?? [];
+      if (forza > 0 && piedi.length) {
+        // la figura si sdraia a terra girando attorno alla linea delle sue zampe
+        const peso = piedi.reduce((s, v) => s + v.carico * v.r, 0) || 1;
+        const base = piedi.reduce((s, v) => s + (v.y - p.inclina * (v.x - a.x)) * v.carico * v.r, 0) / peso;
+        const di = -f.luce.lato * lunga;
+        const giu = 0.13 + 0.13 * lunga;
+        const m = p.inclina;
+        nelMondo();
+        // h = quanto un punto sta sopra la linea; va in (x + di·h, linea(x + di·h) + giu·h)
+        // linea(x) = base + m·(x − a.x);  h = linea(x) − y
+        const h0 = base - m * a.x;
+        O.transform(1 + di * m, m + m * di * m + giu * m, -di, -m * di - giu, di * h0, h0 + m * di * h0 + giu * h0);
+        const ks = (z * SAGOMA.w) / (W * SAGOMA.largo);
+        O.globalAlpha = forza;
+        O.filter = `blur(${((3 + 16 * morbida) * vicino * k * Math.max(0.35, q.alta / 700)).toFixed(2)}px)`;
+        O.drawImage(q.sagoma.canvas, x - SAGOMA.w / 2 / ks, y - SAGOMA.h / 2 / ks, SAGOMA.w / ks, SAGOMA.h / ks);
+        O.filter = "none";
+        O.globalAlpha = 1;
+      }
+    });
+    // qui conta solo quanto è fitta: il colore si dà alla fine, uno per tutte
+    nelMondo();
+    f.peso!.figure.forEach((p, n) => {
+      if (!posate[n] || !p.appoggi) return;
+      sottoIlCorpo(O, p.appoggi);
+      for (const v of p.appoggi) contatto(O, v);
+    });
+    this.tingiOmbre(coloreOmbra(f.luce));
+    this.schermo(X);
+    X.save();
+    X.globalCompositeOperation = "multiply";
+    X.drawImage(O.canvas, 0, 0, W, H);
+    X.restore();
+  }
+
+  private tingiOmbre(colore: string): void {
+    const O = this.ombre!;
+    O.setTransform(1, 0, 0, 1, 0, 0);
+    O.globalCompositeOperation = "source-in";
+    O.fillStyle = colore;
+    O.fillRect(0, 0, OMBRE.w, OMBRE.h);
+    O.globalCompositeOperation = "source-over";
+  }
+
+  /** L'erba davanti alle zampe, da sola su una tela: così l'ombra cade anche sui fili, e non sulle figure. */
+  private erbaInOmbra(f: Fotogramma, L: Luogo, strati: readonly Dipinto[], w: number): void {
+    const { figura: F, X } = this;
+    F.setTransform(1, 0, 0, 1, 0, 0);
+    F.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    F.save();
+    this.mondo(F, f.camera, L);
+    L.vivo!(this.penna(F, f.luce, w), f);
+    F.restore();
+    this.tingiOmbre(perColore(this.coloreSuolo(strati, L, f.camera.x, f.attori[0]?.y ?? f.camera.y), coloreOmbra(f.luce)));
+    this.schermo(F);
+    F.globalCompositeOperation = "source-atop";
+    F.drawImage(this.ombre!.canvas, 0, 0, W, H);
+    F.globalCompositeOperation = "source-over";
+    X.setTransform(1, 0, 0, 1, 0, 0);
+    X.drawImage(F.canvas, 0, 0);
+  }
+
+  /** Il terreno che cede, prima delle figure: le impronte e le conche. */
+  private cede(f: Fotogramma, L: Luogo, strati: readonly Dipinto[]): void {
+    if (!f.peso || !L.suolo) return;
+    const { X } = this;
+    X.save();
+    this.mondo(X, f.camera, L);
+    const con = (q: { x: number; y: number }) => [this.suolo(L, q.x, q.y), this.coloreSuolo(strati, L, q.x, q.y + 20)] as const;
+    for (const o of f.peso.orme) orma(X, o, ...con(o), f.luce);
+    f.peso.figure.forEach((p) => p.appoggi?.forEach((q: Appoggio, i) => sotto(X, q, ...con(q), f.luce, f.mondo, i * 0.29)));
+    X.restore();
+  }
+
+  /** Il luogo addosso alla figura: dal basso il colore del terreno, dall'alto un poco di cielo, buio dove tocca. */
+  private addosso(a: Attore, p: PesoFigura, alta: number, f: Fotogramma, L: Luogo, strati: readonly Dipinto[]): void {
+    const F = this.figura;
+    const terra = this.coloreSuolo(strati, L, a.x, a.y + 30);
+    const cielo = this.coloriDi(strati[0]).a(0.5, 0.3) ?? terra;
+    F.save();
+    this.mondo(F, f.camera, L);
+    F.globalCompositeOperation = "source-atop";
+    const fondo = Math.max(a.y, ...(p.appoggi ?? []).map((q) => q.y));
+    const g = F.createLinearGradient(0, fondo, 0, fondo - alta);
+    g.addColorStop(0, rgba(terra, 0.22));
+    g.addColorStop(0.22, rgba(terra, 0.12));
+    g.addColorStop(0.5, rgba(terra, 0));
+    g.addColorStop(0.7, rgba(cielo, 0));
+    g.addColorStop(1, rgba(cielo, 0.1));
+    const buio = F.createLinearGradient(0, fondo, 0, fondo - alta * 0.16);
+    const o = mix(coloreOmbra(f.luce), terra, 0.25);
+    buio.addColorStop(0, rgba(o, 0.42));
+    buio.addColorStop(1, rgba(o, 0));
+    for (const s of [g, buio]) {
+      F.fillStyle = s;
+      F.fillRect(f.camera.x - 1e4, f.camera.y - 1e4, 2e4, 2e4);
+    }
+    F.restore();
+  }
+
+  private attore(a: Attore, f: Fotogramma, L: Luogo, w: number, strati: readonly Dipinto[], p?: PesoFigura, q?: Posata | null): void {
+    this.figurina(a, f, L, w, undefined, p?.inclina);
     const { figura: F, filo: R, X } = this;
+    if (p && q) this.addosso(a, p, q.alta, f, L, strati);
     const { width: pw, height: ph } = this.canvas;
     this.schermo(F);
     if (a.ombraAddosso) {
@@ -209,8 +400,6 @@ export class Palco {
     }
     // il filo di luce: la sagoma meno sé stessa spostata lontano dalla luce
     const forza = (a.bordo ?? 0.9) * f.luce.filo.forza;
-    X.setTransform(1, 0, 0, 1, 0, 0);
-    X.drawImage(F.canvas, 0, 0);
     if (forza > 0) {
       const d = (3.2 + f.camera.z * 3.2) * this.k;
       R.globalCompositeOperation = "copy";
@@ -227,6 +416,18 @@ export class Palco {
       R.globalCompositeOperation = "source-in";
       R.fillStyle = f.luce.filo.colore;
       R.fillRect(0, 0, pw, ph);
+    }
+    // la zampa affonda dopo che la luce ha trovato i suoi bordi: dove la copre il terreno non c'è un filo da accendere
+    if (p && q && L.suolo)
+      for (const c of forza > 0 ? [F, R] : [F]) {
+        c.save();
+        this.mondo(c, f.camera, L);
+        affonda(c, p.appoggi ?? [], (v) => this.suolo(L, v.x, v.y));
+        c.restore();
+      }
+    X.setTransform(1, 0, 0, 1, 0, 0);
+    X.drawImage(F.canvas, 0, 0);
+    if (forza > 0) {
       X.globalAlpha = clamp(forza);
       X.drawImage(R.canvas, 0, 0);
       X.globalAlpha = 1;
@@ -282,6 +483,7 @@ export class Palco {
     X.globalCompositeOperation = "source-over";
     X.filter = "none";
 
+    const posate = this.posa(f, w);
     let p = 0;
     for (const s of strati) {
       this.cose(f, L, w, "lontano", p, s.p);
@@ -296,10 +498,17 @@ export class Palco {
     }
     for (const a of f.attori) if (a.riflesso) this.riflesso(a, a.riflesso, f, L, w);
 
+    if (f.peso) {
+      this.cede(f, L, strati);
+      this.ombreVere(f, posate);
+    }
+    // col peso le ellissi messe a mano sotto le figure non servono più: resta quello che è ombra di altro
+    const diQualcuno = (o: OmbraATerra) => f.attori.some((a, n) => posate[n] && Math.abs(a.x - o.x) < o.a + 80 && Math.abs(a.y - o.y) < 90);
+    const ombre = f.peso ? f.ombre.filter((o) => !diQualcuno(o)) : f.ombre;
     X.save();
     this.mondo(X, f.camera, L);
     X.globalCompositeOperation = "multiply";
-    for (const o of f.ombre) {
+    for (const o of ombre) {
       const g = X.createRadialGradient(0, 0, 0, 0, 0, 1);
       g.addColorStop(0, `rgba(70,84,92,${o.forza})`);
       g.addColorStop(0.72, `rgba(70,84,92,${o.forza * 0.85})`);
@@ -316,9 +525,14 @@ export class Palco {
     X.restore();
 
     this.cose(f, L, w, "dietro");
-    for (const a of f.attori) if (!a.riflesso?.solo) this.attore(a, f, L, w);
+    f.attori.forEach((a, n) => {
+      if (a.riflesso?.solo) return;
+      const p = f.peso?.figure[n];
+      this.attore(a, f, L, w, strati, p, posate[n]);
+    });
     this.cose(f, L, w, "davanti");
-    if (!vicino && L.vivo) {
+    if (!vicino && L.vivo && f.peso && this.suolo(L, f.camera.x, f.attori[0]?.y ?? f.camera.y).tipo === "erba") this.erbaInOmbra(f, L, strati, w);
+    else if (!vicino && L.vivo) {
       X.save();
       this.mondo(X, f.camera, L);
       L.vivo(this.penna(X, f.luce, w), f);
@@ -425,7 +639,7 @@ export class Palco {
     X.restore();
   }
 
-  private tinta({ tinta, alone }: Luce): void {
+  private tinta({ tinta, alone, satura = 1 }: Luce): void {
     const { X } = this;
     X.save();
     if (tinta.forza > 0) {
@@ -445,6 +659,12 @@ export class Palco {
       X.globalCompositeOperation = "screen";
       X.globalAlpha = clamp(alone.forza);
       X.fillStyle = h;
+      X.fillRect(0, 0, W, H);
+    }
+    if (satura < 1) {
+      X.globalCompositeOperation = "saturation";
+      X.globalAlpha = clamp(1 - satura);
+      X.fillStyle = "#808080";
       X.fillRect(0, 0, W, H);
     }
     X.restore();

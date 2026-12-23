@@ -13,6 +13,7 @@ regia (funzione pura del tempo) → fotogramma (solo dati) → disegno (canvas i
 | Dove | Che cosa | Come lo si chiama |
 |---|---|---|
 | `cartoni/cel/motore/` | contratti, camera, luci, inchiostro, palco | si importa |
+| `cartoni/cel/recitazione/` | dà vita ai volti di chi parla e di chi ascolta | `recita(regia, { gesti })` |
 | `cartoni/cel/cast/<id>/index.ts` | un pupazzo: `export const pupazzo` | `attori: [{ chi: "<id>", … }]` |
 | `cartoni/cel/cast/<id>/posa.ts` | quello che sa fare in più di `PosaBase` | |
 | `cartoni/cel/luoghi/<id>/index.ts` | un luogo a strati: `export const luogo` | `luogo: "<id>"` |
@@ -65,6 +66,7 @@ export const regia: Regia = {
   montaggio. Prima di una dissolvenza la scena gira qualche fotogramma in più (la coda): la regia deve
   reggere un poco oltre `i.durata`.
 - **Le luci** sono in `cartoni/cel/motore/luci.ts`. Si passa dall'una all'altra con `mescolaLuce`.
+  `satura` toglie colore a tutto il quadro (1 o niente com'è, 0 grigio) senza cambiare chiaro e scuro.
 
 - **Il tempo che fa** è `meteo: (i) => ({ pioggia: 0.6, vento: 0.8 })`: lo dice la regia, lo dipinge il luogo. Senza,
   c'è una brezza. `cielo` sceglie il disegno delle nuvole (senza, ogni scena ha il suo).
@@ -75,12 +77,21 @@ export const regia: Regia = {
   `{ fino: 99, luogo: "rivalba", sfuma: 1.3 }`. Senza, valgono quelli della regia. Chi esce in dissolvenza resta nel suo.
 - **Chi sta in una barca o nell'acqua** ha `finoA`: sotto quella quota y del mondo non si disegna. Il taglio è dritto,
   quindi davanti ci vuole qualcosa che lo copra (lo scafo, il pelo dell'acqua).
+- **Il peso** è `peso: true` sulla regia, da ep05 in tutte: ombre vere, zampe che non scivolano, terreno che cede. Si usa come dice `docs/PESO.md`.
+- **Un salto** si fa con `salta(t, { stacco, da, a, alto })` (`motore/salto.ts`): dà posto, volo, carica e atterraggio che assorbe, a ogni
+  secondo. Per Zara la posa la dà `posaSalto` (`cast/zara/salto.ts`). In volo e sulle pietre `appoggia: false`. Esempio: `prove/salto.ts`.
+- **La coda che resta indietro** è `inerzia: true` sulla regia: negli strappi, nelle frenate e negli atterraggi la coda arriva dopo il
+  corpo e si riassesta; andando dritti non cambia niente. Vale per chi ha `cast/<id>/molle.ts` (oggi Zara). Con `--inerzia` si prova senza scriverlo.
+- **I passi di Rocco** (`passi` nei `suoni` del copione) suonano quando le sue zampe toccano terra, entro la durata scritta: `gira.ts` lo
+  legge dalla regia. Dove non lo si vede camminare resta il `ritmo` del copione. Se cammina anche dopo, si allunga la durata.
 - **Un riflesso nell'acqua** è `riflesso` sull'attore: `{ y: 870, sfuma: 0.4 }` lo capovolge sotto quella quota; senza `y`
   l'acqua è vista dall'alto, da chi ci si specchia, e la figura resta dritta. `sfuma` e `onda` possono cambiare nel
   tempo, `solo: true` lascia il riflesso senza la figura. Prova: `cartoni/cel/prove/riflesso.ts`.
 - **La versione film** (`docs/REGIA_FILM.md`): nel copione `solo: "episodio"` segna i titoli, e le inquadrature di coda, che nel
   film non ci sono; `solo: "film"` i titoli che ci sono solo lì (il nome del regno). Si monta con `--monta --film`; i tempi del
   resto non cambiano, per questo si saltano solo inquadrature in fondo.
+- **I volti si animano da soli** avvolgendo la regia: `export const regia = recita({ … })`, da `cartoni/cel/recitazione`. Con poche
+  righe si aggiungono gesti sulle parole: `docs/RECITAZIONE.md`.
 - **I titoli di testa e di coda** sono nel copione (`titoli`) e li mette il motore, sopra a tutto. La regia non fa
   niente: lascia solo un cielo libero dove cadono le righe. Per cambiarne le parole o i tempi si cambia il copione.
 
@@ -98,8 +109,12 @@ export const regia: Regia = {
    vuole una cosa speciale per un personaggio la mette nel pupazzo, o chiede al motore un campo che valga per tutti.
 1. `npx vitest run test/cartoni.cel.test.ts`: tagli dentro la scena, numeri veri, bocca che si muove
    quando si parla, occhi aperti sull'attacco di una battuta, file che esistono.
-2. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
-3. `npm run check`.
+2. `npx tsx cartoni/cel/gira.ts --episodio ep01 --sonde --scena s14`: in pochi secondi, senza girare, dice dove una figura salta da
+   un disegno all'altro e quali zampe scivolano oltre 40 px. Uno scatto voluto si dichiara nella regia,
+   `voluti: [{ da: 9.2, a: 9.5, perche: "il crac del ramo" }]`: resta scritto, ma si sa che è giusto. Vede il corpo di chi ha
+   `cast/<id>/punti.ts` (Rocco e Zara); degli altri vede solo se si spostano di colpo. Non vede le figure che si toccano.
+3. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
+4. `npm run check`.
 
 ## Trappole
 

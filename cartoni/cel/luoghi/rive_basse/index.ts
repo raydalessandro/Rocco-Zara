@@ -10,6 +10,7 @@ import { ciuffi } from "../soglia/comune/ciuffi";
 import { acquaViva, nebbia } from "../soglia/comune/lago";
 import { alPiede, stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { ACQUA_BASSA, DURO } from "../soglia/comune/suolo";
 import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { tempoAria } from "../soglia/comune/vento";
@@ -121,6 +122,8 @@ export const luogo: Luogo = {
   id: "rive_basse",
   misura: { w: W, h: H, cx: 2600, cy: 960, z0: 0.66, zMin: 0.61 },
   terra: (x) => (Math.abs(x - VARCO.x) < VARCO.largo / 2 ? VARCO.y : TERRA),
+  // nel varco l'acqua finisce dove comincia la riva
+  suolo: (x, y) => (Math.abs(x - VARCO.x) < VARCO.largo / 2 && y < cimaArgine(x) - 8 ? ACQUA_BASSA : DURO),
   strati: [
     ...fondoDelLago({ w: W, h: H, or: OR, seme: 9, nubi: 9 }),
     citta({ w: W, h: H, p: 0.5, y: 950, seme: 1241, case_: [[700, 210], [1040, 230], [1420, 200], [1900, 220], [2260, 240], [2640, 200]], boschi: [[3000, 5600, 270]] }),

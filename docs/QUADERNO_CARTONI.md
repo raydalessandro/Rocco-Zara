@@ -8,7 +8,8 @@
 
 | Ep | Scene | Dura | Riusato | Inventato | Render | Lavoro |
 |---|---|---|---|---|---|---|
-| 01 | 28 | 6′43″, poi 7′02″ coi passaggi più lenti | solo voci, audio e montaggio della prima versione | motore, Rocco, Zara, Cècca, martin pescatore, marmotta, la Soglia in sei punti | circa 30′ (1080p, 4 processori) | circa 4 ore dal motore al primo montato intero, coi reparti in parallelo; 8 correzioni in un giro |
+| 01 | 28 | 6′43″, poi 7′02″ coi passaggi più lenti | solo voci, audio e montaggio della prima versione | motore, Rocco, Zara, Cècca, martin pescatore, marmotta, la Soglia in sei punti | circa 30′ (1080p, una scena per processo, 3 lavoratori) | circa 4 ore dal motore al primo montato intero, coi reparti in parallelo; 8 correzioni nel primo giro, 20 passaggi nel secondo |
+| 03 | 32 | 7′11″ | Rocco, Zara, le voci scelte, i rumori, la partitura della prima versione da riadattare | Cervara e le linci, il camoscio, la barca di Brénta, Rivalba e le Coppelle, il riflesso nell'acqua | circa 28′, più 6 di montaggio | circa 2 ore e mezza di regia e montaggio; 4 correzioni in un giro |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
 
@@ -22,7 +23,11 @@
 
 - **Prima le voci, poi le immagini.** I tempi li dà la voce registrata: se cambia, si spostano gesti, tagli e suoni.
 - **24 disegni al secondo.** Con 12 le figure andavano a scatti sotto una camera a 24, e Ray lo ha visto subito.
-- **Se cambia il luogo, l'ora o la luce si sfuma**, circa 2 secondi, e la voce aspetta. In ep01 erano stacchi, e si è dovuto rigirare tutto.
+- **Se cambia il luogo, l'ora o la luce si sfuma**, circa 2 secondi, e la voce aspetta. In ep01 le dissolvenze
+  c'erano già quasi tutte, ma corte (0,8-1,2 s), e tre cambi di luogo erano stacchi: si sono rifatti 20 passaggi.
+- **L'attesa della voce sta in un posto solo.** In ep01 è `attese.ts`, letto da copione, regia e musica: spostarla non disallinea nulla.
+  Resta dell'episodio, perché serve a scene già girate; negli episodi nuovi l'attesa si scrive subito nei tempi. Se serve a un secondo
+  episodio, passa nel motore.
 - **Un fermo immagine non basta.** Teste tagliate, code staccate e uccelli che spuntano da una testa si trovano guardando il montato intero:
   il critico li ha trovati, i test no.
 - **Ogni modifica al motore fa rigirare tutte le scene una volta.** Le aggiunte si raccolgono e si uniscono prima del giro finale, non durante.
@@ -30,3 +35,5 @@
   scene di prova il picco è sceso da 7,9 a 4,3 GB.
 - **Chiedere un campo, non un'eccezione.** Riflesso, dissolvenza e taglio in un altro luogo sono nati per una scena sola, ma scritti per
   tutti: ora servono anche agli altri episodi.
+- **La regia si può fare prima delle voci**, su tempi stimati dal copione, se i gesti sono agganciati alle battute. All'arrivo delle voci di ep03 si
+  sono spostati soprattutto i tagli, che sono secondi fissi: 17 scene su 32 in un quarto d'ora.

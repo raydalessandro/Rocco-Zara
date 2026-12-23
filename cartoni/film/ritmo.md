@@ -1,5 +1,7 @@
 # La mappa del ritmo — il film intero
 
+> I colori, la luce e il passo di ogni blocco di scene sono in `cartoni/film/colori.ts` (`docs/COLORI_FILM.md`).
+
 > Tenuta da `cartoni-film`; il metodo è in `docs/REGIA_FILM.md`. Prima stesura, 23/12/2026, dalla prosa di tutti i 24 episodi.
 > I due film li ha scelti Ray. **Le durate obiettivo restano proposte della regia.** I momenti cantati vengono dalla proposta sulle canzoni
 > e sono da confermare anche loro.

@@ -3,8 +3,8 @@
 Testo approvato: `adattamento.md`. Qui: come si passa da una scena all'altra, che cosa manca, a che punto siamo.
 Obiettivo di durata: 7 minuti (`cartoni/film/ritmo.md`).
 
-Tre scene cambiano luogo a metà e un luogo solo può stare in una regia: sono divise in due, una battuta per parte
-(s01a-s01b, s15a-s15b, s23a-s23b). Le parole non cambiano.
+Quattro scene cambiano luogo a metà e un luogo solo può stare in una regia: sono divise in due, una battuta per parte
+(s01a-s01b, s11a-s11b, s15a-s15b, s23a-s23b). Le parole non cambiano.
 
 ## I passaggi
 
@@ -24,11 +24,13 @@ La regola è in `docs/REGIA_FILM.md`. La prima parola viene almeno 0,3 s dopo la
 s05 dopo il «tec»; s08 intera; s12, dopo che Rocco si è seduto; s19, dopo la frase che cade; s20, prima e dopo «Tu almeno
 vai da qualche parte»; s23a, la zampa che si posa; s27, quattro secondi dopo la domanda.
 
-## I gruppi di regia
+Quello che le scene hanno in comune sta in `cel/comune.ts`.
 
-| Gruppo | Scene | File comune |
-|---|---|---|
-| Rivalba di giorno | s01a-s06 | `cel/rivalba.ts` |
-| La prova sui Massi, la sera, il masso sul lago | s07-s14 | `cel/massi.ts` |
-| La notte alle Coppelle | s15a-s23b | `cel/coppelle.ts` |
-| L'alba e i riflessi | s24-s28 | `cel/alba.ts` |
+## Consuntivo
+
+Montato il 23/12/2026: 32 scene, 7′11″ (sette secondi sono la coda, che nel film non c'è). −18 LUFS. Render: circa 28 minuti in 1080p
+(4 processori, un processo per scena), più 6 di montaggio.
+
+I rumori sono scritti in `suoni` di ogni scena e cadono sui gesti della regia: il «tec» di s05 col telo che si muove, l'asse di s06 con
+la zampa che scivola, i sassi di s07 a ogni atterraggio, i colpetti di s16 col telo. Cervara sui Massi (s08), e Zara di notte
+quando ha imparato (s23b), non suonano: è voluto. Se cambia un gesto, si sposta il suono.

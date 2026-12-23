@@ -7,6 +7,7 @@ import { ciuffi } from "../soglia/comune/ciuffi";
 import { nebbia } from "../soglia/comune/lago";
 import { alPiede, albero, sottoI, stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { aria } from "../soglia/comune/tempesta";
 import { conRiflesso } from "../vespro/comune/acqua";
 import { VERDI_VESPRO, fondoDelLago } from "../vespro/comune/base";
@@ -36,6 +37,7 @@ export const luogo: Luogo = {
   id: "altura",
   misura: MISURA,
   terra: (x) => Math.max(TERRA, alto(x) + 40),
+  suolo: erbaTranne(dietro),
   strati: [
     ...fondoDelLago({ misura: MISURA, w: W, h: H, or: OR, seme: 10, nubi: 10, luna: { x: 2700, y: 260, r: 50 } }),
     {

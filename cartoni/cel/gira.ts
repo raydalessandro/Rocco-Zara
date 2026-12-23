@@ -10,6 +10,10 @@
 //        [--scena s12,s13,s14] solo un pezzo dell'episodio, per esempio il minuto montato
 //   Con --film si gira l'episodio com'è nel film: senza i titoli e la coda segnati «solo: "episodio"» nel copione
 //   (con --monta esce <ep>_film.mp4; si rigirano solo le scene che cambiano). Poi li unisce render/monta.ts --film.
+//   Con --peso le figure pesano anche se la regia non lo chiede (`peso: true`): per vedere prima e dopo.
+//   Con --inerzia la coda resta indietro negli strappi anche se la regia non lo chiede (`inerzia: true`).
+//   npx tsx cartoni/cel/gira.ts --episodio ep01 --zampe [--scena s25]    non gira niente: dice quali zampe scivolano, e quanto (con --peso: dopo la correzione)
+//   npx tsx cartoni/cel/gira.ts --episodio ep01 --sonde [--scena s14]    non gira niente: dice dove una figura salta da un disegno all'altro, e le zampe che scivolano di più
 //   npx tsx cartoni/cel/gira.ts --prova cartoni/cel/cast/zara/prova.ts   una pagina di prova (con --foglio, --fermo…)
 //
 // Come funziona: la regia della scena (episodi/<id>/cel/<scena>.ts) si valuta qui e
@@ -17,7 +21,7 @@
 // dipinge; ffmpeg li mette in fila. Ogni scena girata porta la sua impronta (dati +
 // disegni che usa): se non è cambiato niente non si rigira. L'audio è quello
 // dell'episodio (render/suona.ts --narratrice), rifatto solo se cambiano le voci,
-// i suoni o la musica. Tutto finisce in cartoni/out/cel/ (fuori da git).
+// i suoni, la musica o i passi di chi cammina. Tutto finisce in cartoni/out/cel/ (fuori da git).
 //
 // Fuori dal package.json, come per render/gira.mjs: Playwright con un Chromium
 // (PLAYWRIGHT_MODULE, CHROME_PATH se non sono nei posti soliti) e ffmpeg.
@@ -31,11 +35,15 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import type { Versione } from "../motore/didascalie";
 import { type Episodio, perVersione } from "../motore/montaggio";
-import type { Battute, Narrazione } from "../motore/voce";
+import type { Battute, EpisodioConVoce, Narrazione } from "../motore/voce";
 import { conLeVoci } from "../player/cartone";
 import { apriChromium } from "../render/gira.mjs";
-import type { Fotogramma, Prova, Regia } from "./motore/contratti";
+import type { Appoggi, Fotogramma, Luogo, Molle, Prova, Punti, Pupazzo, Regia } from "./motore/contratti";
+import { MEMORIA, type Molli, conInerzia } from "./motore/inerzia";
+import { colpi } from "./motore/passi";
+import { type Terreno, conPeso, scivolate } from "./motore/peso";
 import { FPS, type Scena, difetti, fotogrammi, scene } from "./motore/ripresa";
+import { type Corpi, scatti } from "./motore/sonde";
 
 const RADICE = resolve(__dirname, "../..");
 const FUORI = join(RADICE, "cartoni/out/cel");
@@ -68,12 +76,15 @@ const dati = (f: Fotogramma[]): Fotogramma[] =>
   JSON.parse(JSON.stringify(f, (_, v) => (typeof v === "number" ? Math.round(v * 1e5) / 1e5 : v))) as Fotogramma[];
 
 // ---------------------------------------------------------- episodio e regie --
-async function episodio(id: string): Promise<{ tutte: Scena[]; diverse: Set<string>; tagliata: boolean }> {
+async function conVoci(id: string): Promise<EpisodioConVoce> {
   const cartella = join(RADICE, "cartoni/episodi", id);
   if (!existsSync(join(cartella, "copione.ts"))) throw new Error(`episodio sconosciuto: ${id}`);
   const ep = ((await import(pathToFileURL(join(cartella, "copione.ts")).href)) as { default: Episodio }).default;
   const leggi = <T>(f: string): T | null => (existsSync(join(cartella, "voce", f)) ? (JSON.parse(readFileSync(join(cartella, "voce", f), "utf8")) as T) : null);
-  const epV = conLeVoci(ep, leggi<Narrazione>("narrazione.json"), leggi<Battute>("battute.json"));
+  return conLeVoci(ep, leggi<Narrazione>("narrazione.json"), leggi<Battute>("battute.json"));
+}
+async function episodio(id: string): Promise<{ tutte: Scena[]; diverse: Set<string>; tagliata: boolean }> {
+  const epV = await conVoci(id);
   const tutte = scene(perVersione(epV, VERSIONE));
   // le scene che nel film non sono uguali (un titolo in meno, niente coda dopo) si tengono a parte
   const daSolo = new Map(scene(perVersione(epV, "episodio")).map((s) => [s.id, JSON.stringify(s)]));
@@ -124,6 +135,62 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
     logLevel: "silent",
   });
   return out.outputFiles[0].text;
+}
+
+// ------------------------------------------------------------------ il peso --
+/** Le zampe dei personaggi e il terreno dei luoghi di questi fotogrammi, dalle cartelle. */
+async function terreno(ff: Fotogramma[]): Promise<Terreno> {
+  const T = { piedi: {} as Record<string, Terreno["piedi"][string]>, terra: {} as Record<string, Terreno["terra"][string]> };
+  const tutti = ff.flatMap((f) => (f.uscente ? [f, f.uscente.quadro] : [f]));
+  const carica = async <M>(p: string) => (await import(pathToFileURL(join(RADICE, "cartoni/cel", p)).href)) as M;
+  for (const chi of new Set(tutti.flatMap((f) => f.attori.map((a) => a.chi)))) {
+    if (!existsSync(join(RADICE, "cartoni/cel/cast", chi, "appoggi.ts"))) continue;
+    const { appoggi } = await carica<{ appoggi: Appoggi }>(`cast/${chi}/appoggi.ts`);
+    const { pupazzo } = await carica<{ pupazzo: Pupazzo }>(`cast/${chi}/index.ts`);
+    T.piedi[chi] = { appoggi, scala: pupazzo.scala };
+  }
+  for (const l of new Set(tutti.map((f) => f.luogo))) {
+    const { luogo } = await carica<{ luogo: Luogo }>(`luoghi/${l}/index.ts`);
+    T.terra[l] = (x) => luogo.terra(x);
+  }
+  return T;
+}
+/** I punti del corpo di chi li sa dire (`cast/<id>/punti.ts`). */
+async function corpi(ff: Fotogramma[]): Promise<Corpi> {
+  const C: Record<string, Corpi[string]> = {};
+  for (const chi of new Set(ff.flatMap((f) => f.attori.map((a) => a.chi)))) {
+    const cartella = join(RADICE, "cartoni/cel/cast", chi);
+    if (!existsSync(join(cartella, "punti.ts"))) continue;
+    const { punti } = (await import(pathToFileURL(join(cartella, "punti.ts")).href)) as { punti: Punti };
+    const { pupazzo } = (await import(pathToFileURL(join(cartella, "index.ts")).href)) as { pupazzo: Pupazzo };
+    C[chi] = { punti, scala: pupazzo.scala };
+  }
+  return C;
+}
+/** Le parti molli di chi le ha (`cast/<id>/molle.ts`). */
+async function molli(ff: Fotogramma[]): Promise<Molli> {
+  const M: Record<string, Molli[string]> = {};
+  for (const chi of new Set(ff.flatMap((f) => [f, ...(f.uscente ? [f.uscente.quadro] : [])]).flatMap((f) => f.attori.map((a) => a.chi)))) {
+    const cartella = join(RADICE, "cartoni/cel/cast", chi);
+    if (!existsSync(join(cartella, "molle.ts"))) continue;
+    const { molle } = (await import(pathToFileURL(join(cartella, "molle.ts")).href)) as { molle: Molle };
+    const { pupazzo } = (await import(pathToFileURL(join(cartella, "index.ts")).href)) as { pupazzo: Pupazzo };
+    M[chi] = { molle, scala: pupazzo.scala };
+  }
+  return M;
+}
+const PESO = flag("peso");
+const INERZIA = flag("inerzia");
+/** Nel nome dei file: quello che ha acceso la riga di comando. */
+const AGGIUNTE = `${PESO ? "_peso" : ""}${INERZIA ? "_inerzia" : ""}`;
+/** I fotogrammi da dipingere: fatti dalla regia, e col peso se lo chiede lei o la riga di comando. */
+async function daDipingere(regia: Regia, s: Scena, da = 0, a = s.fotogrammi + s.coda): Promise<Fotogramma[]> {
+  const pesa = async (da: number) => (PESO || regia.peso ? conPeso(regia, s, await terreno(fotogrammi(regia, s)), da, a) : fotogrammi(regia, s, da, a));
+  if (!INERZIA && !regia.inerzia) return dati(await pesa(da));
+  // la coda ricorda: per un ritaglio servono anche i fotogrammi appena prima
+  const prima = Math.max(0, da - MEMORIA);
+  const ff = await pesa(prima);
+  return dati(conInerzia(ff, regia, await molli(ff)).slice(da - prima));
 }
 
 // ----------------------------------------------------------------- le pagine --
@@ -224,8 +291,31 @@ async function foglio(ff: Fotogramma[], js: string, quanti: number, titolo: stri
 }
 
 // ------------------------------------------------------------------ l'audio --
+/** Di chi sono i passi del copione: quel suono è la camminata di Rocco sull'erba (`audio/effetti.ts`). */
+const PASSI = { suono: "passi", chi: "rocco", ritmo: 1.7 };
+/** Quando toccano terra le zampe, per ogni suono di passi: scena → numero del suono → istanti. */
+async function passi(ep: string): Promise<Record<string, Record<string, number[]>>> {
+  const out: Record<string, Record<string, number[]>> = {};
+  const epV = await conVoci(ep);
+  const tutte = scene(epV);
+  for (const [n, q] of epV.inquadrature.entries()) {
+    const suoi = (q.suoni ?? []).flatMap((x, k) => (x.nome === PASSI.suono ? [{ k, t: x.t, durata: x.durata ?? 1, ritmo: x.ritmo ?? PASSI.ritmo }] : []));
+    const regia = suoi.length ? await regiaDi(ep, tutte[n]) : null;
+    if (!regia) continue;
+    const ff = await daDipingere(regia, tutte[n], 0, tutte[n].fotogrammi);
+    const { piedi } = await terreno(ff);
+    for (const { k, ...x } of suoi) {
+      const c = colpi(x, ff, regia, PASSI.chi, piedi);
+      if (c) (out[q.id] ??= {})[k] = c;
+    }
+  }
+  return out;
+}
+let sonoro: Promise<string> | undefined;
+/** Una volta sola per comando: le regie non cambiano mentre si gira. */
+const audio = (ep: string): Promise<string> => (sonoro ??= rifaiAudio(ep));
 /** La colonna sonora dell'episodio, rifatta solo se cambia qualcosa di quello che si sente. */
-function audio(ep: string): string {
+async function rifaiAudio(ep: string): Promise<string> {
   const wav = join(FUORI, ep, "audio.wav");
   const file: string[] = [];
   const cammina = (p: string): void => {
@@ -234,11 +324,14 @@ function audio(ep: string): string {
     else file.push(p);
   };
   for (const p of ["audio", "brani", "motore", "voce", "cast/voci.ts", "render/suona.ts", `episodi/${ep}/copione.ts`, `episodi/${ep}/partitura.ts`, `episodi/${ep}/voce`]) cammina(join(RADICE, "cartoni", p));
-  const chiave = impronta(...file.map((f) => relative(RADICE, f) + createHash("sha256").update(readFileSync(f)).digest("hex")));
+  const colpiVeri = JSON.stringify(await passi(ep));
+  const chiave = impronta(colpiVeri, ...file.map((f) => relative(RADICE, f) + createHash("sha256").update(readFileSync(f)).digest("hex")));
   if (existsSync(wav) && existsSync(`${wav}.chiave`) && readFileSync(`${wav}.chiave`, "utf8") === chiave) return wav;
   mkdirSync(dirname(wav), { recursive: true });
   const narrata = existsSync(join(RADICE, "cartoni/episodi", ep, "voce/narrazione.json"));
-  execFileSync("npx", ["tsx", "cartoni/render/suona.ts", "--episodio", ep, "--uscita", wav, ...(narrata ? ["--narratrice"] : [])], { cwd: RADICE, stdio: "inherit" });
+  const filePassi = join(FUORI, ep, "passi.json");
+  writeFileSync(filePassi, colpiVeri);
+  execFileSync("npx", ["tsx", "cartoni/render/suona.ts", "--episodio", ep, "--uscita", wav, "--passi", filePassi, ...(narrata ? ["--narratrice"] : [])], { cwd: RADICE, stdio: "inherit" });
   writeFileSync(`${wav}.chiave`, chiave);
   return wav;
 }
@@ -250,11 +343,11 @@ interface Pronta {
   scena: Scena;
   file: string;
 }
-const cartellaScene = (ep: string, diversa: boolean) => join(FUORI, ep, `scene${diversa ? "_film" : ""}${LARGA === 1920 ? "" : `_${LARGA}`}`);
+const cartellaScene = (ep: string, diversa: boolean) => join(FUORI, ep, `scene${diversa ? "_film" : ""}${AGGIUNTE}${LARGA === 1920 ? "" : `_${LARGA}`}`);
 async function giraScena(ep: string, s: Scena, regia: Regia, diversa: boolean): Promise<Pronta> {
   const guai = difetti(regia, s);
   if (guai.length) throw new Error(`la regia non torna:\n  ${guai.join("\n  ")}`);
-  const ff = dati(fotogrammi(regia, s));
+  const ff = await daDipingere(regia, s);
   const js = await disegni(ff);
   const file = join(cartellaScene(ep, diversa), `${s.id}.mp4`);
   const chiave = impronta(js, JSON.stringify(ff));
@@ -269,7 +362,7 @@ async function giraScena(ep: string, s: Scena, regia: Regia, diversa: boolean): 
 }
 
 /** Cuce scene contigue: stacchi, dissolvenze e neri del copione, e l'audio dell'episodio. */
-function monta(ep: string, pronte: Pronta[], intero: boolean, sfumaAudio: boolean, uscita: string): void {
+function monta(wav: string, pronte: Pronta[], intero: boolean, sfumaAudio: boolean, uscita: string): void {
   const primo = pronte[0].scena.primo;
   const filtri: string[] = [];
   let ultimo = "";
@@ -301,7 +394,7 @@ function monta(ep: string, pronte: Pronta[], intero: boolean, sfumaAudio: boolea
   const suono = sfumaAudio ? `afade=t=out:st=${durata / FPS - 2}:d=2,${LIVELLO}` : LIVELLO;
   ffmpeg(
     ...pronte.flatMap((p) => ["-i", p.file]),
-    "-ss", `${primo / FPS}`, "-t", `${durata / FPS}`, "-i", audio(ep),
+    "-ss", `${primo / FPS}`, "-t", `${durata / FPS}`, "-i", wav,
     "-filter_complex", filtri.join(";"),
     "-map", `[${ultimo}]`, "-map", `${pronte.length}:a`,
     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-af", suono, ...CODIFICA_AUDIO, "-movflags", "+faststart", uscita,
@@ -310,16 +403,17 @@ function monta(ep: string, pronte: Pronta[], intero: boolean, sfumaAudio: boolea
 }
 
 /** Un ritaglio, un foglio o un fermo: quello che si guarda mentre si lavora. Vero se ha fatto qualcosa. */
-async function assaggio(nome: string, s: Scena, regia: Regia, cartella: string, conAudio?: () => string): Promise<boolean> {
+async function assaggio(nome: string, s: Scena, regia: Regia, cartella: string, conAudio?: () => Promise<string>): Promise<boolean> {
   const fermo = numero("fermo");
   const quanti = flag("foglio") ? Math.max(1, Math.round(numero("foglio") ?? 12)) : 0;
+  nome += AGGIUNTE;
   const ritaglio = arg("da") !== undefined || arg("a") !== undefined;
   if (fermo === undefined && !quanti && !ritaglio) return false;
   const fine = s.fotogrammi / FPS;
   const da = Math.round((fermo ?? numero("da") ?? 0) * FPS);
   const a = fermo !== undefined ? da + 1 : Math.min(s.fotogrammi, Math.round((numero("a") ?? fine) * FPS));
   if (da < 0 || a <= da || a > s.fotogrammi) throw new Error(`${nome} dura ${fine.toFixed(2)}s: il pezzo chiesto non c'è`);
-  const ff = dati(fotogrammi(regia, s, da, a));
+  const ff = await daDipingere(regia, s, da, a);
   const js = await disegni(ff);
   mkdirSync(cartella, { recursive: true });
   let uscita: string;
@@ -332,7 +426,7 @@ async function assaggio(nome: string, s: Scena, regia: Regia, cartella: string, 
   } else {
     uscita = join(cartella, `${nome}_${da / FPS}-${a / FPS}.mp4`);
     await video(ff, js, uscita);
-    if (conAudio) unisci(uscita, conAudio(), (s.primo + da) / FPS, (a - da) / FPS, uscita);
+    if (conAudio) unisci(uscita, await conAudio(), (s.primo + da) / FPS, (a - da) / FPS, uscita);
   }
   console.log(`${nome} → ${relative(RADICE, uscita)}`);
   return true;
@@ -344,6 +438,16 @@ function unisci(v: string, wav: string, da: number, durata: number, uscita: stri
   mkdirSync(dirname(uscita), { recursive: true });
   ffmpeg("-i", v, "-ss", `${da}`, "-t", `${durata}`, "-i", wav, "-map", "0:v", "-map", "1:a", "-t", `${durata}`, "-c:v", "copy", "-af", LIVELLO, ...CODIFICA_AUDIO, "-movflags", "+faststart", tmp);
   renameSync(tmp, uscita);
+}
+
+/** Dice dove una figura salta da un disegno all'altro e quali zampe scivolano, senza girare. */
+async function sonda(s: Scena, regia: Regia): Promise<void> {
+  const ff = await daDipingere(regia, s, 0, s.fotogrammi);
+  const salti = scatti(ff, regia, await corpi(ff));
+  for (const v of salti) console.log(`${s.id}  ${v.t.toFixed(2)}s  ${v.chi} salta: ${v.punto} ${v.px} px${v.voluto ? ` (voluto: ${v.voluto})` : ""}`);
+  const via = scivolate(regia, s, await terreno(ff), PESO || regia.peso, 40);
+  for (const v of via) console.log(`${s.id}  ${v.da.toFixed(2)}–${v.a.toFixed(2)}s  ${v.chi} scivola: ${v.zampa} ${v.px} px`);
+  if (!salti.length && !via.length) console.log(`${s.id}  pulita`);
 }
 
 async function main(): Promise<void> {
@@ -358,8 +462,9 @@ async function main(): Promise<void> {
     const cartella = join(FUORI, "prove");
     const guai = difetti(prova.regia, s);
     if (guai.length) throw new Error(`la prova non torna:\n  ${guai.join("\n  ")}`);
+    if (flag("sonde")) return sonda(s, prova.regia);
     if (await assaggio(nome, s, prova.regia, cartella)) return;
-    const ff = dati(fotogrammi(prova.regia, s));
+    const ff = await daDipingere(prova.regia, s);
     await video(ff, await disegni(ff), join(cartella, `${nome}.mp4`));
     console.log(`${nome} → ${relative(RADICE, join(cartella, `${nome}.mp4`))}`);
     return;
@@ -379,6 +484,24 @@ async function main(): Promise<void> {
   const nomi = !chieste || chieste === "tutte" ? tutte.map((s) => s.id) : chieste.split(",");
   const ignote = nomi.filter((n) => !tutte.some((s) => s.id === n));
   if (ignote.length) throw new Error(`${ep} non ha le scene: ${ignote.join(", ")}`);
+  if (flag("zampe")) {
+    for (const s of tutte.filter((s) => nomi.includes(s.id))) {
+      const regia = await regiaDi(ep, s);
+      if (!regia) continue;
+      const via = scivolate(regia, s, await terreno(fotogrammi(regia, s)), PESO || regia.peso);
+      for (const v of via) console.log(`${s.id}  ${v.chi} ${v.zampa}  ${v.da.toFixed(1)}–${v.a.toFixed(1)}s  ${v.px} px`);
+      if (!via.length) console.log(`${s.id}  ferme`);
+    }
+    return;
+  }
+  if (flag("sonde")) {
+    for (const s of tutte.filter((s) => nomi.includes(s.id))) {
+      const regia = await regiaDi(ep, s);
+      if (!regia) continue;
+      await sonda(s, regia);
+    }
+    return;
+  }
   if (!chieste && !flag("monta")) throw new Error("manca --scena (s12, oppure s12,s13, oppure tutte)");
 
   const lavoro: { s: Scena; regia: Regia }[] = [];
@@ -395,7 +518,7 @@ async function main(): Promise<void> {
       if (await assaggio(s.id, s, regia, join(FUORI, ep, "assaggi"), () => audio(ep))) continue;
       const p = await giraScena(ep, s, regia, diverse.has(s.id));
       // da guardare con le voci: la scena senza la coda, col suo pezzo di audio
-      unisci(p.file, audio(ep), s.primo / FPS, s.fotogrammi / FPS, join(FUORI, ep, "assaggi", `${s.id}.mp4`));
+      unisci(p.file, await audio(ep), s.primo / FPS, s.fotogrammi / FPS, join(FUORI, ep, "assaggi", `${s.id}.mp4`));
     }
     return;
   }
@@ -407,7 +530,7 @@ async function main(): Promise<void> {
   for (const { s, regia } of lavoro) pronte.push(await giraScena(ep, s, regia, diverse.has(s.id)));
   const intero = pronte.length === tutte.length;
   const nome = intero ? ep : `${ep}_${pronte[0].scena.id}-${pronte[pronte.length - 1].scena.id}`;
-  monta(ep, pronte, intero, intero && tagliata, join(FUORI, ep, `${nome}${VERSIONE === "film" ? "_film" : ""}${LARGA === 1920 ? "" : `_${LARGA}`}.mp4`));
+  monta(await audio(ep), pronte, intero, intero && tagliata, join(FUORI, ep, `${nome}${VERSIONE === "film" ? "_film" : ""}${AGGIUNTE}${LARGA === 1920 ? "" : `_${LARGA}`}.mp4`));
 }
 
 main()

@@ -132,10 +132,12 @@ export function pezzo(pn: Penna, F: Forma, o: Pezzo): void {
   if (forza > 0) {
     const [x0, y0, x1, y1] = F.b;
     const m = c.getTransform();
+    // sul pendio la tela è inclinata (m.b): il riquadro si allarga di quanto scende da un lato all'altro
+    const [b0, b1] = [Math.min(x0 * m.b, x1 * m.b), Math.max(x0 * m.b, x1 * m.b)];
     const X0 = Math.max(0, Math.floor(x0 * m.a + m.e) - 4);
-    const Y0 = Math.max(0, Math.floor(y0 * m.d + m.f) - 4);
+    const Y0 = Math.max(0, Math.floor(y0 * m.d + b0 + m.f) - 4);
     const X1 = Math.min(mc.canvas.width, Math.ceil(x1 * m.a + m.e) + 4);
-    const Y1 = Math.min(mc.canvas.height, Math.ceil(y1 * m.d + m.f) + 4);
+    const Y1 = Math.min(mc.canvas.height, Math.ceil(y1 * m.d + b1 + m.f) + 4);
     if (X1 > X0 && Y1 > Y0) {
       mc.save();
       mc.setTransform(1, 0, 0, 1, 0, 0);
