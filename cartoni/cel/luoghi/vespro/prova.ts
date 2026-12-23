@@ -27,5 +27,7 @@ const RIPRESE: Record<string, Prova> = {
   /** l'acqua sale, la corrente entra; Rocco arriva di traverso e dietro di lui si ferma */
   varco: gira(9, { luogo: "rive_basse", camera: (i) => respiro(camTra([2500, 1040, 0.72], [2350, 1060, 0.8], i.taglio.u, true), i.mondo), luce: () => PIENA, fondale: "notteTempesta", meteo: (i) => ({ vento: 0.4, piena: lerp(0.35, 0.8, liscio(i.t / 7)) }), attori: (i) => [rocco(i, lerp(1050, VARCO.x, liscio((i.t - 3) / 3.5)), VARCO.y, { yaw: 0.9, testaYaw: 0.7 })] }),
   piena: gira(5, { luogo: "rivalba", camera: (i) => camTra([2300, 960, 0.8], [2900, 960, 0.8], i.taglio.u, true), luce: () => PIENA, fondale: "notteTempesta", meteo: () => ({ vento: 0.4, piena: 1 }), attori: (i) => [zara(i, MASSI[2].x, MASSI[2].y)] }),
+  /** la foglia che tocca lo specchio (ep02 p.7) */
+  specchio: gira(6, { luogo: "vespro_specchio", cielo: 2, camera: (i) => camTra([1800, 960, 0.8], [1800, 980, 0.9], i.taglio.u, true), luce: () => LUCI.giorno, fondale: "giorno", meteo: () => ({ vento: 0.15 }), cose: (i) => [{ tipo: "foglia", dati: { x: 1800, y: 960, t: i.t - 2.5 } }] }),
 };
 export const prova: Prova = RIPRESE[E.RIPRESA ?? "ciglio"];
