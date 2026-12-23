@@ -5,9 +5,7 @@
 //   La Soglia: prato, canneto, farfalle, uccelli piccoli di passaggio.
 // Le misure sono quelle del luogo: `p` è la parallasse dello strato su cui la cosa sta (docs/VITA.md).
 
-/** Chi vola: come batte le ali e quanti sono. */
-export type Volo = "airone" | "piccoli";
-export type Specie = "lince" | "lontra";
+import type { Specie, Volo } from "./forme";
 
 export type Abitante =
   /** un filo di fumo che sale dai boschi */

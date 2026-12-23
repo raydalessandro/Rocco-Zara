@@ -45,7 +45,7 @@ Mancano ancora la Conca, l'Orlo e il Gran Ducato.
 
 1. In `cartoni/cel/vita/abitanti.ts`, una riga nel luogo: posizione nelle misure dello strato `p` su cui sta. `p` va scritta uguale a
    quella dello strato: la cosa si dipinge subito dopo. L'ordine è l'importanza.
-2. Una cosa nuova è un file suo, `cartoni/cel/inserti/vita_<nome>.ts`: così chi non la usa non si rigira.
+2. Una specie nuova è una riga in `vita/forme.ts`: arriva nei dati, e non fa rigirare gli altri. Una cosa nuova è un file suo, `cartoni/cel/inserti/vita_<nome>.ts`: così chi non la usa non si rigira.
 3. Colori con `lontano(f, aria)` di `vita/tinte.ts`; movimento da `tempoAria(f)` e `dado(seme)`; piccolo, lento, poco contrasto.
 4. `npx tsx cartoni/cel/gira.ts --prova cartoni/cel/vita/prova.ts --foglio 17` e poi `test/cartoni.vita.test.ts`.
 

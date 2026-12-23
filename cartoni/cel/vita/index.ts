@@ -15,6 +15,7 @@ import type { Camera, Cosa, Istante, NomeLuce, Regia } from "../motore/contratti
 import { clamp, dado, lerp, rampa } from "../motore/numeri";
 import { BREZZA } from "../motore/ripresa";
 import { type Abitante, DIMORE, type Dimora } from "./abitanti";
+import { FORME, VOLI } from "./forme";
 
 export interface Vita {
   /** quanta vita, 0…1 (1) */
@@ -44,7 +45,6 @@ export function sulloSchermo(d: Dimora, cam: Camera, p: number): { z: number; x(
 
 /** La parallasse di chi vola: davanti alle nuvole di tutti i luoghi, dietro alla prima terra. */
 const CIELO = 0.21;
-const ALI = { airone: { va: 46, s: 1.1 }, piccoli: { va: 62, s: 0.75 } } as const;
 
 export function popola(regia: Regia, { quanto = 1, emozione, senza = [], seme = 0 }: Vita = {}): Regia {
   const k = clamp(quanto) * (emozione ? (RESTA[emozione] ?? 1) : 1);
@@ -85,7 +85,7 @@ export function popola(regia: Regia, { quanto = 1, emozione, senza = [], seme = 
         const u = (t + (sorte % 60)) % (cammino + 7);
         if (u >= cammino) return [];
         const fatto = u * 70 * a.s;
-        return [{ tipo: "vita_gente", piano: "lontano", p: a.p, dati: { specie: a.specie, x: a.da + Math.sign(a.a - a.da) * fatto, y: a.y, s: a.s, verso: Math.sign(a.a - a.da), passo: fatto / a.s, carico: a.carico ?? false, forza: forza * rampa(u, 0, 0.9) * (1 - rampa(u, cammino - 0.9, cammino)) } }];
+        return [{ tipo: "vita_gente", piano: "lontano", p: a.p, dati: { forma: FORME[a.specie], x: a.da + Math.sign(a.a - a.da) * fatto, y: a.y, s: a.s, verso: Math.sign(a.a - a.da), passo: fatto / a.s, carico: a.carico ?? false, forza: forza * rampa(u, 0, 0.9) * (1 - rampa(u, cammino - 0.9, cammino)) } }];
       }
       case "barca":
         // avanti e indietro, piano, attorno al suo posto
@@ -110,12 +110,12 @@ export function popola(regia: Regia, { quanto = 1, emozione, senza = [], seme = 
         if (orizzonte < 150 || fine - da < 2.5) return [];
         const r = dado(sorte + i.taglio.n * 17 + fnv1a32(`${i.durata.toFixed(2)} ${seme}`));
         const V = sulloSchermo(d, cam, CIELO);
-        const { va, s } = ALI[a.volo];
+        const { va, s, ...piume } = VOLI[a.volo];
         const verso = r() < 0.5 ? -1 : 1;
         // a metà del taglio stanno in un terzo di lato, non sopra le teste
         const sx = 960 - verso * (330 + r() * 300) + verso * va * (i.t - (da + fine) / 2);
         const sy = lerp(80, Math.max(90, orizzonte - 90), 0.2 + 0.5 * r());
-        return [{ tipo: "vita_uccelli", piano: "lontano", p: CIELO, dati: { volo: a.volo, x: V.x(sx), y: V.y(sy), s: (s * 0.66) / V.z, verso, quanti: a.quanti, seme: sorte, forza } }];
+        return [{ tipo: "vita_uccelli", piano: "lontano", p: CIELO, dati: { piume, x: V.x(sx), y: V.y(sy), s: (s * 0.66) / V.z, verso, quanti: a.quanti, seme: sorte, forza } }];
       }
       case "foglie":
         return [{ tipo: "vita_foglie", piano: "dietro", dati: { quante: a.quante, seme: sorte, forza } }];

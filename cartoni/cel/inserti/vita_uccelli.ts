@@ -3,11 +3,11 @@ import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { tratto } from "../motore/inchiostro";
 import { TAU, dado } from "../motore/numeri";
 import { tempoAria } from "../luoghi/soglia/comune/vento";
-import type { Volo } from "../vita/abitanti";
+import type { Piume } from "../vita/forme";
 import { lontano } from "../vita/tinte";
 
 export interface DatiVitaUccelli {
-  volo: Volo;
+  piume: Piume;
   x: number;
   y: number;
   s: number;
@@ -26,8 +26,8 @@ function disegna({ c }: Penna, d: DatiVitaUccelli, f: Fotogramma): void {
   const t = tempoAria(f);
   const r = dado(d.seme);
   const T = lontano(f, 0.22);
-  const grande = d.volo === "airone";
-  const [corpo, ala] = grande ? [T("#8e97a3"), T("#4c5666")] : [T("#6d6a68"), T("#4a5058")];
+  const { grande, ritmo } = d.piume;
+  const [corpo, ala, becco] = [T(d.piume.corpo), T(d.piume.ala), T(d.piume.becco)];
   c.save();
   c.globalAlpha *= 0.85 * d.forza;
   c.translate(d.x, d.y);
@@ -38,7 +38,7 @@ function disegna({ c }: Penna, d: DatiVitaUccelli, f: Fotogramma): void {
     // in fila sbieca dietro al primo, ognuno col suo ondeggiare
     const x = -i * (grande ? 150 : 66) * (0.8 + r() * 0.5) + Math.sin(t * 0.5 + fase) * 10;
     const y = i * (grande ? 46 : 20) * (r() - 0.3) + Math.sin(t * 0.8 + fase * 2) * 7;
-    const b = colpo(t, fase, grande ? 4.4 : 11) * k;
+    const b = colpo(t, fase, ritmo) * k;
     c.save();
     c.translate(x, y);
     c.scale(k, k);
@@ -46,7 +46,7 @@ function disegna({ c }: Penna, d: DatiVitaUccelli, f: Fotogramma): void {
       // le zampe dietro, il collo ripiegato, il becco
       tratto(c, [[-20, 2], [-46, 6], [-66, 7]], 2.6, ala, [1, 0.6]);
       tratto(c, [[-26, 0], [0, 3], [22, -2], [30, -6]], 15, corpo, [0.2, 0.5]);
-      tratto(c, [[24, -4], [36, -6], [52, -2]], 5, T("#b98f4c"), [1, 0]);
+      tratto(c, [[24, -4], [36, -6], [52, -2]], 5, becco, [1, 0]);
       tratto(c, [[-2, -2], [-10, -20 * b - 6], [-20, -52 * b - 2]], 15, ala, [0.9, 0]);
       tratto(c, [[4, -1], [10, -16 * b - 4], [4, -46 * b]], 13, corpo, [0.9, 0]);
     } else {

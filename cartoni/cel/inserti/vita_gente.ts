@@ -1,11 +1,11 @@
 // Chi va e viene per le passerelle, lontano (docs/VITA.md): linci e lontre, a quattro zampe, senza vestiti.
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { tratto } from "../motore/inchiostro";
-import type { Specie } from "../vita/abitanti";
+import type { Forma } from "../vita/forme";
 import { lontano } from "../vita/tinte";
 
 export interface DatiVitaGente {
-  specie: Specie;
+  forma: Forma;
   x: number;
   /** dove poggiano le zampe */
   y: number;
@@ -17,13 +17,8 @@ export interface DatiVitaGente {
   carico: boolean;
   forza: number;
 }
-/** Com'è fatta una specie vista da lontano: alta al garrese, lunga, spessa, e la coda. */
-const FORME: Record<Specie, { alta: number; lunga: number; spessa: number; testa: number; coda: [number, number, number]; pelo: string; scuro: string; chiaro: string; ciuffi: boolean }> = {
-  lince: { alta: 74, lunga: 84, spessa: 34, testa: 17, coda: [-14, -8, 9], pelo: "#a87c4c", scuro: "#6f5036", chiaro: "#e6d3b4", ciuffi: true },
-  lontra: { alta: 44, lunga: 92, spessa: 32, testa: 15, coda: [-52, 14, 15], pelo: "#7d5638", scuro: "#54392a", chiaro: "#b79a7c", ciuffi: false },
-};
 function disegna({ c }: Penna, d: DatiVitaGente, f: Fotogramma): void {
-  const F = FORME[d.specie];
+  const F = d.forma;
   const T = lontano(f, 0.16);
   const [pelo, scuro, chiaro] = [T(F.pelo), T(F.scuro), T(F.chiaro)];
   const m = F.lunga / 2;
@@ -49,11 +44,11 @@ function disegna({ c }: Penna, d: DatiVitaGente, f: Fotogramma): void {
   zampa(-m * 0.78, Math.PI, pelo);
   zampa(m * 0.7, 0, pelo);
   const tx = m + F.testa * 1.25;
-  const ty = h - F.testa * (d.specie === "lince" ? 1.25 : 0.7) + Math.sin(w * 2) * 1.2;
+  const ty = h - F.testa * F.collo + Math.sin(w * 2) * 1.2;
   tratto(c, [[m - 6, h], [tx - 5, ty + 5]], F.testa * 1.35, pelo, [1, 1]);
   for (const k of [-1, 1]) {
     const ox = tx - 5 + k * F.testa * 0.42;
-    if (F.ciuffi) tratto(c, [[ox, ty - F.testa * 0.5], [ox - 2, ty - F.testa * 1.25], [ox - 4, ty - F.testa * 1.75]], 9, k < 0 ? scuro : pelo, [1, 0]);
+    if (F.orecchie === "ciuffi") tratto(c, [[ox, ty - F.testa * 0.5], [ox - 2, ty - F.testa * 1.25], [ox - 4, ty - F.testa * 1.75]], 9, k < 0 ? scuro : pelo, [1, 0]);
     else tratto(c, [[ox - 2, ty - F.testa * 0.7], [ox + 3, ty - F.testa * 0.9]], 6, scuro, [1, 1]);
   }
   c.fillStyle = pelo;
