@@ -1,0 +1,203 @@
+{
+ "voci": {
+  "tasso": {
+   "voce": "lewis-tasso",
+   "stato": "provino",
+   "impronta": "6472461b"
+  },
+  "giurato": {
+   "voce": "onyx-giurato",
+   "stato": "provino",
+   "impronta": "23fd734f"
+  },
+  "capocava": {
+   "voce": "daniel-capocava",
+   "stato": "provino",
+   "impronta": "e133a060"
+  },
+  "gente": {
+   "voce": "coro-rive",
+   "stato": "provino",
+   "impronta": "4547036c"
+  },
+  "riccio": {
+   "voce": "santa-riccio",
+   "stato": "provino",
+   "impronta": "0a8c8b45"
+  },
+  "mulo": {
+   "voce": "santa-mulo",
+   "stato": "provino",
+   "impronta": "6df58cb8"
+  },
+  "leonessa": {
+   "voce": "dora-leonessa",
+   "stato": "provino",
+   "impronta": "edd9a1b7"
+  },
+  "rocco": {
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
+  },
+  "zara": {
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
+  }
+ },
+ "clip": {
+  "s07/1/0": {
+   "chi": "tasso",
+   "voce": "lewis-tasso",
+   "testo": "Per il bene della Conca,",
+   "durata": 1.716,
+   "file": "s07-1-0.ogg",
+   "bocca": "1887887536888877774687776034776555333532100"
+  },
+  "s07/2/0": {
+   "chi": "tasso",
+   "voce": "lewis-tasso",
+   "testo": "Nessuna accusa senza certezza. Le pietre, col gelo, si assestano da sole.",
+   "durata": 5.396,
+   "file": "s07-2-0.ogg",
+   "bocca": "478854488887750037886776447776336504674205875003225420000000000378704888860657623677545688876566500001378644358751066665664345766554310"
+  },
+  "s08/1/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "Detto è detto,",
+   "durata": 1.392,
+   "file": "s08-1-0.ogg",
+   "bocca": "04588860038888765877774000035443000"
+  },
+  "s09/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Questo argine—",
+   "durata": 0.822,
+   "file": "s09-1-0.ogg",
+   "bocca": "288540788765244432200"
+  },
+  "s09/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Lo so,",
+   "durata": 0.6,
+   "file": "s09-2-0.ogg",
+   "bocca": "4888864336776400"
+  },
+  "s11/1/0": {
+   "chi": "capocava",
+   "voce": "daniel-capocava",
+   "testo": "Serve la chiave giusta,",
+   "durata": 1.876,
+   "file": "s11-1-0.ogg",
+   "bocca": "03458877678787622288876885565688864420565444200"
+  },
+  "s11/2/0": {
+   "chi": "capocava",
+   "voce": "daniel-capocava",
+   "testo": "E la chiave giusta è nel fondo della conca, ormai.",
+   "durata": 3.469,
+   "file": "s11-2-0.ogg",
+   "bocca": "088886034888768764668886640376567887742368887775877764054888876436630017856777665443300"
+  },
+  "s12/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Serve storta,",
+   "durata": 1.049,
+   "file": "s12-1-0.ogg",
+   "bocca": "054488864874406876300155400"
+  },
+  "s12/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Storta di traverso. Storta così.",
+   "durata": 2.725,
+   "file": "s12-2-0.ogg",
+   "bocca": "045307887520786672178747776444446510000000000000440588740870388557520"
+  },
+  "s17/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "L'argine—",
+   "durata": 0.807,
+   "file": "s17-0-0.ogg",
+   "bocca": "478875256665400000000"
+  },
+  "s19/1/0": {
+   "chi": "gente",
+   "voce": "coro-rive",
+   "testo": "TIENE!",
+   "durata": 0.712,
+   "file": "s19-1-0.ogg",
+   "bocca": "026888888887665420"
+  },
+  "s20/0/0": {
+   "chi": "riccio",
+   "voce": "santa-riccio",
+   "testo": "Fermo il grosso! Leghiamo noi!",
+   "durata": 1.856,
+   "file": "s20-0-0.ogg",
+   "bocca": "00887688864687885566476147854887777777776654310"
+  },
+  "s21/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Reggo—",
+   "durata": 0.55,
+   "file": "s21-1-0.ogg",
+   "bocca": "47788755664100"
+  },
+  "s21/2/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Ancora—",
+   "durata": 0.572,
+   "file": "s21-2-0.ogg",
+   "bocca": "377736888887510"
+  },
+  "s24/1/0": {
+   "chi": "mulo",
+   "voce": "santa-mulo",
+   "testo": "Non chiedete,",
+   "durata": 1.282,
+   "file": "s24-1-0.ogg",
+   "bocca": "078888733388855788850246655420000"
+  },
+  "s26/0/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Noi della Conca sapevamo la forza che serviva,",
+   "durata": 3.418,
+   "file": "s26-0-0.ogg",
+   "bocca": "17888875887885024888870356530145475028747888887774005886304566302754557452466630442200"
+  },
+  "s26/1/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Ha un nome. E un corno storto.",
+   "durata": 2.226,
+   "file": "s26-1-0.ogg",
+   "bocca": "08888888888888876641058877733278847775650577762101443210"
+  },
+  "s27/0/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "La mia parola,",
+   "durata": 1.149,
+   "file": "s27-0-0.ogg",
+   "bocca": "16778888884047876888875554420"
+  },
+  "s27/1/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "l'hanno spesa male.",
+   "durata": 1.601,
+   "file": "s27-1-0.ogg",
+   "bocca": "06888888888554008888647766666666665543300"
+  }
+ }
+}
