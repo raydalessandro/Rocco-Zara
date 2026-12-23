@@ -114,7 +114,7 @@ function testa(b: Banco, H: Terna): void {
   for (const d of [lon, -lon]) if (guarda < -0.1 || vede([d, 0, -0.35]) >= 0.25) orecchio(d);
 }
 
-const LEI: RazzaZoccoli = {
+export const LEI: RazzaZoccoli = {
   scala: 3.55, pelo: K.pelle, calze: "#787470", ventre: "#87827b", faccia: K.pelle, muso: K.pelle, naso: K.scuro, zoccolo: K.scuro, ink: K.ink,
   iride: "#6b4526", iride2: "#2a190d", pup: 0.5, palpebra: 0.3, occhio: 0.8,
   gamba: 146, lungo: 88, grosso: 2.0, zampa: 3.0, collo: 58, colloGrosso: 0.86, colloVia: 0.95, garrese: 6, testa: 1.62, musoLungo: 1, orecchio: 1, spaccato: false, unghioni: "#b5aea2", coda: "corta",
