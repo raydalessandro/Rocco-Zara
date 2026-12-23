@@ -9,6 +9,7 @@ import type { Appoggio, Penna, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, type Terna, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
 import { Cranio, dueOssa } from "../lince/cranio";
+import { attacca, esce, spallaInVista } from "../lontra/attacchi";
 import { Tubo, type Vista, pezzoNascente, sfera, vista } from "../zara/pelle";
 import { piede } from "../zara/scheletro";
 import type { PosaTozzo } from "./posa";
@@ -233,6 +234,7 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
   };
 
   // ---- le zampe
+  const spalle: number[][] = [];
   const zampa = (dav: boolean, i: number) => {
     const d = LATI[i];
     const A = dav ? M.davanti : M.dietro;
@@ -257,8 +259,14 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
     const vicina = k > 0.5 ? (dav ? Math.max(fondo(p), fondo(g)) > -6 : cosY > -0.15 || lato > 0.4) : lato > 0.02;
     const col = vicina ? pelo : mix(pelo, "#1f1712", 0.24);
     const calza = M.zampe ? (vicina ? zampePelo : mix(zampePelo, "#1f1712", 0.24)) : null;
+    const ultima = [0, 1, 2].map((j) => lerp(g[j], p[j], 0.82));
+    const spina = Array.from({ length: 19 }, (_, j) => (j < 9 ? [...a, R[0]].map((v, m) => lerp(v, [...g, R[1]][m], j / 9)) : [...g, R[1]].map((v, m) => lerp(v, [...ultima, R[2]][m], (j - 9) / 9))));
+    const attacco = attacca(V, CORPO.C, spina);
+    // la zampa davanti piantata a terra è una colonna del petto: affiora sempre dalla pelle
+    const affiora = attacco.nasce || (dav && p[1] > -40);
+    if (vicina && affiora) spalle.push([...a, R[0]]);
     const fai = (nasce: boolean) => () => {
-      const F = new Forma().catena([sfera(V, [...a, R[0]]), sfera(V, [...g, R[1]]), sfera(V, [...[0, 1, 2].map((j) => lerp(g[j], p[j], 0.82)), R[2]])]);
+      const F = new Forma().catena([sfera(V, [...a, R[0]]), sfera(V, [...g, R[1]]), sfera(V, [...ultima, R[2]])]);
       zampone(F, p, nd, R[3]);
       const pezzoZampa: Pezzo = {
         ...base,
@@ -283,7 +291,11 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
           if (dav) M.dipingiZampa?.(c, B, i, g, p);
         },
       };
-      if (nasce) {
+      if (nasce && !affiora) {
+        // la radice sta dietro il corpo: se ne vede solo quello che gira davanti
+        if (attacco.sopra) zampone(attacco.sopra, p, nd, R[3]);
+        esce(pn, attacco, pezzoZampa);
+      } else if (nasce) {
         const q = V.pro(a);
         const m = V.pro(g);
         const e = V.pro(p);
@@ -320,6 +332,14 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
         luce: [r * 0.26, -r * 0.27],
         deco: (c) => {
           M.dipingi?.(c, B);
+          // attorno a spalle e anche il pelo torna del suo colore: la zampa affiora da lì
+          c.fillStyle = pelo;
+          for (const q of spalle) {
+            const [x, y, r] = spallaInVista(V, CORPO.C, q);
+            c.beginPath();
+            c.arc(x, y, r, 0, TAU);
+            c.fill();
+          }
           // l'ombra della testa sul collo
           c.save();
           c.globalCompositeOperation = "multiply";

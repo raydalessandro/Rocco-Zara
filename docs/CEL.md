@@ -99,6 +99,21 @@ export const regia: Regia = {
 - **I titoli di testa e di coda** sono nel copione (`titoli`) e li mette il motore, sopra a tutto. La regia non fa
   niente: lascia solo un cielo libero dove cadono le righe. Per cambiarne le parole o i tempi si cambia il copione.
 
+## Come nasce un arto
+
+Vale per ogni corpo, anche i prossimi. Il difetto da non rifare: un braccio disegnato tutto intero sopra il petto. La spalla
+lontana sta dietro il corpo; disegnata davanti diventa un salsicciotto col capo tondo, appoggiato lì.
+
+1. **La spalla è del tronco**: una massa nella sua sagoma, col colore del pelo. La macchia chiara del petto le gira attorno,
+   così sotto l'attacco c'è lo stesso colore dell'arto.
+2. **L'arto si disegna due volte**: intero sotto il tronco, e sopra solo da dove esce dal corpo.
+3. **Dove la spalla è dalla nostra parte** l'arto affiora dalla pelle senza contorno. Una sfumatura tra due colori diversi
+   è una sbavatura: prima si sistema il colore sotto.
+
+Lo fanno `attacca` ed `esce` in `cartoni/cel/cast/lontra/attacchi.ts` (esempi: la lontra, la marmotta); chi ha il petto di un
+altro colore e niente spalle nella sagoma usa `spallaInVista` (esempio: `cast/orso/corpo.ts`). Un corpo nuovo si aggiunge a
+`cast/brenta/prova_attacchi.ts`, che mostra ognuno da quattro lati, e si guarda da vicino prima di consegnarlo.
+
 ## Chi dipinge un luogo
 
 - Uno strato si dipinge una volta (`dipingi(luce, cielo)`); quello che si muove su di lui sta in `strato.vivo`, alla sua
