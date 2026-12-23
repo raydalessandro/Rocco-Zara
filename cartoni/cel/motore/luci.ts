@@ -121,6 +121,7 @@ export function mescolaLuce(a: Luce, b: Luce, k: number): Luce {
       colore: mix(a.alone.colore, b.alone.colore, ka),
       forza: lerp(a.alone.forza, b.alone.forza, k),
     },
+    ...(a.satura === undefined && b.satura === undefined ? {} : { satura: lerp(a.satura ?? 1, b.satura ?? 1, k) }),
     ...(a.portata || b.portata
       ? {
           portata: {
