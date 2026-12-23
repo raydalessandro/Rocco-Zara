@@ -27,8 +27,9 @@ export interface Puntata {
 }
 
 /**
- * Quanto dura un episodio, con le voci (secondi): si mira a ~5′; sotto i 3′ o sopra
- * i 7′ la puntata non sta più nei suoi ~20′ (il test degli episodi lo controlla).
+ * Quanto dura un episodio, con le voci (secondi): si mira a ~5′ e la durata
+ * di ogni episodio la dà la regia del film (cartoni/film/ritmo.md); sotto i 3′ o sopra gli
+ * 8′30″ il test degli episodi si ferma.
  */
 export const DURATA_EPISODIO = { mira: 300, min: 180, max: 510 } as const;
 
