@@ -7,11 +7,11 @@
 import type { PosaMercante } from "../../../cel/cast/mercante";
 import type { PosaZoccoli } from "../../../cel/cast/montanaro/posa";
 import { passoDi } from "../../../cel/cast/montanaro/posa";
-import { cammina, fermo } from "../../../cel/cast/rocco/moto";
+import { cammina, fermo, incide } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import type { PosaZara } from "../../../cel/cast/zara/posa";
 import type { Attore, Battuta, Istante, PosaBase, Regia } from "../../../cel/motore/contratti";
-import { lerp, ondeggia } from "../../../cel/motore/numeri";
+import { clamp, lerp, ondeggia } from "../../../cel/motore/numeri";
 import { type Recitazione, recita } from "../../../cel/recitazione";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import type { Episodio } from "../../../motore/montaggio";
@@ -92,5 +92,21 @@ export const sempre = (t: number, v: number) => ({ d: v * (t + 4), vivo: 1 });
 export function marcia(t: number, durata: number, x: number, y: number, verso: 1 | -1 = 1): { x: number; y: number; scala: number; posa: PosaRocco } {
   const c = { da: -2, durata: durata + 9, passi: Math.round((durata + 9) * 2.1), yaw: 1.5 * verso };
   const [m, z] = [cammina(t, c), cammina(0, c)];
-  return { x: x + m.dx - z.dx, y: y + m.dy - z.dy, scala: m.scala / z.scala, posa: { ...m.posa, testaYaw: 1.35 * verso, testaPitch: 0.16 + (m.posa.testaPitch ?? 0) } };
+  return { x: x + (m.dx - z.dx) / z.scala, y: y + (m.dy - z.dy) / z.scala, scala: m.scala / z.scala, posa: { ...m.posa, testaYaw: 1.35 * verso, testaPitch: 0.16 + (m.posa.testaPitch ?? 0) } };
+}
+/**
+ * La posa di `incide` a ogni istante. Quel conto è lungo, quindi si fa quattro volte al secondo mentre la punta gira e
+ * dodici quando si alza; in mezzo si sfuma. Le chiavi cadono sul momento in cui il segno si chiude.
+ */
+export function gestoCheIncide(c: Parameters<typeof incide>[1]): (t: number) => PosaRocco {
+  const chiude = c.da + 1 + (c.durata ?? 4);
+  const fatte = new Map<number, Record<string, unknown>>();
+  const chiave = (t: number) => fatte.get(t) ?? fatte.set(t, incide(t, c).posa as Record<string, unknown>).get(t)!;
+  return (t) => {
+    const n = t < chiude ? 4 : 12;
+    const u = (clamp(t, c.da - 0.25, chiude + 1.2) - chiude) * n;
+    const k = Math.floor(u + 1e-9);
+    const [a, b] = [chiave(chiude + k / n), chiave(chiude + (k + 1) / n)];
+    return Object.fromEntries(Object.entries(a).map(([q, v]) => [q, typeof v === "number" && typeof b[q] === "number" ? lerp(v, b[q], u - k) : v])) as PosaRocco;
+  };
 }

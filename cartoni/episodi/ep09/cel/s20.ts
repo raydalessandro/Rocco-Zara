@@ -26,7 +26,7 @@ function attori(i: Istante): Attore[] {
   return [
     bestia(i, "mulo", -330 + m.d, 1310, { ...(m.vivo > 0 ? zoccoli(m, 1.15, FALCATA_MULO, 0.95) : { yaw: 1.15 }), seme: 1, basto: 1, collo: -0.2 }, { scala: 0.95 }),
     ...(i.taglio.n === 1 ? [] : [zara(i, 580 + m.d, 1470, { ...(m.vivo > 0 ? alPasso(m, 1.2) : { inPiedi: 1, yaw: 1.2, ampiezza: 0, testaYaw: 1 }), testaPitch: 0.1 * legge, gy: 0.4 * legge, gx: 0.4, orecchie: [0.05, 0.05], pup: 0.6 })]),
-    rocco(i, 560 + r.dx - f.dx, 1350 + r.dy - f.dy, { ...r.posa, testaYaw: 1.05, testaPitch: 0.14 + (r.posa.testaPitch ?? 0) + 0.12 * legge, gx: 0.4, gy: 0.4 * legge, pena: 0.3 }, { scala: r.scala / f.scala }),
+    rocco(i, 560 + (r.dx - f.dx) / f.scala, 1350 + (r.dy - f.dy) / f.scala, { ...r.posa, testaYaw: 1.05, testaPitch: 0.14 + (r.posa.testaPitch ?? 0) + 0.12 * legge, gx: 0.4, gy: 0.4 * legge, pena: 0.3 }, { scala: r.scala / f.scala }),
     bestia(i, "mercante", 260 + m.d, Y + 10, { ...(m.vivo > 0 ? zoccoli(m, 1.1, FALCATA_MERCANTE) : { yaw: 1.1 }), testaYaw: 1, testaPitch: lerp(0, 0.34, legge), collo: -0.45 * legge, gy: 0.5 * legge, carico: 1, mastica: (1 - legge) * (0.5 + 0.5 * Math.sin(t * 4)) }),
   ];
 }

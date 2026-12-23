@@ -7,7 +7,7 @@ import { FALCATA_MERCANTE } from "../../../cel/cast/mercante";
 import { FALCATA_MULO } from "../../../cel/cast/mulo";
 import { cammina } from "../../../cel/cast/rocco/moto";
 import { EP10 } from "../copione";
-import { alPasso, bestia, gira, rocco, sempre, tempi, zara, zoccoli } from "./comune";
+import { alPasso, bestia, gira, rocco, tempi, zara, zoccoli } from "./comune";
 
 const T = tempi(EP10, "s03");
 export const V = 110;
@@ -15,7 +15,7 @@ export const V = 110;
 export function inFila(t: number, durata: number) {
   const c = { da: -4, durata: durata + 12, passi: Math.round((durata + 12) * 1.5), yaw: 1.35 };
   const [m, z] = [cammina(t, c), cammina(0, c)];
-  return { d: m.dx - z.dx, dy: m.dy - z.dy, scala: m.scala / z.scala, posa: { ...m.posa, testaYaw: 1.25, testaPitch: 0.42 + 0.5 * (m.posa.testaPitch ?? 0), collo: 44, gy: 0.5, orecchie: [0.45, 0.45] as [number, number], sorriso: -0.12, pena: 0.4 } };
+  return { d: (m.dx - z.dx) / z.scala, dy: (m.dy - z.dy) / z.scala, scala: m.scala / z.scala, posa: { ...m.posa, testaYaw: 1.25, testaPitch: 0.42 + 0.5 * (m.posa.testaPitch ?? 0), collo: 44, gy: 0.5, orecchie: [0.45, 0.45] as [number, number], sorriso: -0.12, pena: 0.4 } };
 }
 const DA = 1050;
 function attori(i: Istante): Attore[] {
@@ -25,7 +25,7 @@ function attori(i: Istante): Attore[] {
   const y = (x: number) => luogo.terra(x) + 120;
   const altro = (chi: string, dx: number, dy: number, k: number, falcata: number, posa = {}): Attore => {
     const x = DA + dx + v;
-    return bestia(i, chi, x, y(x) + dy, { ...zoccoli(sempre(t + k * 0.5, V), 1.3, falcata), seme: k, collo: -0.45, testaPitch: 0.16, gy: 0.4, ...posa });
+    return bestia(i, chi, x, y(x) + dy, { ...zoccoli({ d: v + 440 + k * 55, vivo: 1 }, 1.3, falcata), seme: k, collo: -0.45, testaPitch: 0.16, gy: 0.4, ...posa });
   };
   const xr = DA + v;
   return [
@@ -33,7 +33,7 @@ function attori(i: Istante): Attore[] {
     altro("bue", 1080, -20, 2, FALCATA_BUE),
     altro("mulo", 560, 40, 3, FALCATA_MULO, { basto: 1 }),
     rocco(i, xr, y(xr) + r.dy, r.posa, { scala: r.scala }),
-    zara(i, xr - 520, y(xr - 520) + 40, { ...alPasso(sempre(t, V), 1.25), testaPitch: 0.16, orecchie: [0.4, 0.4], sorriso: -0.15, gy: 0.2 }),
+    zara(i, xr - 520, y(xr - 520) + 40, { ...alPasso({ d: v + 440, vivo: 1 }, 1.25), testaPitch: 0.16, orecchie: [0.4, 0.4], sorriso: -0.15, gy: 0.2 }),
     altro("bue", -1120, 0, 5, FALCATA_BUE),
     altro("mulo", -1680, 30, 6, FALCATA_MULO, { basto: 1 }),
   ];

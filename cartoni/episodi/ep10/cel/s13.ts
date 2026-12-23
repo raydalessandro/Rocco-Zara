@@ -8,7 +8,7 @@ import { QUALI, soglia } from "./s07";
 const T = tempi(EP10, "s13");
 const PASSO = (T.a(0) + 0.2) / 4;
 /** Si parte da dove si era passati oltre, e si scende al segno. */
-const scende = (n: number) => ({ da: soglia(n).a, a: [QUALI[n].x, QUALI[n].y - 40, 2.05], morbida: true }) as const;
+const scende = (n: number) => ({ da: soglia(n).a, a: [QUALI[n].x, QUALI[n].y + 10, 2.8], morbida: true }) as const;
 export const regia: Regia = gira(T, {
   luogo: "anguicorte_vie",
   mondoDa: 277,

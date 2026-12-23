@@ -17,8 +17,9 @@ function buoi(i: Istante, guarda: number): Attore[] {
   const x = i.t * 38;
   const testa = (k: number, su = 0) => ({ collo: lerp(-0.85, 0.15, Math.max(su, k)), testaYaw: lerp(1.1, -0.75, k), testaPitch: lerp(0.25, 0, Math.max(su, k)), giogo: 1 });
   return [
-    bestia(i, "bue", 1980 + x * 0.6, FOSSO, { seme: 2, ...passo, ...testa(rampa(i.t, guarda + 0.5, guarda + 1.5)) }, { scala: 0.86 }),
+    // chi parla sta per primo
     bestia(i, "bue", 3120, FOSSO + 10, { seme: 0, yaw: -0.75, giogo: 1, collo: lerp(-0.9, 0.35, v), testaYaw: -0.6, testaPitch: lerp(0.3, -0.02, v), gx: lerp(0, -0.4, v) }, { scala: 0.9, voce: "bue" }),
+    bestia(i, "bue", 1980 + x * 0.6, FOSSO, { seme: 2, ...passo, ...testa(rampa(i.t, guarda + 0.5, guarda + 1.5)) }, { scala: 0.86 }),
     bestia(i, "bue", 3950 + x * 0.6, FOSSO, { seme: 3, ...passo, ...testa(rampa(i.t, guarda + 1.1, guarda + 2.1)) }, { scala: 0.84 }),
   ];
 }

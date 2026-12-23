@@ -5,19 +5,21 @@ import { SEGNO, TAGLI } from "../../../cel/luoghi/guado_piccolo";
 import { FALCATA_MERCANTE } from "../../../cel/cast/mercante";
 import { FALCATA_MULO } from "../../../cel/cast/mulo";
 import { incide } from "../../../cel/cast/rocco/moto";
+import { clamp } from "../../../cel/motore/numeri";
 import { EP09 } from "../copione";
-import { alPasso, bestia, gira, marcia, rocco, sempre, tempi, zara, zoccoli } from "./comune";
+import { alPasso, bestia, gestoCheIncide, gira, marcia, rocco, sempre, tempi, zara, zoccoli } from "./comune";
 
 const T = tempi(EP09, "s21");
 /** La stessa mano di quando era piccolo: lo stesso segno, lo stesso raggio. */
 const INCIDE = { da: 1.4, durata: T.a(0) - 1.6, alto: 0, raggio: SEGNO.R, yaw: -0.6 };
 const S = incide(99, INCIDE).segno;
 const QUI = { x: SEGNO.x - S.reduce((a, p) => a + p.x, 0) / S.length, y: SEGNO.y - S.reduce((a, p) => a + p.y, 0) / S.length };
+const gesto = gestoCheIncide(INCIDE);
 const PASSANO = T.a(0) + 1.1;
 const RESTA = PASSANO + 3.1;
 function attori(i: Istante): Attore[] {
   const { t } = i;
-  if (t < PASSANO && i.taglio.n < 2) return [rocco(i, QUI.x, QUI.y, { ...incide(t, INCIDE).posa, pena: 0.15, sorriso: 0.2 })];
+  if (t < PASSANO && i.taglio.n < 2) return [rocco(i, QUI.x, QUI.y, { ...gesto(t), pena: 0.15, sorriso: 0.2 })];
   if (i.taglio.n > 2) return [];
   const u = t - PASSANO;
   const z = sempre(u, 150);
@@ -41,5 +43,5 @@ export const regia: Regia = gira(T, {
   ]), i.mondo),
   meteo: () => ({ vento: 0.15, luccichii: 0.4 }),
   attori,
-  cose: (i) => [{ tipo: "cerchietto", piano: "dietro", dati: { ...SEGNO, fatto: incide(i.t, INCIDE).fatto } }],
+  cose: (i) => [{ tipo: "cerchietto", piano: "dietro", dati: { ...SEGNO, fatto: clamp((i.t - INCIDE.da - 1) / INCIDE.durata) } }],
 });

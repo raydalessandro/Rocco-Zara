@@ -32,7 +32,7 @@ function attori(i: Istante): Attore[] {
     bestia(i, "mercante", POSTI.mercante - viene.d, Y - 40, {
       ...(viene.d > 0 ? zoccoli(viene, -1, FALCATA_MERCANTE) : { yaw: -0.85 }), testaYaw: lerp(-0.8, -0.95, testa), testaPitch: 0.04, carico: 1, mastica: mastica(i), sorriso: 0.25, gx: -0.35, gy: 0.15,
     }, { voce: "mercante" }),
-    rocco(i, POSTI.rocco + m.dx - fine.dx, Y + m.dy - fine.dy, { ...m.posa, yaw: 1.2, testaYaw: 1.05, testaPitch: 0.12 + (m.posa.testaPitch ?? 0), pena: 0.25, gx: 0.4, sorriso: 0 }, { scala: m.scala / fine.scala }),
+    rocco(i, POSTI.rocco + (m.dx - fine.dx) / fine.scala, Y + (m.dy - fine.dy) / fine.scala, { ...m.posa, yaw: 1.2, testaYaw: 1.05, testaPitch: 0.12 + (m.posa.testaPitch ?? 0), pena: 0.25, gx: 0.4, sorriso: 0 }, { scala: m.scala / fine.scala }),
     zara(i, POSTI.zara - 940 + z.d, Y + 20, { ...(z.vivo > 0 ? alPasso(z, 1.2) : { inPiedi: 1, yaw: 1.2, testaYaw: 0.9, ampiezza: 0 }), testaPitch: -0.12, gx: 0.4, gy: -0.3, orecchie: [0.2, 0.2], sorriso: -0.1 }),
   ];
 }

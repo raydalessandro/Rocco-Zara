@@ -20,7 +20,7 @@ function attori(i: Istante): Attore[] {
   const sente = rampa(t, T.a(0) - 0.2, T.a(0) + 0.6);
   return [
     zolla(i, 4560, 1290, { yaw: -0.95, testaYaw: -0.88, collo: -0.2, testaPitch: 0.1, chiuso: 0.08, gx: -0.4, gy: 0.3, orecchie: [-0.1, -0.1] }),
-    rocco(i, CERCHIO.x + m.dx - F.dx, CERCHIO.y + m.dy - F.dy, { ...m.posa, testaYaw: 1, testaPitch: lerp(0.08, 0.26, sente) + (m.posa.testaPitch ?? 0), gx: 0.1, gy: 0.75 * sente, pup: 0.55, sorriso: 0.1 * sente, pena: 0.25, orecchie: [-0.1 * sente, 0.2 * sente] }, { scala: m.scala / F.scala }),
+    rocco(i, CERCHIO.x + (m.dx - F.dx) / F.scala, CERCHIO.y + (m.dy - F.dy) / F.scala, { ...m.posa, testaYaw: 1, testaPitch: lerp(0.08, 0.26, sente) + (m.posa.testaPitch ?? 0), gx: 0.1, gy: 0.75 * sente, pup: 0.55, sorriso: 0.1 * sente, pena: 0.25, orecchie: [-0.1 * sente, 0.2 * sente] }, { scala: m.scala / F.scala }),
     zara(i, 1780 + z.d, 1440, { ...(z.vivo > 0 ? alPasso(z, 1.2) : { inPiedi: 1, ampiezza: 0, yaw: 1.2, testaYaw: 1.05 }), testaPitch: -0.08, gx: 0.3, pup: 0.62 }),
   ];
 }

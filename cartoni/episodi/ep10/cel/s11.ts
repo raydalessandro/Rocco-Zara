@@ -24,7 +24,7 @@ export const regia: Regia = gira(T, {
   tagli: [{ fino: SCHIENA, primoPiano: false }, { fino: T.a(1) + 0.1, sfuma: 0.9, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [
     { da: [2360, 830, 0.78], a: [2420, 800, 0.86], morbida: true },
-    { da: [3150, 470, 1.7], a: [3420, 520, 1.8], morbida: true },
+    { da: [3300, 440, 1.55], a: [3520, 480, 1.7], morbida: true },
     { da: [2700, 470, 1.35], a: [2680, 460, 1.7], morbida: true },
   ]), i.mondo),
   meteo: () => ({ vento: 0.05, nebbia: 0.1 }),

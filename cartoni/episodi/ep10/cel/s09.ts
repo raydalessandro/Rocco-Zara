@@ -8,7 +8,7 @@ import { FALCATA_MASTINO } from "../../../cel/cast/mastino";
 import { luogo } from "../../../cel/luoghi/anguicorte_vie";
 import { EP10 } from "../copione";
 import { alPasso, bestia, gira, guardia, rocco, sempre, tempi, uccello, zara, zoccoli } from "./comune";
-import { V, inFila } from "./s03";
+import { inFila } from "./s03";
 
 const T = tempi(EP10, "s09");
 const terra = (x: number) => luogo.terra(x);
@@ -45,14 +45,13 @@ function attori(i: Istante): Attore[] {
   const x0 = 2300 - inFila(FILA, T.durata).d;
   const x = x0 + r.d;
   const y = (q: number) => terra(q) + 130;
-  const bue = (dx: number, k: number) => bestia(i, "bue", x + dx, y(x + dx) + (k % 2 ? 14 : -10), { ...zoccoli(sempre(t + k * 0.3, V), 1.3, FALCATA_BUE, 1.12), seme: k, collo: -0.6, testaPitch: 0.3, gy: 0.5, giogo: 1 }, { scala: 1.12 });
+  const bue = (dx: number, k: number) => bestia(i, "bue", x + dx, y(x + dx) + (k % 2 ? 14 : -10), { ...zoccoli({ d: r.d + 440 + k * 33, vivo: 1 }, 1.3, FALCATA_BUE, 1.12), seme: k, collo: -0.6, testaPitch: 0.3, gy: 0.5, giogo: 1 }, { scala: 1.12 });
   return [
     guardia(i, 1650, terra(1650) - 40, 2, { yaw: 0.7, testaYaw: lerp(0.5, 1, rampa(t, FILA, T.a(3))), ritta: 1 }),
     bue(1500, 5), bue(780, 2),
     rocco(i, x, y(x) + r.dy, { ...r.posa, chiuso: 0.12 }, { scala: r.scala }),
-    zara(i, x + 120, y(x) - 60, { ...alPasso(sempre(t, V), 1.25), testaPitch: 0.24, orecchie: [0.8, 0.8], pup: 0.72, sorriso: -0.25, gx: -0.2 }),
+    zara(i, x + 120, y(x) - 60, { ...alPasso({ d: r.d + 440, vivo: 1 }, 1.25), testaPitch: 0.24, orecchie: [0.8, 0.8], pup: 0.72, sorriso: -0.25, gx: -0.2 }),
     bue(-780, 3), bue(-1520, 4),
-    guardia(i, 3950, terra(3950) + 260, 4, { yaw: -0.9, testaYaw: -0.75, ritta: 1 }),
   ];
 }
 export const regia: Regia = gira(T, {
@@ -64,7 +63,7 @@ export const regia: Regia = gira(T, {
     const r = 2300 + inFila(i.t, T.durata).d - inFila(FILA, T.durata).d;
     const [a, b] = ([
       [q(4250, -400, 0.66), q(4120, -400, 0.68)],
-      [[XF(i.t) - 90, terra(4000) - 760, 1.5], [XF(i.t) - 60, terra(4000) - 760, 1.65]],
+      [[XF(i.t) - 90, terra(4000) - 760, 2.05], [XF(i.t) - 60, terra(4000) - 760, 2.35]],
       [q(4800, -260, 0.86), q(5000, -230, 0.95)],
       [q(r + 260, -330, 0.7), q(r + 160, -290, 0.92)],
     ] as const)[i.taglio.n];

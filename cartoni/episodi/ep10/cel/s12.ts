@@ -18,14 +18,14 @@ const M = LATO / 2;
 function attori(i: Istante): Attore[] {
   if (i.taglio.n === 1) return [];
   const { t } = i;
-  const storta = lerp(0.1, 0.42, rampa(t, PIEGA.da, PIEGA.a));
+  const storta = lerp(0.1, 0.6, rampa(t, PIEGA.da, PIEGA.a));
   const drizza = rampa(t, T.a(3), T.a(3) + 0.8);
   return [
     ...(i.taglio.n === 2 ? [
       zolla(i, QUI.x + 1180, Y - 40, { yaw: -0.95, testaYaw: -0.85, collo: -0.35, testaPitch: 0.16, chiuso: 0.12, gx: -0.4, gy: 0.35, sorriso: 0.25, felice: 0.15 }),
     ] : []),
     zara(i, QUI.x - 1020, Y + 60, { yaw: 1.05, testaYaw: 0.95, testaRoll: -0.5 * storta * (1 - drizza), testaPitch: 0.04, gx: 0.3, pup: 0.62, orecchie: [0, 0] }),
-    rocco(i, QUI.x - 520, Y, { ...POSE.testaStorta, yaw: 0.95, testaYaw: lerp(0.8, 0.95, drizza), testaRoll: -(1 - drizza) * (i.taglio.n === 0 ? storta : 0.42), testaPitch: lerp(0.24, -0.04, drizza), gx: 0.3, gy: lerp(0.55, -0.25, drizza), pup: 0.6, sorriso: 0.15 + 0.25 * drizza }),
+    rocco(i, QUI.x - 520, Y, { ...POSE.testaStorta, yaw: 0.95, testaYaw: lerp(0.8, 0.95, drizza), testaRoll: -(1 - drizza) * (i.taglio.n === 0 ? storta : 0.6), testaPitch: lerp(0.24, -0.04, drizza), gx: 0.3, gy: lerp(0.55, -0.25, drizza), pup: 0.6, sorriso: 0.15 + 0.25 * drizza }),
   ];
 }
 export const regia: Regia = gira(T, {

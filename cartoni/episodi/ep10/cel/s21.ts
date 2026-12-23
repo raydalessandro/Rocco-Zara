@@ -25,7 +25,7 @@ function attori(i: Istante): Attore[] {
   return [
     bestia(i, "mulo", 2950 + 150 * t, 1330, { ...zoccoli(z, 1.2, FALCATA_MULO), seme: 1, basto: 1 }),
     bestia(i, "mercante", 2350 + 150 * t, 1340, { ...zoccoli(z, 1.2, FALCATA_MERCANTE), carico: 1 }),
-    rocco(i, ULTIMA.x - 380 + m.dx - F.dx, 1420 + m.dy - F.dy, { ...m.posa, testaYaw: 1.05, testaPitch: 0.1 + (m.posa.testaPitch ?? 0) + 0.2 * giu, gx: 0.2, gy: 0.7 * giu, pena: 0.3, sorriso: 0.1 }, { scala: m.scala / F.scala }),
+    rocco(i, ULTIMA.x - 380 + (m.dx - F.dx) / F.scala, 1420 + (m.dy - F.dy) / F.scala, { ...m.posa, testaYaw: 1.05, testaPitch: 0.1 + (m.posa.testaPitch ?? 0) + 0.2 * giu, gx: 0.2, gy: 0.7 * giu, pena: 0.3, sorriso: 0.1 }, { scala: m.scala / F.scala }),
     zara(i, 1720 + 150 * t, 1450, { ...alPasso(z, 1.2), testaPitch: -0.06 }),
   ];
 }
