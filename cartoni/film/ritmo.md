@@ -15,20 +15,22 @@ La prosa sono 30.185 parole, titoli esclusi. La storia, canzoni comprese, viene:
 |---|---|
 | Asciutta come ep01 (47% della prosa detta) | 1h55′ |
 | Larga come i primi copioni di ep02-ep04 (circa 60%) | 2h32′ |
-| **Obiettivo** | **2h34′** |
+| **Obiettivo** | **2h36′** |
 
 ## Due film
 
 | | Episodi | Storia | Coi titoli di coda |
 |---|---|---|---|
-| **Primo film** | ep01-ep12 | 1h18′ | 1h19′ |
+| **Primo film** | ep01-ep12 | 1h20′ | 1h22′ |
 | **Secondo film** | ep13-ep24 | 1h16′ | 1h19′ |
-| Film unico (scartato) | tutti | 2h34′ | 2h37′ |
+| Film unico (scartato) | tutti | 2h36′ | 2h39′ |
 
 **Due film, divisi al Gran Fiume** (fine di ep12): scelto da Ray il 23/12/2026. Gli episodi sarebbero gli stessi anche in un film solo.
 
-*Perché lì.* È la metà. Le altre fini di volume non dividono bene: dopo ep08 il primo film dura 55 minuti e Rocco non è ancora
-tornato a casa; dopo ep16 dura 1h45′ e si chiude in mezzo a una fuga.
+**Per ora si fa solo il primo**, ep01-ep12 (Ray, lo stesso giorno). Da ep13 in poi la mappa resta sulla carta.
+
+*Perché lì.* È la metà. Le altre fini di volume non dividono bene: dopo ep08 il primo film dura 56 minuti e Rocco non è ancora
+tornato a casa; dopo ep16 dura 1h47′ e si chiude in mezzo a una fuga.
 
 *Il primo finale regge da solo?* Sì per Rocco: il primo film diventa la sua storia. Comincia girando la testa per nascondere il corno,
 finisce a viso aperto davanti al Mastino, senza usarlo. Poi il tremito, Zara accanto, l'ombra e la notte sul fiume, come nella prima
@@ -42,25 +44,25 @@ nodi, un fiume di mezzo»). Non serve scrivere niente.
 
 ## Gli episodi
 
-*Tensione*: 1 quiete, 5 massimo. *Parole*: quelle dette, narratrice e personaggi. Le durate sono senza titoli.
+*Tensione*: 1 quiete, 5 massimo. *Parole*: quelle dette, narratrice e personaggi. Le durate sono senza titoli. Quelle di ep02-ep12 vengono dai testi pronti, quelle da ep13 dalla prosa.
 
 | Ep | Che cosa fa nella storia | Tens. | Durata | Parole | Punto alto | Dove si respira |
 |---|---|---|---|---|---|---|
-| **1 · i Laghi del Vespro** | | | **27:53** | | | |
-| 01 Due mondi | si incontrano e partono | 3 | 6:43 *(vera)* | 778 | p.15, l'ombra nella tempesta | p.16, l'alba; la canzone |
+| **1 · i Laghi del Vespro** | | | **28:12** | | | |
+| 01 Due mondi | si incontrano e partono | 3 | 7:02 *(vera)* | 778 | p.15, l'ombra nella tempesta | p.16, l'alba; la canzone |
 | 02 Il regno senza riflesso | qualcuno guarda che cosa porta Zara | 1 | 6:40 | 750 | p.11, «Cosa portate?» | p.3, la ninna-nanna |
 | 03 Lo specchio | Cervara, perfetta e sola | 2 | 7:00 | 740 | p.13, sedute male | p.17, i due riflessi |
 | 04 Il primo nodo | la piena, il primo nodo | 4 | 7:30 | 700 | p.14-15, le rane tacciono | p.16-19, il coro riprende |
-| **2 · la Conca Ruggente** | | | **25:20** | | | |
-| 05 Il regno dei giuramenti | Rocco rompe e ripara | 2 | 6:20 | 780 | p.13, fermo mezza giornata | p.15, il sasso sull'acqua |
-| 06 L'equivoco che rotola | la farsa delle tre sacche | 2 | 5:10 | 590 | p.8, «TROVATA!» | p.13, l'eco |
-| 07 La breccia | il corno storto tiene l'argine | 5 | 7:00 | 860 | p.12-14 | p.16-17, l'alba, il nome |
-| 08 Le Pietre Incise | litigio, pace, secondo nodo | 2 | 6:50 | 840 | p.13, «Io ho un fratello» | p.17, il doppio passo torna |
-| **3 · il Gran Ducato** | | | **24:40** | | | |
-| 09 La terra del tributo | Rocco torna a casa | 2 | 5:50 | 720 | p.11, il bufalo passa oltre | p.16, il guado segnato |
+| **2 · la Conca Ruggente** | | | **26:25** | | | |
+| 05 Il regno dei giuramenti | Rocco rompe e ripara | 2 | 6:35 | 780 | p.13, fermo mezza giornata | p.15, il sasso sull'acqua |
+| 06 L'equivoco che rotola | la farsa delle tre sacche | 2 | 5:35 | 590 | p.8, «TROVATA!» | p.13, l'eco |
+| 07 La breccia | il corno storto tiene l'argine | 5 | 7:05 | 860 | p.12-14 | p.16-17, l'alba, il nome |
+| 08 Le Pietre Incise | litigio, pace, secondo nodo | 2 | 7:10 | 840 | p.13, «Io ho un fratello» | p.17, il doppio passo torna |
+| **3 · il Gran Ducato** | | | **25:40** | | | |
+| 09 La terra del tributo | Rocco torna a casa | 2 | 6:20 | 720 | p.11, il bufalo passa oltre | p.16, il guado segnato |
 | 10 Il Luogo sepolto | non si annoda, si ricorda | 3 | 6:30 | 800 | p.15, tre zampe sul tiepido | p.19, il tiepido risponde |
-| 11 La corte della Serpe | il mulo firma il falso | 4 | 5:20 | 660 | p.11-12, lo stilo fermo | p.16, verso casa |
-| 12 A viso aperto | tre cariche, il corno non usato | 5 | 7:00 | 780 | p.12-13, un palmo | p.17-19, il fiume · **FINE DEL PRIMO FILM** |
+| 11 La corte della Serpe | il mulo firma il falso | 4 | 5:30 | 660 | p.11-12, lo stilo fermo | p.16, verso casa |
+| 12 A viso aperto | tre cariche, il corno non usato | 5 | 7:20 | 780 | p.12-13, un palmo | p.17-19, il fiume · **FINE DEL PRIMO FILM** |
 | **4 · la Piana dei Savi** | | | **25:30** | | | |
 | 13 Il Gran Fiume | la prima tempesta, più grande | 4 | 6:50 | 660 | p.12-13, il fondo che manca | p.16, «Giorni fa» |
 | 14 Quelli che sanno tutto | la corda diventa «reperto» | 3 | 5:40 | 700 | p.13, le pinze | p.17, le due ombre |
@@ -145,4 +147,4 @@ questa stagione» (ep24 p.1) e «d'estate» (ep16 p.16, che si gira nella stessa
 
 | Ep | Obiettivo | Vera |
 |---|---|---|
-| 01 | — | 6:43 (23/12/2026) |
+| 01 | — | 7:02 (23/12/2026, coi passaggi più lenti; Ray deve ancora vederlo) |
