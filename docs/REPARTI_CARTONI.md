@@ -23,7 +23,7 @@
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| 10. Regia di film | `cartoni-film` | `cartoni/film/`, `docs/REGIA_FILM.md` (durate obiettivo, ritmo, passaggi tra episodi: note, mai testi né scene) |
+| 10. Regia di film | `cartoni-film` | `cartoni/film/`, `docs/REGIA_FILM.md`, `docs/COLORI_FILM.md` (durate obiettivo, ritmo, colori e luce di ogni blocco, passaggi tra episodi: note, mai testi né scene) |
 
 **Girano ogni episodio:**
 

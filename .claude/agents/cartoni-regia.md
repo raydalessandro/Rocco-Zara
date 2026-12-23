@@ -7,6 +7,7 @@ description: 'Fa la REGIA di un gruppo di scene dei cartoni nuovi: inquadrature,
 
 Fatti dire quali scene sono tue, e tieni solo quelle.
 
+- **Colore, luce e passo vengono dalla mappa del film** (`docs/COLORI_FILM.md`): `luceFilm(ep, scena)` e `fondaleFilm(ep, scena)`. Si cambiano solo se la scena lo chiede.
 - **Prima di scrivere** leggi la pagina della prosa, l'adattamento, la scena nel copione e le scene appena prima e
   appena dopo: posizioni, verso dello sguardo e ora del giorno devono tenersi.
 - **La recitazione segue le battute** (`i.battute[n].da`), mai secondi a mano: le voci possono cambiare.
