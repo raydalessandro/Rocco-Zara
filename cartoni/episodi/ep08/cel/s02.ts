@@ -29,7 +29,7 @@ function attori(i: Istante): Attore[] {
     // chi si prepara: vanno e vengono dietro, coi basti
     sta(i, "mulo", 13, 3300 + (parlo ? 0 : 0), 1255, { yaw: -0.7, basto: 3, seme: 2, testaYaw: tra(-0.6, -0.9, ascolta) }, { scala: 0.85, bocca: "" }),
     uno(i, "giurato", 1, 1500 + Math.min(d, 420), 1262, Math.min(d, 420), d < 420 ? 1 : 0, { yaw: tra(1.2, 0.9, ascolta) }, { scala: 0.9 }),
-    sta(i, "leonessa", 1, PEDANA.x - 560 + m.d, tra(TERRA, PEDANA.y + 6, liscio(m.d / 420)), {
+    sta(i, "leonessa", 1, PEDANA.x - 560 + m.d, tra(TERRA, PEDANA.y - 20, liscio(m.d / 420)), {
       yaw: tra(1.2, 0.75, siede), testaYaw: tra(1.1, 0.95, siede), testaPitch: tra(0.02, 0.1, siede), inPiedi: 1 - siede, passo: siede < 1 ? passoFelino("leonessa", m.d) : 0, ampiezza: m.vivo, gx: 0.45, collo: 0.6, sorriso: -0.05 - 0.15 * duri, coda: 0.1,
     }, { appoggia: true }),
     sta(i, "capocava", 1, 1660, 1370, { yaw: 1.1, testaYaw: tra(0.4, 1.15, ascolta), testaPitch: -0.15 * ascolta, mani: [[-20, -90, 50], [16, -84, 54]], opera: 1 - ascolta }, { bocca: "" }),
