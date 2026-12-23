@@ -1,8 +1,7 @@
 // s20 · Tu lo porti meglio (p.15): le due, muso a muso, vicinissime.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { type Attore, MASSI, NOTTE_FONDA, linceFerma, ombra, pausa, quando, scena, zaraFerma } from "./comune";
+import { gira, type Attore, MASSI, linceFerma, pausa, quando, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s20");
 const [peso, tu] = b;
@@ -12,13 +11,11 @@ const XC = P.x + 128;
 const XZ = P.x - 385;
 const VAI = quando(tu, "Vai");
 
-export const regia: Regia = {
+export const regia = gira("s20", {
   luogo: "rivalba",
-  fondale: "notteTempesta",
   cielo: 5,
   tagli: [{ fino: LEI, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [1500, 905, 1.42], a: [1500, 900, 1.5] }, { da: [1450, 890, 1.5], a: [1460, 890, 1.62] }]), i.mondo),
-  luce: () => NOTTE_FONDA,
   meteo: () => ({ vento: 0.08, piena: 0.98 }),
   attori(i): Attore[] {
     const { t } = i;
@@ -29,5 +26,4 @@ export const regia: Regia = {
       { chi: "zara", x: XZ, y: P.y + 8, posa: { ...zaraFerma(i, 1, [1.1]), testaYaw: 0.75, testaPitch: lerp(-0.1, 0.02, capito), orecchie: [-0.15, -0.15], pup: lerp(0.6, 0.48, capito), sorpresa: 0.3 * rampa(t, peso.da + 0.4, peso.a) * (1 - capito), sorriso: 0.2 * capito } },
     ];
   },
-  ombre: () => [ombra(XC, P.y, 170), ombra(XZ, P.y, 170)],
-};
+}, { gesti: [{ chi: "cervara", gesto: "tenerezza", su: "Tu lo porti" }, { chi: "zara", gesto: "capisce", su: "Vai", dopo: 0.4 }] });

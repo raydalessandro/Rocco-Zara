@@ -1,8 +1,7 @@
 // s18 · Le rane tacevano (p.14): un orecchio che si alza. Il canneto vuoto. Quattro secondi senza niente. Il suo respiro.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { type Attore, NOTTE_FONDA, PIANO, ombra, portatrice, quando, scena, zaraFerma } from "./comune";
+import { gira, type Attore, PIANO, portatrice, quando, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s18");
 const [tacevano, fiato] = b;
@@ -12,9 +11,8 @@ const LEI = fiato.da - 0.9;
 const X = 1150;
 const Y = PIANO + 10;
 
-export const regia: Regia = {
+export const regia = gira("s18", {
   luogo: "rivalba",
-  fondale: "notteTempesta",
   cielo: 5,
   tagli: [
     { fino: VUOTO, primoPiano: false },
@@ -30,7 +28,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => NOTTE_FONDA,
   // niente vento: nemmeno le canne
   meteo: () => ({ vento: 0.02, piena: 0.98 }),
   attori(i): Attore[] {
@@ -66,5 +63,4 @@ export const regia: Regia = {
     };
     return i.taglio.n ? [zara] : [ferma(1620, 4, "cucciolo"), ferma(2110, 6, "cesta"), zara];
   },
-  ombre: (i) => (i.taglio.n === 1 ? [] : [ombra(X, Y, 200)]),
-};
+}, { vita: 0.4, gesti: [{ chi: "zara", gesto: "allerta", su: "le rane tacevano", dopo: 0.3 }] });

@@ -1,8 +1,7 @@
 // s06 · Due denti (p.3): la corrente che entra dritta e butta indietro una lontra; poi i massi, a filo d'acqua.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { type Attore, NOTTE, pausa, pelo, scena } from "./comune";
+import { gira, type Attore, pausa, pelo, scena } from "./comune";
 
 const { b } = scena("s06");
 const [denti, varco, massi] = b;
@@ -12,9 +11,8 @@ const PIENA = 0.62;
 /** Ci prova, controcorrente; poi la corrente se la porta via. */
 export const PRESA = lerp(varco.da, varco.a, 0.5);
 
-export const regia: Regia = {
+export const regia = gira("s06", {
   luogo: "rive_basse",
-  fondale: "notteTempesta",
   cielo: 9,
   tagli: [{ fino: AL_VARCO, primoPiano: false }, { fino: AI_MASSI, primoPiano: false }, { fino: 99, sfuma: 1.3, luogo: "rivalba", primoPiano: false }],
   camera: (i) =>
@@ -26,7 +24,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => NOTTE,
   meteo: (i) => ({ vento: 0.45, piena: i.taglio.n === 2 ? 0.93 : PIENA }),
   attori(i): Attore[] {
     const { t } = i;
@@ -39,4 +36,4 @@ export const regia: Regia = {
     return [altra, { chi: "lontra", x, y: pelo(PIENA) + 4 + 9 * Math.sin(t * 5) * (0.5 + via), posa: { nuota: 1, seme: 2, yaw: -1.05 + giro, testaYaw: -0.95 + giro, testaRoll: 0.35 * Math.sin(t * 6) * Math.sin(Math.PI * via), testaPitch: -0.12, sorpresa: 0.3 + 0.7 * via, chiuso: 0.35 * lotta } }];
   },
   cose: (i) => (i.taglio.n === 2 ? [] : [{ tipo: "tuffo", dati: { x: 2240, y: pelo(PIENA) + 6, u: i.q - PRESA, scala: 1.5 } }, { tipo: "spruzzi", dati: { x: 1900, y: pelo(PIENA) - 14, largo: 760, alto: 150, forza: 1, seme: 5 } }]),
-};
+});
