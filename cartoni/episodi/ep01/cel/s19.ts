@@ -62,7 +62,7 @@ export const regia: Regia = {
   camera: (i) =>
     respiro(
       perTaglio(i, [
-        { da: [1060, 900, 1.5], a: [1050, 890, 1.65], morbida: true },
+        { da: [1190, 790, 1.18], a: [1170, 790, 1.28], morbida: true },
         { da: [1320, 720, 1.12], a: [1310, 730, 1.2], morbida: true },
         { da: [1330, 830, 0.9], a: [1400, 850, 0.7], morbida: true },
       ]),
