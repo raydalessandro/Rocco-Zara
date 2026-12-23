@@ -72,5 +72,22 @@
     "versi": [],
     "fonte": "Suno, dicembre 2026 (brano b8f034c1-e203-4167-8c1f-5fd076f0793a), scelta da Ray. DO MINORE, circa 64 battiti al minuto: non si attacca alla musica in Re senza un silenzio o un nero in mezzo. Tagli presi dai respiri del brano, da confermare a orecchio.",
     "licenza": "Generata con Suno (piano Pro): per ora il film resta in casa; da ricontrollare prima di pubblicare."
+  },
+  "rocco-e-zara": {
+    "file": "rocco_e_zara.mp3",
+    "titolo": "Rocco e Zara (la canzone)",
+    "durata": 209.64,
+    "sezioni": {
+      "apertura": [0, 12],
+      "strofa": [12, 45.95],
+      "si-sono-incontrati": [45.95, 84.5],
+      "strofa-due": [84.5, 107.4],
+      "secondo-ritornello": [107.4, 144],
+      "bridge": [144, 157.8],
+      "finale": [157.8, 209.64]
+    },
+    "versi": [],
+    "fonte": "Suno, dicembre 2026 (brano 6ed419be-5a96-4101-844a-33baca427030): la vecchia canzone «Rocco & Zara» di Ray rifatta col modello nuovo, a due voci, con le parole della saga. Ray ha lasciato la scelta della versione. Re maggiore, circa 85 battiti al minuto. Da «apertura» si salta a «si-sono-incontrati» a tempo: 34,075 secondi, dodici battute. Per cambiare versione: si sostituisce il file, si riscrivono questi tempi, e in ep01/partitura.ts il salto.",
+    "licenza": "Generata con Suno (piano Pro): per ora il film resta in casa; da ricontrollare prima di pubblicare."
   }
 }
