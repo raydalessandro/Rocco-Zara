@@ -9,7 +9,7 @@ import { INCASTRO } from "../argine";
 import { SALTO } from "../canalone";
 import { FINESTRE } from "../forterocca_porta";
 import { DISPARTE } from "../pietre_incise";
-import { TAPPE, luogo as salita } from "../salita";
+import { TAPPE, luogo as salita } from "../salita_pietre";
 import { P_LONTANE, P_VICINE, TORRI } from "../torri";
 import { LUCE_ALBA_ROSA, LUCE_GELO, LUCE_TORCE } from "./comune/fuochi";
 
@@ -41,7 +41,7 @@ const RIPRESE: Record<string, Prova> = {
   torri: gira(6, { luogo: "torri", ...torce, camera: (i) => camTra([2400, 900, 0.64], [2600, 860, 0.66], i.taglio.u, true), cose: (i) => [{ tipo: "lumi", piano: "lontano", p: P_LONTANE, dati: { dove: TORRI.lontane.map((q) => q.lume), accesi: (i.t - 3) * 1.2 } }, { tipo: "lumi", piano: "lontano", p: P_VICINE, dati: { dove: TORRI.vicine.map((q) => q.lume), accesi: (i.t - 0.6) * 1.1 } }] }),
   neve: gira(4, { luogo: "neve_antica", ...gelo, camera: (i) => camTra([2300, 900, 0.68], [2500, 980, 0.86], i.taglio.u, true), meteo: () => ({ vento: 0.4, nebbia: 0.3 }) }),
   /** la salita: l'erba, il sole, la nuvola, la lastra */
-  salita: gira(9, { luogo: "salita", ...giorno, camera: (i) => { const x = passo(i, TAPPE.inizio.x + 200, TAPPE.lastra.x, 9); return { x, y: salita.terra(x) - 300, z: 0.68 }; }, meteo: () => ({ vento: 0.35 }), attori: (i) => { const x = passo(i, TAPPE.inizio.x + 200, TAPPE.lastra.x, 9); return [zara(i, x - 60, salita.terra(x))]; } }),
+  salita: gira(9, { luogo: "salita_pietre", ...giorno, camera: (i) => { const x = passo(i, TAPPE.inizio.x + 200, TAPPE.lastra.x, 9); return { x, y: salita.terra(x) - 300, z: 0.68 }; }, meteo: () => ({ vento: 0.35 }), attori: (i) => { const x = passo(i, TAPPE.inizio.x + 200, TAPPE.lastra.x, 9); return [zara(i, x - 60, salita.terra(x))]; } }),
   canalone: gira(5, { luogo: "canalone", ...giorno, camera: (i) => camTra([2390, 960, 0.64], [2390, 960, 0.76], i.taglio.u, true), meteo: () => ({ vento: 0.4 }), attori: (i) => [rocco(i, SALTO.x, SALTO.gradino), zara(i, 1600, SALTO.orlo)] }),
   fuochi: gira(5, { luogo: "fuochi_alti", ...torce, camera: (i) => camTra([2400, 920, 0.68], [2420, 960, 0.82], i.taglio.u, true), meteo: (i) => ({ vento: 0.2, piena: liscio((i.t - 1.5) / 3) }), attori: (i) => [zara(i, 1760, 1310), rocco(i, 3180, 1310)], ombre: ombre([[1760, 1322, 240], [3180, 1324, 430]]) }),
   pietre: gira(5, { luogo: "pietre_incise", ...giorno, camera: (i) => camTra([1500, 900, 0.64], [3300, 940, 0.7], i.taglio.u, true), meteo: () => ({ vento: 0.4 }), attori: (i) => [zara(i, DISPARTE.zara, DISPARTE.y), rocco(i, DISPARTE.rocco, DISPARTE.y)], ombre: ombre([[DISPARTE.zara, DISPARTE.y + 12, 240], [DISPARTE.rocco, DISPARTE.y + 14, 430]]) }),
