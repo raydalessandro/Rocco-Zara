@@ -19,7 +19,7 @@ function attori(i: Istante): Attore[] {
   if (i.taglio.n === 1) return [];
   const lontani = i.taglio.n === 2;
   const u = i.t - i.taglio.da;
-  const x = lontani ? 620 : 330;
+  const x = lontani ? 380 : 330;
   const g = va(u, -2, 14, 1350);
   const r = cammina(u, { da: -2, durata: 14, passi: 16, yaw: 1.2 });
   return [
@@ -38,7 +38,7 @@ export const regia: Regia = {
       perTaglio(i, [
         { da: [2720, 850, 0.72], a: [3130, 850, 0.72] },
         { da: [1080, 1000, 0.95], a: [1230, 1130, 1.45], morbida: true },
-        { da: [2040, 900, 0.62], a: [2040, 900, 0.65] },
+        { da: [2280, 900, 0.62], a: [2280, 900, 0.65] },
       ]),
       i.mondo,
     ),

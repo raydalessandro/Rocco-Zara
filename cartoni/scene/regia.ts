@@ -228,7 +228,7 @@ export function cordaATerra(suolo: Suolo, x0: number, x1: number, luce: Luce, de
 export interface Quadro {
   durata: number;
   suoni?: Suono[];
-  disegna: Inquadratura["disegna"];
+  disegna: NonNullable<Inquadratura["disegna"]>;
 }
 
 /**
