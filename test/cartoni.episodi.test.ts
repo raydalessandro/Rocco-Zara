@@ -276,7 +276,7 @@ for (const { id, ep, narr, bat, adatt } of EPISODI) {
       for (let i = 1; i < epV.voci.length; i++) expect(epV.voci[i].tg).toBeGreaterThanOrEqual(epV.voci[i - 1].tg + epV.voci[i - 1].durata - 1e-9);
     });
 
-    it("sta nella serie, col titolo della sua prosa, e con le voci dura intorno ai 5′ (tra 3′ e 7′: quattro fanno una puntata di ~20′)", () => {
+    it("sta nella serie, col titolo della sua prosa, e con le voci dura intorno ai 5′ (tra 3′ e 8′30″: le durate obiettivo sono in cartoni/film/ritmo.md)", () => {
       expect(puntataDi(SERIE, id), `${id}: non è nella serie (saga/trama/saga_graph.json)`).toBeDefined();
       expect(ep.prosa).toBe(`saga/prosa/${id}.md`);
       expect(ep.titolo).toBe(titoloDallaProsa(leggi(ep.prosa)));

@@ -1,0 +1,287 @@
+{
+ "voce": "sibilia",
+ "stato": "definitiva",
+ "impronta": "e1bf9f8a",
+ "clip": {
+  "s01a/0/0": {
+   "testo": "Rivalba stava sull'acqua come una cosa posata bene",
+   "durata": 2.8,
+   "file": "s01a-0-0.ogg"
+  },
+  "s01b/0/0": {
+   "testo": "In mezzo c'erano i Massi del Consiglio: pietre larghe e lisce, dove il regno si mostra e si decide.",
+   "durata": 5.04,
+   "file": "s01b-0-0.ogg"
+  },
+  "s02/0/0": {
+   "testo": "Sopra il masso più alto, ferma nella luce, c'era una lince giovane.",
+   "durata": 3.68,
+   "file": "s02-0-0.ogg"
+  },
+  "s02/1/0": {
+   "testo": "Non faceva niente. Stava.",
+   "durata": 1.76,
+   "file": "s02-1-0.ogg"
+  },
+  "s03/0/0": {
+   "testo": "Rocco trovò subito da rendersi utile",
+   "durata": 2,
+   "file": "s03-0-0.ogg"
+  },
+  "s03/1/0": {
+   "testo": "A uno grande, i posti d'acqua chiedono sempre qualcosa. A una piccola, per ora, niente.",
+   "durata": 5.44,
+   "file": "s03-1-0.ogg"
+  },
+  "s04/0/0": {
+   "testo": "La lince scese dal masso per salutarli",
+   "durata": 2.401,
+   "file": "s04-0-0.ogg"
+  },
+  "s04/2/0": {
+   "testo": "Si chiamava Cervara. Era il vanto delle rive: glielo dissero in tre.",
+   "durata": 3.76,
+   "file": "s04-2-0.ogg"
+  },
+  "s04/3/0": {
+   "testo": "Aveva i ciuffi delle orecchie perfetti",
+   "durata": 2.16,
+   "file": "s04-3-0.ogg"
+  },
+  "s04/4/0": {
+   "testo": "Se li leccò: un colpetto di zampa, veloce, e di nuovo perfetti.",
+   "durata": 3.76,
+   "file": "s04-4-0.ogg"
+  },
+  "s04/5/0": {
+   "testo": "Zara lo vide. Non seppe ancora cosa farsene.",
+   "durata": 2.48,
+   "file": "s04-5-0.ogg"
+  },
+  "s05/0/0": {
+   "testo": "I Custodi decisero che i Forestieri, per capire il regno, andassero con lei",
+   "durata": 4.059,
+   "file": "s05-0-0.ogg"
+  },
+  "s05/1/0": {
+   "testo": "Dalla barca di Brénta, col carico che si custodisce per i giorni che contano, venne un suono piccolo.",
+   "durata": 5.76,
+   "file": "s05-1-0.ogg"
+  },
+  "s05/2/0": {
+   "testo": "Un colpetto secco, di becco su legno. Poi più niente.",
+   "durata": 2.64,
+   "file": "s05-2-0.ogg"
+  },
+  "s05/3/0": {
+   "testo": "Nessuno si voltò. Era il molo: il legno parla sempre.",
+   "durata": 3.28,
+   "file": "s05-3-0.ogg"
+  },
+  "s06/0/0": {
+   "testo": "Cervara faceva strada, e fare strada le veniva come bere.",
+   "durata": 3.28,
+   "file": "s06-0-0.ogg"
+  },
+  "s06/1/0": {
+   "testo": "Ogni tanto guardava Zara, senza cattiveria, come si guarda una che va da qualche parte.",
+   "durata": 4.8,
+   "file": "s06-1-0.ogg"
+  },
+  "s06/2/0": {
+   "testo": "Zara mise in fila le cose che l'altra faceva meglio. Erano parecchie.",
+   "durata": 3.6,
+   "file": "s06-2-0.ogg"
+  },
+  "s06/3/0": {
+   "testo": "Smise di metterle in fila.",
+   "durata": 1.6,
+   "file": "s06-3-0.ogg"
+  },
+  "s07/0/0": {
+   "testo": "Al pomeriggio provarono il passo del Consiglio: da pietra a pietra, senza suono.",
+   "durata": 3.817,
+   "file": "s07-0-0.ogg"
+  },
+  "s07/1/0": {
+   "testo": "Zara scattò. Era veloce, più veloce di chiunque lì. Ma il suo passo suonava. Poco: abbastanza.",
+   "durata": 5.04,
+   "file": "s07-1-0.ogg"
+  },
+  "s08/0/0": {
+   "testo": "Cervara, dietro, passò sugli stessi sassi come passa la sera: e non si sentì niente.",
+   "durata": 4.72,
+   "file": "s08-0-0.ogg"
+  },
+  "s09/0/0": {
+   "testo": "Fu allora che un camoscio attraversò i Massi.",
+   "durata": 2.197,
+   "file": "s09-0-0.ogg"
+  },
+  "s09/1/0": {
+   "testo": "Quattro tocchi, un soffio, dall'altra parte.",
+   "durata": 2.56,
+   "file": "s09-1-0.ogg"
+  },
+  "s10/2/0": {
+   "testo": "Cervara si voltò a guardarlo. Non disse niente. Se lo tenne.",
+   "durata": 3.44,
+   "file": "s10-2-0.ogg"
+  },
+  "s11a/0/0": {
+   "testo": "La sera, Zara si sedette in fondo a una passerella",
+   "durata": 2.88,
+   "file": "s11a-0-0.ogg"
+  },
+  "s11a/1/0": {
+   "testo": "Non era stanca. Era piena di cose fatte quasi bene, che è una stanchezza più lunga.",
+   "durata": 4.48,
+   "file": "s11a-1-0.ogg"
+  },
+  "s11b/0/0": {
+   "testo": "Nell'acqua ferma il suo riflesso era un po' meno sfumato di ieri. Non abbastanza.",
+   "durata": 4.24,
+   "file": "s11b-0-0.ogg"
+  },
+  "s12/0/0": {
+   "testo": "Rocco venne a sedersi vicino. Non chiese. Le mise accanto il silenzio, che era la cosa sua che pesava meglio.",
+   "durata": 5.84,
+   "file": "s12-0-0.ogg"
+  },
+  "s13/5/0": {
+   "testo": "Cervara la guardò. Per la prima volta, non rispose subito.",
+   "durata": 3.44,
+   "file": "s13-5-0.ogg"
+  },
+  "s14/3/0": {
+   "testo": "Non era una risposta. Era una cosa detta bene al posto di una risposta",
+   "durata": 4.16,
+   "file": "s14-3-0.ogg"
+  },
+  "s15a/0/0": {
+   "testo": "Quella notte Zara non dormì.",
+   "durata": 1.76,
+   "file": "s15a-0-0.ogg"
+  },
+  "s15b/0/0": {
+   "testo": "Uscì piano. La luna stava bassa sull'acqua, vera due volte.",
+   "durata": 3.65,
+   "file": "s15b-0-0.ogg"
+  },
+  "s16/0/0": {
+   "testo": "Passando sopra il molo lo risentì: piccolo, fitto, dal buio della barca di Brénta.",
+   "durata": 4.88,
+   "file": "s16-0-0.ogg"
+  },
+  "s16/1/0": {
+   "testo": "E sotto, un altro suono, lungo e pari: qualcuno, a bordo, russava di gusto.",
+   "durata": 4.8,
+   "file": "s16-1-0.ogg"
+  },
+  "s16/2/0": {
+   "testo": "Zara aveva altro per la testa, e passò.",
+   "durata": 2.32,
+   "file": "s16-2-0.ogg"
+  },
+  "s17/0/0": {
+   "testo": "Le Coppelle stavano nella notte come stanno da sempre: pietre larghe, e sopra le conche tonde a cerchi, piene di luna.",
+   "durata": 6.4,
+   "file": "s17-0-0.ogg"
+  },
+  "s17/1/0": {
+   "testo": "E in mezzo alle pietre c'era già qualcuno.",
+   "durata": 2.24,
+   "file": "s17-1-0.ogg"
+  },
+  "s18/0/0": {
+   "testo": "Cervara. Sola, seduta male. Lei, seduta male, coi ciuffi d'un orecchio piegati di lato.",
+   "durata": 4.96,
+   "file": "s18-0-0.ogg"
+  },
+  "s19/2/0": {
+   "testo": "La frase cadde nel cerchio, a metà.",
+   "durata": 1.76,
+   "file": "s19-2-0.ogg"
+  },
+  "s19/3/0": {
+   "testo": "Zara si sedette accanto. Male anche lei, per compagnia.",
+   "durata": 2.96,
+   "file": "s19-3-0.ogg"
+  },
+  "s20/0/0": {
+   "testo": "Stettero un poco così, due schiene nella notte",
+   "durata": 2.64,
+   "file": "s20-0-0.ogg"
+  },
+  "s21/0/0": {
+   "testo": "Zara, che aveva passato giorni a metterle in fila i primati, sentì la fila rovesciarsi tutta insieme.",
+   "durata": 5.6,
+   "file": "s21-0-0.ogg"
+  },
+  "s21/1/0": {
+   "testo": "Il vanto del regno le aveva appena detto la cosa che lei avrebbe dato una stagione per sentirsi dire.",
+   "durata": 4.64,
+   "file": "s21-1-0.ogg"
+  },
+  "s22/2/0": {
+   "testo": "Lo mostrò una volta, lenta, da pari a pari",
+   "durata": 2.395,
+   "file": "s22-2-0.ogg"
+  },
+  "s23a/0/0": {
+   "testo": "Zara provò. La pietra, sotto, non disse niente.",
+   "durata": 2.72,
+   "file": "s23a-0-0.ogg"
+  },
+  "s23b/0/0": {
+   "testo": "Sui Massi del Consiglio, per la prima volta, una tigre passò come passa la sera.",
+   "durata": 3.76,
+   "file": "s23b-0-0.ogg"
+  },
+  "s24/0/0": {
+   "testo": "Sulla discesa Cervara si fermò a sistemarsi i ciuffi",
+   "durata": 3.04,
+   "file": "s24-0-0.ogg"
+  },
+  "s24/1/0": {
+   "testo": "E stavolta Zara la vide per intero: il gesto, e la cosa sotto il gesto.",
+   "durata": 4.383,
+   "file": "s24-1-0.ogg"
+  },
+  "s25/0/0": {
+   "testo": "Certi specchi funzionano così: basta guardarci dentro insieme, una volta.",
+   "durata": 4.32,
+   "file": "s25-0-0.ogg"
+  },
+  "s25/1/0": {
+   "testo": "Zara non era l'unica, a tenersi in ordine il davanti mentre il dietro tremava. Non lo era mai stata.",
+   "durata": 5.12,
+   "file": "s25-1-0.ogg"
+  },
+  "s26/0/0": {
+   "testo": "Al mattino Zara si sporse dal solito punto. Il riflesso c'era, più fermo ai bordi: quasi vero due volte, ormai.",
+   "durata": 7.04,
+   "file": "s26-0-0.ogg"
+  },
+  "s26/1/0": {
+   "testo": "Dietro il suo passò quello di Cervara, dritto e perfetto come il primo giorno.",
+   "durata": 4.48,
+   "file": "s26-1-0.ogg"
+  },
+  "s26/2/0": {
+   "testo": "Solo che adesso Zara sapeva cosa costava, quel dritto.",
+   "durata": 2.96,
+   "file": "s26-2-0.ogg"
+  },
+  "s27/0/0": {
+   "testo": "Restò a guardare i due riflessi, e la domanda le salì da sola:",
+   "durata": 3.44,
+   "file": "s27-0-0.ogg"
+  },
+  "s27/1/0": {
+   "testo": "chi delle due, veramente, era lo specchio?",
+   "durata": 2,
+   "file": "s27-1-0.ogg"
+  }
+ }
+}

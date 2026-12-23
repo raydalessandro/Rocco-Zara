@@ -13,7 +13,7 @@ La regola è in `docs/REGIA_FILM.md`. La prima parola viene almeno 0,3 s dopo la
 | Scena | Entra con | Perché |
 |---|---|---|
 | s01b, s03, s04, s05, s06, s16 | dissolvenza 1,5 s | posto vicino, stessa luce |
-| s07, s11, s17, s24, s26, s28 | dissolvenza 2 s | cambia l'ora o il posto |
+| s07, s11a, s17, s24, s26, s28 | dissolvenza 2 s | cambia l'ora o il posto |
 | s23b | dissolvenza 2 s | dalle Coppelle ai Massi: la stessa notte, la stessa zampa |
 | s13, s15a | nero 2,6 s | passa una notte; passa un giorno |
 | s15b | dissolvenza 1,5 s | dalla tana al sentiero |

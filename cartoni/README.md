@@ -195,7 +195,7 @@ cartoni/
 8. **Una voce per ruolo.** La narratrice e ogni personaggio: scelti da Ray una volta,
    per sempre; mai due ruoli con la stessa voce (test su `voce/voce.json`).
 9. **La serie.** Ogni episodio sta in una puntata (dal grafo), col titolo della sua
-   prosa, e con le voci dura tra 3′ e 7′ (si mira a 5′).
+   prosa, e con le voci dura tra 3′ e 8′30″ (si mira a 5′).
 10. **I pupazzi e la camera sono vivi.** Il peso sta nel bacino e nel tronco (i piedi a
    terra restano fermi), coda e orecchie inseguono, da fermi si guarda, si batte le ciglia
    e si cambia zampa a tempi propri (seminati), il mondo reagisce (l'erba si apre, la

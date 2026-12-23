@@ -459,8 +459,9 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
 - **La narratrice la leggerà Ray** (23/12/2026: per ora resta `sibilia`). L'elenco dei pezzi è
   `episodi/ep01/voce/da_leggere.md` (`narra.ts --episodio ep01 --elenco`); le registrazioni si
   mettono con `--importa <cartella>` dopo aver messo `voce: "ray"` alla narratrice in
-  `voce.json`: le durate sono quelle vere, e i tempi delle scene le seguono. Fino ad allora
-  non si registra altra narrazione: gli episodi in `rimandati` tengono la voce di prima.
+  `voce.json`: le durate sono quelle vere, e i tempi delle scene le seguono. Intanto
+  gli episodi si producono con `sibilia`. Se cambiano solo gli id delle scene e non le parole, le
+  riprese si rimettono al loro posto con `--riaccorda`, senza rileggere.
 - **Il timbro si corregge nel missaggio**, non nelle riprese: una candidata può avere il suo
   `calore` con un `timbro` (taglia-bassi, campane, acuti). Si guarda lo spettro accanto a
   quello di una voce naturale: `sibilia` aveva 10 dB in meno sopra i 1200 Hz («sembra al
