@@ -131,6 +131,7 @@ interface Pagina {
   goto(url: string): Promise<unknown>;
   addScriptTag(o: { content: string }): Promise<unknown>;
   evaluate<A, R>(f: (a: A) => R, a: A): Promise<R>;
+  close(): Promise<void>;
 }
 interface Browser {
   newPage(): Promise<Pagina>;
@@ -144,6 +145,8 @@ class Lavoratore {
   async immagine(js: string, f: Fotogramma, larga: number, etichetta?: string): Promise<Buffer> {
     if (!this.pagina || this.js !== js) {
       this.browser ??= (await apriChromium()) as Browser;
+      // la pagina di prima ha in memoria i suoi fondali: se resta aperta, dopo una dozzina di scene la memoria finisce
+      await this.pagina?.close();
       this.pagina = await this.browser.newPage();
       await this.pagina.goto("about:blank");
       await this.pagina.addScriptTag({ content: js });
