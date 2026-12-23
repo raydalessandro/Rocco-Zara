@@ -23,7 +23,7 @@ export const regia = gira("s14", {
       perTaglio(i, [
         { da: [2160, 980, 0.86], a: [2900, 1010, 0.95], morbida: true },
         { da: [3170, 1140, 1.55], a: [3180, 1135, 1.75], morbida: true },
-        { da: [3480, 960, 1.05], a: [4420, 960, 1.12], morbida: true },
+        { da: [3480, 960, 1.05], a: [4310, 960, 1.12], morbida: true },
       ]),
       i.mondo,
     ),
