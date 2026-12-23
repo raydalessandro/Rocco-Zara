@@ -22,7 +22,7 @@ ogni volta che si vede camminare; senza, è spento e i fotogrammi restano identi
 - **La regia dice solo la strada**: la `x`, il passo, e `y: luogo.terra(x)`. Niente archi tra un sasso e l'altro, niente `salita`,
   niente `appoggia` che cambia sopra i vuoti: quando c'è `terreno`, sono solo d'intralcio.
 - **Un luogo** dice la forma del suolo con `terra(x)` (la quota) e `tratti` (dove si può posare, da sinistra a destra; in mezzo è
-  vuoto). Senza `tratti` si posa dappertutto. L'esempio è `luoghi/rivalba/index.ts`.
+  vuoto). Senza `tratti` si posa dappertutto. Una scala ha un tratto per pedata, accostati. L'esempio è `luoghi/rivalba/index.ts`.
 - **Un pupazzo** partecipa se i suoi `appoggi` dicono `alta` (quanto la suola sta sopra il suo posto) e se applica `posa.piante`, lo
   scarto di ogni zampa nel corpo: di lato, in giù, in avanti. Oggi: Rocco, Zara, lince, Cervara, le famiglie di orso e montanaro.
 - **Un salto vero** resta della regia: `appoggia: false` per la durata del volo, e lì il motore non tocca niente.
