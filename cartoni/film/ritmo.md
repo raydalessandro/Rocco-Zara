@@ -15,20 +15,20 @@ La prosa sono 30.185 parole, titoli esclusi. La storia, canzoni comprese, viene:
 |---|---|
 | Asciutta come ep01 (47% della prosa detta) | 1h55′ |
 | Larga come i primi copioni di ep02-ep04 (circa 60%) | 2h32′ |
-| **Obiettivo** | **2h32′** |
+| **Obiettivo** | **2h34′** |
 
 ## Due film
 
 | | Episodi | Storia | Coi titoli di coda |
 |---|---|---|---|
-| **Primo film** | ep01-ep12 | 1h16′ | 1h18′ |
+| **Primo film** | ep01-ep12 | 1h18′ | 1h19′ |
 | **Secondo film** | ep13-ep24 | 1h16′ | 1h19′ |
-| Film unico (scartato) | tutti | 2h32′ | 2h36′ |
+| Film unico (scartato) | tutti | 2h34′ | 2h37′ |
 
 **Due film, divisi al Gran Fiume** (fine di ep12): scelto da Ray il 23/12/2026. Gli episodi sarebbero gli stessi anche in un film solo.
 
-*Perché lì.* È metà esatta. Le altre fini di volume non dividono bene: dopo ep08 il primo film dura 53 minuti e Rocco non è ancora
-tornato a casa; dopo ep16 dura 1h43′ e si chiude in mezzo a una fuga.
+*Perché lì.* È la metà. Le altre fini di volume non dividono bene: dopo ep08 il primo film dura 55 minuti e Rocco non è ancora
+tornato a casa; dopo ep16 dura 1h45′ e si chiude in mezzo a una fuga.
 
 *Il primo finale regge da solo?* Sì per Rocco: il primo film diventa la sua storia. Comincia girando la testa per nascondere il corno,
 finisce a viso aperto davanti al Mastino, senza usarlo. Poi il tremito, Zara accanto, l'ombra e la notte sul fiume, come nella prima
@@ -46,11 +46,11 @@ nodi, un fiume di mezzo»). Non serve scrivere niente.
 
 | Ep | Che cosa fa nella storia | Tens. | Durata | Parole | Punto alto | Dove si respira |
 |---|---|---|---|---|---|---|
-| **1 · i Laghi del Vespro** | | | **26:23** | | | |
+| **1 · i Laghi del Vespro** | | | **27:53** | | | |
 | 01 Due mondi | si incontrano e partono | 3 | 6:43 *(vera)* | 778 | p.15, l'ombra nella tempesta | p.16, l'alba; la canzone |
-| 02 Il regno senza riflesso | qualcuno guarda che cosa porta Zara | 1 | 6:50 | 720 | p.11, «Cosa portate?» | p.3, la ninna-nanna |
-| 03 Lo specchio | Cervara, perfetta e sola | 2 | 6:00 | 710 | p.13, sedute male | p.17, i due riflessi |
-| 04 Il primo nodo | la piena, il primo nodo | 4 | 6:50 | 790 | p.14-15, le rane tacciono | p.16-19, il coro riprende |
+| 02 Il regno senza riflesso | qualcuno guarda che cosa porta Zara | 1 | 6:40 | 750 | p.11, «Cosa portate?» | p.3, la ninna-nanna |
+| 03 Lo specchio | Cervara, perfetta e sola | 2 | 7:00 | 740 | p.13, sedute male | p.17, i due riflessi |
+| 04 Il primo nodo | la piena, il primo nodo | 4 | 7:30 | 700 | p.14-15, le rane tacciono | p.16-19, il coro riprende |
 | **2 · la Conca Ruggente** | | | **25:20** | | | |
 | 05 Il regno dei giuramenti | Rocco rompe e ripara | 2 | 6:20 | 780 | p.13, fermo mezza giornata | p.15, il sasso sull'acqua |
 | 06 L'equivoco che rotola | la farsa delle tre sacche | 2 | 5:10 | 590 | p.8, «TROVATA!» | p.13, l'eco |
@@ -93,6 +93,8 @@ Dopo la corsa di ep16, **ep17 è il più lento del film**: due minuti quasi senz
 
 ## I passaggi
 
+Quanto durano nero e dissolvenze: `docs/REGIA_FILM.md`, «I passaggi».
+
 | Da → a | Come |
 |---|---|
 | 01 → 02 | nero alla fine della canzone; sul nero, il verso della folaga |
@@ -100,11 +102,11 @@ Dopo la corsa di ep16, **ep17 è il più lento del film**: due minuti quasi senz
 | 03 → 04 | i due riflessi fermi; le rane sul nero, poi il grido |
 | 04 → 05 | il cenno del Custode; nero; il ruggito cresce prima dell'immagine |
 | 05 → 06 | nero; il mercato si sente prima di vedersi |
-| 06 → 07 | la battuta di Fagotto, stacco sul gelo: qui il contrasto serve |
+| 06 → 07 | la battuta di Fagotto, tenuta; nero; il gelo si sente prima di vedersi |
 | 07 → 08 | nero lungo, passa tempo |
 | 08 → 09 | dal «non rispondere» del Montanaro all'Aperto immenso; nero |
 | 09 → 10 | il cerchietto inciso; dissolvenza; il brusio dritto degli zoccoli |
-| 10 → 11 | la zampa tiepida; stacco sul «PER ORDINE» |
+| 10 → 11 | la zampa tiepida; nero; il «PER ORDINE» comincia sul nero |
 | 11 → 12 | la scaglia di Aspide ferma; nero; vento del valico |
 | 12 → 13 | il fiume nel buio, tenuto a lungo; **fine del primo film**; il secondo si apre sullo stesso fiume, più forte |
 | 13 → 14 | «Ricorda come.»; nero; la voce del portinaio comincia sul nero |
@@ -114,7 +116,7 @@ Dopo la corsa di ep16, **ep17 è il più lento del film**: due minuti quasi senz
 | 17 → 18 | nero; «Ancora in cammino?» sul nero |
 | 18 → 19 | il pipistrello che dorme; nero; vento |
 | 19 → 20 | il ciuffo bianco; la filastrocca da lontano, sul nero |
-| 20 → 21 | «Chi verrà, verrà visto.»; stacco netto sul rumore delle gare |
+| 20 → 21 | «Chi verrà, verrà visto.»; stacco netto sul rumore delle gare (l'unico: fa ridere) |
 | 21 → 22 | la battuta della Lupa; nero corto; «RISSA!» |
 | 22 → 23 | il respiro che conta, sul nero; poi il giro della fibra |
 | 23 → 24 | i tre passi insieme; dissolvenza lunga; la nota del vento |
