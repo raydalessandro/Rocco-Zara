@@ -12,10 +12,15 @@
 // In un'inquadratura: `brano: { id, da, dal, al }` (montaggio.ts) e le didascalie
 // dei versi con `canto: id` — le fa `versiCantati`. Il brano suona a tempo vero,
 // con la musica: cala sotto le voci come la partitura.
+//
+// Sotto più scene di fila il brano sta invece nella partitura, come sezione
+// (`SezioneBrano`, audio/partitura.ts): un taglio col nome della sua sezione nel
+// registro, che segue il montaggio. I posti li dà `postiDelleSezioni`.
 
 import type { Didascalia } from "../motore/didascalie";
 import { type Episodio, type UsoBrano, scaletta } from "../motore/montaggio";
 import { smooth } from "../motore/tempo";
+import type { Sezione, SezioneBrano } from "./partitura";
 import { Bus, SR } from "./sintesi";
 
 /** Un brano del registro (cartoni/brani/brani.json). */
@@ -75,6 +80,46 @@ export function postiDeiBrani(ep: Episodio, brani: Brani): PostoBrano[] {
     // la canticchiata può accompagnare le scene dopo; i versi però stanno nella sua)
     const al = Math.min(b.al ?? reg.durata, reg.durata);
     out.push({ id: b.id, tg: p.inizio + b.da, dal, al, vol: b.vol ?? 1, entra: b.entra ?? 0.4, esce: b.esce ?? 1.2 });
+  }
+  return out;
+}
+
+/**
+ * Dove suonano i tagli messi nella partitura. Il taglio va dall'inizio della prima
+ * inquadratura alla fine dell'ultima: se è più lungo sfuma lì, se è più corto
+ * sfuma da sé, o (con `riprende`) ricomincia da quel punto incrociando i due giri.
+ */
+export function postiDelleSezioni(ep: Episodio, sezioni: readonly (Sezione | SezioneBrano)[], brani: Brani): PostoBrano[] {
+  const sc = scaletta(ep);
+  const out: PostoBrano[] = [];
+  for (const z of sezioni) {
+    if (!("brano" in z)) continue;
+    const b = z.brano;
+    const qui = `${ep.id}, ${z.da}–${z.a}`;
+    const taglio = brani[b.id]?.sezioni[b.sezione];
+    if (!taglio) throw new Error(`${qui}: il taglio «${b.sezione}» del brano «${b.id}» non c'è in cartoni/brani/brani.json`);
+    const prima = sc.find((p) => p.q.id === z.da);
+    const ultima = sc.find((p) => p.q.id === z.a);
+    if (!prima || !ultima) throw new Error(`${qui}: l'inquadratura non c'è nel copione`);
+    const [dal, al] = taglio;
+    const fine = ultima.fine;
+    const vol = b.vol ?? 1;
+    const esce = b.esce ?? 1.2;
+    const incrocio = b.incrocio ?? 1.5;
+    if (b.riprende !== undefined && (b.riprende < dal || al - b.riprende <= 2 * incrocio)) throw new Error(`${qui}: «riprende» deve stare nel taglio, a più di due incroci dalla fine`);
+    let tg = prima.inizio + (z.ritardo ?? 0);
+    let da = dal;
+    let entra = b.entra ?? 0.4;
+    while (tg < fine) {
+      const resto = fine - tg;
+      // si riprende solo se dopo l'incrocio c'è ancora da suonare
+      const ancora = b.riprende !== undefined && resto > al - da;
+      out.push({ id: b.id, tg, dal: da, al: Math.min(al, da + resto), vol, entra, esce: ancora ? incrocio : esce });
+      if (!ancora) break;
+      tg += al - da - incrocio;
+      da = b.riprende!;
+      entra = incrocio;
+    }
   }
   return out;
 }

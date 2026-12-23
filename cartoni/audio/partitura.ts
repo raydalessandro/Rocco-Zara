@@ -7,6 +7,10 @@
 // il basso (le radici, o un ostinato: i passi di qualcuno), i timpani; e, se
 // serve, un controcanto (una seconda melodia, dall'altra parte).
 // L'episodio scrive solo i dati (episodi/<id>/partitura.ts); qui si suona.
+//
+// Una sezione può anche essere un TAGLIO di un brano registrato (cartoni/brani/):
+// qui non suona niente, il suo posto lo dà `postiDelleSezioni` (audio/brani.ts) e
+// lo mette nella colonna render/suona.ts. Sotto un taglio la sintesi tace.
 
 import { type Episodio, scaletta } from "../motore/montaggio";
 import { Bus, arpa, basso, flauto, pad, timpano } from "./sintesi";
@@ -51,6 +55,39 @@ export interface Sezione {
   vel?: number;
   /** ritardo d'ingresso (s) dall'inizio della prima inquadratura */
   ritardo?: number;
+}
+
+/** Un taglio di un brano registrato, sotto una o più inquadrature di fila. */
+export interface SezioneBrano {
+  /** dalla prima all'ultima inquadratura (id) */
+  da: string;
+  a: string;
+  /** ritardo d'ingresso (s) dall'inizio della prima inquadratura */
+  ritardo?: number;
+  brano: TaglioBrano;
+}
+
+export interface TaglioBrano {
+  /** l'id nel registro (cartoni/brani/brani.json) e il nome della sua sezione */
+  id: string;
+  sezione: string;
+  vol?: number;
+  /** sfumata d'entrata e d'uscita (s) */
+  entra?: number;
+  esce?: number;
+  /**
+   * Se le scene durano più del taglio: da che secondo del brano riprendere, e
+   * in quanti secondi i due giri si incrociano. Senza, il taglio sfuma e poi è
+   * silenzio (che è musica anche lui).
+   */
+  riprende?: number;
+  incrocio?: number;
+}
+
+/** La musica di un episodio, con le sue sezioni in vista (servono a mettere i brani). */
+export interface Musica {
+  (bus: Bus, ep: Episodio): void;
+  readonly sezioni: readonly (Sezione | SezioneBrano)[];
 }
 
 /** Suona una sezione tra t0 e t1 (secondi) sul bus. */
@@ -120,15 +157,17 @@ export function suonaSezione(bus: Bus, z: Sezione, t0: number, t1: number): void
 }
 
 /** La musica di un episodio da una lista di sezioni: `export default suona(SEZIONI)`. */
-export function suona(sezioni: readonly Sezione[]): (bus: Bus, ep: Episodio) => void {
-  return (bus, ep) => {
+export function suona(sezioni: readonly (Sezione | SezioneBrano)[]): Musica {
+  const musica = (bus: Bus, ep: Episodio): void => {
     const sc = scaletta(ep);
     const dove = (id: string) => sc.find((p) => p.q.id === id);
     for (const z of sezioni) {
+      if ("brano" in z) continue; // è registrato: lo mette postiDelleSezioni
       const a = dove(z.da);
       const b = dove(z.a);
       if (!a || !b) continue;
       suonaSezione(bus, z, a.inizio, b.fine);
     }
   };
+  return Object.assign(musica, { sezioni });
 }
