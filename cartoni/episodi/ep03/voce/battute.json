@@ -17,133 +17,133 @@
   }
  },
  "clip": {
-  "s05/0/0": {
+  "s04/1/0": {
    "chi": "cervara",
    "voce": "siwis-cervara",
    "testo": "Qui si fa così,",
    "durata": 1.164,
-   "file": "s05-0-0.ogg",
+   "file": "s04-1-0.ogg",
    "bocca": "138885468305885038886566654400"
   },
-  "s19/0/0": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Il mio posto è qui,",
-   "durata": 1.322,
-   "file": "s19-0-0.ogg",
-   "bocca": "3788888860088754058776022576543200"
-  },
-  "s19/1/0": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Qui si nasce con l'acqua in—",
-   "durata": 1.799,
-   "file": "s19-1-0.ogg",
-   "bocca": "017864588888865577068777870008875678876555420"
-  },
-  "s20/1/0": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Com'è cosa.",
-   "durata": 1.041,
-   "file": "s20-1-0.ogg",
-   "bocca": "128888771037877765777654400"
-  },
-  "s21/0/0": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "È come i ciuffi,",
-   "durata": 1.258,
-   "file": "s21-0-0.ogg",
-   "bocca": "58860488888743546774000266554400"
-  },
-  "s21/1/0": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Belli. Fermi. Di casa.",
-   "durata": 1.575,
-   "file": "s21-1-0.ogg",
-   "bocca": "4588877786210488678875472158887557765300"
-  },
-  "s21/1/2": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Si fa così, e io lo so fare.",
-   "durata": 1.919,
-   "file": "s21-1-2.ogg",
-   "bocca": "035860787006887568840687788777443773007877554320"
-  },
-  "s29/0/0": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Il vanto delle rive,",
-   "durata": 1.411,
-   "file": "s29-0-0.ogg",
-   "bocca": "488864788881477588778864677731654200"
-  },
-  "s29/0/2": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Di un posto dove tutto si fa così, e nessuno—",
-   "durata": 2.796,
-   "file": "s29-0-2.ogg",
-   "bocca": "2688880688502868868506730286346248702787556664000688876443357776776420"
-  },
-  "s31/0/0": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Tu almeno vai da qualche parte,",
-   "durata": 1.988,
-   "file": "s31-0-0.ogg",
-   "bocca": "34788788888887548877648600587504730676751000553310"
-  },
-  "s33/0/0": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Il passo sui massi,",
-   "durata": 1.512,
-   "file": "s33-0-0.ogg",
-   "bocca": "48885078863158733688888887521105655420"
-  },
-  "s33/0/2": {
-   "chi": "cervara",
-   "voce": "siwis-cervara",
-   "testo": "Non è nelle zampe. È nel peso. Prima tu. Poi la zampa.",
-   "durata": 3.315,
-   "file": "s33-0-2.ogg",
-   "bocca": "47888888778854588877105641006888760067775566400047888703575006888687446887640564200"
-  },
-  "s15/0/0": {
+  "s10/0/0": {
    "chi": "rocco",
    "voce": "qwen-rocco",
    "testo": "Ecco,",
    "durata": 0.39,
-   "file": "s15-0-0.ogg",
+   "file": "s10-0-0.ogg",
    "bocca": "6883076530"
   },
-  "s15/0/2": {
+  "s10/1/0": {
    "chi": "rocco",
    "voce": "qwen-rocco",
    "testo": "Lui è l'acqua. Voi due siete ancora pioggia.",
    "durata": 3.542,
-   "file": "s15-0-2.ogg",
+   "file": "s10-1-0.ogg",
    "bocca": "00026888888700777765200433300000000000000000000057887557787634436741766437765046321142100"
   },
-  "s20/0/0": {
+  "s13/0/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Il mio posto è qui,",
+   "durata": 1.322,
+   "file": "s13-0-0.ogg",
+   "bocca": "3788888860088754058776022576543200"
+  },
+  "s13/1/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Qui si nasce con l'acqua in—",
+   "durata": 1.799,
+   "file": "s13-1-0.ogg",
+   "bocca": "017864588888865577068777870008875678876555420"
+  },
+  "s13/2/0": {
    "chi": "zara",
    "voce": "qwen-zara",
    "testo": "E com'è?",
    "durata": 0.576,
-   "file": "s20-0-0.ogg",
+   "file": "s13-2-0.ogg",
    "bocca": "587105888888610"
   },
-  "s20/2/0": {
+  "s13/3/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Com'è cosa.",
+   "durata": 1.041,
+   "file": "s13-3-0.ogg",
+   "bocca": "128888771037877765777654400"
+  },
+  "s13/4/0": {
    "chi": "zara",
    "voce": "qwen-zara",
    "testo": "Nascere col posto già pronto.",
    "durata": 1.903,
-   "file": "s20-2-0.ogg",
+   "file": "s13-4-0.ogg",
    "bocca": "488876566877217760068863048653876007887774045520"
+  },
+  "s14/0/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "È come i ciuffi,",
+   "durata": 1.258,
+   "file": "s14-0-0.ogg",
+   "bocca": "58860488888743546774000266554400"
+  },
+  "s14/1/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Belli. Fermi. Di casa.",
+   "durata": 1.575,
+   "file": "s14-1-0.ogg",
+   "bocca": "4588877786210488678875472158887557765300"
+  },
+  "s14/2/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Si fa così, e io lo so fare.",
+   "durata": 1.919,
+   "file": "s14-2-0.ogg",
+   "bocca": "035860787006887568840687788777443773007877554320"
+  },
+  "s19/0/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Il vanto delle rive,",
+   "durata": 1.411,
+   "file": "s19-0-0.ogg",
+   "bocca": "488864788881477588778864677731654200"
+  },
+  "s19/1/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Di un posto dove tutto si fa così, e nessuno—",
+   "durata": 2.796,
+   "file": "s19-1-0.ogg",
+   "bocca": "2688880688502868868506730286346248702787556664000688876443357776776420"
+  },
+  "s20/1/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Tu almeno vai da qualche parte,",
+   "durata": 1.988,
+   "file": "s20-1-0.ogg",
+   "bocca": "34788788888887548877648600587504730676751000553310"
+  },
+  "s22/0/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Il passo sui massi,",
+   "durata": 1.512,
+   "file": "s22-0-0.ogg",
+   "bocca": "48885078863158733688888887521105655420"
+  },
+  "s22/1/0": {
+   "chi": "cervara",
+   "voce": "siwis-cervara",
+   "testo": "Non è nelle zampe. È nel peso. Prima tu. Poi la zampa.",
+   "durata": 3.315,
+   "file": "s22-1-0.ogg",
+   "bocca": "47888888778854588877105641006888760067775566400047888703575006888687446887640564200"
   }
  }
 }

@@ -6,6 +6,7 @@
 
 import { type Luce, inLuce } from "../motore/colore";
 import { type Camera } from "../motore/fotogramma";
+import type { Inquadratura, Suono } from "../motore/montaggio";
 import { elemento, fnv1a32, rumore1 } from "../motore/caso";
 import { type Defs, type P, ellisseD, g, n, path } from "../motore/svg";
 import { anticipo, assesto, clamp, molla } from "../motore/tempo";
@@ -220,4 +221,56 @@ export function cordaATerra(suolo: Suolo, x0: number, x1: number, luce: Luce, de
   }
   void luce;
   return path(d, { stroke: fibra, "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }) + path(nodi, { fill: "#7d6440" });
+}
+
+// ---------------------------------------------------- i quadri dentro una scena --
+/** Un quadro: un disegno coi suoi tempi e i suoi suoni, che una scena del copione mette in fila. */
+export interface Quadro {
+  durata: number;
+  suoni?: Suono[];
+  disegna: NonNullable<Inquadratura["disegna"]>;
+}
+
+/**
+ * I tempi di un quadro nella scena: nodi [secondo della scena, secondo del quadro], crescenti.
+ * Il primo nodo dice quando il quadro entra; dopo l'ultimo il quadro va avanti al suo passo.
+ */
+export type TempiQuadro = readonly (readonly [number, number])[];
+
+function daScenaAQuadro(nodi: TempiQuadro, t: number): number {
+  let i = 0;
+  while (i < nodi.length - 1 && t > nodi[i + 1][0]) i++;
+  const [x0, y0] = nodi[i];
+  if (i === nodi.length - 1) return y0 + Math.max(0, t - x0);
+  const [x1, y1] = nodi[i + 1];
+  return t <= x0 ? y0 : y0 + ((t - x0) * (y1 - y0)) / (x1 - x0);
+}
+
+/**
+ * Più quadri di fila, a stacco, dentro una scena sola: il copione segue le scene del testo
+ * approvato, e i gesti di ogni quadro cadono sulle parole nuove. I suoni di un quadro
+ * vengono con lui (chi va a tempo coi passi rallenta coi passi).
+ */
+export function quadri(...fila: readonly (readonly [Quadro, TempiQuadro])[]): Pick<Quadro, "disegna" | "suoni"> {
+  const suoni = fila.flatMap(([q, nodi], k): Suono[] => {
+    const rovescio: TempiQuadro = nodi.map(([a, b]) => [b, a]);
+    const uscita = fila[k + 1]?.[1][0][0] ?? Infinity;
+    return (q.suoni ?? []).flatMap((s): Suono[] => {
+      if (s.t < nodi[0][1]) return [];
+      const da = daScenaAQuadro(rovescio, s.t);
+      if (da >= uscita) return [];
+      if (s.durata === undefined) return [{ ...s, t: da }];
+      const durata = Math.min(daScenaAQuadro(rovescio, s.t + s.durata), uscita) - da;
+      return [{ ...s, t: da, durata, ...(s.ritmo ? { ritmo: (s.ritmo * s.durata) / durata } : {}) }];
+    });
+  });
+  return {
+    ...(suoni.length ? { suoni } : {}),
+    disegna(t, defs, scena) {
+      let k = 0;
+      while (k < fila.length - 1 && t >= fila[k + 1][1][0][0]) k++;
+      const [q, nodi] = fila[k];
+      return q.disegna(daScenaAQuadro(nodi, t), defs, scena);
+    },
+  };
 }

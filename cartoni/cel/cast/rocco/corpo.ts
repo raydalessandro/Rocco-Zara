@@ -214,8 +214,15 @@ export function tronco(pn: Penna, S: Scheletro, C: Colori, resp: number, bagnato
           for (const d of [-1, 1]) {
             const ang = d > 0 ? a : Math.PI - a;
             if (vista(-40, ang) < 0.05) continue;
-            const P = Array.from({ length: 6 }, (_, i) => B.pro(pelle(lerp(da, a1, i / 5), ang, 0.97)));
-            tratto(c, P, k * s * 1.5, `rgba(232,240,250,${0.42 * bagnato * (d === L ? 1 : 0.6)})`);
+            // a chiazze, non una riga sola: se no sembra un vetro appoggiato sulla schiena
+            const r = dado(61 + k * 2 + d);
+            for (let z = da; z > a1; ) {
+              const l = 9 + r() * 26;
+              const giu = (r() - 0.5) * 0.2;
+              const P = Array.from({ length: 4 }, (_, i) => B.pro(pelle(z - (l * i) / 3, ang + giu, 0.97)));
+              tratto(c, P, k * s * (0.7 + r() * 0.6), `rgba(232,240,250,${(0.2 + 0.18 * r()) * bagnato * (d === L ? 1 : 0.6)})`);
+              z -= l + 6 + r() * 20;
+            }
           }
       }
     },

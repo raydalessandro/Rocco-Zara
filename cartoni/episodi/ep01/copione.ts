@@ -33,6 +33,7 @@ import { LUCI } from "../../scene/luci";
 import { type Meteo } from "../../scene/meteo";
 import { palcoscenico } from "../../scene/palcoscenico";
 import { CICLO, camTra, fase, inPunto, scossa, tremito } from "../../scene/regia";
+import { conAttesa } from "./attese";
 
 // ------------------------------------------------------------- attrezzi --
 /** Il palco di tutto l'episodio: la Soglia di Spondalta. */
@@ -86,7 +87,7 @@ const s02: Inquadratura = {
   titolo: "Zara arriva di corsa",
   pagina: 1,
   durata: 7,
-  entrata: { tipo: "dissolvenza", durata: 0.8 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   // la frase cade sulla corsa (adattamento)
   didascalie: [{ da: 0.8, a: 6.8, pagina: 1, testo: "Zara arrivò di corsa dal versante dei laghi: in quei giorni faceva tutto di corsa." }],
   suoni: [{ t: 0, nome: "galoppo", durata: 7, ritmo: 315 / (CICLO.zaraCorsa * 0.85) }],
@@ -106,6 +107,7 @@ const s03: Inquadratura = {
   titolo: "In cima si fermò",
   pagina: 1,
   durata: 9,
+  entrata: { tipo: "dissolvenza", durata: 1.5 },
   didascalie: [
     { da: 0.6, a: 2.4, pagina: 1, testo: "In cima si fermò." },
     { da: 2.9, a: 8.5, pagina: 1, testo: "L'erba si muoveva piano, tutta da una parte, come il pelo di una bestia che respira" },
@@ -135,6 +137,7 @@ const s04: Inquadratura = {
   titolo: "Il martin pescatore",
   pagina: 1,
   durata: 6,
+  entrata: { tipo: "dissolvenza", durata: 1.5 },
   didascalie: [{ da: 0.5, a: 5.8, pagina: 1, testo: "Da qualche parte, sotto, un martin pescatore bucò il lago. Uno schiocco." }],
   suoni: [{ t: 2.35, nome: "schiocco" }],
   ambiente: { vento: 0.3, lago: 0.9 },
@@ -182,7 +185,7 @@ const s05: Inquadratura = {
   titolo: "L'Aperto",
   pagina: 2,
   durata: 13,
-  entrata: { tipo: "dissolvenza", durata: 0.9 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [
     { da: 0.8, a: 3.5, pagina: 2, testo: "L'Aperto. Ne conosceva solo il nome." },
     { da: 3.9, a: 8.4, pagina: 2, testo: "Laggiù non c'era un posto — nemmeno uno — dove una tigre potesse sparire." },
@@ -204,7 +207,7 @@ const s06: Inquadratura = {
   titolo: "La pietra tiepida",
   pagina: 3,
   durata: 24,
-  entrata: { tipo: "nero", durata: 1.4 },
+  entrata: { tipo: "nero", durata: 2.6 },
   // l'inquadratura comincia dal freddo, poi la pietra, la zampa, i segni (adattamento, p.3)
   didascalie: [
     { da: 1.4, a: 5.9, pagina: 3, testo: "All'alba il freddo si prendeva tutto: l'erba, i sassi, la punta della coda." },
@@ -231,7 +234,7 @@ const s07: Inquadratura = {
   titolo: "La corda di Toraki",
   pagina: 4,
   durata: 23.5,
-  entrata: { tipo: "dissolvenza", durata: 0.9 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   // chi ascolta deve sapere subito chi è Toraki; lo srotolare lo fa la zampa in scena (adattamento, p.4)
   didascalie: [
     { da: 1.0, a: 5.2, pagina: 4, testo: "Nell'involto di foglie Zara portava la corda di Toraki, suo fratello." },
@@ -268,7 +271,7 @@ const s08: Inquadratura = {
   titolo: "Un masso grigio che si muoveva",
   pagina: 5,
   durata: 6.5,
-  entrata: { tipo: "dissolvenza", durata: 1 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [{ da: 0.8, a: 6.3, pagina: 5, testo: "Fu così che vide, sul versante aperto, un masso grigio che si muoveva." }],
   ambiente: { vento: 0.5 },
   disegna(t, defs, v) {
@@ -321,7 +324,7 @@ const s10: Inquadratura = {
   titolo: "La gazza",
   pagina: 6,
   durata: 16,
-  entrata: { tipo: "dissolvenza", durata: 0.8 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [
     // «lei» all'orecchio non si sa chi è; il nome sì (adattamento)
     { da: 0.8, a: 5.4, pagina: 6, testo: "Stava su un ramo secco sopra la riva, e non guardava Zara: guardava l'involto." },
@@ -373,7 +376,7 @@ const s11: Inquadratura = {
   titolo: "Il masso sale la collina",
   pagina: 7,
   durata: 7.5,
-  entrata: { tipo: "nero", durata: 1.2 },
+  entrata: { tipo: "nero", durata: 2.6 },
   didascalie: [{ da: 0.8, a: 7.3, pagina: 7, testo: "Il giorno che il masso grigio salì la collina, le zampe di Zara dissero via. Lei, per una volta, non le ascoltò." }],
   suoni: [{ t: 0.2, nome: "passi", durata: 7.3, ritmo: 1.76 }],
   ambiente: { vento: 0.4 },
@@ -525,7 +528,7 @@ const s15a: Inquadratura = {
   titolo: "Il canneto non ci fu più",
   pagina: 11,
   durata: 12,
-  entrata: { tipo: "dissolvenza", durata: 1 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [
     { da: 0.8, a: 5.8, pagina: 11, testo: "Una volta Rocco volle vedere il canneto da vicino. Tre passi, e il canneto non ci fu più." },
     { da: 8.2, a: 11.4, pagina: 11, testo: "«Scusa!» disse. Al canneto.", chi: "rocco" },
@@ -613,7 +616,7 @@ const s15c: Inquadratura = {
   titolo: "Quando vuoi",
   pagina: 12,
   durata: 14,
-  entrata: { tipo: "nero", durata: 1.4 },
+  entrata: { tipo: "nero", durata: 2.6 },
   didascalie: [
     { da: 1.6, a: 3.9, pagina: 12, testo: "Una sera quasi glielo disse." },
     { da: 5.0, a: 8.0, pagina: 12, testo: "«Mio fratello—» e si fermò", chi: "zara" },
@@ -643,7 +646,7 @@ const s16: Inquadratura = {
   titolo: "Il fischio lungo",
   pagina: 13,
   durata: 17,
-  entrata: { tipo: "dissolvenza", durata: 1 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [
     // chi fischia si dice (adattamento: nel cartone «bisogna dire della marmotta» non c'è)
     { da: 0.5, a: 5.2, pagina: 13, testo: "La marmotta fischiò due volte: il fischio lungo, quello che non riguarda le volpi." },
@@ -678,7 +681,7 @@ const s17: Inquadratura = {
   titolo: "Lo guidò lei",
   pagina: 14,
   durata: 13,
-  entrata: { tipo: "dissolvenza", durata: 1 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [
     { da: 0.5, a: 5.5, pagina: 14, testo: "Il buio arrivò prima della sera, e li prese sul crinale, troppo in alto per scendere." },
     { da: 6.0, a: 9.8, pagina: 14, testo: "«Vieni,» disse Zara. «C'è un posto.»", chi: "zara" },
@@ -707,6 +710,7 @@ const s18: Inquadratura = {
   titolo: "Grande come una riva",
   pagina: 15,
   durata: 16,
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [
     { da: 0.4, a: 3.3, pagina: 15, testo: "Il mondo diventò acqua e rumore." },
     // sotto la tempesta si dice il gesto; «un posto» su riga sua (adattamento)
@@ -767,7 +771,7 @@ const s20: Inquadratura = {
   titolo: "Una piccola luna per ogni segno",
   pagina: 16,
   durata: 14,
-  entrata: { tipo: "nero", durata: 1.8 },
+  entrata: { tipo: "nero", durata: 2.6 },
   didascalie: [
     { da: 1.2, a: 4.2, pagina: 16, testo: "Tutto, tranne il posto dove avevano dormito." },
     { da: 4.5, a: 6.6, pagina: 16, testo: "Si lascia tiepida, pensò", pensiero: true },
@@ -790,7 +794,7 @@ const s21: Inquadratura = {
   titolo: "Mille luccichii",
   pagina: 17,
   durata: 15.5,
-  entrata: { tipo: "dissolvenza", durata: 0.9 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [
     { da: 0.6, a: 3.2, pagina: 17, testo: "Sul ramo secco, la gazza. Di nuovo." },
     // alla gazza basta lo sguardo (adattamento)
@@ -850,7 +854,7 @@ const s23: Inquadratura = {
   titolo: "Si somigliano",
   pagina: 18,
   durata: 7,
-  entrata: { tipo: "dissolvenza", durata: 0.9 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [
     { da: 0.6, a: 3.0, pagina: 18, testo: "«Si somigliano,» disse.", chi: "rocco" },
     { da: 3.3, a: 6.8, pagina: 18, testo: "Poi guardò lei: «Dove va, il resto?»", chi: "rocco" },
@@ -889,7 +893,7 @@ const s25: Inquadratura = {
   titolo: "Partirono",
   pagina: 19,
   durata: 14,
-  entrata: { tipo: "dissolvenza", durata: 1.2 },
+  entrata: { tipo: "dissolvenza", durata: 2 },
   didascalie: [
     { da: 0.6, a: 6.2, pagina: 19, testo: "Partirono che il sole era basso e il cielo enorme, di quelli che stanno sopra tutti i regni insieme." },
     { da: 7.4, a: 13.4, pagina: 19, testo: "e la collina restò indietro, coi suoi segni e il suo tiepido." },
@@ -976,7 +980,7 @@ export const EP01: Episodio = {
   titolo: "Due mondi",
   prosa: "saga/prosa/ep01.md",
   sfondo: "#1d1b17",
-  inquadrature: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15a, s15b, s15c, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26],
+  inquadrature: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15a, s15b, s15c, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26].map(conAttesa),
 };
 
 export default EP01;

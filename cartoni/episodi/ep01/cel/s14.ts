@@ -113,8 +113,8 @@ export const regia: Regia = {
     { fino: 7.25, fuoco: "figure" },
     { fino: 12.35, fuoco: "figure" },
     { fino: 14.7, fuoco: "figure" },
-    { fino: 17.75 },
-    { fino: 99 },
+    { fino: 17.75, sfuma: 1.2 },
+    { fino: 99, sfuma: 1.2 },
   ],
   camera: (i) =>
     respiro(

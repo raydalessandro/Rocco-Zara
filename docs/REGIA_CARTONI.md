@@ -6,6 +6,8 @@
 
 ## Inquadrature
 
+Quale scegliere lo dice l'emozione: `docs/INQUADRATURE.md`, con le mosse già pronte da richiamare in una riga. Qui sotto le misure provate.
+
 Le misure sono lo zoom (`z`) usato nel luogo `soglia`, con Rocco e Zara in scena.
 
 | Inquadratura | z | Fuoco | Esempio |

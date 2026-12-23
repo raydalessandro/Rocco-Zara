@@ -48,3 +48,22 @@ per ogni scena corretta e uno ogni 3,4 secondi dell'episodio intero. **Non ascol
 - Suono e immagine insieme: controllate otto scene lungo l'episodio, scarto zero fotogrammi.
 - Volume: −18,0 LUFS, 5,4 LU di escursione, picco −1,4 dBFS.
 - Nessuna correzione nuova. Resta da sentire la narratrice a orecchio.
+
+## Terzo giro, 23/12/2026: i passaggi
+
+Ray, dopo aver visto l'episodio: «alcune transizioni soprattutto quando cambia un po scena posso essere più lente e
+avere una transizione più sfumata. Per il resto è buono».
+
+| Passaggio | Prima | Adesso |
+|---|---|---|
+| Cambia luogo, ora o luce (s02, s05, s07, s08, s10, s15a, s16, s17, s18, s21, s23, s25) | dissolvenza 0,8-1,2 s; s17→s18 stacco | dissolvenza 2 s |
+| Zara arriva in cima, e il lago visto da lì (s03, s04) | stacco | dissolvenza 1,5 s |
+| Un giorno o una notte in mezzo (s06, s11, s15c, s20) | nero 1,2-1,8 s | nero 2,6 s |
+| I giorni che passano dentro s14 | stacco | dissolvenza 1,2 s (`sfuma` sul taglio) |
+| Stesso luogo e stessa luce | stacco | stacco |
+
+La voce aspetta la fine dello sfumato: i secondi d'attesa di ogni scena stanno in `attese.ts`, e li leggono insieme il
+copione, la regia e la musica della partenza.
+
+Montato nuovo: 7′02″ (421,7 s). Guardati quattro fotogrammi per ogni passaggio e uno ogni 3,5 secondi di tutto l'episodio;
+suono e immagine insieme in otto scene, scarto zero. Non ascoltato.
