@@ -181,7 +181,7 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
       const p = V.pro(z.giunti[3]);
       const alza = z.davanti && z.d === vicina ? zampaAlCiuffo : 0;
       const m = [lerp((g[0] + p[0]) / 2, g[0], alza), lerp((g[1] + p[1]) / 2, g[1] + 12 * s, alza)];
-      const [da, al] = z.davanti ? [[lerp(a[0], m[0], 0.17), lerp(a[1], m[1], 0.17)], [lerp(a[0], m[0], 0.52), lerp(a[1], m[1], 0.52)]] : [[a[0], a[1] - 16 * s], [lerp(a[0], g[0], 0.55), lerp(a[1], Math.max(g[1], a[1] + 24 * s), 0.75)]];
+      const [da, al] = z.davanti ? [[lerp(a[0], m[0], 0.1), lerp(a[1], m[1], 0.1)], [lerp(a[0], m[0], 0.95), lerp(a[1], m[1], 0.95)]] : [[a[0], a[1] - 16 * s], [lerp(a[0], g[0], 0.55), lerp(a[1], Math.max(g[1], a[1] + 24 * s), 0.75)]];
       if (alza > 0.25) pezzo(pn, F, { ...o, sfuma: [a[0], a[1] - 20 * s, a[0], a[1] + 20 * s] });
       else pezzoNascente(pn, F, o, da, al);
     } else pezzo(pn, F, o);
@@ -274,8 +274,6 @@ const RIGHE: readonly Striscia[] = [
   [[[-9, 34], [-11, 46], [-15, 58]], 6],
   [[[10, 35], [11, 48], [16, 61]], 6],
   [[[0, 42], [1, 52], [0, 64]], 5],
-  [[[-24, 44], [-30, 54], [-38, 62]], 6],
-  [[[25, 45], [32, 56], [42, 63]], 6],
   // la riga che parte dall'occhio
   [[[-52, 10], [-66, 6], [-82, -2]], 8, [0.7, 0]],
   [[[52, 10], [67, 5], [83, -3]], 8, [0.7, 0]],
@@ -291,9 +289,16 @@ const RIGHE: readonly Striscia[] = [
   [[[126, 10], [130, 0]], 8],
 ];
 
+/** Le macchie sopra gli occhi fanno da sopracciglia: di chi è triste salgono verso il centro. */
+const sopracciglia = (k: number): Striscia[] => [
+  [[[lerp(-24, -17, k), lerp(44, 57, k)], [-30, lerp(54, 51, k)], [lerp(-38, -45, k), lerp(62, 41, k)]], 6 + 2 * k],
+  [[[lerp(25, 18, k), lerp(45, 58, k)], [32, lerp(56, 52, k)], [lerp(42, 47, k), lerp(63, 42, k)]], 6 + 2 * k],
+];
+
 function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto, K: Colori, t: number): void {
   const { c, w: ow } = pn;
-  const { gx = 0, gy = 0, bocca = 0, sorriso = 0.1, orecchie = [0, 0], ciuffi = [0, 0], rabbia = 0, pup = 0.4, felice = 0, sorpresa = 0, dorme = 0, bagnato = 0, piccola = 0 } = posa;
+  const { gx = 0, gy = 0, bocca = 0, orecchie = [0, 0], ciuffi = [0, 0], rabbia = 0, pup = 0.4, felice = 0, sorpresa = 0, dorme = 0, bagnato = 0, piccola = 0, triste = 0 } = posa;
+  const sorriso = (posa.sorriso ?? 0.1) - 0.75 * triste;
   const chiuso = Math.max(posa.chiuso ?? 0, dorme > 0.6 ? 1 : 0, M.calma * (1 - sorpresa));
   const s = H.s;
   const pro = (p: P) => H.pro(p);
@@ -390,7 +395,7 @@ function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto
             c.fill();
             c.globalAlpha = 1;
           }
-      CRANIO.righe(H, RIGHE).colora(c, K.macchia, 0.6);
+      CRANIO.righe(H, [...RIGHE, ...sopracciglia(triste)]).colora(c, K.macchia, 0.6);
       if (guarda > 0)
         for (const d of [-1, 1]) {
           if (z([d * 0.7, 0, 0.7]) < 0.12) continue;
@@ -434,8 +439,8 @@ function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto
   for (const d of [lon, -lon]) {
     const a = 0.52;
     const k = 1 + sorpresa * 0.1 + 0.08 * piccola;
-    occhio(pn, H, [d * 43, -4, 74], [Math.cos(a) * 26 * k, -d * 4.5, -d * Math.sin(a) * 26 * k], [d * 2, 23.5 * k, 5], {
-      chiuso, gx, gy, iride: M.iride, iride2: M.iride2, pup, pelle: K.pelo, ink: "#231a14", w: ow * 1.12, rabbia, felice, sotto: felice * 0.4, irr: 0.88,
+    occhio(pn, H, [d * 43, -4, 74], [Math.cos(a) * 26 * k, d * lerp(-4.5, 4.5, triste), -d * Math.sin(a) * 26 * k], [d * 2, 23.5 * k, 5], {
+      chiuso, gx, gy, iride: M.iride, iride2: M.iride2, pup, pelle: K.pelo, ink: "#231a14", w: ow * 1.12, rabbia: rabbia - 1.15 * triste, felice, sotto: felice * 0.4, irr: 0.88,
     });
   }
   // ---- i baffi, bianchi
