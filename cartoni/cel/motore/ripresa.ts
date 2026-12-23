@@ -5,9 +5,10 @@
 // nell'episodio lo dà la scaletta del copione, e serve solo al montaggio e all'audio.
 
 import { fnv1a32 } from "../../motore/caso";
+import { type Titolo, presenza } from "../../motore/didascalie";
 import { type Episodio, scaletta } from "../../motore/montaggio";
 import { type EpisodioConVoce, type EventoVoce, boccaBattuta } from "../../motore/voce";
-import type { Battuta, Fotogramma, Istante, Meteo, Regia } from "./contratti";
+import type { Battuta, Fotogramma, Istante, Meteo, Regia, TitoloInQuadro } from "./contratti";
 import { clamp } from "./numeri";
 
 export const FPS = 24;
@@ -37,6 +38,8 @@ export interface Scena {
   /** come si entra: la fa il montaggio */
   entrata: { tipo: "stacco" | "dissolvenza" | "nero"; fotogrammi: number };
   voci: Voce[];
+  /** i titoli del copione, a tempo locale */
+  titoli?: readonly Titolo[];
 }
 
 /** Le scene di un episodio (già con le voci), pronte da girare una per una. */
@@ -61,6 +64,7 @@ export function scene(ep: Episodio & Partial<Pick<EpisodioConVoce, "voci">>): Sc
       voci: (ep.voci ?? [])
         .filter((v) => v.q === p.q.id)
         .map((v) => ({ chi: v.chi, testo: v.testo, durata: v.durata, piano: v.piano, clip: v.clip, da: v.tg - p.inizio })),
+      ...(p.q.titoli?.length ? { titoli: p.q.titoli } : {}),
     };
   });
 }
@@ -83,8 +87,15 @@ export function boccaDi(voci: readonly Voce[], chi: string, t: number): number {
   return 0;
 }
 
+/** I titoli che si vedono a t: entrano ed escono piano, una riga dopo l'altra. */
+export const titoliA = (titoli: readonly Titolo[], t: number): TitoloInQuadro[] =>
+  titoli
+    .map((x) => ({ righe: x.righe, forza: presenza(t, x.da, x.a, 0.9) }))
+    .filter((x) => x.forza > 0)
+    .map(({ righe, forza }) => ({ forza, righe: righe.map((r, n) => ({ ...r, forza: clamp(forza * 1.4 - n * 0.2) })) }));
+
 /** Il fotogramma (solo dati) di una scena al tempo t. Puro. */
-export function fotogrammaA(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci">, t: number): Fotogramma {
+export function fotogrammaA(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci" | "titoli">, t: number): Fotogramma {
   const q = Math.floor(t * DISEGNI + 1e-6) / DISEGNI;
   let n = regia.tagli.findIndex((x) => t < x.fino - 1e-6);
   if (n < 0) n = regia.tagli.length - 1;
@@ -102,6 +113,7 @@ export function fotogrammaA(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci
     bocca: (chi) => boccaDi(s.voci, chi, t),
     battute,
   };
+  const titoli = titoliA(s.titoli ?? [], t);
   const iq: Istante = { ...i, t: q, mondo: mondo - t + q, bocca: (chi) => boccaDi(s.voci, chi, q) };
   return {
     t,
@@ -120,6 +132,7 @@ export function fotogrammaA(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci
     cose: regia.cose?.(i) ?? [],
     ombre: regia.ombre?.(i) ?? [],
     velo: regia.velo?.(i) ?? null,
+    ...(titoli.length ? { titoli } : {}),
   };
 }
 

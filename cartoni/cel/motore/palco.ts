@@ -3,9 +3,10 @@
 // L'ordine: strati del luogo per parallasse (con le cose lontane in mezzo) → ombre
 // a terra → figure, ognuna sulla sua tela col filo di luce → cose davanti, erba,
 // ciuffi sfocati → aria (raggi, polline) → tinta e alone della luce → morbidezza
-// e bordi → velo. Gira solo nel browser.
+// e bordi → velo → titoli. Gira solo nel browser.
 
-import type { Attore, Camera, Fotogramma, Inserto, Luce, Luogo, Penna, Pupazzo, Strato } from "./contratti";
+import type { Attore, Camera, Fotogramma, Inserto, Luce, Luogo, Penna, Pupazzo, Strato, TitoloInQuadro } from "./contratti";
+import { FONT } from "../../motore/didascalie";
 import { contesto, tela } from "./inchiostro";
 import { TAU, clamp, dado, lerp, rgba } from "./numeri";
 
@@ -271,6 +272,38 @@ export class Palco {
       X.fillRect(0, 0, W, H);
       X.globalAlpha = 1;
     }
+    for (const ti of f.titoli ?? []) this.titolo(ti);
+  }
+
+  /** Un titolo, sopra a tutto: una velatura che lo stacca dal cielo, e le righe con la loro ombra. */
+  private titolo({ forza, righe }: TitoloInQuadro): void {
+    const { X, k } = this;
+    const alto = Math.min(...righe.map((r) => r.y - r.corpo));
+    const basso = Math.max(...righe.map((r) => r.y));
+    X.save();
+    X.save();
+    X.translate(W / 2, (alto + basso) / 2);
+    X.scale(820, (basso - alto) / 2 + 170);
+    const g = X.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, "rgba(38,24,30,.42)");
+    g.addColorStop(0.5, "rgba(38,24,30,.24)");
+    g.addColorStop(1, "rgba(38,24,30,0)");
+    X.globalAlpha = clamp(forza);
+    X.fillStyle = g;
+    X.fillRect(-1, -1, 2, 2);
+    X.restore();
+    X.textAlign = "center";
+    X.shadowColor = "rgba(26,20,12,.6)";
+    X.shadowBlur = 12 * k;
+    X.shadowOffsetY = 3 * k;
+    for (const r of righe) {
+      X.globalAlpha = r.forza;
+      X.font = `${r.corsivo ? "italic " : ""}${r.peso ?? 400} ${r.corpo}px ${FONT}`;
+      X.letterSpacing = `${r.spaziatura ?? 0}px`;
+      X.fillStyle = r.colore ?? "#fbf5e6";
+      X.fillText(r.testo, W / 2, r.y + (1 - r.forza) * 12);
+    }
+    X.restore();
   }
 
   /** Raggi e polline. */

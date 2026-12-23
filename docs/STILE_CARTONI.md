@@ -8,7 +8,7 @@
 1. **Occhi grandi, solo nei cartoni.** Nel cartone i personaggi hanno occhi grandi, con
    iride, pupilla e riflessi: è un'eccezione alla regola naturalistica di STILE_VISIVO §1.
    Non entra nel libro, nelle reference di catalogo, nelle schede né nei prompt-immagine.
-2. **Niente sottotitoli.** La storia si ascolta: nessun testo dentro il quadro.
+2. **Niente sottotitoli.** La storia si ascolta: nessun testo dentro il quadro, tranne i titoli di testa e di coda.
 3. **Si gira per scena**, e il montaggio finale fa l'episodio.
 
 ## Che cosa non cambia
