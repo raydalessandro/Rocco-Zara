@@ -39,9 +39,8 @@
   episodio; `--stagione` tutte le puntate di fila, il film lungo.
 - **La durata** è un cancello leggero: con le voci un episodio sta tra 3′ e 8′30″ (test),
   mirando a 5′ (`DURATA_EPISODIO` in `motore/serie.ts`). Fatti: ep01 6′17″ (v2 con
-  l'adattamento: la prima versione, che diceva il 40% della prosa, stava in 4′10″), ep02 6′48″
-  (c'è la ninna-nanna intera, un minuto), ep03 6′35″ (la prosa è quasi tutta dialogo:
-  le didascalie sono scelte, e il resto lo dicono le immagini), ep04 6′34″ (19 pagine
+  l'adattamento: la prima versione, che diceva il 40% della prosa, stava in 4′10″), ep02 7′00″
+  (c'è la ninna-nanna intera, un minuto) ed ep03 7′11″, anche loro sul testo adattato, ep04 6′34″ (19 pagine
   fitte: anche qui le didascalie sono scelte). Con ep04 la puntata 1 ha i suoi quattro
   episodi. Per la versione nuova le durate obiettivo, episodio per episodio, sono in
   `cartoni/film/ritmo.md`.
@@ -459,8 +458,9 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
 - **La narratrice la leggerà Ray** (23/12/2026: per ora resta `sibilia`). L'elenco dei pezzi è
   `episodi/ep01/voce/da_leggere.md` (`narra.ts --episodio ep01 --elenco`); le registrazioni si
   mettono con `--importa <cartella>` dopo aver messo `voce: "ray"` alla narratrice in
-  `voce.json`: le durate sono quelle vere, e i tempi delle scene le seguono. Fino ad allora
-  non si registra altra narrazione: gli episodi in `rimandati` tengono la voce di prima.
+  `voce.json`: le durate sono quelle vere, e i tempi delle scene le seguono. Intanto
+  gli episodi si producono con `sibilia`. Se cambiano solo gli id delle scene e non le parole, le
+  riprese si rimettono al loro posto con `--riaccorda`, senza rileggere.
 - **Il timbro si corregge nel missaggio**, non nelle riprese: una candidata può avere il suo
   `calore` con un `timbro` (taglia-bassi, campane, acuti). Si guarda lo spettro accanto a
   quello di una voce naturale: `sibilia` aveva 10 dB in meno sopra i 1200 Hz («sembra al
