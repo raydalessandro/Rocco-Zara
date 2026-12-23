@@ -38,6 +38,9 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     cucciolo = 0,
     brina = 0,
     pietra: sassi = 0,
+    ciglio = [0, 0],
+    strizza = 0,
+    naso = 0,
   } = posa;
   const CORNO = ossoDelCorno(cucciolo);
   const s = H.s;
@@ -235,9 +238,9 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       const giro = Math.atan2(H.gira([1, 0, 0])[1], H.gira([1, 0, 0])[0]);
       c.fillStyle = INK;
       c.beginPath();
-      c.ellipse(q[0], q[1], 10.5 * q[3] * Math.max(0.35, n), 7.5 * q[3], giro + d * 0.45, 0, TAU);
+      c.ellipse(q[0], q[1], 10.5 * (1 + 0.3 * naso) * q[3] * Math.max(0.35, n), 7.5 * (1 + 0.35 * naso) * q[3], giro + d * 0.45, 0, TAU);
       c.fill();
-      linea([[d * 27, 48, 160], [d * 39, 43, 154], [d * 50, 50, 144]], 0.9, PIEGA);
+      linea([[d * 27, 48, 160], [d * 39, 43 - 4 * naso, 154], [d * 50, 50, 144]], 0.9, PIEGA);
     });
   }
   if (viso > -0.45) {
@@ -309,11 +312,14 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       if (H.gira([d, 0, 0.3])[2] > 0.25) linea([[d * 62, angolo - 9, 92], [d * 70, angolo + 1, 88], [d * 68, angolo + 11, 90]], 1.1, INK);
   }
   // occhi e sopracciglia: prima quello lontano
+  const su = (d: number) => 20 * (d < 0 ? ciglio[0] : ciglio[1]);
+  // un sopracciglio che scende si porta dietro la palpebra
+  const chiusoDi = (d: number) => Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.02));
   for (const d of lati) {
     const fai = () => {
       const a = 0.72;
       occhio(pn, H, [d * 67, -8, 74], [Math.cos(a) * 25, 0, -d * Math.sin(a) * 25], [0, 28, 4], {
-        chiuso,
+        chiuso: chiusoDi(d),
         gx,
         gy,
         iride: "#80664a",
@@ -325,17 +331,17 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
         felice,
         ciglia: 1,
         irr: 0.93,
-        sotto: felice * 0.5,
+        sotto: Math.max(felice * 0.5, strizza),
       });
       if (H.gira([d * 0.7, -0.3, 0.6])[2] > 0.05)
-        linea([[d * 42, -52 - pena * 16, 88], [d * 64, lerp(-61, -57, pena), 73], [d * 88, -46 + pena * 8, 46]], 2, INK, [0.2, 0]);
+        linea([[d * 42, -52 - pena * 16 - su(d) * 0.8, 88], [d * 64, lerp(-61, -57, pena) - su(d), 73], [d * 88, -46 + pena * 8 - su(d) * 0.7, 46]], 2, INK, [0.2, 0]);
     };
     const n = H.gira([d * 0.66, 0, 0.75])[2];
     if (n < 0.28) continue;
     if (H.gira([d, 0, 0])[2] < 0 || n < 0.5) dentro(fai);
     else fai();
   }
-  if (brina > 0) dentro(() => cigliaGelate(pn, H, brina, chiuso, pena));
+  if (brina > 0) dentro(() => cigliaGelate(pn, H, brina, chiusoDi, pena, su));
   if (!cornoDietro) corno();
   for (const d of lati) if (davanti(d)) orecchio(d, quanto(d));
 }

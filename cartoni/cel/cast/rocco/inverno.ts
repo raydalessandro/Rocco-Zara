@@ -67,11 +67,12 @@ export function brina(S: Scheletro, quanta: number): { testa: Pittura; tronco: P
   };
 }
 
-/** Le ciglia e le sopracciglia gelate: un filo bianco sulla riga scura. */
-export function cigliaGelate({ c, w }: Penna, H: Spazio, quanta: number, chiuso: number, pena: number): void {
+/** Le ciglia e le sopracciglia gelate: un filo bianco sulla riga scura. `su` = di quanto è alzato il sopracciglio di quel lato. */
+export function cigliaGelate({ c, w }: Penna, H: Spazio, quanta: number, chiusoDi: (d: number) => number, pena: number, su: (d: number) => number): void {
   const col = `rgba(248,251,253,${0.95 * clamp(quanta * 1.4)})`;
   for (const d of [-1, 1]) {
     if (H.gira([d * 0.66, 0, 0.75])[2] < 0.34) continue;
+    const chiuso = chiusoDi(d);
     const a = 0.72;
     const occhio = (u: number, v: number) => H.pro([d * 67 + Math.cos(a) * 25 * u, -8 + 28 * v, 74 - d * Math.sin(a) * 25 * u + 4 * v]);
     for (let i = 0; i < 6; i++) {
@@ -81,7 +82,7 @@ export function cigliaGelate({ c, w }: Penna, H: Spazio, quanta: number, chiuso:
       const lungo = 0.24 + 0.1 * (i % 2);
       tratto(c, [occhio(u, v), occhio(u + d * lungo * 0.5, v - lungo * (chiuso > 0.6 ? -0.6 : 1))], w * 1.5, col, [1, 0.1]);
     }
-    tratto(c, [[d * 44, -56 - pena * 16, 88], [d * 64, lerp(-65, -61, pena), 73], [d * 84, -51 + pena * 8, 48]].map((p) => H.pro(p)), w * 1.3, col, [0.2, 0.1]);
+    tratto(c, [[d * 44, -56 - pena * 16 - su(d) * 0.8, 88], [d * 64, lerp(-65, -61, pena) - su(d), 73], [d * 84, -51 + pena * 8 - su(d) * 0.7, 48]].map((p) => H.pro(p)), w * 1.3, col, [0.2, 0.1]);
   }
 }
 
