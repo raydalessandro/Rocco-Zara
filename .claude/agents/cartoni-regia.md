@@ -18,7 +18,7 @@ Fatti dire quali scene sono tue, e tieni solo quelle.
   immobile, nessuno si agita.
 - **Da ep05 ogni scena nasce avvolta in `recita({ … })`** (`docs/RECITAZIONE.md`): i volti nuovi sono promossi da Ray. Ep01-ep04
   la prendono quando si rigirano, una volta sola, con le altre migliorie.
-- **Anche `peso: true`, in tutte da ep05** (`docs/PESO.md`). La vita sullo sfondo, `popola` (`docs/VITA.md`), solo dove la scena la chiede.
+- **Anche `peso: true`, in tutte da ep05**, e `terreno: true` su sassi, gradini, passerelle e dove si vede camminare (`docs/PESO.md`). La vita sullo sfondo, `popola` (`docs/VITA.md`), solo dove la scena la chiede.
 - **Prima di consegnare lancia `--sonde`** sulle tue scene: ogni scatto si corregge, o si dichiara col suo perché.
 - Prima il foglio, poi un ritaglio con le voci, poi la scena intera.
 - Se manca una posa, un luogo o un oggetto lo chiedi al suo reparto: non lo disegni nella scena.
