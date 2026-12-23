@@ -1,10 +1,10 @@
 # I REPARTI DEI CARTONI — chi fa che cosa, per tutta la saga
 
 > Doc-compagno degli agenti `cartoni-*`. Confermati da Ray il 23/12/2026 (la musica l'ha chiesta lui
-> lo stesso giorno, e così la regia del film intero): dieci reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
+> lo stesso giorno, e così la regia del film intero e le inquadrature): undici reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
 > lo stile è `docs/STILE_CARTONI.md`; la serie, il copione e le voci sono in `docs/ANIMATORE.md`.
 
-## I dieci reparti
+## Gli undici reparti
 
 **Costruiscono una volta per tutte** (quello che fanno serve a tutti gli episodi dopo):
 
@@ -29,6 +29,7 @@
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
 | 6. Adattamento | `cartoni-adattamento` | `cartoni/episodi/<ep>/adattamento.md`; `copione.ts` **finché Ray non approva il testo** |
+| 11. Inquadrature | `cartoni-inquadrature` | `cartoni/cel/inquadrature/`, `docs/INQUADRATURE.md`, e la sola colonna «Emozione e inquadratura» di `adattamento.md` |
 | 7. Regia (più agenti insieme) | `cartoni-regia` | `cartoni/episodi/<ep>/cel/<scena>.ts` delle **sole scene assegnate** |
 | 8. Critico | `cartoni-critico` | `cartoni/episodi/<ep>/critica.md` |
 | 9. Montaggio | `cartoni-montaggio` | `cartoni/episodi/<ep>/copione.ts` **dopo l'approvazione del testo** (entrate, pause, durate: mai le parole); `cartoni/episodi/<ep>/montaggio.md` |
@@ -40,7 +41,7 @@ prima versione (`cartoni/{cast,luoghi,scene}/`, gli episodi già girati): il lav
 ## Come nasce un episodio
 
 0. **Regia di film** dà le note: durata, parole, punto alto, apertura e chiusura (`cartoni/film/ritmo.md`).
-1. **Adattamento** prepara il testo dalla prosa, con quelle note. → **Ray approva.**
+1. **Adattamento** prepara il testo dalla prosa, con quelle note. → **Ray approva.** Poi **Inquadrature** segna, scena per scena, emozione e inquadratura.
 2. **Voci e suono** registra le battute: da qui i tempi sono veri. Una voce nuova la conferma Ray, ascoltandola.
 3. **Elenco del nuovo**: chi avvia l'episodio scrive in `montaggio.md` i personaggi, i luoghi e gli oggetti che
    mancano, e chi li fa; e divide le scene in gruppi, uno per regista.

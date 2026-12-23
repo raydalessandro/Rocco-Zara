@@ -10,7 +10,8 @@ Fatti dire quali scene sono tue, e tieni solo quelle.
 - **Prima di scrivere** leggi la pagina della prosa, l'adattamento, la scena nel copione e le scene appena prima e
   appena dopo: posizioni, verso dello sguardo e ora del giorno devono tenersi.
 - **La recitazione segue le battute** (`i.battute[n].da`), mai secondi a mano: le voci possono cambiare.
-- Ogni inquadratura ha un perché. Larghi e macro si alternano, Zara bassa e veloce, Rocco dal basso
+- Ogni inquadratura ha un perché, ed è un'emozione: parti dalla colonna «Emozione e inquadratura» dell'adattamento e da
+  `docs/INQUADRATURE.md` (`quadro`, `taglio`). Larghi e macro si alternano, Zara bassa e veloce, Rocco dal basso
   (`saga/bible/STILE_VISIVO.md` §2-§3).
 - **Dopo un'emozione si resta.** Chi ascolta recita quanto chi parla: respira, guarda, abbassa le orecchie. Nessuno sta
   immobile, nessuno si agita.
