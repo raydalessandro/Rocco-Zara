@@ -790,7 +790,7 @@ describe("cartoni — le voci della saga: una per ruolo, e poi sempre quella (ca
       for (const pv of r.provini ?? []) expect(nomi, `${nome}: provino ${pv}`).toContain(pv);
     }
     for (const [nome, c] of Object.entries(saga.candidate)) {
-      expect(["piper", "kokoro"], nome).toContain(c.motore);
+      expect(["piper", "kokoro", "sibilia", "qwen"], nome).toContain(c.motore);
       expect(c.lentezza, nome).toBeGreaterThan(0);
       expect(c.licenza.length, nome).toBeGreaterThan(10);
     }

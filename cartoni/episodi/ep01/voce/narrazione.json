@@ -1,327 +1,327 @@
 {
- "voce": "paola-bambina",
+ "voce": "sibilia",
  "stato": "definitiva",
- "impronta": "28afdab3",
+ "impronta": "e1bf9f8a",
  "clip": {
-  "s01/0/0": {
-   "testo": "La Soglia di Spondalta era una collina sola in mezzo alla luce",
-   "durata": 3.315,
-   "file": "s01-0-0.ogg"
-  },
-  "s03/1/0": {
-   "testo": "L'erba si muoveva piano, tutta da una parte, come il pelo di una bestia che respira",
-   "durata": 4.575,
-   "file": "s03-1-0.ogg"
-  },
-  "s04/0/0": {
-   "testo": "Da qualche parte, sotto, un martin pescatore bucò il lago. Uno schiocco.",
-   "durata": 4.514,
-   "file": "s04-0-0.ogg"
-  },
-  "s05/0/0": {
-   "testo": "L'Aperto. Ne conosceva solo il nome.",
-   "durata": 2.558,
-   "file": "s05-0-0.ogg"
-  },
-  "s05/2/0": {
-   "testo": "E allora perché, pensò, non riesco a smettere di guardare?",
-   "durata": 3.371,
-   "file": "s05-2-0.ogg"
-  },
-  "s06/1/0": {
-   "testo": "Tutto, tranne una pietra.",
-   "durata": 1.437,
-   "file": "s06-1-0.ogg"
-  },
-  "s06/4/0": {
-   "testo": "Erano fatti bene. Fatti da qualcosa che non erano zampe.",
-   "durata": 3.622,
-   "file": "s06-4-0.ogg"
-  },
-  "s07/3/0": {
-   "testo": "Poi la zampa arrivò al liscio. Il liscio era lungo.",
-   "durata": 3.369,
-   "file": "s07-3-0.ogg"
-  },
-  "s07/4/1": {
-   "testo": "aveva detto lui.",
-   "durata": 1.254,
-   "file": "s07-4-1.ogg"
-  },
-  "s08/0/0": {
-   "testo": "Fu così che vide, sul versante aperto, un masso grigio che si muoveva.",
-   "durata": 4.165,
-   "file": "s08-0-0.ogg"
-  },
-  "s09/0/0": {
-   "testo": "I massi non si muovono. Quello sì: lento, controvento",
-   "durata": 3.513,
-   "file": "s09-0-0.ogg"
-  },
   "s11/0/0": {
    "testo": "Il giorno che il masso grigio salì la collina, le zampe di Zara dissero via. Lei, per una volta, non le ascoltò.",
-   "durata": 6.583,
+   "durata": 5.84,
    "file": "s11-0-0.ogg"
-  },
-  "s12/2/1": {
-   "testo": "disse. Al ramo, agli uccelli, e un po' anche a lei.",
-   "durata": 3.21,
-   "file": "s12-2-1.ogg"
-  },
-  "s13/0/0": {
-   "testo": "Il sole gli stava alle spalle, e la sua ombra cadde su Zara tutta insieme.",
-   "durata": 3.867,
-   "file": "s13-0-0.ogg"
-  },
-  "s13/1/0": {
-   "testo": "Dentro l'ombra l'aria era fresca.",
-   "durata": 1.96,
-   "file": "s13-1-0.ogg"
-  },
-  "s14/0/1": {
-   "testo": "disse lui, guardandola dritto in faccia",
-   "durata": 2.338,
-   "file": "s14-0-1.ogg"
-  },
-  "s14/2/1": {
-   "testo": "disse il rinoceronte, e girò la testa.",
-   "durata": 2.311,
-   "file": "s14-2-1.ogg"
-  },
-  "s15b/1/0": {
-   "testo": "Zara si mise davanti:",
-   "durata": 1.459,
-   "file": "s15b-1-0.ogg"
-  },
-  "s15b/2/0": {
-   "testo": "E lui dietro, un passo alla volta, enorme e attento — e non si ruppe più niente.",
-   "durata": 4.304,
-   "file": "s15b-2-0.ogg"
-  },
-  "s15b/3/0": {
-   "testo": "Quasi niente. Un giunco, forse due.",
-   "durata": 2.553,
-   "file": "s15b-3-0.ogg"
-  },
-  "s16/1/0": {
-   "testo": "A sud il cielo aveva messo su un colore nuovo: nuvole basse, ferme come una riva di pietra che però avanzava.",
-   "durata": 6.744,
-   "file": "s16-1-0.ogg"
-  },
-  "s17/1/1": {
-   "testo": "disse Zara.",
-   "durata": 0.907,
-   "file": "s17-1-1.ogg"
-  },
-  "s17/2/0": {
-   "testo": "Lo guidò lei.",
-   "durata": 0.842,
-   "file": "s17-2-0.ogg"
-  },
-  "s18/0/0": {
-   "testo": "Il mondo diventò acqua e rumore.",
-   "durata": 2.293,
-   "file": "s18-0-0.ogg"
-  },
-  "s19/1/0": {
-   "testo": "Il tuono dopo arrivò da più lontano.",
-   "durata": 2.095,
-   "file": "s19-1-0.ogg"
-  },
-  "s20/0/0": {
-   "testo": "Tutto, tranne il posto dove avevano dormito.",
-   "durata": 2.424,
-   "file": "s20-0-0.ogg"
-  },
-  "s20/1/0": {
-   "testo": "Si lascia tiepida, pensò",
-   "durata": 1.618,
-   "file": "s20-1-0.ogg"
-  },
-  "s21/2/0": {
-   "testo": "Durò finché il sole non toccò il lago: mille luccichii insieme — e per una volta Cècca non si lasciò strappare.",
-   "durata": 5.724,
-   "file": "s21-2-0.ogg"
-  },
-  "s22/0/1": {
-   "testo": "chiese Rocco.",
-   "durata": 0.861,
-   "file": "s22-0-1.ogg"
-  },
-  "s22/1/1": {
-   "testo": "disse Zara.",
-   "durata": 0.937,
-   "file": "s22-1-1.ogg"
-  },
-  "s23/0/1": {
-   "testo": "disse.",
-   "durata": 0.563,
-   "file": "s23-0-1.ogg"
-  },
-  "s23/1/0": {
-   "testo": "Poi guardò lei:",
-   "durata": 0.879,
-   "file": "s23-1-0.ogg"
-  },
-  "s24/1/0": {
-   "testo": "Un altro momento, il più lungo.",
-   "durata": 1.924,
-   "file": "s24-1-0.ogg"
-  },
-  "s25/0/0": {
-   "testo": "Partirono che il sole era basso e il cielo enorme, di quelli che stanno sopra tutti i regni insieme.",
-   "durata": 5.819,
-   "file": "s25-0-0.ogg"
-  },
-  "s25/1/0": {
-   "testo": "e la collina restò indietro, coi suoi segni e il suo tiepido.",
-   "durata": 3.19,
-   "file": "s25-1-0.ogg"
-  },
-  "s01/1/0": {
-   "testo": "Stava proprio dove un mondo finisce e l'altro non è ancora cominciato.",
-   "durata": 3.59,
-   "file": "s01-1-0.ogg"
-  },
-  "s02/0/0": {
-   "testo": "Zara arrivò di corsa dal versante dei laghi: in quei giorni faceva tutto di corsa.",
-   "durata": 4.205,
-   "file": "s02-0-0.ogg"
-  },
-  "s03/0/0": {
-   "testo": "In cima si fermò.",
-   "durata": 1.206,
-   "file": "s03-0-0.ogg"
-  },
-  "s05/1/0": {
-   "testo": "Laggiù non c'era un posto — nemmeno uno — dove una tigre potesse sparire.",
-   "durata": 4.266,
-   "file": "s05-1-0.ogg"
-  },
-  "s06/0/0": {
-   "testo": "All'alba il freddo si prendeva tutto: l'erba, i sassi, la punta della coda.",
-   "durata": 4.319,
-   "file": "s06-0-0.ogg"
-  },
-  "s06/2/0": {
-   "testo": "Sotto la zampa si teneva tiepida, come una schiena addormentata.",
-   "durata": 3.397,
-   "file": "s06-2-0.ogg"
-  },
-  "s06/3/0": {
-   "testo": "Sopra correvano segni sottili, uno accanto all'altro. Non erano buche di pioggia, e non erano graffi.",
-   "durata": 6.244,
-   "file": "s06-3-0.ogg"
-  },
-  "s07/0/0": {
-   "testo": "Nell'involto di foglie Zara portava la corda di Toraki, suo fratello.",
-   "durata": 3.693,
-   "file": "s07-0-0.ogg"
-  },
-  "s07/1/0": {
-   "testo": "Nodi fitti fino a metà, poi più niente.",
-   "durata": 2.255,
-   "file": "s07-1-0.ogg"
-  },
-  "s07/2/0": {
-   "testo": "Ogni nodo era un luogo dove suo fratello era stato. Leggerli con la zampa era come camminargli dietro.",
-   "durata": 6.191,
-   "file": "s07-2-0.ogg"
-  },
-  "s09/1/0": {
-   "testo": "Ogni tanto si fermava e girava la testa da una parte, sempre la stessa, come chi porta qualcosa che non vuole mostrare.",
-   "durata": 6.971,
-   "file": "s09-1-0.ogg"
-  },
-  "s10/0/0": {
-   "testo": "Stava su un ramo secco sopra la riva, e non guardava Zara: guardava l'involto.",
-   "durata": 4.602,
-   "file": "s10-0-0.ogg"
-  },
-  "s10/2/0": {
-   "testo": "Uno scatto, il luccichio nel becco, e via, bassa sopra il canneto — senza finire né la frase né il lavoro.",
-   "durata": 6.313,
-   "file": "s10-2-0.ogg"
   },
   "s12/0/0": {
    "testo": "Da vicino non era un masso: era un rinoceronte giovane, con le zampe di una taglia in più e un corno che gli cresceva storto",
-   "durata": 7.07,
+   "durata": 6.64,
    "file": "s12-0-0.ogg"
   },
   "s12/1/0": {
    "testo": "Fece un passo, CRACK, un ramo esplose sotto la zampa e mezzo canneto si alzò in volo.",
-   "durata": 5.049,
+   "durata": 4.888,
    "file": "s12-1-0.ogg"
+  },
+  "s12/2/1": {
+   "testo": "disse. Al ramo, agli uccelli, e un po' anche a lei.",
+   "durata": 3.2,
+   "file": "s12-2-1.ogg"
+  },
+  "s13/0/0": {
+   "testo": "Il sole gli stava alle spalle, e la sua ombra cadde su Zara tutta insieme.",
+   "durata": 3.76,
+   "file": "s13-0-0.ogg"
+  },
+  "s13/1/0": {
+   "testo": "Dentro l'ombra l'aria era fresca.",
+   "durata": 2,
+   "file": "s13-1-0.ogg"
+  },
+  "s14/0/1": {
+   "testo": "disse lui, guardandola dritto in faccia",
+   "durata": 2.272,
+   "file": "s14-0-1.ogg"
+  },
+  "s14/2/1": {
+   "testo": "disse il rinoceronte, e girò la testa.",
+   "durata": 2.32,
+   "file": "s14-2-1.ogg"
   },
   "s14/4/0": {
    "testo": "Tornarono l'indomani, senza esserselo promesso. E il giorno dopo ancora.",
-   "durata": 4.392,
+   "durata": 4.32,
    "file": "s14-4-0.ogg"
   },
   "s15a/0/0": {
    "testo": "Una volta Rocco volle vedere il canneto da vicino. Tre passi, e il canneto non ci fu più.",
-   "durata": 5.059,
+   "durata": 4.88,
    "file": "s15a-0-0.ogg"
   },
   "s15a/1/1": {
    "testo": "disse. Al canneto.",
-   "durata": 1.648,
+   "durata": 2,
    "file": "s15a-1-1.ogg"
   },
   "s15b/0/0": {
    "testo": "Le rane tacquero, offese come sanno esserlo solo le rane.",
-   "durata": 3.619,
+   "durata": 2.96,
    "file": "s15b-0-0.ogg"
+  },
+  "s15b/1/0": {
+   "testo": "Zara si mise davanti:",
+   "durata": 1.52,
+   "file": "s15b-1-0.ogg"
+  },
+  "s15b/2/0": {
+   "testo": "E lui dietro, un passo alla volta, enorme e attento — e non si ruppe più niente.",
+   "durata": 5.2,
+   "file": "s15b-2-0.ogg"
+  },
+  "s15b/3/0": {
+   "testo": "Quasi niente. Un giunco, forse due.",
+   "durata": 2.08,
+   "file": "s15b-3-0.ogg"
   },
   "s15c/0/0": {
    "testo": "Una sera quasi glielo disse.",
-   "durata": 1.587,
+   "durata": 1.6,
    "file": "s15c-0-0.ogg"
   },
   "s15c/1/1": {
    "testo": "e si fermò",
-   "durata": 0.875,
+   "durata": 0.96,
    "file": "s15c-1-1.ogg"
+  },
+  "s01/0/0": {
+   "testo": "La Soglia di Spondalta era una collina sola in mezzo alla luce",
+   "durata": 3.52,
+   "file": "s01-0-0.ogg"
+  },
+  "s01/1/0": {
+   "testo": "Stava proprio dove un mondo finisce e l'altro non è ancora cominciato.",
+   "durata": 3.36,
+   "file": "s01-1-0.ogg"
+  },
+  "s02/0/0": {
+   "testo": "Zara arrivò di corsa dal versante dei laghi: in quei giorni faceva tutto di corsa.",
+   "durata": 4.175,
+   "file": "s02-0-0.ogg"
+  },
+  "s03/0/0": {
+   "testo": "In cima si fermò.",
+   "durata": 1.12,
+   "file": "s03-0-0.ogg"
+  },
+  "s03/1/0": {
+   "testo": "L'erba si muoveva piano, tutta da una parte, come il pelo di una bestia che respira",
+   "durata": 3.784,
+   "file": "s03-1-0.ogg"
+  },
+  "s04/0/0": {
+   "testo": "Da qualche parte, sotto, un martin pescatore bucò il lago. Uno schiocco.",
+   "durata": 5.04,
+   "file": "s04-0-0.ogg"
+  },
+  "s05/0/0": {
+   "testo": "L'Aperto. Ne conosceva solo il nome.",
+   "durata": 1.836,
+   "file": "s05-0-0.ogg"
+  },
+  "s05/1/0": {
+   "testo": "Laggiù non c'era un posto — nemmeno uno — dove una tigre potesse sparire.",
+   "durata": 3.92,
+   "file": "s05-1-0.ogg"
+  },
+  "s05/2/0": {
+   "testo": "E allora perché, pensò, non riesco a smettere di guardare?",
+   "durata": 3.12,
+   "file": "s05-2-0.ogg"
+  },
+  "s06/0/0": {
+   "testo": "All'alba il freddo si prendeva tutto: l'erba, i sassi, la punta della coda.",
+   "durata": 4.48,
+   "file": "s06-0-0.ogg"
+  },
+  "s06/1/0": {
+   "testo": "Tutto, tranne una pietra.",
+   "durata": 1.6,
+   "file": "s06-1-0.ogg"
+  },
+  "s06/2/0": {
+   "testo": "Sotto la zampa si teneva tiepida, come una schiena addormentata.",
+   "durata": 3.52,
+   "file": "s06-2-0.ogg"
+  },
+  "s06/3/0": {
+   "testo": "Sopra correvano segni sottili, uno accanto all'altro. Non erano buche di pioggia, e non erano graffi.",
+   "durata": 5.44,
+   "file": "s06-3-0.ogg"
+  },
+  "s06/4/0": {
+   "testo": "Erano fatti bene. Fatti da qualcosa che non erano zampe.",
+   "durata": 2.96,
+   "file": "s06-4-0.ogg"
+  },
+  "s07/0/0": {
+   "testo": "Nell'involto di foglie Zara portava la corda di Toraki, suo fratello.",
+   "durata": 3.84,
+   "file": "s07-0-0.ogg"
+  },
+  "s07/1/0": {
+   "testo": "Nodi fitti fino a metà, poi più niente.",
+   "durata": 2.24,
+   "file": "s07-1-0.ogg"
+  },
+  "s07/2/0": {
+   "testo": "Ogni nodo era un luogo dove suo fratello era stato. Leggerli con la zampa era come camminargli dietro.",
+   "durata": 5.2,
+   "file": "s07-2-0.ogg"
+  },
+  "s07/3/0": {
+   "testo": "Poi la zampa arrivò al liscio. Il liscio era lungo.",
+   "durata": 2.96,
+   "file": "s07-3-0.ogg"
+  },
+  "s07/4/1": {
+   "testo": "aveva detto lui.",
+   "durata": 1.12,
+   "file": "s07-4-1.ogg"
+  },
+  "s08/0/0": {
+   "testo": "Fu così che vide, sul versante aperto, un masso grigio che si muoveva.",
+   "durata": 3.84,
+   "file": "s08-0-0.ogg"
+  },
+  "s09/0/0": {
+   "testo": "I massi non si muovono. Quello sì: lento, controvento",
+   "durata": 3.2,
+   "file": "s09-0-0.ogg"
+  },
+  "s09/1/0": {
+   "testo": "Ogni tanto si fermava e girava la testa da una parte, sempre la stessa, come chi porta qualcosa che non vuole mostrare.",
+   "durata": 7.68,
+   "file": "s09-1-0.ogg"
+  },
+  "s10/0/0": {
+   "testo": "Stava su un ramo secco sopra la riva, e non guardava Zara: guardava l'involto.",
+   "durata": 4.447,
+   "file": "s10-0-0.ogg"
+  },
+  "s10/2/0": {
+   "testo": "Uno scatto, il luccichio nel becco, e via, bassa sopra il canneto — senza finire né la frase né il lavoro.",
+   "durata": 4.975,
+   "file": "s10-2-0.ogg"
   },
   "s16/0/0": {
    "testo": "La marmotta fischiò due volte: il fischio lungo, quello che non riguarda le volpi.",
-   "durata": 4.475,
+   "durata": 4.131,
    "file": "s16-0-0.ogg"
+  },
+  "s16/1/0": {
+   "testo": "A sud il cielo aveva messo su un colore nuovo: nuvole basse, ferme come una riva di pietra che però avanzava.",
+   "durata": 5.649,
+   "file": "s16-1-0.ogg"
   },
   "s16/2/0": {
    "testo": "Il vento girò e portò odore d'acqua. Non di lago: di acqua che cade.",
-   "durata": 4.27,
+   "durata": 3.703,
    "file": "s16-2-0.ogg"
   },
   "s17/0/0": {
    "testo": "Il buio arrivò prima della sera, e li prese sul crinale, troppo in alto per scendere.",
-   "durata": 4.731,
+   "durata": 3.919,
    "file": "s17-0-0.ogg"
+  },
+  "s17/1/1": {
+   "testo": "disse Zara.",
+   "durata": 0.979,
+   "file": "s17-1-1.ogg"
+  },
+  "s17/2/0": {
+   "testo": "Lo guidò lei.",
+   "durata": 0.88,
+   "file": "s17-2-0.ogg"
+  },
+  "s18/0/0": {
+   "testo": "Il mondo diventò acqua e rumore.",
+   "durata": 1.92,
+   "file": "s18-0-0.ogg"
   },
   "s18/1/0": {
    "testo": "E Rocco si piantò di traverso al vento, grande come una riva, e non si mosse più.",
-   "durata": 4.293,
+   "durata": 4.32,
    "file": "s18-1-0.ogg"
   },
   "s18/2/0": {
    "testo": "La sua ombra diventò un posto. L'unico fermo, con dentro una tigre piccola che contava i tuoni sul suo fiato lento.",
-   "durata": 6.516,
+   "durata": 6.64,
    "file": "s18-2-0.ogg"
+  },
+  "s19/1/0": {
+   "testo": "Il tuono dopo arrivò da più lontano.",
+   "durata": 2.08,
+   "file": "s19-1-0.ogg"
+  },
+  "s20/0/0": {
+   "testo": "Tutto, tranne il posto dove avevano dormito.",
+   "durata": 2.64,
+   "file": "s20-0-0.ogg"
+  },
+  "s20/1/0": {
+   "testo": "Si lascia tiepida, pensò",
+   "durata": 1.6,
+   "file": "s20-1-0.ogg"
   },
   "s20/2/0": {
    "testo": "I segni erano pieni d'acqua di pioggia: dentro ogni conca stava tonda, precisa — una piccola luna per ogni segno.",
-   "durata": 6.253,
+   "durata": 6.4,
    "file": "s20-2-0.ogg"
   },
   "s21/0/0": {
    "testo": "Sul ramo secco, la gazza. Di nuovo.",
-   "durata": 2.69,
+   "durata": 2.16,
    "file": "s21-0-0.ogg"
   },
   "s21/1/0": {
    "testo": "Stavolta guardò tutti e due, poi l'involto, poi ancora loro.",
-   "durata": 3.289,
+   "durata": 3.6,
    "file": "s21-1-0.ogg"
+  },
+  "s21/2/0": {
+   "testo": "Durò finché il sole non toccò il lago: mille luccichii insieme — e per una volta Cècca non si lasciò strappare.",
+   "durata": 5.76,
+   "file": "s21-2-0.ogg"
+  },
+  "s22/0/1": {
+   "testo": "chiese Rocco.",
+   "durata": 0.96,
+   "file": "s22-0-1.ogg"
+  },
+  "s22/1/1": {
+   "testo": "disse Zara.",
+   "durata": 0.96,
+   "file": "s22-1-1.ogg"
+  },
+  "s23/0/1": {
+   "testo": "disse.",
+   "durata": 0.8,
+   "file": "s23-0-1.ogg"
+  },
+  "s23/1/0": {
+   "testo": "Poi guardò lei:",
+   "durata": 1.04,
+   "file": "s23-1-0.ogg"
+  },
+  "s24/1/0": {
+   "testo": "Un altro momento, il più lungo.",
+   "durata": 1.92,
+   "file": "s24-1-0.ogg"
+  },
+  "s25/0/0": {
+   "testo": "Partirono che il sole era basso e il cielo enorme, di quelli che stanno sopra tutti i regni insieme.",
+   "durata": 5.12,
+   "file": "s25-0-0.ogg"
+  },
+  "s25/1/0": {
+   "testo": "e la collina restò indietro, coi suoi segni e il suo tiepido.",
+   "durata": 2.96,
+   "file": "s25-1-0.ogg"
   }
  }
 }

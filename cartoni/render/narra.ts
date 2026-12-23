@@ -19,8 +19,8 @@
 // da tutte le candidate; `personaggi`: le battute di ogni personaggio dette da
 // ognuna delle sue voci in prova (voce.json → personaggi.<chi>.provini).
 //
-// Serve: python3 con piper-tts e/o kokoro-onnx (pip install piper-tts kokoro-onnx)
-// e ffmpeg. I modelli stanno fuori dal repo: --modelli <cartella> o PIPER_VOCI,
+// Serve: python3 con le librerie del motore di quella voce (vedi leggi_voce.py;
+// --python <percorso> per usare un ambiente a parte) e ffmpeg. I modelli stanno fuori dal repo: --modelli <cartella> o PIPER_VOCI,
 // altrimenti ~/.cache/rocco-zara/voci (li scarica la prima volta).
 
 import { execFileSync } from "node:child_process";
@@ -40,8 +40,8 @@ const flag = (nome: string) => process.argv.includes(`--${nome}`);
 
 interface Candidata {
   descrizione: string;
-  motore: "piper" | "kokoro";
-  /** Piper: il nome del modello; Kokoro: il nome della voce */
+  motore: "piper" | "kokoro" | "sibilia" | "qwen";
+  /** Piper: il nome del modello; Kokoro: il nome della voce; Qwen: «modello@riferimento» (cartoni/voce/riferimenti) */
   modello: string;
   /** 1 = il passo della voce; di più = più lenta */
   lentezza: number;
@@ -88,6 +88,13 @@ export function perLaVoce(testo: string, pronuncia: Record<string, string> = PRO
   return s.replace(/,$/, ".");
 }
 
+/** Il testo per una candidata: i motori che sanno l'italiano da soli non usano il dizionario di pronuncia, e vogliono la maiuscola. */
+function testoPer(c: Candidata, testo: string): string {
+  if (c.motore !== "sibilia" && c.motore !== "qwen") return perLaVoce(testo);
+  const s = perLaVoce(testo, {});
+  return s[0].toUpperCase() + s.slice(1);
+}
+
 interface Letto {
   durata: number;
   sr: number;
@@ -110,7 +117,7 @@ function leggi(c: Candidata, pezzi: { testo: string; file: string; lentezza?: nu
   });
   rmSync(tmp, { recursive: true, force: true });
   const letti = new Map<string, Letto>();
-  for (const riga of out.split("\n").filter(Boolean)) {
+  for (const riga of out.split("\n").filter((x) => x.startsWith("{"))) {
     const r = JSON.parse(riga) as Letto & { file: string };
     letti.set(r.file, { durata: r.durata, sr: r.sr, bocca: r.bocca });
   }
@@ -143,7 +150,7 @@ function registraNarrazione(saga: VociSaga, ep: Episodio, cartella: string, solo
   const pezzi: DaNarrare[] = daNarrare(ep, VOCI).filter((p) => !solo || solo.includes(p.q));
   const tmp = mkdtempSync(join(tmpdir(), "riprese-"));
   console.log(`narratrice: ${pezzi.length} pezzi letti da «${c.id}»…`);
-  const letti = leggi(c, pezzi.map((p) => ({ testo: perLaVoce(p.testo), file: join(tmp, nomeFile(p.chiave) + ".wav"), lentezza: p.pensiero ? c.lentezza * 1.06 : undefined })));
+  const letti = leggi(c, pezzi.map((p) => ({ testo: testoPer(c, p.testo), file: join(tmp, nomeFile(p.chiave) + ".wav"), lentezza: p.pensiero ? c.lentezza * 1.06 : undefined })));
   const clip: Record<string, Ripresa> = solo && prima ? { ...prima.clip } : {};
   for (const p of pezzi) {
     const wav = join(tmp, nomeFile(p.chiave) + ".wav");
@@ -178,7 +185,7 @@ function registraBattute(saga: VociSaga, ep: Episodio, cartella: string, chi: st
     if (!solo) for (const [k, v] of Object.entries(b.clip)) if (v.chi === p) delete b.clip[k];
     const tmp = mkdtempSync(join(tmpdir(), "battute-"));
     console.log(`${p}: ${sue.length} battute dette da «${c.id}»…`);
-    const letti = leggi(c, sue.map((x) => ({ testo: perLaVoce(x.testo), file: join(tmp, nomeFile(x.chiave) + ".wav") })));
+    const letti = leggi(c, sue.map((x) => ({ testo: testoPer(c, x.testo), file: join(tmp, nomeFile(x.chiave) + ".wav") })));
     for (const x of sue) {
       const wav = join(tmp, nomeFile(x.chiave) + ".wav");
       const file = nomeFile(x.chiave) + ".ogg";
@@ -213,7 +220,7 @@ async function provini(saga: VociSaga, quali: string): Promise<void> {
     const pagina = daNarrare(ep, VOCI).slice(0, 9);
     for (const [nome, c] of Object.entries(saga.candidate)) {
       const tmp = mkdtempSync(join(tmpdir(), "provino-"));
-      const pezzi = pagina.map((p, k) => ({ testo: perLaVoce(p.testo), file: join(tmp, `${String(k).padStart(2, "0")}.wav`), lentezza: p.pensiero ? c.lentezza * 1.06 : undefined }));
+      const pezzi = pagina.map((p, k) => ({ testo: testoPer(c, p.testo), file: join(tmp, `${String(k).padStart(2, "0")}.wav`), lentezza: p.pensiero ? c.lentezza * 1.06 : undefined }));
       const letti = leggi(c, pezzi);
       inFila(pezzi.map((p) => p.file), letti.get(pezzi[0].file)?.sr ?? 22050, join(uscita, `narratrice_${nome}.m4a`), tmp);
       rmSync(tmp, { recursive: true, force: true });
@@ -229,7 +236,7 @@ async function provini(saga: VociSaga, quali: string): Promise<void> {
       for (const nome of r.provini ?? [voceDi(r)!]) {
         const c = candidata(saga, nome, p);
         const tmp = mkdtempSync(join(tmpdir(), "provino-"));
-        const pezzi = sue.map((x, k) => ({ testo: perLaVoce(x.testo), file: join(tmp, `${String(k).padStart(2, "0")}.wav`) }));
+        const pezzi = sue.map((x, k) => ({ testo: testoPer(c, x.testo), file: join(tmp, `${String(k).padStart(2, "0")}.wav`) }));
         const letti = leggi(c, pezzi);
         const file = join(uscita, `${p}_${nome}.m4a`);
         inFila(pezzi.map((x) => x.file), letti.get(pezzi[0].file)?.sr ?? 24000, file, tmp);
