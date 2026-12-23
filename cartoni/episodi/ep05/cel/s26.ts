@@ -10,19 +10,16 @@ import { recita } from "../../../cel/recitazione";
 import { alla, detta, rocco, roccoVa, zara } from "./comune";
 import { TIENE } from "./s20";
 
-const FRONTE = { ...TIENE, pianta: 0, spinta: 0, testaPitch: 0.2, collo: 14 };
+const FRONTE = { ...TIENE, acqua: 0, bagnato: 0, pianta: 0, spinta: 0, testaPitch: 0.2, collo: 14 };
 const R = { x: MAESTRO.x + 20 - dove(FRONTE, "base").x, y: MOLO.piedi + 40 };
-const TANA = 10.25;
+const TANA = 10.4;
 const Z = { x: 1980, y: 1330 };
 function attori(i: Istante): Attore[] {
   const { t } = i;
   if (i.taglio.n === 0) {
-    const posa = rampa(t, alla(i, "un'ultima volta") - 0.6, alla(i, "un'ultima volta") + 0.7);
-    const chiude = rampa(t, alla(i, "da solo") - 0.4, alla(i, "da solo") + 0.6);
-    const arriva = alla(i, "un'ultima volta") - 1;
-    // arriva piano, si ferma, appoggia
-    if (t < arriva) return [roccoVa(i, R.x + 70, R.y, { da: arriva, durata: 0.01, passi: 0, yaw: -1.15 }, { testaYaw: 0, fiato: 0 })];
-    return [rocco(i, R.x + 70 * (1 - posa), R.y, { ...FRONTE, collo: 14 * posa, testaPitch: lerp(0.12, 0.2, posa), chiuso: 0.96 * chiude, sorriso: 0.15 * chiude, fiato: 0, orecchie: [0.1 + 0.25 * chiude, 0.1 + 0.25 * chiude] })];
+    const posa = rampa(t, alla(i, "passò dal molo") - 0.1, alla(i, "passò dal molo") + 1);
+    const chiude = rampa(t, alla(i, "un'ultima volta") - 0.1, alla(i, "un'ultima volta") + 0.8);
+    return [rocco(i, R.x, R.y, { ...FRONTE, collo: lerp(-16, 14, posa), testaPitch: lerp(0.02, 0.2, posa), testaYaw: lerp(-0.85, FRONTE.testaYaw, posa), chiuso: 0.96 * chiude, sorriso: 0.15 * chiude, fiato: 0, orecchie: [0.1 + 0.25 * chiude, 0.1 + 0.25 * chiude] })];
   }
   const taceva = detta(i, "raggiunse Zara");
   const guarda = rampa(t, taceva.da + 0.4, taceva.da + 1);
@@ -40,7 +37,7 @@ export const regia: Regia = recita(
     mondoDa: 800,
     peso: true,
     tagli: [{ fino: TANA, primoPiano: false }, { fino: 99, luogo: "forterocca_tana", primoPiano: false, sfuma: 1.5 }],
-    camera: (i) => respiro(perTaglio(i, [{ da: [MAESTRO.x + 60, 860, 1.25], a: [MAESTRO.x + 60, 880, 0.8], morbida: true }, { da: [2440, 930, 0.9], a: [2440, 930, 0.93], morbida: true }]), i.mondo),
+    camera: (i) => respiro(perTaglio(i, [{ da: [MAESTRO.x + 60, 850, 1.1], a: [MAESTRO.x + 60, 880, 0.78], morbida: true }, { da: [2440, 930, 0.9], a: [2440, 930, 0.93], morbida: true }]), i.mondo),
     luce: (i) => (i.taglio.n === 0 ? LUCI.notteLuna : LUCE_TORCE),
     meteo: () => ({ vento: 0.1 }),
     attori,

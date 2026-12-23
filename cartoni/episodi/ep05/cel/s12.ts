@@ -23,7 +23,8 @@ function attori(i: Istante): Attore[] {
   const v = parte(i);
   if (i.taglio.n === 3) {
     const su = rampa(t, alla(i, "E la nocca") - 0.4, alla(i, "E la nocca") + 0.3);
-    if (t < v) return [...tre, rocco(i, R.x, R.y, { yaw: -1, testaYaw: -0.95, testaPitch: 0.14, nocca: su, zampaAlta: 0.75 * su, avanti: 30 * su, sorriso: -0.1, pup: 0.46 })];
+    const muove = rampa(t, v - 0.45, v);
+    if (t < v) return [...tre, rocco(i, R.x, R.y, { yaw: lerp(-1, -1.2, muove), testaYaw: lerp(-0.95, -1.08, muove), testaPitch: lerp(0.14, 0.35, muove), collo: 40 * muove, nocca: su * (1 - muove), zampaAlta: 0.75 * su * (1 - muove), avanti: 30 * su * (1 - muove), sorriso: -0.1, pup: 0.46 })];
     return [...tre, roccoVa(i, R.x, R.y, { da: v, durata: 1.7, passi: 7, yaw: -1.2 }, { testaPitch: 0.22, collo: 40, sorriso: -0.15, pup: 0.42, orecchie: [0.5, 0.5] })];
   }
   const teso = rampa(t, alla(i, "vide il palo"), alla(i, "vide il palo") + 0.8);

@@ -11,7 +11,7 @@ import { alla, capocorda, detta, muto, rocco, zara } from "./comune";
 const TOCCA = { ...POSE.misura, yaw: -1, testaYaw: -0.85, avanti: 40, zampaAlta: 1.1 };
 const D = dove(TOCCA, "zampa");
 /** La stessa posa e lo stesso posto servono a s23. */
-export const R = { x: MAESTRO.x + MAESTRO.g / 2 + 26 - D.x, y: MOLO.piedi + 40 };
+export const R = { x: MAESTRO.x + MAESTRO.g / 2 + 58 - D.x, y: MOLO.piedi + 40 };
 const NOCCA = { x: R.x + D.x, y: R.y + D.y };
 function attori(i: Istante): Attore[] {
   const { t } = i;
@@ -35,8 +35,8 @@ export const regia: Regia = recita(
     cielo: 1,
     mondoDa: 680,
     peso: true,
-    tagli: [{ fino: 3.8, primoPiano: false }, { fino: 9.1, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
-    camera: (i) => respiro(perTaglio(i, [{ da: [2600, 900, 0.76], a: [2600, 900, 0.76] }, { da: [NOCCA.x + 40, NOCCA.y - 40, 1.9], a: [NOCCA.x + 40, NOCCA.y - 40, 1.9] }, { da: [2540, 920, 0.88], a: [2540, 920, 0.9] }]), i.mondo),
+    tagli: [{ fino: 3.8, primoPiano: false }, { fino: 9.1, fuoco: "terra", primoPiano: false }, { fino: 99, primoPiano: false }],
+    camera: (i) => respiro(perTaglio(i, [{ da: [2600, 900, 0.76], a: [2600, 900, 0.76] }, { da: [NOCCA.x + 10, NOCCA.y - 90, 1.7], a: [NOCCA.x + 10, NOCCA.y - 90, 1.7] }, { da: [2540, 920, 0.88], a: [2540, 920, 0.9] }]), i.mondo),
     luce: (i) => luceFilm("ep05", "s22", i.t / i.durata),
     meteo: () => ({ vento: 0.1 }),
     attori,

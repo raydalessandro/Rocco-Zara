@@ -12,7 +12,7 @@ const Y = MOLO.piedi + 40;
 const R = { x: 2700, y: Y };
 const FERMA = { ...POSE.misura, nocca: 1, avanti: 40, zampaAlta: 0.62 };
 const PUNTO = dove(FERMA, "zampa");
-const CESTA = { x: R.x + PUNTO.x - 118, y: Y + 12 };
+const CESTA = { x: R.x + PUNTO.x - 172, y: Y + 12 };
 const STACCO = 7.9;
 /** Quanto è arrivata la nocca, 0 a terra … 1 sulla cesta. */
 const nocca = (i: Istante) => rampa(i.t, alla(i, "appoggiare") - 0.7, alla(i, "appoggiare") + 0.35);

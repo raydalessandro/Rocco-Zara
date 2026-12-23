@@ -11,7 +11,7 @@ import { alla, rocco } from "./comune";
 const R = { x: 1880, y: RIVA.piedi + 24 };
 const SPINGE = { ...POSE.misura, yaw: 0.95, testaYaw: 0.85, avanti: 30, zampaAlta: 0.25 };
 const N = dove(SPINGE, "zampa");
-const S0 = { x: R.x + N.x + 70, y: R.y + N.y - 4 };
+const S0 = { x: R.x + N.x + 70, y: R.y + 8 };
 const LANCIO = (i: Istante) => alla(i, "sassolino") + 1.1;
 function attori(i: Istante): Attore[] {
   const { t } = i;
@@ -36,7 +36,7 @@ export const regia: Regia = recita(
     mondoDa: 760,
     peso: true,
     tagli: [{ fino: 3.6, primoPiano: false }, { fino: 99, primoPiano: false }],
-    camera: (i) => respiro(perTaglio(i, [{ da: [2150, 960, 1.02], a: [2150, 965, 1.05], morbida: true }, { da: [2620, 960, 0.86], a: [2620, 960, 0.86] }]), i.mondo),
+    camera: (i) => respiro(perTaglio(i, [{ da: [2150, 890, 0.96], a: [2150, 890, 0.99], morbida: true }, { da: [2560, 905, 0.82], a: [2560, 905, 0.82] }]), i.mondo),
     luce: (i) => luceFilm("ep05", "s25", i.t / i.durata),
     meteo: () => ({ vento: 0.05 }),
     attori,
