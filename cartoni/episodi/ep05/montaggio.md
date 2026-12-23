@@ -26,6 +26,15 @@ Quello che hanno in comune sta in `cel/comune.ts`, che serve anche a ep06. In s1
 Leonessa sul molo: il palo è tra i due. s20 è un'inquadratura sola: il molo si ricostruisce con `crollo` (`nuovo`, `fatti`), e chi
 cammina segue il bordo già costruito. I rumori sono in `suoni` di ogni scena e cadono sui gesti: se cambia un gesto, si sposta il suono.
 
+## Secondo giro, dopo la critica (nel codice, si vede nella rigenerazione unica)
+
+- **Sul molo** Rocco poggia a `SUL_MOLO` (`cel/comune.ts`): le assi sono profonde 86 px, più in basso le zampe davanti escono dal bordo.
+- **s03**: la fila e Zara più larghe, nessun muso addosso a un altro. **s12**: i tre tengono il palo dall'altra parte, il corno arriva al palo.
+- **s15, s16**: Rocco più a destra, il corno non tocca il bordo; s15 ha due inquadrature; in s16 Zara entra da fuori, lungo la banchina, e
+  passa dietro di lui (prima camminava sull'acqua, già in quadro durante la dissolvenza).
+- **s22**: la nocca con gli occhi di Rocco in quadro. **s26**: Zara non tiene più gli occhi socchiusi.
+- La vita dietro le scene (`popola`), con le quantità decise per tutto il film; spenta in s14, s17, s22 e s26.
+
 ## Consuntivo
 
 Montato il 23/12/2026: 27 scene, 6′29″ (sette secondi sono la coda, che nel film non c'è). −18,3 LUFS. Render: circa 40 minuti in 1080p (4
