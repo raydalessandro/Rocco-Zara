@@ -5,7 +5,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
 import { fondaleFilm } from "../../../film/colori";
-import { cammino, lui, rocco, sole, zara } from "./duello";
+import { cammino, gira, lui, rocco, sole, zara } from "./duello";
 import { tempi } from "../../ep11/cel/tempi";
 
 const T = tempi("ep12", "s15");
@@ -24,7 +24,7 @@ function attori(i: Istante): Attore[] {
   const altrove = rampa(t, VOSTRO + 2.2, VOSTRO + 3.4);
   const cane = lui(i, X + m.dx, Y, {
     yaw: lerp(lerp(-0.7, 1.05, lato), 0.55, rampa(t, VOSTRO + 2, VOSTRO + 2.8)), testaYaw: lerp(sguardo, 0.95, Math.max(lato * 0.6, altrove)),
-    testaPitch: lerp(lerp(0.02, 0.16, b * (1 - c)), 0.02, altrove), triste: 0.25 * a, ...m.posa,
+    testaPitch: lerp(lerp(0.02, 0.16, b * (1 - c)), 0.02, altrove), triste: 0.25 * a, ...(t < VOSTRO + 1.5 ? gira(t, VOSTRO - 0.4, VOSTRO + 0.2, m.posa, 1) : gira(t, VOSTRO + 2, VOSTRO + 2.8, m.posa, 1)),
   });
   if (n === 1) return [cane];
   return [

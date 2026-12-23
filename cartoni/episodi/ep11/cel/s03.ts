@@ -5,7 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { cammino, limone, mastino, mulo } from "./comune";
+import { cammino, gira, limone, mastino, mulo } from "./comune";
 import { tempi } from "./tempi";
 
 const T = tempi("ep11", "s03");
@@ -21,7 +21,7 @@ function attori(i: Istante): Attore[] {
   // il graduato arriva, passa in rassegna, e se ne va senza rispondere
   const arriva = cammino("guardia", t, DAVANTI - 2.4, 3, -900);
   const via = cammino("guardia", t, BASTA + 0.5, 5, 1400);
-  const gira = rampa(t, BASTA, BASTA + 0.8);
+  const giro = rampa(t, BASTA, BASTA + 0.8);
   const giu = rampa(t, INCHINO, INCHINO + 1.3) * (1 - rampa(t, BASTA - 0.4, BASTA + 0.9));
   const torna = rampa(t, BASTA + 1, BASTA + 2);
   // di spalle finché non s'inchina: il muso ancora non si vede
@@ -30,7 +30,7 @@ function attori(i: Istante): Attore[] {
     mastino(i, 3180, 1262, { seme: 3, ritta: 1, yaw: 0.1, testaYaw: -0.1 }),
     ...(largo ? [mastino(i, 3470, 1262, { seme: 2, ritta: 1, yaw: -0.2, testaYaw: -0.2 })] : []),
     mulo(i, X, 1330, { yaw: lerp(2.7, 1.15, volta), testaYaw: lerp(2.85, 1.1, volta), testaPitch: lerp(0.35, 0.1, volta) + 0.25 * torna, inchino: giu, gy: 0.4, orecchie: [0.1, 0.1] }),
-    mastino(i, 3690 + arriva.dx + via.dx, TERRA + 60, { seme: 1, yaw: lerp(-1.25, 1.25, gira), testaYaw: lerp(-1.2, 1.2, gira), testaPitch: -0.08, ...(t < BASTA ? arriva.posa : via.posa) }),
+    mastino(i, 3690 + arriva.dx + via.dx, TERRA + 60, { seme: 1, yaw: lerp(-1.25, 1.25, giro), testaYaw: lerp(-1.2, 1.2, giro), testaPitch: -0.08, ...gira(t, BASTA, BASTA + 0.8, t < BASTA ? arriva.posa : via.posa) }),
   ];
 }
 export const regia: Regia = recita(

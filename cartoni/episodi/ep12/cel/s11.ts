@@ -6,7 +6,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
 import { fondaleFilm } from "../../../film/colori";
-import { ASPETTA, FUORI, MX, RX, Y, artiglio, cammino, davanti, lui, rocco, sole, zara } from "./duello";
+import { ASPETTA, FUORI, MX, RX, Y, artiglio, cammino, gira, davanti, lui, rocco, sole, zara } from "./duello";
 import { tempi } from "../../ep11/cel/tempi";
 
 const T = tempi("ep12", "s11");
@@ -19,9 +19,9 @@ function attori(i: Istante): Attore[] {
   const n = i.taglio.n;
   if (n === 2) return [artiglio(i, 3900, 560 + 5 * Math.sin(t * 1.4), { busto: 1, ali: 1, raccolte: 1, colpo: 0.18 + 0.05 * Math.sin(t * 2), yaw: -0.5, testaYaw: -0.3, testaPitch: 0.5, ventaglio: 0.8 }, { appoggia: false, scala: 1.5 })];
   if (n === 3) return [zara(i, FUORI.x, FUORI.y, { yaw: 0.75, testaYaw: 0.7, testaPitch: -0.08, resp: 0, orecchie: [0.05, 0.05], sorriso: -0.25, pup: 0.62, coda: 0 })];
-  const m = cammino("mastino", t, -1, FIATI + 0.4, 420);
-  const volta = rampa(t, FIATI - 1.1, FIATI - 0.1);
-  const cane = n === 0 ? lui(i, MX - 400 + m.dx, Y, { yaw: lerp(1.1, -0.9, volta), testaYaw: lerp(1, -1, volta), testaPitch: 0.06, ...m.posa }) : lui(i, MX, Y, { resp: 1.4 * Math.sin(t * 2.4) });
+  const m = cammino("mastino", t, -1, FIATI - 0.5, 420);
+  const volta = rampa(t, FIATI - 1.6, FIATI - 0.1);
+  const cane = n === 0 ? lui(i, MX - 400 + m.dx, Y, { yaw: lerp(1.1, -0.9, volta), testaYaw: lerp(1, -1, volta), testaPitch: 0.06, ...gira(t, FIATI - 1.6, FIATI - 0.1, m.posa) }) : lui(i, MX, Y, { resp: 1.4 * Math.sin(t * 2.4) });
   return [cane, rocco(i, RX - 60, Y, { ...ASPETTA, testaYaw: 0.75, testaPitch: 0.18, resp: 1.4 * Math.sin(t * 2.4) })];
 }
 function cose(i: Istante): Cosa[] {

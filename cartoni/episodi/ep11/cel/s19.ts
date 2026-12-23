@@ -5,7 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { cammino, mulo } from "./comune";
+import { cammino, gira, mulo } from "./comune";
 import { tempi } from "./tempi";
 
 const T = tempi("ep11", "s19");
@@ -19,7 +19,7 @@ function attori(i: Istante): Attore[] {
   const giu = rampa(t, VICINO - 0.6, VICINO + 1.4) * (1 - rampa(t, SI_VOLTA - 1.5, SI_VOLTA - 0.1));
   const volta = rampa(t, SI_VOLTA + 0.1, SI_VOLTA + 1.5);
   const m = cammino("mulo", t, VA, T.durata - VA + 6, -1500);
-  return [mulo(i, X + m.dx, TERRA, { basto: 0, yaw: lerp(1.1, -1.2, volta), testaYaw: lerp(1.05, -1.2, rampa(t, SI_VOLTA - 0.1, SI_VOLTA + 1.1)), testaPitch: -0.02, collo: 0.25 * volta, inchino: giu, orecchie: [0.05, 0.05], ...m.posa })];
+  return [mulo(i, X + m.dx, TERRA, { basto: 0, yaw: lerp(1.1, -1.2, volta), testaYaw: lerp(1.05, -1.2, rampa(t, SI_VOLTA - 0.1, SI_VOLTA + 1.1)), testaPitch: -0.02, collo: 0.25 * volta, inchino: giu, orecchie: [0.05, 0.05], ...gira(t, SI_VOLTA + 0.1, SI_VOLTA + 1.5, m.posa) })];
 }
 export const regia: Regia = recita(
   {
