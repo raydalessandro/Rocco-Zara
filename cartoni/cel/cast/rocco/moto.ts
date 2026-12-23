@@ -117,6 +117,12 @@ export const POSE = {
   inGinocchio: { yaw: -1.05, testaYaw: -1, testaPitch: 0.5, ginocchio: 1, sorriso: 0.15, pena: 0.3, gy: 0.4, orecchie: [0.2, 0.2] },
   /** sdraiato sulla pancia, stanco; per dormire aggiungi `chiuso: 1` */
   sdraiato: { yaw: -1.05, testaYaw: -0.9, testaPitch: 0.36, sdraiato: 1, collo: 70, sorriso: 0.2, chiuso: 0.45, orecchie: [0.45, 0.45] },
+  /** il tappo nella breccia: di traverso, la testa bassa, il corno che spinge. Mettilo con `colPunto` */
+  aggancia: { yaw: -1.25, testaYaw: -1.3, testaPitch: 0.1, pianta: 1, spinta: 0.6, collo: 26, bagnato: 1, chiuso: 0.35, sorriso: -0.35, pena: 0.5, orecchie: [0.65, 0.65] },
+  /** all'alba, tirato fuori: brina, pietra sul corno, e fuma */
+  assiderato: { yaw: -1, testaYaw: -0.8, testaPitch: 0.26, pianta: 0.5, collo: 24, brina: 1, pietra: 1, fumo: 1, trema: 0.6, chiuso: 0.35, sorriso: 0, pena: 0.35, orecchie: [0.5, 0.5] },
+  /** il mattino dopo, avvolto nelle pelli */
+  avvolto: { yaw: -0.8, testaYaw: -0.6, testaPitch: 0.12, pelli: 1, pietra: 0.5, brina: 0.15, sorriso: 0.3, orecchie: [0.15, 0.15] },
   /** offre la zampa: chi gliela prende la trova con `dove` */
   porge: { yaw: -0.95, testaYaw: -0.85, testaPitch: 0.3, tesa: 1, gy: 0.5, sorriso: 0.3, pena: 0.2, orecchie: [0.1, 0.1] },
   /** piega la testa di lato per leggere qualcosa di storto (di più: `testaRoll` fino a 0.75) */
@@ -134,14 +140,20 @@ export const DA_PICCOLO = { cucciolo: 1, pup: 0.62 } satisfies PosaRocco;
 
 /**
  * Dov'è a schermo un suo punto, da SOMMARE a x e y dell'attore: la punta del corno, o la zampa
- * davanti che si vede (il centro della suola). Per metterci sotto una crepa, un segno, una proboscide.
+ * davanti che si vede (il centro della suola); `base` è la radice del corno. Per metterci sotto una crepa, un segno, una proboscide.
  */
-export function dove(posa: PosaRocco, che: "corno" | "zampa", scala = 1, t = 0): { x: number; y: number } {
+export function dove(posa: PosaRocco, che: "corno" | "base" | "zampa", scala = 1, t = 0): { x: number; y: number } {
   const S = scheletro({ x: 0, y: 0, s: SCALA * scala, t }, posa);
   const lato = (posa.yaw ?? -0.85) < 0 ? 1 : -1;
-  const p = che === "corno" ? S.testa.pro(corno(posa.cucciolo)[4]) : S.terra.pro(S.ossa.find((o) => o.davanti && o.lato === lato)!.piede([0, 0, 4]));
+  const p = che !== "zampa" ? S.testa.pro(corno(posa.cucciolo)[che === "corno" ? 4 : 0]) : S.terra.pro(S.ossa.find((o) => o.davanti && o.lato === lato)!.piede([0, 0, 4]));
   return { x: p[0], y: p[1] };
 }
+
+/** Il contrario di `dove`: la x e la y dell'attore perché quel suo punto stia lì (il corno nell'incastro, e resta agganciato). */
+export const colPunto = (punto: { x: number; y: number }, posa: PosaRocco, che: "corno" | "base" | "zampa" = "corno", scala = 1): { x: number; y: number } => {
+  const d = dove(posa, che, scala);
+  return { x: punto.x - d.x, y: punto.y - d.y };
+};
 
 export interface Incisione {
   posa: PosaRocco;

@@ -52,6 +52,11 @@ const INVERNO: [string, PosaRocco, number?][] = [
   ["il corno verso il cielo", POSE.cornoAlCielo],
   ["da piccolo", { ...POSE.cornoMostrato, ...DA_PICCOLO }],
 ];
+const BRECCIA: [string, PosaRocco, number?][] = [
+  ["agganciato", POSE.aggancia],
+  ["la brina, e la pietra sul corno", { ...POSE.assiderato, fumo: 0 }],
+  ["avvolto nelle pelli", POSE.avvolto],
+];
 
 (globalThis as unknown as { foglio: () => string }).foglio = () => {
   const righe = [
@@ -66,6 +71,7 @@ const INVERNO: [string, PosaRocco, number?][] = [
     { titolo: "", h: 560, voci: RIPOSO.slice(3), s: 0.72 },
     { titolo: "Inverno, e un'estate", h: 600, voci: INVERNO.slice(0, 3), s: 0.72 },
     { titolo: "", h: 620, voci: INVERNO.slice(3), s: 0.72 },
+    { titolo: "La notte nella breccia", h: 640, voci: BRECCIA, s: 0.72 },
   ];
   const H = righe.reduce((a, r) => a + r.h, 0) + 190;
   const k = tela(W, H);

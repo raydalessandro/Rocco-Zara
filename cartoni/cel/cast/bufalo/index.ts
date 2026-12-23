@@ -52,7 +52,7 @@ function razza(posa: PosaBufalo): RazzaZoccoli {
   const pelo = cu ? "#4a3f37" : lui ? "#3a342f" : mix("#38312b", "#574a3f", r());
   const largo = lui ? 1 : 0.85 + r() * 0.25;
   return {
-    scala: lerp(lui ? 3 : 2.65 + r() * 0.25, 1.45, cu), pelo, calze: "#26211e", ventre: mix(pelo, "#6a5a48", 0.4), faccia: mix(pelo, "#6a5a48", 0.16), muso: mix(pelo, "#6a5a48", 0.62), naso: "#1a1614", zoccolo: "#1f1b19", ink: INK,
+    scala: lerp(lui ? 3 : 2.65 + r() * 0.25, 1.75, cu), pelo, calze: "#26211e", ventre: mix(pelo, "#6a5a48", 0.4), faccia: mix(pelo, "#6a5a48", 0.16), muso: mix(pelo, "#6a5a48", 0.62), naso: "#1a1614", zoccolo: "#1f1b19", ink: INK,
     iride: "#7a5230", iride2: "#2c1a0f", pup: 0.6, palpebra: cu ? 0.02 : 0.32, occhio: lerp(0.98, 1.3, cu),
     gamba: 108, lungo: 72, grosso: lerp(1.5, 1.2, cu), zampa: 1.75, collo: 58, colloGrosso: 1.1, colloVia: lerp(1.5, 0.95, cu), garrese: lerp(20, 4, cu), testa: lerp(1.02, 1.3, cu), musoLungo: 1.05, orecchio: 1.1, spaccato: true, coda: "lunga",
     mantello(c, { V, CORPO, pn }) {
