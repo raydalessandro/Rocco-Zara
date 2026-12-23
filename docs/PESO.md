@@ -1,6 +1,7 @@
 # PESO — come le figure stanno per terra
 
-> Doc-compagno di `cartoni-peso`. **Spento** finché la regia non lo chiede; per ep01-ep04 decide Ray guardando la prova.
+> Doc-compagno di `cartoni-peso`. Ray ha approvato la prova il 23/12/2026: **da ep05 in poi ogni regia scrive `peso: true`**. Senza, è spento.
+> Ep01-ep04 si rigirano una volta sola, alla fine.
 
 ## Come si usa
 
