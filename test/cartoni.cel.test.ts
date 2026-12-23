@@ -11,7 +11,7 @@ import type { Attore, Istante, Luce, Regia } from "../cartoni/cel/motore/contrat
 import { camTra, scossa } from "../cartoni/cel/motore/camera";
 import { LUCI, mescolaLuce } from "../cartoni/cel/motore/luci";
 import { batti, dado, guscio, terna } from "../cartoni/cel/motore/numeri";
-import { DISEGNI, FPS, type Scena, boccaDi, difetti, fotogrammaA, fotogrammi, scene } from "../cartoni/cel/motore/ripresa";
+import { BREZZA, DISEGNI, FPS, type Scena, boccaDi, difetti, fotogrammaA, fotogrammi, scene } from "../cartoni/cel/motore/ripresa";
 import type { Episodio } from "../cartoni/motore/montaggio";
 import type { Battute, Narrazione } from "../cartoni/motore/voce";
 import { conLeVoci } from "../cartoni/player/cartone";
@@ -66,6 +66,13 @@ describe("cel · il motore", () => {
     expect(difetti({ ...BASE, tagli: [{ fino: 3 }, { fino: 4 }] }, S).join()).toMatch(/dura 2\.0s/);
     expect(difetti({ ...BASE, camera: () => ({ x: NaN, y: 0, z: 1 }) }, S)).toHaveLength(1);
     expect(difetti({ ...BASE, camera: () => ({ x: 0, y: 0, z: 0 }) }, S).join()).toMatch(/zoom/);
+  });
+
+  it("il tempo che fa: brezza se la regia non dice niente, e basta dire quello che cambia", () => {
+    expect(fotogrammaA(BASE, S, 0.5).meteo).toEqual(BREZZA);
+    expect(fotogrammaA({ ...BASE, meteo: (i) => ({ pioggia: i.t }) }, S, 0.5).meteo).toEqual({ ...BREZZA, pioggia: 0.5 });
+    expect(fotogrammaA(BASE, S, 0).cielo).toBe(fotogrammaA(BASE, S, 1.9).cielo);
+    expect(fotogrammaA({ ...BASE, cielo: 3 }, S, 0).cielo).toBe(3);
   });
 
   it("la testa gira e i segni che vanno dietro si sanno", () => {

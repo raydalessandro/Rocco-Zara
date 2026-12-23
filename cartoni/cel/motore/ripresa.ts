@@ -7,10 +7,12 @@
 import { fnv1a32 } from "../../motore/caso";
 import { type Episodio, scaletta } from "../../motore/montaggio";
 import { type EpisodioConVoce, type EventoVoce, boccaBattuta } from "../../motore/voce";
-import type { Battuta, Fotogramma, Istante, Regia } from "./contratti";
+import type { Battuta, Fotogramma, Istante, Meteo, Regia } from "./contratti";
 import { clamp } from "./numeri";
 
 export const FPS = 24;
+/** Il tempo di una scena che non dice niente: brezza da sinistra. */
+export const BREZZA: Meteo = { vento: 0.35, verso: 1, pioggia: 0, fronte: 0, lampo: 0, nebbia: 0, luccichii: 0 };
 /** disegni al secondo dei personaggi */
 export const DISEGNI = 12;
 
@@ -107,6 +109,8 @@ export function fotogrammaA(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci
     fuoco: taglio.fuoco ?? "tutto",
     primoPiano: taglio.primoPiano ?? true,
     nuvole: regia.nuvole?.(i) ?? 0,
+    cielo: regia.cielo ?? fnv1a32(s.id) % 7,
+    meteo: { ...BREZZA, ...regia.meteo?.(i) },
     luce: regia.luce(i),
     attori: regia.attori(iq),
     cose: regia.cose?.(i) ?? [],
