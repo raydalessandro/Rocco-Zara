@@ -27,10 +27,12 @@ export interface Puntata {
 }
 
 /**
- * Quanto dura un episodio, con le voci (secondi): si mira a ~5′; sotto i 3′ o sopra
- * i 7′ la puntata non sta più nei suoi ~20′ (il test degli episodi lo controlla).
+ * Quanto dura un episodio, con le voci (secondi). `mira` è la misura delle puntate da ~20′;
+ * `min` e `max` sono i limiti che il test degli episodi controlla. Il massimo è 8′30″ perché
+ * i due film (Ray, 23/12/2026) vogliono respiro e passaggi lenti: quanto dura ognuno lo dice
+ * la mappa in cartoni/film/ritmo.md.
  */
-export const DURATA_EPISODIO = { mira: 300, min: 180, max: 420 } as const;
+export const DURATA_EPISODIO = { mira: 300, min: 180, max: 510 } as const;
 
 /** I titoli dei volumi, dalla tabella dell'indice: `| 1 | [i Laghi del Vespro](VOLUME_1.md) | …`. */
 export function titoliVolumi(indice: string): Record<number, string> {
