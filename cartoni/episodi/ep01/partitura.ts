@@ -9,11 +9,12 @@
 
 import { type Nota, type Sezione, type SezioneBrano, suona } from "../../audio/partitura";
 import { PASSI_ROCCO } from "../../audio/temi";
+import { ATTESA } from "./attese";
 
 const SPIA: Nota[] = [[0, 0.5, 76], [0.5, 0.5, 75], [1, 0.5, 76], [2, 0.5, 79], [2.5, 0.5, 78], [3, 0.5, 76], [4, 0.5, 71], [4.5, 0.5, 72], [5, 0.5, 71], [6, 1, 76]];
 
 /** Quando parte la canzone in s25, e dopo quanti secondi il suo ritornello si aggancia all'apertura (45,95 − 34,075). */
-const CANTO = 0.2;
+const CANTO = 0.2 + ATTESA.s25;
 const SALTO = 11.875;
 
 const SEZIONI: (Sezione | SezioneBrano)[] = [

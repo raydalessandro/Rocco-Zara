@@ -5,6 +5,7 @@ import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI } from "../../../cel/motore/luci";
 import { rampa } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { VEDETTA, VENTO, inCammino } from "./lontano";
 import { ombra, vita, zara } from "./zara_sola";
@@ -20,7 +21,7 @@ function masso(i: Istante, t: number) {
   return { ...a, y: luogo.terra(a.x) - (n ? 44 : 78) };
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s08", {
   luogo: "soglia_aperto",
   cielo: 3,
   tagli: [{ fino: 3.1 }, { fino: 99, primoPiano: false }],
@@ -46,4 +47,4 @@ export const regia: Regia = {
     const o = ombraSotto(m.x, m.y, YAW, m.scala, 0.5);
     return i.taglio.n ? o : [...o, ...ombra(VEDETTA.x, VEDETTA.y)];
   },
-};
+});

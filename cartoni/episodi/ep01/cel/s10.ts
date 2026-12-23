@@ -8,6 +8,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { ciglia, quando } from "./incontro";
 import { ombra, rumore, vita, zara } from "./zara_sola";
 
@@ -97,7 +98,7 @@ function lei(i: Istante): PosaZara {
   };
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s10", {
   luogo: "soglia_riva",
   cielo: 5,
   tagli: [
@@ -148,4 +149,4 @@ export const regia: Regia = {
     const M = momenti(i);
     return i.taglio.n === 4 || i.taglio.n === 5 ? [{ tipo: "luccichio", piano: "dietro", dati: { ...COSA, u: i.q - M.brilla, resta: i.q < M.prende + 0.12 ? 1 : 0 } }] : [];
   },
-};
+});

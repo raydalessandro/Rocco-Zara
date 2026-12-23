@@ -7,6 +7,7 @@ import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { rumore } from "./zara_sola";
 
 const BUCO = { x: 960, y: 1150 } as const;
@@ -38,7 +39,7 @@ function lui(i: Istante): { x: number; y: number; posa: PosaMartin } | null {
   return { x: BUCO.x - 40 - 330 * u - 40 * u * u, y: BUCO.y + 20 - 210 * su - battito(u * 4.2) * 6, posa: { yaw: -1.35, busto: 1, ali: 1, colpo: battito(u * 4.2), raccolte: su, tuffo: 0 } };
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s04", {
   luogo: "soglia_riva",
   cielo: 2,
   tagli: [{ fino: 1.35, fuoco: "terra", primoPiano: false }, { fino: 99, primoPiano: false }],
@@ -61,4 +62,4 @@ export const regia: Regia = {
     const u = i.q - schiocco(i);
     return [{ tipo: "tuffo", dati: { ...BUCO, u, scala: 1.15 } }, { tipo: "tuffo", dati: { x: BUCO.x - 40, y: BUCO.y - 4, u: u - 1.05, scala: 0.5 } }];
   },
-};
+});

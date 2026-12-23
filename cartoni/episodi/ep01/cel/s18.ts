@@ -2,6 +2,7 @@
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { CONCA, PIANTATO, RIPARATA, att, ciglia, lampoPrima, nottePiu, ombreRiparo, roccoRipara, zaraRiparata } from "./tempesta";
 
@@ -73,7 +74,7 @@ function lei(i: Istante): Attore {
   );
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s18", {
   luogo: "soglia_conca",
   fondale: "notteTempesta",
   cielo: 1,
@@ -98,4 +99,4 @@ export const regia: Regia = {
   meteo: (i) => ({ vento: 1, verso: -1, pioggia: i.taglio.n === 2 ? 0.7 : 1, lampo: lampi(i, i.t), ...(i.taglio.n === 0 ? { saetta: { x: 0.24, seme: 4 } } : {}) }),
   attori: (i) => [lui(i), lei(i)],
   ombre: ombreRiparo,
-};
+});
