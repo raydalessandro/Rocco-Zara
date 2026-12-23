@@ -51,6 +51,7 @@ function disegna({ c }: Penna, d: DatiVitaGente, f: Fotogramma): void {
     if (F.orecchie === "ciuffi") tratto(c, [[ox, ty - F.testa * 0.5], [ox - 2, ty - F.testa * 1.25], [ox - 4, ty - F.testa * 1.75]], 9, k < 0 ? scuro : pelo, [1, 0]);
     else tratto(c, [[ox - 2, ty - F.testa * 0.7], [ox + 3, ty - F.testa * 0.9]], 6, scuro, [1, 1]);
   }
+  if (F.corna) tratto(c, [[tx - 2, ty - F.testa * 0.6], [tx - 8, ty - F.testa * 1.7], [tx - 24, ty - F.testa * 2]], 7, T(F.corna), [1, 0]);
   c.fillStyle = pelo;
   c.beginPath();
   c.ellipse(tx, ty, F.testa, F.testa * 0.86, 0, 0, Math.PI * 2);

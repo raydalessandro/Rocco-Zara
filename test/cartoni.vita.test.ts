@@ -34,7 +34,7 @@ describe("cartoni — la vita negli ambienti", () => {
         const volte = luogo.strati.filter((s) => { const si = c.p! >= p && c.p! < s.p; p = s.p; return si; }).length;
         expect([c.tipo, c.p, volte]).toEqual([c.tipo, c.p, 1]);
       }
-    expect(viste.size).toBeGreaterThan(1);
+    expect([...viste].sort()).toEqual([...new Set(d.chi.map((a) => `vita_${a.chi}`))].sort());
     for (const v of viste) expect(existsSync(join(CEL, "inserti", `${v}.ts`))).toBe(true);
   });
 
