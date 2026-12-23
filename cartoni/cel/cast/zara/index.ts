@@ -86,7 +86,7 @@ const pancia = (u: number) => {
 
 function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   const { c, w: ow } = pn;
-  const { yaw = 0.62, bagnato = 0, involto = 1, passo = 0, corsa = 0, ampiezza = 1 } = posa;
+  const { yaw = 0.62, bagnato = 0, involto = 1, posato = 0, passo = 0, corsa = 0, ampiezza = 1 } = posa;
   const gonfia = (posa.gonfia ?? 0) * (1 - bagnato * 0.5);
   const K = colori(bagnato);
   const O = scheletro(posa, t);
@@ -265,6 +265,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
     const a = LEGA.a - k * TAU;
     return [LEGA.u + (0.79 - LEGA.u) * Math.pow(Math.sin(Math.PI * k), 1.2), a];
   };
+  const slacciato = posato > 0.5;
   const cordino = () => {
     let via: number[][] = [];
     const chiudi = () => {
@@ -283,14 +284,17 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   };
   const foglie = () => {
     const n = CORPO.fuori(LEGA.u, LEGA.a);
-    const vis = V.verso(n);
+    const vis = slacciato ? 0.6 : V.verso(n);
     if (vis < -0.12) return;
     const o = CORPO.pelle(LEGA.u, LEGA.a, 1.08);
-    const p = V.pro(o);
-    p[1] += sbalzo * s;
+    const p = V.pro(slacciato ? (O.daToccare ?? o) : o);
+    if (slacciato) p[1] -= 10 * s;
+    else p[1] += sbalzo * s;
+    // a terra sta sdraiato, coi capi verso di lei
+    const giace = slacciato ? (sinY < 0 ? 1 : -1) * 1.32 : 0;
     const stretto = lerp(0.62, 1, clamp(vis * 1.4)); // di scorcio si assottiglia
     const foglia = (an0: number, l: number, col: string, i: number) => {
-      const an = Math.PI / 2 + an0 * stretto - dondola * (1 + i * 0.12);
+      const an = Math.PI / 2 + giace + an0 * stretto * (slacciato ? 0.72 : 1) - (slacciato ? 0 : dondola * (1 + i * 0.12));
       const [dx, dy] = [Math.cos(an), Math.sin(an)];
       const L = l * s;
       const Q = (k: number, h: number) => [p[0] + dx * L * k - dy * L * h * stretto, p[1] + dy * L * k + dx * L * h * stretto];
@@ -328,10 +332,11 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   for (const z of dietro) zampa(z, "lontana");
   for (const z of sopra) zampa(z, "dietro");
   tronco();
-  if (involto > 0.5) cordino();
+  if (involto > 0.5 && !slacciato) cordino();
   const davantiCorpo = sopra.filter((z) => !z.davanti);
   for (const z of davantiCorpo) zampa(z, "nasce");
-  for (const z of sopra.filter((z) => z.davanti)) zampa(z, "nasce");
+  const sullInvolto = (z: Zampa) => slacciato && z.davanti && z.d === (yaw > 0 ? -1 : 1);
+  for (const z of sopra.filter((z) => z.davanti && !sullInvolto(z))) zampa(z, "nasce");
   // le strisce della schiena passano anche sopra l'attacco: la pelle è una sola
   if (sopra.length) {
     c.save();
@@ -339,8 +344,12 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
     strisce(V, CORPO, SCHIENA).colora(c, K.striscia);
     c.restore();
   }
-  if (involto > 0.5) foglie();
+  if (involto > 0.5 && !slacciato) foglie();
   for (const [da, a] of davantiCoda) coda(da, a, true);
+  if (slacciato) {
+    if (involto > 0.5) foglie();
+    for (const z of O.zampe.filter(sullInvolto)) zampa(z, "nasce");
+  }
   if (!testaDietro) testa(pn, T, posa, K, t);
 }
 

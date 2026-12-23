@@ -20,6 +20,8 @@ export interface PosaZara extends PosaBase {
   corsa?: number;
   /** il passo che non suona, 0…1: il corpo va avanti per primo, la zampa aspetta in aria e poi si posa */
   leggero?: number;
+  /** il passo leggero senza andare avanti, 0…1: il peso va e viene, le zampe si posano dov'erano */
+  sulPosto?: number;
   /** quanto è pieno il passo, 0…1 (1): scende a 0 per fermarsi con le zampe sotto */
   ampiezza?: number;
   /** punta le zampe davanti e si siede sul peso: la frenata, 0…1 */
@@ -40,10 +42,16 @@ export interface PosaZara extends PosaBase {
   annoda?: number;
   /** a che punto è il giro della zampa che lavora, in radianti; fermo, sta ferma */
   giro?: number;
+  /** una zampa davanti (dal nostro lato) appoggiata più avanti, a sentire un bordo. 0…1 */
+  tocca?: number;
+  /** dove sta la zampa che tocca: −1 vicino a sé … 1 lontano. Che cambia piano, la zampa scorre */
+  scorre?: number;
   /** il collo: −1 il muso a terra (annusa, guarda la pietra) … 1 ben alto */
   collo?: number;
   /** l'involto di foglie sul fianco, col suo cordino: 1 c'è (default), 0 non lo porta */
   involto?: number;
+  /** l'involto slacciato: 1 è a terra davanti a lei (e con `tocca` la zampa ci va sopra), 0 al fianco */
+  posato?: number;
 }
 
 /** Quanta strada fa in un ciclo di passo, in pixel del mondo di profilo. */
