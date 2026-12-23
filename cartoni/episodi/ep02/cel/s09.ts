@@ -64,9 +64,9 @@ export const regia: Regia = {
     const p = ormeggio(i, { onda: 0 }).poppa;
     return respiro(
       perTaglio(i, [
-        { da: [p.x + 10, p.y - 190, 2.9], a: [p.x + 30, p.y - 290, 1.9], morbida: true },
+        { da: [p.x + 10, p.y - 165, 2.9], a: [p.x + 30, p.y - 290, 1.9], morbida: true },
         { da: [2160, 930, 0.72], a: [2180, 935, 0.76] },
-        { da: [p.x + 70, p.y - 310, 1.75], a: [p.x + 70, p.y - 315, 1.9] },
+        { da: [p.x + 330, p.y - 290, 1.35], a: [p.x + 320, p.y - 295, 1.45] },
         { da: [p.x + 40, p.y - 210, 1.95], a: [p.x + 40, p.y - 230, 2.15], morbida: true },
         { da: [1900, 950, 0.8], a: [1880, 940, 0.72], morbida: true },
       ]),
@@ -80,6 +80,8 @@ export const regia: Regia = {
     const E = zaraSta(i, [2.4, 9.6, 18.8, 22.9]);
     const f = fermo(i.mondo, -0.9);
     const chiede = rampa(i.t, 8.2, 9);
+    const soli = i.taglio.n === 0 || i.taglio.n === 3;
+    if (soli) return [att("brenta", b.poppa, lei(i))];
     return [
       att("rocco", { x: X_ROCCO, y: MOLO.y - 8 }, { ...f, testaYaw: -0.85, testaPitch: 0.16, gx: -0.4, gy: 0.4, sorriso: 0.15, chiuso: ciglia(i, "rocco", [8.8, 21.4]) }),
       att("brenta", b.poppa, lei(i)),

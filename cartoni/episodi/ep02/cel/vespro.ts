@@ -8,12 +8,14 @@ import type { PosaBrenta } from "../../../cel/cast/brenta";
 import type { PosaCustode } from "../../../cel/cast/custode/posa";
 import type { PosaFolaga } from "../../../cel/cast/folaga";
 import type { PosaLince } from "../../../cel/cast/lince/posa";
+import { POSE } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import { type Barca, type Dove, barca } from "../../../cel/inserti/barca/bordo";
 import type { Attore, Battuta, Istante, OmbraATerra } from "../../../cel/motore/contratti";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { TAU, clamp, ondeggia, rampa } from "../../../cel/motore/numeri";
+import { ACQUA } from "../../../cel/luoghi/vespro_largo";
 import { MOLO } from "../../../cel/luoghi/vespro_molo";
 import { ciglia, quando as aCheSecondo, roccoSta, zaraSta } from "../../ep01/cel/incontro";
 
@@ -102,3 +104,12 @@ export const dormeZara = (i: Istante, zampa: number): PosaZara => ({
 // ---- il molo
 /** La barca ormeggiata: la prua verso il lago (sinistra), la poppa contro la testa del molo. */
 export const ormeggio = (i: Istante, o: Partial<Dove> = {}): Barca => barca({ x: MOLO.barca + 130, y: MOLO.acqua, t: i.mondo, yaw: -Math.PI / 2 + 0.16, onda: 0.45, carico: 0.2, fermo: 1, ...o });
+
+// ---- il largo
+/** Dove la barca si ferma, in mezzo al lago (s16–s23), e come sta lì: i remi dentro, l'acqua quasi piatta. */
+export const FERMA = 2620;
+export const inMezzo = (i: Istante, o: Partial<Dove> = {}): Barca => inBarca(i, { x: FERMA, y: ACQUA, fermo: 1, onda: 0.35, ...o });
+/** Rocco seduto al centro: non si muove. Parla solo la bocca. */
+export const roccoFermo = (i: Istante, istanti: readonly number[] = []): PosaRocco => ({ ...POSE.inBarca, yaw: 0.62, testaYaw: 0.42, gx: 0.1, chiuso: ciglia(i, "rocco", istanti), bocca: i.bocca("rocco") });
+/** Il centro della barca senza il dondolio: lì guarda la camera. */
+export const centro = (x: number) => ({ x, brenta: { x: x - 515, y: ACQUA - 30 }, zara: { x: x - 226, y: ACQUA + 6 }, rocco: { x: x + 182, y: ACQUA + 6 } });

@@ -43,7 +43,7 @@ export const regia: Regia = {
   camera: (i) =>
     respiro(
       perTaglio(i, [
-        { da: [(X_ZARA + PICCOLA) / 2 - 20, 1040, 1.75], a: [(X_ZARA + PICCOLA) / 2, 1045, 1.95] },
+        { da: [(X_ZARA + PICCOLA) / 2 - 20, 1000, 1.5], a: [(X_ZARA + PICCOLA) / 2, 1005, 1.66] },
         { da: [2970, 1000, 1.0], a: [3000, 1000, 1.06] },
         // si passa davanti ai musi come li conta lei: dal basso, uno alla volta
         { da: [2260, 975, 1.65], a: [3300, 975, 1.65], morbida: true },
