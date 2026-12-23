@@ -241,6 +241,16 @@ export interface Prova {
 
 // -------------------------------------------------------------- fotogramma --
 /** Un fotogramma, solo dati: quello che passa dalla regia al disegno. */
+/**
+ * Un titolo (testa e coda dell'episodio) com'è in questo istante. Lo scrive il copione
+ * (`titoli` dell'inquadratura), lo mette il motore: la regia lascia solo il posto.
+ */
+export interface TitoloInQuadro {
+  /** quanto si vede, 0..1 */
+  forza: number;
+  /** centrate; `y` è la base della riga, `corpo` l'altezza del carattere */
+  righe: { testo: string; corpo: number; y: number; spaziatura?: number; peso?: number; corsivo?: boolean; colore?: string; forza: number }[];
+}
 export interface Fotogramma {
   t: number;
   q: number;
@@ -258,6 +268,8 @@ export interface Fotogramma {
   cose: Cosa[];
   ombre: OmbraATerra[];
   velo: Velo | null;
+  /** solo dove ce ne sono: sopra a tutto */
+  titoli?: TitoloInQuadro[];
 }
 
 // ----------------------------------------------------------------- disegno --

@@ -58,7 +58,7 @@ export const regia: Regia = {
 
 - **Le azioni si agganciano alle battute** (`i.battute[n].da`), non a secondi scritti a mano: quando
   arriva una voce definitiva i tempi cambiano, e la recitazione la segue. La durata della scena è
-  `i.durata`. Le tre scene della prova (s12, s13, s14) hanno ancora secondi a mano: sono da rifare così.
+  `i.durata`. Inquadrature, agganci e limiti della camera provati sul campo: `docs/REGIA_CARTONI.md`.
 - **Ogni scena sta in piedi da sola**: non sa che cosa c'era prima. Quello che più scene hanno in comune
   (posizioni, pose di partenza) sta in un file accanto, come `cartoni/episodi/ep01/cel/incontro.ts`.
 - **Stacchi, dissolvenze e neri tra una scena e l'altra** sono nel copione (`entrata`) e li fa il
@@ -68,6 +68,8 @@ export const regia: Regia = {
 
 - **Il tempo che fa** è `meteo: (i) => ({ pioggia: 0.6, vento: 0.8 })`: lo dice la regia, lo dipinge il luogo. Senza,
   c'è una brezza. `cielo` sceglie il disegno delle nuvole (senza, ogni scena ha il suo).
+- **I titoli di testa e di coda** sono nel copione (`titoli`) e li mette il motore, sopra a tutto. La regia non fa
+  niente: lascia solo un cielo libero dove cadono le righe. Per cambiarne le parole o i tempi si cambia il copione.
 
 ## Chi dipinge un luogo
 

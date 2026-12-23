@@ -78,6 +78,16 @@ describe("cel · il motore", () => {
     expect(fotogrammaA({ ...BASE, cielo: 3 }, S, 0).cielo).toBe(3);
   });
 
+  it("i titoli del copione: entrano piano, una riga dopo l'altra, e dove non ci sono il fotogramma non cambia", () => {
+    const s = { ...S, titoli: [{ da: 0, a: 2, righe: [{ testo: "Uno", corpo: 100, y: 400 }, { testo: "Due", corpo: 40, y: 500 }] }] };
+    const a = (t: number) => fotogrammaA(BASE, s, t).titoli;
+    expect(a(0)).toBeUndefined();
+    const [x] = a(0.4)!;
+    expect(x.righe[0].forza).toBeGreaterThan(x.righe[1].forza);
+    expect(a(1)![0].righe.map((r) => [r.testo, r.forza])).toEqual([["Uno", 1], ["Due", 1]]);
+    expect(fotogrammaA(BASE, S, 1)).not.toHaveProperty("titoli");
+  });
+
   it("la testa gira e i segni che vanno dietro si sanno", () => {
     const davanti = terna([0, 0], { yaw: 0 });
     const dietro = terna([0, 0], { yaw: Math.PI });

@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { VOCI } from "../cast/voci";
 import { colonna, wav } from "../audio/colonna";
-import { type Brani, postiDeiBrani, suonaBrani } from "../audio/brani";
+import { type Brani, postiDeiBrani, postiDelleSezioni, suonaBrani } from "../audio/brani";
 import { battute } from "../audio/grammelot";
 import { CALORE_BASE, type Calore, riprese } from "../audio/narratrice";
 import { Bus, SR } from "../audio/sintesi";
@@ -77,11 +77,11 @@ async function main(): Promise<void> {
     const saga = JSON.parse(readFileSync(join(RADICE, "cartoni/voce/voce.json"), "utf8")) as { calore?: Calore };
     riprese(voci, epV.voci, file, { ...CALORE_BASE, ...saga.calore }, VOCI);
   }
-  // i brani (le canzoni registrate) che l'episodio usa
+  // i brani registrati che l'episodio usa: nelle inquadrature e nella partitura
   let braniBus: Bus | undefined;
-  if (epV.inquadrature.some((q) => q.brano)) {
-    const reg = JSON.parse(readFileSync(join(RADICE, "cartoni/brani/brani.json"), "utf8")) as Brani;
-    const posti = postiDeiBrani(epV, reg);
+  const reg = JSON.parse(readFileSync(join(RADICE, "cartoni/brani/brani.json"), "utf8")) as Brani;
+  const posti = [...postiDeiBrani(epV, reg), ...postiDelleSezioni(epV, musica.sezioni ?? [], reg)];
+  if (posti.length) {
     const audio = new Map<string, [Float32Array, Float32Array]>();
     for (const p of posti) if (!audio.has(p.id)) audio.set(p.id, leggiStereo(join(RADICE, "cartoni/brani", reg[p.id].file)));
     braniBus = new Bus(durata(epV) + 3);

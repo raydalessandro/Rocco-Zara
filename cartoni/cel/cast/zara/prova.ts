@@ -1,32 +1,224 @@
-// La prova di Zara: gira, guarda, prova ogni espressione. Si rifà dopo ogni ritocco al pupazzo:
-//   npm run cartone:cel -- --prova cartoni/cel/cast/zara/prova.ts [--foglio 12]
-import type { Prova } from "../../motore/contratti";
+// La prova di Zara: tutto quello che sa fare, in mezzo minuto. Si rifà dopo ogni ritocco al pupazzo:
+//   npm run cartone:cel -- --prova cartoni/cel/cast/zara/prova.ts [--foglio 16]
+//
+// È anche il modello per chi la dirige: la strada si conta in pixel e il passo ne discende
+// (`passoZara`), così le zampe non slittano.
+import type { Camera, Istante, OmbraATerra, Prova } from "../../motore/contratti";
 import { LUCI } from "../../motore/luci";
-import { batti } from "../../motore/numeri";
-import { sfila } from "../../prove/pose";
-import type { PosaZara } from "./posa";
+import { batti, clamp, lerp, liscio, rampa, scatto } from "../../motore/numeri";
+import { type PosaZara, passoZara } from "./posa";
 
-/** Una ogni due secondi. */
-const POSE: PosaZara[] = [
-  { yaw: 0.66, testaYaw: 0.6 },
-  { yaw: 0.1, testaYaw: 0.1, sorriso: 0.5 },
-  { yaw: -0.7, testaYaw: -0.6 },
-  { yaw: 0.66, testaYaw: 0.45, testaPitch: -0.25, sorriso: 0.2 },
-  { yaw: 0.66, testaYaw: 0.45, sorpresa: 1, pup: 0.26, orecchie: [0.9, 0.9], sorriso: -0.6 },
-  { yaw: 0.66, testaYaw: 0.45, rabbia: 0.8, gonfia: 1, coda: 1, testaPitch: -0.25 },
-  { yaw: 0.66, testaYaw: 0.5, alza: 1, testaPitch: 0.1 },
-  { yaw: 0.66, testaYaw: 0.45, felice: 1, sorriso: 0.9 },
+interface Momento {
+  x: number;
+  posa: PosaZara;
+}
+interface Pezzo {
+  dura: number;
+  fuoco?: "terra" | "figure";
+  camera(t: number, dura: number, x: number): Camera;
+  fa(t: number): Momento;
+}
+const TERRA = 1190;
+const piano = (a: Camera, b: Camera, u: number): Camera => ({ x: lerp(a.x, b.x, liscio(u)), y: lerp(a.y, b.y, liscio(u)), z: lerp(a.z, b.z, liscio(u)) });
+
+// la corsa: a velocità piena, poi frena in poco più di un corpo
+const VELOCE = 1240;
+const FRENA = 1.45;
+const strada = (t: number) => {
+  const u = clamp((t - FRENA) / 0.6);
+  return VELOCE * Math.min(t, FRENA) + VELOCE * 0.6 * (u - u * u + (u * u * u) / 3);
+};
+// il cammino di tre quarti
+const PASSO = 215;
+const YAW = 1.05;
+
+const PEZZI: Pezzo[] = [
+  // seduta, la coda avvolta: guarda in giro, un orecchio, un respiro
+  {
+    dura: 4.4,
+    camera: (t, d) => piano({ x: 1210, y: 905, z: 1.2 }, { x: 1210, y: 885, z: 1.36 }, t / d),
+    fa(t) {
+      const gira = rampa(t, 1.3, 1.9) - rampa(t, 3, 3.6);
+      return {
+        x: 1200,
+        posa: {
+          yaw: 0.6,
+          testaYaw: lerp(0.52, -0.35, gira),
+          testaRoll: 0.05 * gira,
+          gx: lerp(0.3, -0.35, rampa(t, 1.1, 1.4) - rampa(t, 2.8, 3.1)),
+          chiuso: batti(t, [0.7, 1.45, 3.15]),
+          orecchie: [0.45 * (rampa(t, 2.1, 2.2) - rampa(t, 2.35, 2.5)), 0],
+          sorriso: 0.15 + 0.35 * rampa(t, 3.5, 4),
+          resp: Math.sin(t * 2.2),
+        },
+      };
+    },
+  },
+  // arriva di corsa e in cima si ferma
+  {
+    dura: 4,
+    camera: (t, _, x) => ({ x: lerp(Math.max(900, x + 120), 2060, rampa(t, 1.2, 2.1)), y: 910, z: lerp(0.86, 1.08, rampa(t, 1.5, 3)) }),
+    fa(t) {
+      const s = strada(t);
+      const ferma = rampa(t, FRENA + 0.05, FRENA + 0.4);
+      const su = rampa(t, FRENA + 0.55, FRENA + 1.05);
+      const fiato = Math.sin((t - FRENA) * 8.5) * rampa(t, 2, 2.3);
+      return {
+        x: 90 + s,
+        posa: {
+          inPiedi: 1,
+          corsa: 1,
+          passo: passoZara(s / Math.sin(1.3), 1) + 0.001,
+          ampiezza: 1 - ferma,
+          frena: ferma * (1 - su),
+          yaw: lerp(1.3, 0.95, su),
+          testaYaw: lerp(1.15, 0.62, su),
+          testaPitch: -0.05,
+          orecchie: [0.45 * (1 - su), 0.45 * (1 - su)],
+          bocca: lerp(0.16, 0.22 + 0.1 * fiato, clamp(ferma)),
+          sorriso: 0.6,
+          resp: fiato * 2.2,
+          gx: 0.3,
+          chiuso: batti(t, [2.7]),
+        },
+      };
+    },
+  },
+  // cammina: il peso da una zampa all'altra, l'involto in ritardo
+  {
+    dura: 5.2,
+    camera: (_, __, x) => ({ x: x + 40, y: 930, z: 1.12 }),
+    fa(t) {
+      const s = PASSO * t;
+      return {
+        x: 700 + s * Math.sin(YAW),
+        posa: {
+          inPiedi: 1,
+          passo: passoZara(s) + 0.001,
+          yaw: YAW,
+          testaYaw: 0.85 - 0.35 * (rampa(t, 2, 2.5) - rampa(t, 3.7, 4.2)),
+          sorriso: 0.3,
+          gx: 0.2,
+          chiuso: batti(t, [1.9, 4]),
+          orecchie: [0.1, 0.1],
+        },
+      };
+    },
+  },
+  // annusa a terra, sente qualcosa, si acquatta
+  {
+    dura: 4.6,
+    camera: () => ({ x: 1290, y: 960, z: 1.15 }),
+    fa(t) {
+      const giu = rampa(t, 0.2, 1) - rampa(t, 1.9, 2.2);
+      const bassa = rampa(t, 2.5, 3.1);
+      return {
+        x: 1200,
+        posa: {
+          inPiedi: 1 - bassa,
+          acquattata: bassa,
+          yaw: 0.95,
+          testaYaw: lerp(0.8, 0.9, giu),
+          collo: -0.95 * giu - 0.25 * bassa,
+          testaPitch: 0.45 * giu + (giu > 0.9 ? Math.sin(t * 9) * 0.04 : 0),
+          gy: 0.5 * giu,
+          gx: 0.35,
+          orecchie: [lerp(0.1 * giu, 0.65, bassa), lerp(0.1 * giu, 0.65, bassa)],
+          sorpresa: 0.7 * (rampa(t, 2.05, 2.2) - rampa(t, 2.7, 3.1)),
+          pup: lerp(0.42, 0.55, bassa),
+          sorriso: lerp(0.2, -0.15, rampa(t, 2.05, 2.2)),
+          chiuso: batti(t, [0.3, 3.7]),
+          resp: Math.sin(t * 2.4),
+        },
+      };
+    },
+  },
+  // si gonfia per sembrare grande; poi le passa
+  {
+    dura: 5,
+    fuoco: "figure",
+    camera: (t, d) => piano({ x: 1215, y: 835, z: 1.55 }, { x: 1215, y: 815, z: 1.72 }, t / d),
+    fa(t) {
+      const g = scatto(t, 0.8, 0.55) * (1 - rampa(t, 3, 3.7));
+      const ride = rampa(t, 3.6, 4.1);
+      return {
+        x: 1200,
+        posa: {
+          yaw: 0.62,
+          testaYaw: 0.5,
+          testaPitch: -0.2 * g + 0.04 * ride,
+          testaRoll: 0.06 * ride,
+          gonfia: g,
+          coda: g,
+          rabbia: 0.65 * clamp(g),
+          sorriso: lerp(0.1, 0.85, ride) - 0.3 * clamp(g),
+          felice: ride,
+          pup: lerp(0.42, 0.34, clamp(g)),
+          chiuso: Math.max(batti(t, [0.45, 3.1]), ride),
+          resp: Math.sin(t * 2.4),
+        },
+      };
+    },
+  },
+  // tutta intorno: ogni lato è diverso
+  {
+    dura: 5,
+    camera: () => ({ x: 1200, y: 930, z: 1.2 }),
+    fa(t) {
+      const a = 0.6 + rampa(t, 0.3, 4.7) * Math.PI * 2;
+      return { x: 1200, posa: { inPiedi: 1, yaw: a > Math.PI ? a - Math.PI * 2 : a, testaYaw: a - 0.08, sorriso: 0.3, resp: Math.sin(t * 2.2) } };
+    },
+  },
+  // si siede, si accuccia, dorme
+  {
+    dura: 5.4,
+    camera: (t, d) => piano({ x: 1200, y: 930, z: 1.2 }, { x: 1200, y: 985, z: 1.5 }, t / d),
+    fa(t) {
+      const siede = rampa(t, 0.3, 1.1);
+      const giu = rampa(t, 1.9, 3.1);
+      return {
+        x: 1200,
+        posa: {
+          inPiedi: 1 - siede,
+          dorme: giu,
+          yaw: lerp(0.6, -0.25, giu),
+          testaYaw: lerp(0.5, -0.1, giu),
+          chiuso: Math.max(batti(t, [0.9]), rampa(t, 1.6, 2.2) * 0.5, rampa(t, 2.4, 2.9)),
+          orecchie: [0.25 * giu, 0.25 * giu],
+          sorriso: 0.3,
+          resp: Math.sin(t * 1.6) * (1 + giu * 1.2),
+        },
+      };
+    },
+  },
 ];
 
+const inizi = PEZZI.map((_, i) => PEZZI.slice(0, i).reduce((s, p) => s + p.dura, 0));
+const adesso = (i: Istante, t: number) => {
+  const n = Math.min(PEZZI.length - 1, i.taglio.n);
+  return { p: PEZZI[n], t: Math.max(0, t - inizi[n]) };
+};
+
 export const prova: Prova = {
-  durata: POSE.length * 2,
+  durata: PEZZI.reduce((s, p) => s + p.dura, 0),
   regia: {
     luogo: "soglia",
-    // prima tutta intera, poi il muso da vicino, e di nuovo intera per la zampa
-    tagli: [{ fino: 6 }, { fino: 12, fuoco: "figure", primoPiano: false }, { fino: 14 }, { fino: 99, fuoco: "figure", primoPiano: false }],
-    camera: (i) => (i.taglio.n % 2 ? { x: 1240, y: 850, z: 1.7 } : { x: 1240, y: 900, z: 1.2 }),
+    tagli: PEZZI.map((p, i) => ({ fino: i === PEZZI.length - 1 ? 99 : inizi[i] + p.dura, fuoco: p.fuoco, primoPiano: false })),
+    camera(i) {
+      const { p, t } = adesso(i, i.t);
+      return p.camera(t, p.dura, p.fa(t).x);
+    },
     luce: () => LUCI.giorno,
-    attori: (i) => [{ chi: "zara", x: 1200, y: 1190, posa: { ...sfila(POSE, i.t), chiuso: batti(i.t, [1.6, 5.2, 7.4]), resp: Math.sin(i.t * 2.3) } }],
-    ombre: () => [{ x: 1200, y: 1202, a: 230, b: 34, forza: 0.6 }],
+    attori(i) {
+      const { p, t } = adesso(i, i.t);
+      const { x, posa } = p.fa(t);
+      return [{ chi: "zara", x, y: TERRA, posa }];
+    },
+    ombre(i): OmbraATerra[] {
+      const { p, t } = adesso(i, i.q);
+      const { x, posa } = p.fa(t);
+      const lunga = lerp(200, 265, Math.max(posa.inPiedi ?? 0, posa.acquattata ?? 0));
+      return [{ x, y: TERRA + 8, a: lunga, b: 40, forza: 0.6 }];
+    },
   },
 };

@@ -6,7 +6,8 @@
 import type { Fotogramma } from "./contratti";
 import { type Disegni, Palco } from "./palco";
 
-export function monta(disegni: Disegni): void {
+/** `carattere`: il font di casa, serve solo alle scene coi titoli. */
+export function monta(disegni: Disegni, carattere?: string): void {
   let palco: Palco | null = null;
   const immagine = (f: Fotogramma, larghezza: number, etichetta?: string): string => {
     if (!palco || palco.canvas.width !== larghezza) {
@@ -28,5 +29,8 @@ export function monta(disegni: Disegni): void {
     }
     return palco.canvas.toDataURL("image/jpeg", 0.93);
   };
-  (globalThis as unknown as { CEL: unknown }).CEL = { immagine };
+  const pronto = carattere
+    ? new FontFace("Fraunces", `url(${carattere})`, { weight: "300 700" }).load().then((f) => void document.fonts.add(f))
+    : Promise.resolve();
+  (globalThis as unknown as { CEL: unknown }).CEL = { immagine, pronto };
 }

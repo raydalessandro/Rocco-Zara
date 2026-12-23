@@ -74,7 +74,8 @@ Ogni nota ha: scena e secondo, che cosa si vede, gravità (**blocca**, **da corr
 
 - **Zara**: il corpo e l'attacco degli arti (chiesto da Ray); col pelo gonfio la testa si stacca dal collo. → `cartoni-zara`
 - **Rocco e Zara**: colori e segni da riportare sulle schede. → `cartoni-rocco`, `cartoni-zara`
-- **s12, s13, s14**: tempi scritti a mano, da agganciare alle battute quando ci sono le voci definitive. → `cartoni-regia`
+- **`quando` e `ciglia`** stanno in `ep01/cel/incontro.ts` ma servono a tutte le regie: da portare nel motore. → `cartoni-motore`
+- **Rane**: nel canneto di s15b si sentono soltanto, manca il pupazzo. → `cartoni-cast`
 - **Brani sotto più scene**: oggi un brano sta in una sola inquadratura. Va permesso a una `Sezione` della partitura (da/a
   inquadratura) di suonare un taglio di un brano. Il motore non cambia: le sezioni seguono già i tempi veri; in
   `cartoni/render/suona.ts` si aggiunge solo la lettura di quei posti. → `cartoni-musica`, d'accordo con `cartoni-voci`

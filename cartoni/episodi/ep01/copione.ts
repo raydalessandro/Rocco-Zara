@@ -940,16 +940,16 @@ const s26: Inquadratura = {
   id: "s26",
   titolo: "Coda",
   pagina: 19,
-  durata: 6.5,
+  // senza parole: la regge la canzone «Rocco e Zara», che finisce a 36 secondi da qui
+  durata: 38.5,
   titoli: [
+    { da: 10, a: 15, righe: [{ testo: "Rocco & Zara", corpo: 104, y: 420, peso: 500 }] },
     {
-      da: 0.4,
-      a: 6.4,
+      da: 29.5,
+      a: 37.6,
       righe: [
-        { testo: "Rocco & Zara", corpo: 104, y: 420, peso: 500 },
-        { testo: "ep01 — Due mondi", corpo: 46, y: 500 },
-        { testo: "continua in ep02 — Il regno senza riflesso", corpo: 34, y: 610, corsivo: true },
-        { testo: "animatica pilota · disegnata e animata in codice", corpo: 26, y: 690, spaziatura: 2, colore: "#e9dcc0" },
+        { testo: "ep01 — Due mondi", corpo: 54, y: 380 },
+        { testo: "continua in ep02 — Il regno senza riflesso", corpo: 38, y: 460, corsivo: true },
       ],
     },
   ],
