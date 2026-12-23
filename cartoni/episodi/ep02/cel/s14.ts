@@ -29,8 +29,8 @@ export const regia: Regia = {
       const b = spalle(i);
       const parla = i.bocca("brenta");
       return [
-        att("rocco", b.posto(0.24, 0, 0), { ...roccoFermo(i, [4.4]), yaw: 2.6, testaYaw: 2.7 }),
-        att("zara", b.posto(-0.2, 70, 0), { ...Z, yaw: 2.5, testaYaw: 2.1, testaPitch: 0 }),
+        att("rocco", b.posto(-0.02, -50, 0), { ...roccoFermo(i, [4.4]), yaw: 2.6, testaYaw: 2.7 }),
+        att("zara", b.posto(-0.2, 60, 0), { ...Z, yaw: 2.5, testaYaw: 2.1, testaPitch: 0 }),
         att("brenta", b.poppa, { ...B, ...b.voga(), yaw: b.yaw, testaYaw: b.yaw - 0.35, testaPitch: -0.05 + 0.03 * parla, orecchie: [B.orecchie[0] + 0.06 * parla, B.orecchie[1] + 0.06 * parla] }),
       ];
     }

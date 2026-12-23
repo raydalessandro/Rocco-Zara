@@ -13,7 +13,7 @@ function barca(i: Istante) {
   const u = Math.max(0, i.t - K);
   const scivola = ANDATURA * 1.8;
   const x = FERMA - scivola + (i.t < K ? ANDATURA * (i.t - K) : scivola * (1 - Math.exp(-u / 1.8)));
-  return inBarca(i, { x, y: ACQUA, fase: Math.min(i.t, K) / VOGATA + (1 - ((K / VOGATA) % 1)), fermo: rampa(i.t, K, K + 1.7), onda: lerp(1, 0.35, rampa(u, 0, 4)) });
+  return inBarca(i, { x, y: i.taglio.n ? ACQUA - 90 : ACQUA, scala: i.taglio.n ? 0.5 : 1, fase: Math.min(i.t, K) / VOGATA + (1 - ((K / VOGATA) % 1)), fermo: rampa(i.t, K, K + 1.7), onda: lerp(1, 0.35, rampa(u, 0, 4)) });
 }
 
 export const regia: Regia = {
@@ -22,7 +22,7 @@ export const regia: Regia = {
   tagli: [{ fino: 6.3, primoPiano: false }, { fino: 99, primoPiano: false, sfuma: 1.2 }],
   camera(i) {
     const c = centro(FERMA);
-    return respiro(perTaglio(i, [{ da: [c.brenta.x + 40, ACQUA - 190, 1.05], a: [c.brenta.x + 130, ACQUA - 200, 1.2], morbida: true }, { da: [FERMA - 60, 960, 0.8], a: [FERMA - 80, 890, 0.61], morbida: true }]), i.mondo);
+    return respiro(perTaglio(i, [{ da: [c.brenta.x + 40, ACQUA - 190, 1.05], a: [c.brenta.x + 130, ACQUA - 200, 1.2], morbida: true }, { da: [FERMA - 30, 1010, 0.9], a: [FERMA - 60, 895, 0.61], morbida: true }]), i.mondo);
   },
   luce: () => LUCI.giorno,
   // il vento si ferma e l'acqua si fa specchio

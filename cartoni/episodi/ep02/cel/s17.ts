@@ -1,10 +1,13 @@
 // s17 · Cosa portate? (p.11): le zampe di Brénta per una volta ferme. Zara guarda attorno: acqua da ogni parte.
 import { ACQUA } from "../../../cel/luoghi/vespro_largo";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
+import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { FERMA, brentaSta, centro, equipaggio, inMezzo, quando, roccoFermo, zaraSta } from "./vespro";
+
+/** Alla fine, da lontano: attorno a loro c'è solo acqua. */
+const barca = (i: Istante) => inMezzo(i, i.taglio.n === 2 ? { y: ACQUA - 130, scala: 0.38 } : {});
 
 export const regia: Regia = {
   luogo: "vespro_largo",
@@ -12,12 +15,12 @@ export const regia: Regia = {
   tagli: [{ fino: 3.2, fuoco: "figure", primoPiano: false }, { fino: 7.35, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false, sfuma: 0.8 }],
   camera(i) {
     const c = centro(FERMA);
-    return respiro(perTaglio(i, [{ da: [c.brenta.x + 30, c.brenta.y - 310, 2.1], a: [c.brenta.x + 30, c.brenta.y - 315, 2.3] }, { da: [c.zara.x, c.zara.y - 310, 1.9], a: [c.zara.x, c.zara.y - 300, 1.6], morbida: true }, { da: [FERMA - 40, 900, 0.66], a: [FERMA - 40, 885, 0.61] }]), i.mondo);
+    return respiro(perTaglio(i, [{ da: [c.brenta.x + 30, c.brenta.y - 310, 2.1], a: [c.brenta.x + 30, c.brenta.y - 315, 2.3] }, { da: [c.zara.x, c.zara.y - 310, 1.9], a: [c.zara.x, c.zara.y - 300, 1.6], morbida: true }, { da: [FERMA - 40, 960, 0.72], a: [FERMA - 40, 890, 0.61] }]), i.mondo);
   },
   luce: () => LUCI.giorno,
   meteo: () => ({ vento: 0.05, nebbia: 0.25, luccichii: 0.2 }),
   attori(i) {
-    const b = inMezzo(i);
+    const b = barca(i);
     const Z = zaraSta(i, [2.6, 6.6, 9.4]);
     // «via»: le orecchie giù, gli occhi di qua; poi di là; e di là c'è acqua
     const via = quando(i, "dire via");
@@ -31,5 +34,5 @@ export const regia: Regia = {
       zara: { ...Z, yaw: -0.3, testaYaw: lerp(lerp(lerp(-0.75, 0.85, di), -0.95, la), -0.6, torna), testaPitch: 0.02, gx: lerp(lerp(lerp(-0.4, 0.8, di), -0.8, la), -0.3, torna), gy: 0, orecchie: [Z.orecchie[0] + 0.6 * giu, Z.orecchie[1] + 0.6 * giu], sorpresa: 0.25 * giu, schiaccia: 0.12 * giu, sorriso: -0.25 * giu, pup: 0.46 - 0.08 * giu },
     });
   },
-  cose: (i) => [inMezzo(i).dietro, inMezzo(i).davanti],
+  cose: (i) => [barca(i).dietro, barca(i).davanti],
 };

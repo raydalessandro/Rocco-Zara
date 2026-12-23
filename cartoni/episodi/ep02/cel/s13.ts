@@ -10,7 +10,9 @@ import { ANDATURA, brentaSta, equipaggio, inBarca, quando, roccoFermo, zaraSta }
 
 const X0 = 1500;
 const xBarca = (i: Istante) => X0 + ANDATURA * i.t;
-const barca = (i: Istante) => inBarca(i, { x: xBarca(i), y: ACQUA });
+/** Nel campo larghissimo la barca è lontana, e minuscola. */
+const LONTANA = { y: ACQUA - 120, scala: 0.5 };
+const barca = (i: Istante) => inBarca(i, { x: xBarca(i), y: ACQUA, ...(i.taglio.n ? {} : LONTANA) });
 /** Lo schiocco dell'acqua, su «Si tuffò». */
 const tuffo = (i: Istante) => quando(i, "Si tuffò") + 0.45;
 /** Dove si tuffa: davanti alla prua, un poco più in qua. */
@@ -32,6 +34,7 @@ function lui(i: Istante): Attore | null {
     const su = rampa(t, K - 1.1, K - 0.5);
     const giu = clamp((t - K + 0.45) / 0.45);
     const f = t * 4.6;
+    if (!i.taglio.n) return m(X0 - 560 + 300 * (t - 1.2), ACQUA + 10 - 14 * Math.sin(t * 1.7) - battito(f) * 4, { yaw: 1.35, busto: 1, ali: 1, colpo: battito(f), raccolte: 1 }, 0.95);
     return m(lerp(X0 - 700, B.x, u), ACQUA - 90 - 200 * su + (290 + 95) * giu * giu - battito(f) * 6 * (1 - giu), { yaw: 1.35, busto: 1, tuffo: rampa(giu, 0, 0.35), ali: 1, colpo: lerp(battito(f), 0.35, rampa(giu, 0, 0.3)), raccolte: 1 });
   }
   const u = t - K - 0.95;
@@ -39,14 +42,14 @@ function lui(i: Istante): Attore | null {
   const p = prua(i);
   if (u < 1.5) {
     const k = rampa(u, 0, 1.45);
-    return m(lerp(B.x - 20, p.x, k), lerp(B.y - 10, p.y, k) - Math.sin(Math.PI * k) * 90 - battito(u * 4.4) * 6 * (1 - k), { yaw: -1.2, busto: 1 - rampa(u, 1.05, 1.45), ali: 1 - rampa(u, 1.2, 1.5), colpo: battito(u * 4.4), raccolte: 1, bagnato: 1 });
+    return m(lerp(B.x - 20, p.x, k), lerp(B.y - 10, p.y, k) - Math.sin(Math.PI * k) * 90 - battito(u * 4.4) * 6 * (1 - k), { yaw: -1.2, busto: 1 - rampa(u, 1.05, 1.45), ali: 1 - rampa(u, 1.2, 1.5), colpo: battito(u * 4.4), raccolte: 1, bagnato: 1 }, 1.35);
   }
   // offeso: guarda l'acqua, poi da un'altra parte, col becco in su; e si scrolla
   const offesa = quando(i, "un'aria offesa");
   const via = rampa(t, offesa + 0.2, offesa + 0.45);
   const scrolla = rampa(t, offesa - 0.9, offesa - 0.8) * (1 - rampa(t, offesa - 0.4, offesa - 0.2));
   const barato = rampa(t, quando(i, "avesse barato"), quando(i, "avesse barato") + 0.2);
-  return m(p.x, p.y, { yaw: -0.5, testaYaw: lerp(-0.7, 0.75, via) - 1.2 * barato * (1 - rampa(t, i.durata - 0.7, i.durata - 0.5)), testaPitch: lerp(0.35, -0.3, via) + 0.5 * barato, testaRoll: 0.25 * scrolla * Math.sin(t * 38), resp: Math.sin(t * 5), bagnato: 1 });
+  return m(p.x, p.y, { yaw: -0.5, testaYaw: lerp(-0.7, 0.75, via) - 1.2 * barato * (1 - rampa(t, i.durata - 2.3, i.durata - 2)), testaPitch: lerp(0.35, -0.3, via) + 0.5 * barato, testaRoll: 0.25 * scrolla * Math.sin(t * 38), resp: Math.sin(t * 5), bagnato: 1 }, 1.35);
 }
 
 export const regia: Regia = {
@@ -60,7 +63,7 @@ export const regia: Regia = {
   camera(i) {
     const x = xBarca(i);
     const p = X0 + ANDATURA * i.t;
-    return respiro(perTaglio(i, [{ da: [x + 260, 880, 0.61], a: [x + 200, 890, 0.64] }, { da: [p + 760, 1120, 0.95], a: [p + 760, 1150, 1.1], morbida: true }, { da: [p + 560, ACQUA - 280, 1.7], a: [p + 590, ACQUA - 300, 2.0] }]), i.mondo);
+    return respiro(perTaglio(i, [{ da: [x + 200, 890, 0.61], a: [x + 240, 900, 0.66] }, { da: [p + 700, 1010, 0.9], a: [p + 700, 1030, 0.98], morbida: true }, { da: [p + 340, ACQUA - 330, 1.05], a: [p + 400, ACQUA - 345, 1.16] }]), i.mondo);
   },
   luce: () => LUCI.giorno,
   meteo: () => ({ vento: 0.15, nebbia: 0.25, luccichii: 0.5 }),

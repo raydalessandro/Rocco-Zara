@@ -12,7 +12,7 @@ import { POSE } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import { type Barca, type Dove, barca } from "../../../cel/inserti/barca/bordo";
-import type { Attore, Battuta, Istante, OmbraATerra } from "../../../cel/motore/contratti";
+import type { Attore, Battuta, Cosa, Istante, OmbraATerra } from "../../../cel/motore/contratti";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { TAU, clamp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { ACQUA } from "../../../cel/luoghi/vespro_largo";
@@ -36,7 +36,7 @@ export const SCALDA = mescolaLuce(LUCI.giorno, LUCI.tardoPomeriggio, 0.7);
 
 type Pose = { rocco: PosaRocco; zara: PosaZara; brenta: PosaBrenta; lince: PosaLince; custode: PosaCustode; folaga: PosaFolaga };
 /** Un attore, con la posa controllata sul suo pupazzo. */
-export const att = <C extends keyof Pose>(chi: C, dove: { x: number; y: number; finoA?: number }, posa: Pose[C], altro: Partial<Attore> = {}): Attore => ({ chi, ...dove, posa, bordo: 0.9, ...altro });
+export const att = <C extends keyof Pose>(chi: C, dove: { x: number; y: number; finoA?: number; scala?: number }, posa: Pose[C], altro: Partial<Attore> = {}): Attore => ({ chi, ...dove, posa, bordo: 0.9, ...altro });
 
 /** Un gesto che va e torna: 0 → 1 → 0. */
 export const cenno = (t: number, a: number, dura = 1.1): number => rampa(t, a, a + dura * 0.36) - rampa(t, a + dura * 0.55, a + dura);
@@ -62,16 +62,16 @@ export const brentaSta = (i: Istante, istanti: readonly number[] = []): PosaBren
 });
 
 // ---- la barca. In mezzo al lago va verso destra: Brénta a poppa, Zara davanti a lei, Rocco al centro.
-export const POSTI = { zara: -0.3, rocco: 0.24 } as const;
+export const POSTI = { zara: -0.13, rocco: 0.38 } as const;
 /** Una vogata ogni due secondi e mezzo, e la strada che fa. */
 export const VOGATA = 2.5;
 export const ANDATURA = 62;
 export const inBarca = (i: Istante, o: Partial<Dove> & Pick<Dove, "x" | "y">): Barca => barca({ t: i.mondo, carico: 1, fase: i.mondo / VOGATA, ...o });
 /** I tre a bordo, dal più lontano al più vicino. */
 export const equipaggio = (b: Barca, pose: { rocco: PosaRocco; zara: PosaZara; brenta: PosaBrenta }): Attore[] => [
-  att("rocco", b.posto(POSTI.rocco, 0, 0), pose.rocco),
-  att("brenta", b.poppa, pose.brenta),
-  att("zara", b.posto(POSTI.zara, -40, 0), pose.zara),
+  att("rocco", b.posto(POSTI.rocco, 0, 0), pose.rocco, { bordo: 0.9 * b.poppa.scala }),
+  att("brenta", b.poppa, pose.brenta, { bordo: 0.9 * b.poppa.scala }),
+  att("zara", b.posto(POSTI.zara, -40, 0), pose.zara, { bordo: 0.9 * b.poppa.scala }),
 ];
 
 /** L'ombra sotto chi è più piccolo di Rocco (per lui c'è `ombraSotto`). */
@@ -112,4 +112,8 @@ export const inMezzo = (i: Istante, o: Partial<Dove> = {}): Barca => inBarca(i, 
 /** Rocco seduto al centro: non si muove. Parla solo la bocca. */
 export const roccoFermo = (i: Istante, istanti: readonly number[] = []): PosaRocco => ({ ...POSE.inBarca, yaw: 0.62, testaYaw: 0.42, gx: 0.1, chiuso: ciglia(i, "rocco", istanti), bocca: i.bocca("rocco") });
 /** Il centro della barca senza il dondolio: lì guarda la camera. */
-export const centro = (x: number) => ({ x, brenta: { x: x - 515, y: ACQUA - 30 }, zara: { x: x - 226, y: ACQUA + 6 }, rocco: { x: x + 182, y: ACQUA + 6 } });
+export const centro = (x: number) => ({ x, brenta: { x: x - 515, y: ACQUA - 30 }, zara: { x: x - 96, y: ACQUA + 6 }, rocco: { x: x + 288, y: ACQUA + 6 } });
+
+/** Il fondo della barca visto da vicino, con la corda sopra: il suo mezzo sta qui. */
+export const LEGNO = { x: FERMA, y: 980 };
+export const assi = (i: Istante, dondola = 0): Cosa => ({ tipo: "assi", piano: "dietro", dati: { ...LEGNO, dondola: dondola || Math.sin(i.mondo * 0.9) * 0.15 } });
