@@ -44,6 +44,7 @@ Che cosa resta e che cosa si rifà per un altro film: `docs/METODO_CARTONI.md`, 
   e i secondi del copione si ricavano da lì: quando arrivano le voci si rifanno tutti insieme.
 - **I difetti che ha trovato Ray il 23/12 erano in ep02 ed ep04, montati senza una critica scritta** (barca bucata, arti appoggiati sul corpo, zampe
   sul vuoto tra i sassi). Nessuno dei tre lo vedeva un test. Per questo la critica non si salta, e ogni correzione porta il suo controllo.
-- **In barca il peso crede a terra chi ha la `y` vicina all'acqua**: ci vuole `appoggia: false` (ep02).
+- **Chi sta su una cosa che non è terreno lo dice.** In barca il peso crede a terra chi ha la `y` vicina all'acqua: chi ha `finoA` è a posto, gli
+  altri vogliono `appoggia: false` (ep02).
 - **L'alone di `albaLavata` e `tramonto` sta sopra alle figure** e sbiadisce Zara: in ep02 è al 40%.
 - **Nel copione `...quadri(...)` porta i suoi `suoni`** e cancella quelli scritti prima nella stessa scena: i `suoni` vanno dopo (ep04).
