@@ -18,17 +18,17 @@ I file di ognuno sono in `docs/REPARTI_CARTONI.md`.
 | Regia di film | `REGIA_FILM`, `COLORI_FILM` | la storia approvata | durata, parole, punto alto, colori e passaggi di ogni episodio | due blocchi vicini non si somigliano; la somma delle durate torna |
 | Adattamento | `ANIMATORE` «L'adattamento», `REGIA_FILM` | la prosa e le note del film | il testo, scena per scena | **lo approva Ray** |
 | Voci e suono | `ANIMATORE` §4-§6 | il testo approvato | riprese, rumori, missaggio | si capisce ogni parola; una voce nuova **la sceglie Ray** |
-| Inquadrature | `INQUADRATURE` | il testo approvato | emozione e inquadratura di ogni scena | ogni scena ne ha una sola, dell'elenco |
+| Inquadrature | `INQUADRATURE`; sul set `CINEPRESA` | il testo approvato | emozione e inquadratura di ogni scena | ogni scena ne ha una sola, dell'elenco |
 | Personaggi | la scheda, `STILE`, `CEL` «Come nasce un arto» e «Prima di consegnare» | la scheda, le pose che servono | il pupazzo e il suo foglio | la verifica qui sotto |
-| Luoghi | `STILE`, `CEL` «Chi dipinge un luogo», `cartoni/cel/NOTE_LUOGHI.md` | la carta, le ore e il tempo che servono | luoghi e oggetti, da ogni lato da cui si vedranno | regge nelle luci chieste, con un personaggio dentro |
+| Luoghi | `STILE`, `CEL` «Chi dipinge un luogo», `cartoni/cel/NOTE_LUOGHI.md`; sul set `CINEPRESA` | la carta, le ore e il tempo che servono | luoghi e oggetti, da ogni lato da cui si vedranno | regge nelle luci chieste, con un personaggio dentro |
 | Vita | `VITA` | luoghi finiti, chi ci abita | chi si muove sullo sfondo | non ruba l'occhio |
 | Musica | `ANIMATORE` §6, `REGIA_FILM` | i tempi veri delle scene | brani, tagli, partitura | la voce si sente; i brani **li sceglie Ray** |
-| Regia | `CEL`, `REGIA_CARTONI`, `INQUADRATURE`, `RECITAZIONE`, `PESO` | voci, personaggi, luoghi, emozioni | le scene assegnate | sonde e zampe pulite, foglio e ritaglio guardati |
+| Regia | `CEL`, `REGIA_CARTONI`, `INQUADRATURE`, `RECITAZIONE`, `PESO`; sul set `CINEPRESA` | voci, personaggi, luoghi, emozioni | le scene assegnate | sonde e zampe pulite, foglio e ritaglio guardati |
 | Recitazione | `RECITAZIONE` | la regia | volti vivi, gesti con un nome | prima e dopo, sulla stessa scena |
 | Peso | `PESO` | la regia, il suolo dei luoghi | figure che stanno per terra | nessuna zampa scivola o resta sul vuoto |
 | Montaggio | `REGIA_FILM` «I passaggi», `CEL` «Comandi» | le scene | l'episodio, il consuntivo | audio in sincrono, nessun salto agli stacchi |
 | Critico | `STILE` | l'episodio montato, senza spiegazioni | `critica.md` | nessuna nota che **blocca** resta aperta |
-| Motore | `CEL`, `REPARTI` «Debiti aperti» | richieste di campi nuovi | strumenti che valgono per tutti | senza il campo nuovo l'immagine è identica |
+| Motore | `CEL`, `REPARTI` «Debiti aperti»; per il set `CINEPRESA` | richieste di campi nuovi | strumenti che valgono per tutti | senza il campo nuovo l'immagine è identica |
 
 I nomi in maiuscolo sono `docs/<NOME>.md` (`STILE` e `REPARTI` finiscono in `_CARTONI`). Chi lavora a una riga non legge le altre.
 
@@ -59,8 +59,11 @@ Il passo 7 non si salta nemmeno di fretta: i test non vedono una testa tagliata 
 **Un personaggio entra in scena** quando si è guardato il suo foglio: da ogni lato, di spalle compreso; fermo, al passo, seduto e nelle pose
 che le scene useranno; accanto agli altri, alla sua misura. Arti, collo e coda nascono dal corpo, le zampe stanno a terra, i segni sul pelo
 girano con lui. Un oggetto in cui si sale si prova con qualcuno dentro. *In arrivo* (23/12/2026): il processo scritto in `CEL`, «Come si costruisce un
-personaggio», con una scheda per ognuno e un test che ferma chi non è a posto; e il **banco**, la figura che gira su sé stessa piano mentre uno
-script conta gli scatti.
+personaggio», con una scheda per ognuno e un test che ferma chi non è a posto.
+
+**Un personaggio sale sul set in tre dimensioni** quando ha passato anche il **banco**: sta fermo, la vista gli gira attorno mezzo grado per
+fotogramma, e uno script elenca i pezzi che scattano (`CINEPRESA`, «Un personaggio prima di salire sul set»). Lo script non dà un sì o un no: ogni
+scatto in elenco si guarda, e si corregge o si scrive perché resta. Chi non sale sul set non ne ha bisogno.
 
 **Una miglioria entra nel sistema** quando si è vista prima e dopo sulla stessa scena vera, con le voci. È spenta di base, dice quanto
 allunga il render, e vale per tutti o non si fa.
@@ -93,6 +96,8 @@ Due segnalazioni sullo stesso difetto vogliono dire che manca un controllo, non 
 | `test/cartoni.confine.test.ts` | un motore che conosce i personaggi |
 | `gira.ts --sonde` | figure che saltano, zampe che scivolano: si lancia a mano, prima di consegnare una scena |
 | `gira.ts --sonde --terreno` | zampe che scivolano, si staccano o reggono sul vuoto, su sassi, gradini e passerelle: a mano (nelle scene con `terreno: true` basta `--sonde`) |
+| `cartoni/cel/prove/giro/scatti.py`, dopo il banco | elenca i pezzi di un personaggio che scattano quando la camera gli gira attorno: a mano, prima del set |
+| `difettiMosse`, in un test per ogni scena sul set | camera che scavalca la linea, gira o si avvicina troppo in fretta, guarda troppo dall'alto, stacca senza cambiare |
 | `gira.ts --zampe` | di quanto scivola ogni zampa: a mano |
 
 Tutto il resto lo vedono gli occhi: di chi consegna, del critico, di Ray.
@@ -119,7 +124,7 @@ Cinque mestieri intorno a ogni inquadratura. Quattro ci sono già e si allargano
 | Luce | **manca**: oggi divisa tra motore, luoghi e mappa dei colori | un reparto nuovo, `cartoni-luce`. Primo compito: una luce ferma nel mondo; se la camera gira, ombre, controluce e cielo la seguono insieme |
 | Recitazione | `cartoni-recitazione` | il corpo e il suo asse, oltre al volto |
 
-Il set e la camera, come codice, sono del motore. **La forma del terreno è una sola**, di `cartoni-peso` (`docs/PESO.md`): il set la legge, nessuno ne fa una seconda.
+Il set e la camera, come codice (`cartoni/cel/set/`), sono del motore; movimenti, regole e quando **non** usarli sono in `docs/CINEPRESA.md`. **La forma del terreno è una sola**, di `cartoni-peso` (`docs/PESO.md`): il set la legge, nessuno ne fa una seconda.
 
 **È una proposta, d'accordo con chi costruisce la 360, non ancora in vigore.** Ray (23/12/2026): la camera a 360 gradi si usa «nella seconda rigenerazione che facciamo del primo
 film dopo quella gia avviata». Gli agenti si aggiornano quando il set funziona; fino ad allora si gira come adesso.

@@ -10,7 +10,7 @@
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso), `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
+| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso), `cartoni/cel/set/`, `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
 | Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,pianta,terreno}.ts`, `cartoni/cel/prove/{peso,terreno}.ts`, `docs/PESO.md` (come le figure stanno per terra) |
 | Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
@@ -32,7 +32,7 @@
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
 | Adattamento | `cartoni-adattamento` | `cartoni/episodi/<ep>/adattamento.md`; `copione.ts` **finché Ray non approva il testo** |
-| Inquadrature | `cartoni-inquadrature` | `cartoni/cel/inquadrature/`, `docs/INQUADRATURE.md`, e la sola colonna «Emozione e inquadratura» di `adattamento.md` |
+| Inquadrature | `cartoni-inquadrature` | `cartoni/cel/inquadrature/`, `docs/{INQUADRATURE,CINEPRESA}.md`, e la sola colonna «Emozione e inquadratura» di `adattamento.md` |
 | Regia (più agenti insieme) | `cartoni-regia` | `cartoni/episodi/<ep>/cel/<scena>.ts` delle **sole scene assegnate** |
 | Critico | `cartoni-critico` | `cartoni/episodi/<ep>/critica.md` |
 | Montaggio | `cartoni-montaggio` | `cartoni/episodi/<ep>/copione.ts` **dopo l'approvazione del testo** (entrate, pause, durate: mai le parole); `cartoni/episodi/<ep>/montaggio.md` |
