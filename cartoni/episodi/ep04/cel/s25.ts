@@ -8,7 +8,7 @@ import { type Attore, pausa, quando, scena } from "./comune";
 
 const { b } = scena("s25");
 const [apre, vuota] = b;
-const SU = quando(apre, "aprì") - 0.2;
+export const SU = quando(apre, "aprì") - 0.2;
 const DENTRO = pausa(apre, vuota) - 1.1;
 const MUSI = vuota.a + 0.35;
 /** La pietra da vicino, come nelle altre macro. */

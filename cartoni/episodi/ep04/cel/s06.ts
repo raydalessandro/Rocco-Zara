@@ -10,7 +10,7 @@ const AL_VARCO = pausa(denti, varco);
 const AI_MASSI = massi.da - 0.9;
 const PIENA = 0.62;
 /** Ci prova, controcorrente; poi la corrente se la porta via. */
-const PRESA = lerp(varco.da, varco.a, 0.5);
+export const PRESA = lerp(varco.da, varco.a, 0.5);
 
 export const regia: Regia = {
   luogo: "rive_basse",
