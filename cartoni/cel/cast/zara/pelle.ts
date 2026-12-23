@@ -229,9 +229,11 @@ export function pezzoNascente(pn: Penna, F: Forma, o: Pezzo, da: P, a: P): void 
   const { width, height } = c.canvas;
   const og = (pn.w * 3 + 4) * m.a;
   const x0 = Math.max(0, Math.floor(F.b[0] * m.a + m.e - og));
-  const y0 = Math.max(0, Math.floor(F.b[1] * m.d + m.f - og));
+  // sul pendio la tela è inclinata (m.b)
+  const pende = [F.b[0] * m.b, F.b[2] * m.b];
+  const y0 = Math.max(0, Math.floor(F.b[1] * m.d + Math.min(...pende) + m.f - og));
   const x1 = Math.min(width, Math.ceil(F.b[2] * m.a + m.e + og));
-  const y1 = Math.min(height, Math.ceil(F.b[3] * m.d + m.f + og));
+  const y1 = Math.min(height, Math.ceil(F.b[3] * m.d + Math.max(...pende) + m.f + og));
   if (x1 <= x0 || y1 <= y0) return;
   const riquadro = () => {
     L.setTransform(1, 0, 0, 1, 0, 0);

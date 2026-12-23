@@ -21,6 +21,7 @@ export const luogo: Luogo = {
   id: "neve_antica",
   misura: { w: W, h: H, cx: 2300, cy: 900, z0: 0.68, zMin: 0.61 },
   terra: () => TERRA,
+  suolo: { tipo: "neve" },
   strati: [
     ...fondoDeiMonti({ w: W, h: H, or: 700, alti: 420, seme: 27, neve: 1.2, gelo: 1, nubi: 3 }),
     {
