@@ -1,10 +1,10 @@
 // s02 · Il coro di ogni sera (p.2): le rane da vicino; intanto, attorno a una canna, l'acqua sale di un dito.
 import { type PosaRana, coro } from "../../../cel/cast/rana";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { LUCI } from "../../../cel/motore/luci";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { scena } from "./comune";
+import { type Attore, scena } from "./comune";
 
 const { durata, b } = scena("s02");
 const STACCO = lerp(b[0].da, b[0].a, 0.62);

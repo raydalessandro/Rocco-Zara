@@ -3,10 +3,10 @@ import { cammina, ombraSotto } from "../../../cel/cast/rocco/moto";
 import { VEDETTA } from "../../../cel/luoghi/altura";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { passoZara } from "../../../cel/cast/zara/posa";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { IMBRUNIRE, ombra, pelo, roccoFermo, scena, zaraFerma } from "./comune";
+import { type Attore, IMBRUNIRE, ombra, pelo, roccoFermo, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s03");
 const [grido, arriva] = b;
@@ -34,7 +34,7 @@ export const regia: Regia = {
       perTaglio(i, [
         { da: [3190, 1220, 1.15], a: [3170, 1235, 1.3] },
         { da: [VEDETTA.x + 20, 830, 1.5], a: [VEDETTA.x + 20, 835, 1.72], morbida: true },
-        { da: [2200, 950, 0.86], a: [2120, 950, 0.82], morbida: true },
+        { da: [2200, 930, 0.8], a: [2120, 930, 0.78], morbida: true },
       ]),
       i.mondo,
     ),

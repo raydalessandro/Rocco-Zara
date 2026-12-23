@@ -1,9 +1,9 @@
 // s11 · Reggo io (p.7): Rocco dal basso, enorme contro il cielo. Una zampa nell'acqua, poi l'altra.
 import { POSE, cammina } from "../../../cel/cast/rocco/moto";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { lerp, liscio, rampa } from "../../../cel/motore/numeri";
-import { NOTTE, argine, ombra, pausa, pelo, roccoFermo, scena } from "./comune";
+import { type Attore, NOTTE, argine, ombra, pausa, pelo, roccoFermo, scena } from "./comune";
 
 const { durata, b } = scena("s11");
 const [reggo, nessuno] = b;
@@ -25,9 +25,9 @@ export const regia: Regia = {
     const R = roccoFermo(i, -1, [reggo.a + 0.35]);
     if (i.taglio.n === 0) return [{ chi: "rocco", x: X0, y: argine(X0) + 30, scala: 1.12, bordo: 1, posa: { ...R, ...POSE.dalBasso, testaPitch: 0.2, gy: 0.1, gx: -0.5, pena: 0, sorriso: 0.1, chiuso: R.chiuso, bocca: i.bocca("rocco") } }];
     const c = T(t);
-    const x = X0 - 160 + c.dx;
+    const x = X0 - 90 + c.dx;
     // scende dall'argine nell'acqua: la zampa cerca il fondo
-    const scende = liscio(rampa(2520 - x, 0, 330));
+    const scende = liscio(rampa(2790 - x, 0, 330));
     return [{ chi: "rocco", x, y: lerp(argine(2700) + 6, pelo(PIENA) + 130, scende), posa: { ...R, ...c.posa, testaYaw: -1, testaPitch: 0.2 + (c.posa.testaPitch ?? 0), pena: 0.1 } }];
   },
   ombre: (i) => (i.taglio.n ? [] : [ombra(X0, argine(X0) + 30, 440)]),

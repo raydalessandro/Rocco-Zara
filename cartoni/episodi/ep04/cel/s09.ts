@@ -2,9 +2,9 @@
 import { passoLince } from "../../../cel/cast/lince/posa";
 import { passoZara } from "../../../cel/cast/zara/posa";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
+import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { TAU, lerp, rampa } from "../../../cel/motore/numeri";
-import { MASSI, NOTTE, PIANO, linceFerma, ombra, pausa, scena, zaraFerma } from "./comune";
+import { type Attore, MASSI, NOTTE, PIANO, linceFerma, ombra, pausa, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s09");
 const [trema, peso, zampa, provo] = b;

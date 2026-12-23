@@ -1,9 +1,9 @@
 // s05 · Nessuno comandava (p.3): lontre in acqua, linci che vanno, un Custode che conta le teste.
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { passoLince } from "../../../cel/cast/lince/posa";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { NOTTE, argine, linceFerma, ombra, pelo, scena } from "./comune";
+import { type Attore, NOTTE, argine, linceFerma, ombra, pelo, scena } from "./comune";
 
 const { b } = scena("s05");
 const STACCO = lerp(b[0].da, b[0].a, 0.6);
@@ -35,11 +35,11 @@ export const regia: Regia = {
     const testa = lerp(occhi[(k + 3) % 4], occhi[k], rampa(((t - 1) / 0.85) % 1, 0, 0.35));
     return [
       corre(2330, 205, 2, -14),
-      { chi: "custode", x: XC, y: argine(XC) + 6, posa: { yaw: -0.35, testaYaw: testa, collo: 0.75, testaPitch: 0.16 + 0.05 * Math.sin(t * 7.4), chiuso: batti(t, [2.2, 6.1]) } },
       corre(3260, 205, 5, -14),
+      { chi: "custode", x: XC, y: argine(XC) + 6, posa: { yaw: -0.35, testaYaw: testa, collo: 0.75, testaPitch: 0.16 + 0.05 * Math.sin(t * 7.4), chiuso: batti(t, [2.2, 6.1]) } },
       nuota(2850, 1, 62),
       nuota(3560, 2, 40),
-      nuota(4330, 3, -26),
+      nuota(4500, 3, -14),
     ];
   },
   ombre: () => [ombra(XC, argine(XC), 240)],

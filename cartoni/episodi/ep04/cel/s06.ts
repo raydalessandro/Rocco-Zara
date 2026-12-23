@@ -1,8 +1,8 @@
 // s06 · Due denti (p.3): la corrente che entra dritta e butta indietro una lontra; poi i massi, a filo d'acqua.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { NOTTE, pausa, pelo, scena } from "./comune";
+import { type Attore, NOTTE, pausa, pelo, scena } from "./comune";
 
 const { b } = scena("s06");
 const [denti, varco, massi] = b;

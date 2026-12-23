@@ -5,7 +5,7 @@ import { VARCO } from "../../../cel/luoghi/rive_basse";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { NOTTE, pausa, pelo, quando, roccoFermo, scena } from "./comune";
+import { type Attore, NOTTE, pausa, pelo, quando, roccoFermo, scena } from "./comune";
 
 const { b } = scena("s13");
 const [entro, sale] = b;
@@ -45,7 +45,7 @@ export const regia: Regia = {
   },
   luce: () => NOTTE,
   meteo: (i) => ({ vento: 0.45, piena: piena(i.t) }),
-  attori(i) {
+  attori(i): Attore[] {
     const { t } = i;
     const fine = COLPO - 0.7;
     const c = cammina(t, { da: -1.4, durata: fine + 1.4, passi: 9, yaw: -1.2 });
@@ -78,7 +78,7 @@ export const regia: Regia = {
     return [
       { tipo: "spruzzi", piano: "dietro", dati: { x: X, y: y - 16, largo: 760, alto: 120, forza: prima, seme: 5 } },
       // dietro la schiena l'acqua sbatte e non passa
-      { tipo: "spruzzi", piano: "dietro", dati: { x: X + 60, y: y - 150, largo: 560, alto: 210 + 150 * urto, forza: 1 - prima, seme: 9 } },
+      { tipo: "spruzzi", piano: "dietro", dati: { x: X + 40, y: y - 170, largo: 900, alto: 190 + 170 * urto, forza: 1 - prima, seme: 9 } },
     ];
   },
 };

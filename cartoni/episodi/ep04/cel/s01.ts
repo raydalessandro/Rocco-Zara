@@ -4,7 +4,7 @@ import { camTra, perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Regia } from "../../../cel/motore/contratti";
 import { LUCI } from "../../../cel/motore/luci";
 import { rampa } from "../../../cel/motore/numeri";
-import { ombra, pausa, roccoFermo, scena, zaraFerma } from "./comune";
+import { type Attore, ombra, pausa, roccoFermo, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s01");
 const STACCO = pausa(b[0], b[1]);
@@ -20,7 +20,7 @@ export const regia: Regia = {
   camera: (i) =>
     respiro(
       i.taglio.n
-        ? camTra([2230, 990, 0.86], [2230, 1000, 0.98], i.taglio.u, true)
+        ? camTra([2230, 960, 0.8], [2230, 960, 0.9], i.taglio.u, true)
         : perTaglio(i, [{ da: [2200, 890, 0.62], a: [2200, 985, 0.76], morbida: true }]),
       i.mondo,
     ),
@@ -28,7 +28,7 @@ export const regia: Regia = {
   meteo: () => ({ vento: 0.12, luccichii: 0.5, nebbia: 0.2 }),
   // il primo secondo e mezzo è nero: si sentono solo loro
   velo: (i) => (i.t < 4 ? { colore: "#07060a", forza: 1 - rampa(i.t, 1.4, 3.8) } : null),
-  attori(i) {
+  attori(i): Attore[] {
     // sotto i titoli non c'è ancora nessuno: solo le pietre pulite e il lago
     if (!i.taglio.n) return [];
     const [, gesto] = b;

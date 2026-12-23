@@ -1,8 +1,8 @@
 // s18 · Le rane tacevano (p.14): un orecchio che si alza. Il canneto vuoto. Quattro secondi senza niente. Il suo respiro.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { NOTTE_FONDA, PIANO, ombra, portatrice, quando, scena, zaraFerma } from "./comune";
+import { type Attore, NOTTE_FONDA, PIANO, ombra, portatrice, quando, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s18");
 const [tacevano, fiato] = b;
@@ -25,7 +25,7 @@ export const regia: Regia = {
     respiro(
       perTaglio(i, [
         { da: [1230, 1000, 1.15], a: [1210, 990, 1.35], morbida: true },
-        { da: [900, 1010, 0.98], a: [860, 1010, 1.06] },
+        { da: [1040, 990, 0.96], a: [1000, 990, 1.04] },
         { da: [1190, 905, 1.7], a: [1190, 895, 1.9], morbida: true },
       ]),
       i.mondo,

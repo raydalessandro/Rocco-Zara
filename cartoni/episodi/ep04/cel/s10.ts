@@ -1,8 +1,8 @@
 // s10 · Serve una diga (p.7): le lontre guardano il varco. Rocco guarda il varco. Poi si guarda i fianchi.
 import { camTra, perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { NOTTE, argine, ombra, pausa, pelo, quando, roccoFermo, scena } from "./comune";
+import { type Attore, NOTTE, argine, ombra, pausa, pelo, quando, roccoFermo, scena } from "./comune";
 
 const { b } = scena("s10");
 const [serve, no, rocco] = b;
@@ -20,7 +20,7 @@ export const regia: Regia = {
     respiro(
       i.taglio.n === 1
         ? camTra([2560, 900, 0.7], [2500, 910, 0.72], i.taglio.u, true)
-        : perTaglio(i, [{ da: [2560, 1010, 1.0], a: [2600, 1020, 1.14], morbida: true }, { da: [0, 0, 1], a: [0, 0, 1] }, { da: [3080, 860, 0.92], a: [3090, 850, 1.02], morbida: true }]),
+        : perTaglio(i, [{ da: [2560, 1010, 1.0], a: [2600, 1020, 1.14], morbida: true }, { da: [0, 0, 1], a: [0, 0, 1] }, { da: [3080, 850, 0.8], a: [3090, 830, 0.88], morbida: true }]),
       i.mondo,
     ),
   luce: () => NOTTE,

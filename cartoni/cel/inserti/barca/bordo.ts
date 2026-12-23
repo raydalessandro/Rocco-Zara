@@ -37,6 +37,8 @@ export interface Dove {
   fermo?: number;
   /** il carico sotto il telo di canne, a prua (ep03, ep04): 1 c'è; il telo respira appena. `muove` 0…1: qualcosa si muove sotto */
   telo?: number;
+  /** il telo scostato (ep04 p.17): scivolato verso prua, floscio, che sotto non c'è più niente. 0…1 */
+  scostato?: number;
   muove?: number;
   /** la barca intera, più piccola o più grande attorno a (x, y): da lontano è 0.12. `poppa` e `posto()` la seguono */
   scala?: number;
@@ -110,7 +112,7 @@ export interface Barca {
   voga(): Pick<PosaLontra, "mani" | "remi" | "china">;
 }
 export function barca(o: Dove): Barca {
-  const d = { yaw: Math.PI / 2 - 0.16, carico: 0, onda: 1, fase: 0, fermo: 0, telo: 0, muove: 0, scala: 1, ...o };
+  const d = { yaw: Math.PI / 2 - 0.16, carico: 0, onda: 1, fase: 0, fermo: 0, telo: 0, scostato: 0, muove: 0, scala: 1, ...o };
   const B = sullaBarca({ ...d, parte: "dietro" });
   const qui = (p: P): Posto => {
     const q = B(p);

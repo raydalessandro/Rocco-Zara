@@ -1,8 +1,8 @@
 // s08 · In testa (p.5): Cervara sul primo masso, dritta, manda avanti la fila col muso.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { MASSI, NOTTE, linceFerma, ombra, pausa, portatrice, scena } from "./comune";
+import { type Attore, MASSI, NOTTE, linceFerma, ombra, pausa, portatrice, scena } from "./comune";
 
 const { b } = scena("s08");
 const [testa, zampa, masso] = b;

@@ -1,8 +1,7 @@
 // s15 · Le staffette (p.12): di masso in masso, un piccolo, un altro, la cesta coi musi dei topi d'acqua.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
-import { NOTTE, linceFerma, MASSI, portatrice, quando, scena } from "./comune";
-import { batti } from "../../../cel/motore/numeri";
+import type { Regia } from "../../../cel/motore/contratti";
+import { type Attore, NOTTE, portatrice, quando, scena } from "./comune";
 
 const { b } = scena("s15");
 const UN_ALTRO = quando(b[0], "Un piccolo");
@@ -27,15 +26,13 @@ export const regia: Regia = {
       i.taglio.n === 0
         ? perTaglio(i, [{ da: [1950, 950, 0.78], a: [2150, 950, 0.82], morbida: true }])
         : i.taglio.n === 1
-          ? { x: dove(1, i.t) + 120, y: 990, z: 1.25 }
-          : { x: dove(2, i.t) + 70, y: 1010, z: 1.35 + 0.25 * i.taglio.u },
+          ? { x: dove(1, i.t) + 120, y: 960, z: 1.08 }
+          : { x: dove(2, i.t) + 70, y: 930, z: 1.02 + 0.12 * i.taglio.u },
       i.mondo,
     ),
   luce: () => NOTTE,
   meteo: () => ({ vento: 0.4, piena: 0.95 }),
   attori(i): Attore[] {
-    const P = MASSI[0];
-    const cervara: Attore = { chi: "cervara", x: P.x - 70, y: P.y - 6, posa: { ...linceFerma(i, 1, 0), testaYaw: 0.9, collo: 0.6, chiuso: batti(i.t, [1.2]) } };
-    return [...(i.taglio.n ? [] : [cervara]), ...FILA.map((f, k) => portatrice(i, dove(k, i.t), f.x0, { seme: f.seme, porta: f.porta }))];
+    return FILA.map((f, k) => portatrice(i, dove(k, i.t), f.x0, { seme: f.seme, porta: f.porta }));
   },
 };

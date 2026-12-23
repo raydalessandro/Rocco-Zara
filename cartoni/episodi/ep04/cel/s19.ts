@@ -1,8 +1,8 @@
 // s19 · Un passo di lato (p.15): Cervara si volta e cerca Zara. Una zampa, poi l'altra: il primo masso è libero.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { TAU, batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { MASSI, NOTTE_FONDA, PIANO, linceFerma, ombra, portatrice, quando, scena, zaraFerma } from "./comune";
+import { type Attore, MASSI, NOTTE_FONDA, PIANO, linceFerma, ombra, portatrice, quando, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s19");
 const [f] = b;
@@ -56,9 +56,9 @@ export const regia: Regia = {
     // le linci sui massi si voltano a guardarla
     const linci = [[2110, 6, "cesta"], [2610, 2, "cucciolo"]].map(([x, seme, porta], k): Attore => {
       const a = portatrice(i, x as number, x as number, { seme: seme as number, porta: porta as "cesta", ampiezza: 0, corsa: 0 });
-      return { ...a, posa: { ...a.posa, yaw: lerp(1.1, 0.5, rampa(t, E - 0.6, E + 0.6)), testaYaw: lerp(0.9, -0.85, rampa(t, E + 0.2 + 0.35 * k, E + 0.9 + 0.35 * k)), chiuso: batti(t, [E + 1.4 + k * 0.5]) } as Attore["posa"] };
+      return { ...a, posa: { ...a.posa, yaw: lerp(1.1, 0.5, rampa(t, E - 0.6, E + 0.6)), testaYaw: lerp(0.9, -0.85, rampa(t, E + 0.2 + 0.35 * k, E + 0.9 + 0.35 * k)), chiuso: batti(t, [E + 1.4 + k * 0.5]) } };
     });
-    const Z = zaraFerma(i, 1, [2.8, PASSO + 1.5]);
+    const Z = zaraFerma(i, 1, [2.8]);
     const zara: Attore = { chi: "zara", x: 1140, y: PIANO + 10, posa: { ...Z, orecchie: [-0.2, -0.2], sorpresa: 0.35 * rampa(t, PASSO + 0.6, PASSO + 1.2), pup: 0.56, coda: 0.25 } };
     return [...linci, cervara, zara];
   },

@@ -1,9 +1,9 @@
 // s04 · Dall'alto (p.2): tutto insieme, il lago gonfio, le tane, le corse piccole sulle passerelle.
 import { passoLince } from "../../../cel/cast/lince/posa";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { rampa } from "../../../cel/motore/numeri";
-import { NOTTE, scena } from "./comune";
+import { type Attore, NOTTE, scena } from "./comune";
 
 const { durata } = scena("s04");
 /** [da dove, quota della passerella, velocità, il manto] */

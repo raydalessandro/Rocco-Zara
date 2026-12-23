@@ -3,9 +3,9 @@ import { POSE, nellAcqua } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { VARCO } from "../../../cel/luoghi/rive_basse";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, liscio, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { MASSI, NOTTE_FONDA, linceFerma, pausa, pelo, portatrice, quando, scena } from "./comune";
+import { type Attore, MASSI, NOTTE_FONDA, linceFerma, pausa, pelo, portatrice, quando, scena } from "./comune";
 
 const { durata, b } = scena("s17");
 const [alto, quasi] = b;
@@ -51,7 +51,7 @@ export const regia: Regia = {
       const x = lerp(fine - 330, fine, k);
       const a = portatrice(i, x, fine, { seme: f.seme, porta: f.porta });
       const fermo = rampa(k, 0.9, 1);
-      return { ...a, posa: { ...a.posa, corsa: 0, ampiezza: 1 - fermo, testaYaw: lerp(1, 0.7, fermo), orecchie: [0.3 * fermo, 0.3 * fermo], ...(fermo >= 1 ? { ...linceFerma(i, 1, f.seme, []), yaw: 1.15, testaYaw: 0.7, porta: f.porta, orecchie: [0.3, 0.3] as [number, number], passo: a.posa.passo, ampiezza: 0 } : {}) } } as Attore;
+      return { ...a, posa: { ...a.posa, corsa: 0, ampiezza: 1 - fermo, testaYaw: lerp(1, 0.7, fermo), orecchie: [0.3 * fermo, 0.3 * fermo], ...(fermo >= 1 ? { ...linceFerma(i, 1, f.seme, []), yaw: 1.15, testaYaw: 0.7, porta: f.porta, orecchie: [0.3, 0.3] as [number, number], passo: a.posa.passo, ampiezza: 0 } : {}) } };
     });
   },
 };

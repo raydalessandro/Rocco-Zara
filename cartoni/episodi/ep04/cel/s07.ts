@@ -2,10 +2,10 @@
 import { TANE } from "../../../cel/luoghi/rive_basse";
 import { passoZara } from "../../../cel/cast/zara/posa";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
-import type { Attore, Regia } from "../../../cel/motore/contratti";
+import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
 import { passoLince } from "../../../cel/cast/lince/posa";
-import { NOTTE, argine, linceFerma, ombra, pausa, pelo, scena, zaraFerma } from "./comune";
+import { type Attore, NOTTE, argine, linceFerma, ombra, pausa, pelo, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s07");
 const [guarda, forestiera, cede] = b;
@@ -58,7 +58,7 @@ export const regia: Regia = {
       return [
         passa(2350, 250, 6, SOLA + 0.1, "cucciolo"),
         { chi: "lontra", x: 3230 + 45 * (t - SOLA), y: y1, posa: { nuota: 1, seme: 1, yaw: 1, testaYaw: 0.9 } },
-        { chi: "lontra", x: 3900 - 40 * (t - SOLA), y: y1, posa: { nuota: 1, seme: 3, yaw: -1, testaYaw: -0.9 } },
+        { chi: "lontra", x: 4130 - 30 * (t - SOLA), y: y1, posa: { nuota: 1, seme: 3, yaw: -1, testaYaw: -0.9 } },
         { chi: "zara", x: X, y: y + 10, posa: { ...Z, testaYaw: lerp(0.2, 0.95, segue), testaPitch: 0.24 * giu, gy: 0.4 * giu, coda: 0.3 - 0.25 * giu, orecchie: [0.4 * giu, 0.35 * giu] } },
       ];
     }
@@ -71,5 +71,5 @@ export const regia: Regia = {
     return [piccola, { chi: "zara", x, y: argine(x), posa: { ...Z, yaw: 1.2, testaYaw: 1.1, testaPitch: 0.05, corsa: 1, passo: passoZara(strada / 0.93, 1) + 0.01, coda: 0.9, orecchie: [0.3, 0.3] } }];
   },
   ombre: (i) => (i.taglio.n < 2 ? [ombra(X, argine(X), 210)] : []),
-  cose: (i) => (i.taglio.n < 2 ? [] : [{ tipo: "frana", piano: "dietro", dati: { x: TANE[0].x + 150, y: TANE[0].y - 150, fondo: pelo(PIENA) - 2, u: rampa(i.q, CROLLA, CROLLA + 1.5) } }]),
+  cose: (i) => (i.taglio.n < 2 ? [] : [{ tipo: "frana", piano: "dietro", dati: { x: TANE[0].x + 112, y: TANE[0].y - 150, fondo: pelo(PIENA) - 2, u: rampa(i.q, CROLLA, CROLLA + 1.5) } }]),
 };

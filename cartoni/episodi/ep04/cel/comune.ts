@@ -14,12 +14,20 @@ import { type PosaLince, passoLince } from "../../../cel/cast/lince/posa";
 import { fermo } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import type { PosaZara } from "../../../cel/cast/zara/posa";
-import type { Attore, Battuta, Istante, Luce, OmbraATerra } from "../../../cel/motore/contratti";
+import type { PosaCustode } from "../../../cel/cast/custode/posa";
+import type { PosaLontra } from "../../../cel/cast/lontra/posa";
+import type { PosaMarmotta } from "../../../cel/cast/marmotta/posa";
+import type { Attore as Chiunque, Battuta, Istante, Luce, OmbraATerra } from "../../../cel/motore/contratti";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { batti, clamp, lerp, liscio, ondeggia } from "../../../cel/motore/numeri";
 import type { Battute, Narrazione } from "../../../motore/voce";
 import { conLeVoci } from "../../../player/cartone";
 import ep04 from "../copione";
+
+/** Un attore di questo episodio: la posa è quella di uno del cast (così un campo scritto male si vede). */
+export interface Attore extends Chiunque {
+  posa: PosaRocco | PosaZara | PosaLince | PosaCustode | PosaLontra | PosaMarmotta;
+}
 
 // ------------------------------------------------------------- le parole --
 const VOCE = join(dirname(fileURLToPath(import.meta.url)), "../voce");
@@ -39,7 +47,7 @@ export function scena(id: string): Tempi {
   const b = (q.didascalie ?? []).map((d, k): Battuta => {
     const v = EP.voci.find((x) => x.q === id && x.didascalia === k);
     const testo = d.testo.replace(/[«»]/g, "");
-    return v ? { chi: v.chi, testo, da: v.tg - inizio, a: v.tg - inizio + v.durata } : { chi: d.chi ?? "narratrice", testo, da: d.da + 0.3, a: d.a - 0.5 };
+    return v ? { chi: v.chi, testo, da: v.tg - inizio, a: v.tg - inizio + v.durata } : { chi: (typeof d.chi === "string" ? d.chi : d.chi?.[0]) ?? "narratrice", testo, da: d.da + 0.3, a: d.a - 0.5 };
   });
   return { durata: q.durata, b };
 }

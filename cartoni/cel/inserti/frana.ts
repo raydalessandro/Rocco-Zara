@@ -19,18 +19,18 @@ function frana(pn: Penna, { x, y, fondo, u }: DatiFrana, f: Fotogramma): void {
   if (u <= 0) return;
   const t = tono(f.fondale);
   const terra = t("#7d6246");
-  const scura = t("#4a392f");
+  const scura = t("#33271f");
   const r = dado(61);
   // il vuoto lasciato
   const v = clamp(u * 3);
   c.fillStyle = scura;
-  c.fill(new Forma().poli(curva([[x - 96 * v, y + 26], [x - 70 * v, y - 34 * v], [x + 6, y - 58 * v], [x + 84 * v, y - 22 * v], [x + 104 * v, y + 60 * v], [x + 40, y + 96 * v], [x - 40 * v, y + 70 * v]] as P[], 6, true)).p);
-  // la terra viva della ferita, a pennellate: scura sotto, chiara dove si è staccata
+  c.fill(new Forma().poli(curva([[x - 110 * v, y - 6 * v], [x - 62 * v, y - 40 * v], [x - 10, y - 34 * v], [x + 34 * v, y - 6 * v], [x + 62 * v, y + 14 * v], [x + 70 * v, y + 78 * v], [x + 52 * v, y + 150 * v], [x - 30 * v, y + 170 * v], [x - 80 * v, y + 90 * v]] as P[], 6, true)).p);
+  // l'orlo di terra fresca, dove si è staccata
   const s = dado(67);
-  for (let i = 0; i < 46; i++) {
-    const a = s() * 6.283;
-    const k = Math.sqrt(s());
-    pennellata(c, x + 4 + Math.cos(a) * 88 * v * k, y + 18 + Math.sin(a) * 66 * v * k, 44 * v + 6, 11, 0.9 + s() * 0.5, t(mix("#8a6a4a", "#4c392d", s())), s, 0.7);
+  for (let i = 0; i < 15; i++) {
+    const q = i / 14;
+    const [ox, oy] = [lerp(-100, 74, q), lerp(-20, 120, q * q) - 26 * Math.sin(Math.PI * q)];
+    pennellata(c, x + ox * v, y + oy * v, 26 + 12 * s(), 10, 0.5 + q * 0.9, t(mix("#a5835c", "#7d6246", s())), s, 0.8);
   }
   // le zolle: cadono una dopo l'altra e fanno il mucchio
   const Z = Array.from({ length: 26 }, () => ({ da: r() * 0.45, dx: (r() - 0.5) * 150, giu: r(), g: 14 + 24 * r(), k: r(), a: r() * 6 }));
