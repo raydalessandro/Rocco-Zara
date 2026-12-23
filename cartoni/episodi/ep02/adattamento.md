@@ -1,12 +1,11 @@
 # ep02 — Il regno senza riflesso · l'adattamento per il cartone
 
-stato: approvato
-approvato: Ray · 2026-12-23
+stato: proposta
 <!-- quando Ray approva: `stato: approvato` e la riga `approvato: Ray · AAAA-MM-GG` -->
 
 > Stesso metodo di ep01 (il criterio è in testa a `cartoni/episodi/ep01/adattamento.md`): qui ci sono le frasi
 > riscritte, accanto a quelle della prosa da cui vengono. In fondo, le inquadrature e tutto quello che si dice, in ordine.
-> La prosa del libro non si tocca.
+> Finché lo stato è `proposta`, il copione non può citare queste frasi. La prosa del libro non si tocca.
 
 ## Pagina 2
 
