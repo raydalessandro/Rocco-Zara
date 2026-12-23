@@ -16,6 +16,7 @@ Fai sentire che i personaggi stanno per terra. Come funziona e che cosa manca: `
 
 ## Sempre
 
-- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti).
+- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi `docs/PESO.md` e, in `docs/CEL.md`, «La regia di una scena».
+  Il resto solo se serve. I tuoi file sono in `docs/REPARTI_CARTONI.md`.
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
-- Branch e PR, `npm run check` verde.
+- Branch e PR, `npm run check` verde; per le unioni vale il metodo.

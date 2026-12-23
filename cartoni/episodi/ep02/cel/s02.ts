@@ -2,9 +2,10 @@
 import { cammina, fermo, ombraSotto } from "../../../cel/cast/rocco/moto";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { clamp, liscio, rampa } from "../../../cel/motore/numeri";
-import { att, ciglia, ombraDi, zaraVa } from "./vespro";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm } from "../../../film/colori";
+import { att, ciglia, luceLago, ombraDi, zaraVa } from "./vespro";
 
 const TERRA = 1240;
 const YAW = -1.15;
@@ -17,13 +18,15 @@ const lei = (i: Istante) => {
   return { x: 2520 + w.dx, y: TERRA, w };
 };
 
-export const regia: Regia = {
+export const regia: Regia = recita({
   luogo: "vespro",
-  fondale: "albaFredda",
+  fondale: fondaleFilm("ep02", "s02"),
+  peso: true,
+  inerzia: true,
   cielo: 2,
   tagli: [{ fino: 99, primoPiano: false }],
   camera: (i) => respiro(camTra([2440, 990, 1.0], [1920, 895, 0.65], liscio(clamp((i.t - 1.4) / (i.durata - 1.6)))), i.mondo),
-  luce: () => LUCI.albaFredda,
+  luce: (i) => luceLago(i, "s02"),
   meteo: () => ({ vento: 0.25, nebbia: 0.6, luccichii: 0.25 }),
   attori(i) {
     const r = lui(i);
@@ -37,4 +40,4 @@ export const regia: Regia = {
     ];
   },
   ombre: (i) => [...ombraSotto(lui(i).x, lui(i).y, YAW), ombraDi(lei(i).x, TERRA, 215)],
-};
+});
