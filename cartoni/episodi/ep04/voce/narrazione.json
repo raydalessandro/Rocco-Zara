@@ -1,0 +1,247 @@
+{
+ "voce": "sibilia",
+ "stato": "definitiva",
+ "impronta": "e1bf9f8a",
+ "clip": {
+  "s01/0/0": {
+   "testo": "Era la sera del rito, alle Coppelle.",
+   "durata": 2.08,
+   "file": "s01-0-0.ogg"
+  },
+  "s01/1/0": {
+   "testo": "Era un gesto semplice: si porta un pegno, si annoda una corda, si torna a casa.",
+   "durata": 5.36,
+   "file": "s01-1-0.ogg"
+  },
+  "s02/0/0": {
+   "testo": "Le rane cantavano: il coro di ogni sera, il lago d'accordo con se stesso.",
+   "durata": 4.24,
+   "file": "s02-0-0.ogg"
+  },
+  "s03/1/0": {
+   "testo": "La piena arrivò prima.",
+   "durata": 1.44,
+   "file": "s03-1-0.ogg"
+  },
+  "s04/0/0": {
+   "testo": "Il lago gonfio spingeva nelle rive basse, e le tane avevano già l'acqua alla soglia.",
+   "durata": 4.08,
+   "file": "s04-0-0.ogg"
+  },
+  "s05/0/0": {
+   "testo": "Il regno si mosse da solo, com'era abituato: nessuno comandava, tutti sapevano.",
+   "durata": 4.32,
+   "file": "s05-0-0.ogg"
+  },
+  "s06/0/0": {
+   "testo": "Ma la piena aveva due denti, quella notte.",
+   "durata": 2.16,
+   "file": "s06-0-0.ogg"
+  },
+  "s06/1/0": {
+   "testo": "Un varco, dove la corrente entrava dritta alle tane e nessuna schiena di lontra la reggeva.",
+   "durata": 4.88,
+   "file": "s06-1-0.ogg"
+  },
+  "s06/2/0": {
+   "testo": "E i massi, l'unica strada alta per portare fuori i piccoli, con l'acqua a filo.",
+   "durata": 4,
+   "file": "s06-2-0.ogg"
+  },
+  "s07/0/0": {
+   "testo": "Zara guardava dal bordo, e le zampe le dicevano dentro",
+   "durata": 3.2,
+   "file": "s07-0-0.ogg"
+  },
+  "s07/1/0": {
+   "testo": "Ma era la Forestiera, in un regno che non aveva mai avuto bisogno di nessuno.",
+   "durata": 3.92,
+   "file": "s07-1-0.ogg"
+  },
+  "s07/2/0": {
+   "testo": "Poi una tana cedette un angolo, e qualcuno strillò piccolo",
+   "durata": 3.36,
+   "file": "s07-2-0.ogg"
+  },
+  "s08/0/0": {
+   "testo": "Sul primo masso Cervara organizzava le staffette. Il posto di testa era suo da sempre.",
+   "durata": 4.64,
+   "file": "s08-0-0.ogg"
+  },
+  "s09/0/0": {
+   "testo": "La lince piccola, quella che le aveva guardato le strisce, tremava con un batuffolo di fratello in bocca, e i massi davanti.",
+   "durata": 6.382,
+   "file": "s09-0-0.ogg"
+  },
+  "s09/3/0": {
+   "testo": "La piccola provò. Il masso non disse niente.",
+   "durata": 2.72,
+   "file": "s09-3-0.ogg"
+  },
+  "s10/2/0": {
+   "testo": "Rocco guardò il varco. Poi guardò se stesso, che era la cosa più grande sulla riva.",
+   "durata": 4,
+   "file": "s10-2-0.ogg"
+  },
+  "s11/1/0": {
+   "testo": "Nessuno gli chiese come.",
+   "durata": 1.44,
+   "file": "s11-1-0.ogg"
+  },
+  "s12/0/0": {
+   "testo": "Rèmolo, il Custode anziano, arrivò alla sua velocità, che era una: lenta.",
+   "durata": 4.96,
+   "file": "s12-0-0.ogg"
+  },
+  "s13/0/0": {
+   "testo": "Rocco entrò nel varco e ci si mise di traverso, tutto. La corrente lo prese in pieno, e lui restò.",
+   "durata": 5.68,
+   "file": "s13-0-0.ogg"
+  },
+  "s13/1/0": {
+   "testo": "L'acqua salì contro il suo fianco, cercò sopra, cercò sotto, trovò un rinoceronte dappertutto.",
+   "durata": 6.48,
+   "file": "s13-1-0.ogg"
+  },
+  "s14/0/0": {
+   "testo": "Dietro di lui, di colpo, l'acqua delle tane smise di crescere.",
+   "durata": 3.2,
+   "file": "s14-0-0.ogg"
+  },
+  "s15/0/0": {
+   "testo": "Le staffette partirono. Un piccolo, poi un altro, poi una nidiata intera di topi d'acqua dentro una cesta di giunchi.",
+   "durata": 6,
+   "file": "s15-0-0.ogg"
+  },
+  "s16/0/0": {
+   "testo": "E la fila prese un ritmo, perché le file lo prendono sempre: peso, zampa. Peso, zampa.",
+   "durata": 5.36,
+   "file": "s16-0-0.ogg"
+  },
+  "s17/0/0": {
+   "testo": "A metà della notte l'acqua trovò il suo punto più alto e ci rimase, a pensarci.",
+   "durata": 3.75,
+   "file": "s17-0-0.ogg"
+  },
+  "s17/1/0": {
+   "testo": "Rocco nel varco non si vedeva quasi più. La fila sui massi rallentò.",
+   "durata": 3.329,
+   "file": "s17-1-0.ogg"
+  },
+  "s18/0/0": {
+   "testo": "Fu lì che Zara se ne accorse: le rane tacevano.",
+   "durata": 2.96,
+   "file": "s18-0-0.ogg"
+  },
+  "s18/1/0": {
+   "testo": "Quando il lago trattiene il fiato, qualcuno deve respirare per lui.",
+   "durata": 3.44,
+   "file": "s18-1-0.ogg"
+  },
+  "s19/0/0": {
+   "testo": "Cervara, in testa, si voltò a cercarla. E fece la cosa che nessuno, a Rivalba, le aveva mai visto fare: un passo di lato.",
+   "durata": 7.142,
+   "file": "s19-0-0.ogg"
+  },
+  "s21/0/0": {
+   "testo": "Zara andò.",
+   "durata": 0.88,
+   "file": "s21-0-0.ogg"
+  },
+  "s21/1/0": {
+   "testo": "Dietro di lei la fila riprese la conta, e i massi non dissero niente fino all'ultimo piccolo passato.",
+   "durata": 5.36,
+   "file": "s21-1-0.ogg"
+  },
+  "s22/0/0": {
+   "testo": "L'alba arrivò grigia e poi meno grigia, e trovò la piena stanca.",
+   "durata": 3.36,
+   "file": "s22-0-0.ogg"
+  },
+  "s23/0/0": {
+   "testo": "Nel varco Rocco era ancora lì. C'era entrato rinoceronte ed era diventato riva.",
+   "durata": 4.24,
+   "file": "s23-0-0.ogg"
+  },
+  "s23/2/0": {
+   "testo": "Era la prima cosa che diceva da quando c'era entrato.",
+   "durata": 2.402,
+   "file": "s23-2-0.ogg"
+  },
+  "s24/0/0": {
+   "testo": "Alle Coppelle salirono tutti, bagnati, alla luce nuova.",
+   "durata": 3.6,
+   "file": "s24-0-0.ogg"
+  },
+  "s25/0/0": {
+   "testo": "Il Custode aprì la custodia del pegno: la scaglia del fuoco del regno, che viaggiava sulla barca di Brénta.",
+   "durata": 6.48,
+   "file": "s25-0-0.ogg"
+  },
+  "s25/1/0": {
+   "testo": "La custodia era vuota.",
+   "durata": 1.52,
+   "file": "s25-1-0.ogg"
+  },
+  "s26/0/0": {
+   "testo": "Nessuno disse ladro.",
+   "durata": 1.28,
+   "file": "s26-0-0.ogg"
+  },
+  "s26/1/0": {
+   "testo": "Brénta guardava la sua barca, giù al molo, come si guarda una zampa che ti ha tradito.",
+   "durata": 4.08,
+   "file": "s26-1-0.ogg"
+  },
+  "s27/1/0": {
+   "testo": "Fu Brénta a risolvere: staccò col dente una scaglia dal suo remo",
+   "durata": 3.76,
+   "file": "s27-1-0.ogg"
+  },
+  "s27/3/0": {
+   "testo": "La posò sulla pietra.",
+   "durata": 1.36,
+   "file": "s27-3-0.ogg"
+  },
+  "s28/0/0": {
+   "testo": "Zara annodò. Il primo nodo del suo tratto di corda, stretto attorno alla scaglia di remo",
+   "durata": 4.56,
+   "file": "s28-0-0.ogg"
+  },
+  "s29/0/0": {
+   "testo": "E nell'attimo esatto in cui il nodo chiuse, il coro delle rane riprese. Tutto insieme, a piena voce: il sì del lago.",
+   "durata": 6.019,
+   "file": "s29-0-0.ogg"
+  },
+  "s30/0/0": {
+   "testo": "Fu lì che la zampa di Zara trovò, sul bordo della pietra, un nodino vecchio, piccolo, consumato.",
+   "durata": 5.36,
+   "file": "s30-0-0.ogg"
+  },
+  "s30/1/0": {
+   "testo": "Lo riconobbe prima degli occhi, come si riconosce un passo in casa.",
+   "durata": 3.68,
+   "file": "s30-1-0.ogg"
+  },
+  "s31/0/0": {
+   "testo": "In testa, davanti a tutto il regno, andava Zara. E Cervara dietro di lei, seconda, col passo di chi ha scelto il posto e lo tiene.",
+   "durata": 7.28,
+   "file": "s31-0-0.ogg"
+  },
+  "s31/1/0": {
+   "testo": "Sembrava finita così, ed era un buon modo di finire.",
+   "durata": 2.88,
+   "file": "s31-1-0.ogg"
+  },
+  "s32/0/0": {
+   "testo": "Il Custode anziano, ultimo della fila, si fermò un momento accanto alla pietra.",
+   "durata": 4.16,
+   "file": "s32-0-0.ogg"
+  },
+  "s32/1/0": {
+   "testo": "Allungò il collo verso il nodino vecchio, e lo salutò con un cenno, come si saluta uno che è avanti sulla strada.",
+   "durata": 5.84,
+   "file": "s32-1-0.ogg"
+  }
+ }
+}
