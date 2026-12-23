@@ -7,6 +7,7 @@ import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, curva3, lerp, mix, ondeggia, palla } from "../../motore/numeri";
 import { ANCORE, type Colori, FANGO, INK, OMBRA, PIEGA } from "./colori";
+import { cigliaGelate, pietra } from "./inverno";
 import type { PosaRocco } from "./posa";
 import { type Spazio, corno as ossoDelCorno } from "./scheletro";
 
@@ -35,6 +36,8 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     vento = 0,
     fango = 0,
     cucciolo = 0,
+    brina = 0,
+    pietra: sassi = 0,
   } = posa;
   const CORNO = ossoDelCorno(cucciolo);
   const s = H.s;
@@ -108,7 +111,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
           c.fill(G);
           c.restore();
         } else tratto(c, [A(2, 6, -36), A(-3, 40, -40), A(-4, 74, -36)], w * 0.9, PIEGA);
-        C.addosso?.(c);
+        C.sulleOrecchie?.(c);
       },
     });
     // l'orlo di setole corte
@@ -152,6 +155,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
           if (giro.length > 2) tratto(c, giro, w * 0.8, "rgba(104,78,52,.6)");
         }
         C.addosso?.(c);
+        if (sassi > 0) pietra(H, CORNO, sassi)(c);
         if (bagnato > 0) tratto(c, CORNO.slice(1, 4).map(([x, y, z, r]) => H.pro([x + r * 0.35, y, z + r * 0.8])), 5 * s, `rgba(255,255,255,${0.6 * bagnato})`);
       },
     });
@@ -331,6 +335,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     if (H.gira([d, 0, 0])[2] < 0 || n < 0.5) dentro(fai);
     else fai();
   }
+  if (brina > 0) dentro(() => cigliaGelate(pn, H, brina, chiuso, pena));
   if (!cornoDietro) corno();
   for (const d of lati) if (davanti(d)) orecchio(d, quanto(d));
 }

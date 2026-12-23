@@ -51,6 +51,14 @@ export interface PosaRocco extends PosaBase {
   acqua?: number;
   /** la corrente che gli sbatte addosso, −1…1 (positivo = sul suo fianco sinistro) */
   corrente?: number;
+  /** la brina addosso, 0…1: schiena, muso, ciglia */
+  brina?: number;
+  /** avvolto nelle pelli: 1 = le ha addosso (non si mescola, o ci sono o no) */
+  pelli?: number;
+  /** il vapore che gli sale dalla schiena nel freddo, 0…1 */
+  fumo?: number;
+  /** la polvere e le schegge della pietra madre sul corno, 0…1. Il corno è intero: nella prosa non si rompe mai */
+  pietra?: number;
   /** coperto di fango, 0…1: sale dalle zampe alla schiena */
   fango?: number;
 }
