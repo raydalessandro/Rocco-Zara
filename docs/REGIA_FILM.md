@@ -63,5 +63,23 @@ Lo stesso girato serve a due montaggi. Che il film sia uno o siano due non cambi
 Perché funzioni, i titoli stanno solo in testa o in coda, **mai sotto la narratrice o in una scena di storia**. Il motore
 oggi monta gli episodi così come sono: la versione film è un debito aperto in `docs/REPARTI_CARTONI.md`.
 
-I passaggi tra episodi: **nero** se passa tempo, **dissolvenza** se la storia continua, **suono che anticipa** quasi sempre (il primo
-rumore del posto nuovo si sente già sul nero). Due stagioni diverse si separano col nero.
+## I passaggi: quando si sfuma e quando si stacca
+
+Ray, 23/12/2026, dopo aver visto ep01: «alcune transizioni soprattutto quando cambia un po scena posso essere più lente e avere una
+transizione più sfumata.» Vale per tutti gli episodi. I tempi sono la proposta della regia.
+
+| Che cosa cambia | Come si passa | Quanto |
+|---|---|---|
+| Niente: stesso posto, stessa ora, stessa luce | stacco | — |
+| Il posto, ma è lì vicino e la luce è la stessa | dissolvenza | 1,5 s |
+| Il posto, l'ora o la luce | dissolvenza | 2 s |
+| Passa una notte, un giorno o più | nero | 2,6 s in tutto |
+| Episodio nuovo, la storia continua | dissolvenza | 3 s |
+| Episodio nuovo, passa tempo o cambia stagione | nero | 4 s in tutto |
+
+- **La voce aspetta.** La dissolvenza parte dentro la scena che entra: la prima parola viene almeno 0,3 s dopo la fine dello sfumato
+  o del nero. I secondi in più si aggiungono alla scena, non si recuperano altrove.
+- **Durante lo sfumato le due immagini stanno quasi ferme**: nessun gesto importante, né uscendo né entrando.
+- **Il suono anticipa**: l'ambiente del posto nuovo comincia insieme allo sfumato; tra due episodi, già sul nero.
+- **Vale anche dentro una scena**: se la luce o l'ora saltano da un taglio all'altro, quel taglio si sfuma (ep01 s14, l'indomani).
+- **Stacco su un posto nuovo** solo per far ridere o sorprendere, mai per spaventare, e il perché si scrive nel `montaggio.md`.
