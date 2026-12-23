@@ -75,7 +75,7 @@ function cucciolo(pn: Penna, B: Terna, t: number): void {
   for (const d of [-1, 1]) tratto(c, [[0, 38, 82], [d * 8, 43, 79], [d * 17, 39, 72]].map((p) => T.pro(p)), w * 0.9, ink, [0.7, 0.1]);
 }
 
-/** Di giunchi intrecciati, col manico tra i denti; quattro musi che spuntano. */
+/** Di giunchi intrecciati, col manico tra i denti; tre musi che spuntano. */
 function cesta(pn: Penna, B: Terna, t: number): void {
   const { c } = pn;
   const w = pn.w * 0.9;
@@ -91,20 +91,20 @@ function cesta(pn: Penna, B: Terna, t: number): void {
   corda(manico(-1), 8, giunco);
   pezzo(pn, new Forma().poli(giro(98, 68)), { base: "#5a4326", w, ink, forza: 0 });
   // i topi d'acqua: bruni, tondi, le orecchie piccole
-  [[-40, 88, -0.4], [-8, 80, 0.1], [28, 84, 0.5], [50, 92, 0.2]].forEach(([x, y, g], i) => {
+  [[2, 70, 0.1], [-36, 78, -0.45], [38, 77, 0.45]].forEach(([x, y, g], i) => {
     const su = Math.max(0, Math.sin(t * 1.3 + i * 1.9)) * 7;
     const o = pro([x, y - su, 6]);
     const T = terna([o[0], o[1], 0], { yaw: g + Math.sin(t * 0.9 + i * 2) * 0.35, pitch: -0.1, s: s * 0.95 });
     const h = (a: number, d: number, z: number, r: number) => palla(T, [a, d, z], r);
     const pelo = ["#7a5a3e", "#8b6a4a", "#6d5340", "#80624a"][i];
-    const F = new Forma().gusci([h(0, 0, 0, 20), h(0, 22, -4, 20), h(0, 5, 15, 12)]);
-    for (const d of [-1, 1]) F.gusci([h(d * 14, -14, -4, 6.5)]);
+    const F = new Forma().gusci([h(0, 0, 0, 22), h(-9, 7, 6, 17), h(9, 7, 6, 17), h(0, 8, 17, 12), h(0, 30, -4, 14)]);
+    for (const d of [-1, 1]) F.gusci([h(d * 18, -17, -4, 8.5)]);
     pezzo(pn, F, { base: pelo, w: w * 0.85, ink, luce: [3 * s, -4 * s], deco: (c) => {
       c.fillStyle = mix(pelo, "#e9dcc4", 0.6);
-      c.fill(new Forma().gusci([h(0, 11, 17, 9)]).p);
+      c.fill(new Forma().gusci([h(-6, 13, 17, 9), h(6, 13, 17, 9)]).p);
     } });
     for (const d of [-1, 1]) {
-      const q = h(d * 9, -3, 17, 3.6);
+      const q = h(d * 10, -2, 18, 4.6);
       c.fillStyle = "#1d1511";
       c.beginPath();
       c.arc(q[0], q[1], q[2], 0, TAU);
@@ -114,7 +114,7 @@ function cesta(pn: Penna, B: Terna, t: number): void {
       c.arc(q[0] + q[2] * 0.3, q[1] - q[2] * 0.35, q[2] * 0.36, 0, TAU);
       c.fill();
     }
-    const n = h(0, 3, 27, 3);
+    const n = h(0, 5, 28, 3.8);
     c.fillStyle = "#3a2622";
     c.beginPath();
     c.arc(n[0], n[1], n[2], 0, TAU);

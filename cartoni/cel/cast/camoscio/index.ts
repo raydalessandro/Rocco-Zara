@@ -81,7 +81,7 @@ function camoscio(pn: Penna, { x, y, s, t }: Posto, posa: PosaCamoscio): void {
         const P1 = F.map((v, j) => v + (giu[j] / l) * 5 + (j === 2 ? 4 : 0));
         pezzo(pn, new Forma().gusci([sfera(V, [...F, 7.5]), sfera(V, [...P1, 7])]), { base: K.nero, w: w * 0.8, ink: K.ink, forza: 0 });
       };
-      pezzi.push({ z: lontana ? -50 : 20, fai: fai(false) });
+      pezzi.push({ z: lontana ? -50 : -20, fai: fai(false) });
       if (!lontana) pezzi.push({ z: 60 + (dav ? 1 : 0), fai: fai(true) });
     }
   // ---- la coda, corta e scura
