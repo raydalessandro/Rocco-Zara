@@ -45,9 +45,9 @@ function attori(i: Istante): Attore[] {
   return [
     muto(i, a.x, 1234, { seme: 1, ...a }),
     muto(i, b.x, 1246, { seme: 2, ...b }),
+    capocorda(i, 1420, 1300, { ritta: 1, yaw: grida ? 0.7 : 0.2, testaYaw: grida ? 0.75 : 0.9 * Math.sin(t * 1.9), testaPitch: grida ? -0.2 : 0 }),
     riccio(i, c.x, 1276, { seme: 3, corda: 1, ...c }),
     riccio(i, e.x, 1290, { seme: 5, ...e }),
-    capocorda(i, 1420, 1300, { ritta: 1, yaw: grida ? 0.7 : 0.2, testaYaw: grida ? 0.75 : 0.9 * Math.sin(t * 1.9), testaPitch: grida ? -0.2 : 0 }),
     rocco(i, R.x + 60 * (1 - arriva), R.y, { ...TIENE, collo: lerp(-8, TIENE.collo, arriva), chiuso: 0.25 * g, fiato: 0, resp: 0.5 * Math.sin(t * 1.1) }),
   ];
 }
