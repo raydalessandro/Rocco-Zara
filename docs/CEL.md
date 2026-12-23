@@ -78,6 +78,9 @@ export const regia: Regia = {
 - **Un riflesso nell'acqua** è `riflesso` sull'attore: `{ y: 870, sfuma: 0.4 }` lo capovolge sotto quella quota; senza `y`
   l'acqua è vista dall'alto, da chi ci si specchia, e la figura resta dritta. `sfuma` e `onda` possono cambiare nel
   tempo, `solo: true` lascia il riflesso senza la figura. Prova: `cartoni/cel/prove/riflesso.ts`.
+- **La versione film** (`docs/REGIA_FILM.md`): nel copione `solo: "episodio"` segna i titoli, e le inquadrature di coda, che nel
+  film non ci sono; `solo: "film"` i titoli che ci sono solo lì (il nome del regno). Si monta con `--monta --film`; i tempi del
+  resto non cambiano, per questo si saltano solo inquadrature in fondo.
 - **I titoli di testa e di coda** sono nel copione (`titoli`) e li mette il motore, sopra a tutto. La regia non fa
   niente: lascia solo un cielo libero dove cadono le righe. Per cambiarne le parole o i tempi si cambia il copione.
 

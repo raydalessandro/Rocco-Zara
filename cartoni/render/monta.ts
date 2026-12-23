@@ -2,7 +2,12 @@
 //
 //   npx tsx cartoni/render/monta.ts --elenco                  # la serie: puntate, episodi, cosa c'è già
 //   npx tsx cartoni/render/monta.ts --puntata 1 [--parziale] [--senza-narratrice] [--uscita file.mp4]
-//   npx tsx cartoni/render/monta.ts --stagione [--parziale] [--senza-narratrice]   # tutte di fila: il film lungo
+//   npx tsx cartoni/render/monta.ts --stagione [--parziale] [--senza-narratrice]   # tutte di fila
+//   npx tsx cartoni/render/monta.ts --film 1 [--parziale]     # il primo film (ep01-ep12) o il secondo
+//
+// I film si uniscono dai cartoni nuovi, montati uno per uno con
+// `cel/gira.ts --episodio epNN --monta --film` (cartoni/out/cel/epNN/epNN_film.mp4):
+// senza i titoli e le code che servono solo all'episodio da solo.
 //
 // Una puntata sono gli episodi del suo volume (motore/serie.ts: la serie si ricava
 // dal grafo della saga), girati da gira.mjs — cartoni/out/<id>_narrato.mp4, o <id>.mp4
@@ -17,7 +22,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { type Puntata, puntate, titoliVolumi, titoloDallaProsa } from "../motore/serie";
+import { type Puntata, film, puntate, titoliVolumi, titoloDallaProsa } from "../motore/serie";
 
 const RADICE = resolve(__dirname, "../..");
 const arg = (nome: string, def?: string) => {
@@ -38,6 +43,7 @@ const titolo = (id: string) => {
   return (existsSync(f) && titoloDallaProsa(readFileSync(f, "utf8"))) || id;
 };
 const girato = (id: string, narrato: boolean) => join(RADICE, "cartoni/out", `${id}${narrato ? "_narrato" : ""}.mp4`);
+const nelFilm = (id: string) => join(RADICE, "cartoni/out/cel", id, `${id}_film.mp4`);
 const mmss = (s: number) => `${Math.floor(s / 60)}′${String(Math.round(s % 60)).padStart(2, "0")}″`;
 
 /** Durata e forma dei flussi di un video (quel che deve combaciare per unire senza ricodificare). */
@@ -69,23 +75,23 @@ function elenco(serie: Puntata[], narrato: boolean): void {
   console.log(`\n${fatti}/${totale} episodi col copione.`);
 }
 
-function monta(nome: string, titoloFile: string, episodi: string[], narrato: boolean, parziale: boolean, uscita: string): void {
-  const presenti = episodi.filter((id) => existsSync(girato(id, narrato)));
+function monta(nome: string, titoloFile: string, episodi: string[], file: (id: string) => string, comeSiGira: string, parziale: boolean, uscita: string): void {
+  const presenti = episodi.filter((id) => existsSync(file(id)));
   const mancanti = episodi.filter((id) => !presenti.includes(id));
   if (mancanti.length && !parziale) {
-    throw new Error(`${nome}: mancano ${mancanti.length} episodi girati (${mancanti.join(", ")}) — girali con gira.mjs${narrato ? " --narratrice" : ""}, o monta quelli che ci sono con --parziale`);
+    throw new Error(`${nome}: mancano ${mancanti.length} episodi girati (${mancanti.join(", ")}) — girali con ${comeSiGira}, o monta quelli che ci sono con --parziale`);
   }
   if (!presenti.length) throw new Error(`${nome}: nessun episodio girato`);
   if (mancanti.length) console.warn(`⚠ ${nome}: monto ${presenti.length} ${presenti.length === 1 ? "episodio" : "episodi"} su ${episodi.length} (mancano ${mancanti.join(", ")})`);
-  const sonde = presenti.map((id) => ({ id, ...sonda(girato(id, narrato)) }));
+  const sonde = presenti.map((id) => ({ id, ...sonda(file(id)) }));
   const diverse = sonde.filter((s) => s.forma !== sonde[0].forma);
   if (diverse.length) {
-    throw new Error(`${nome}: gli episodi non sono girati allo stesso modo, non si possono unire senza ricodificare:\n  ${sonde.map((s) => `${s.id}: ${s.forma}`).join("\n  ")}\nrigirali con lo stesso gira.mjs`);
+    throw new Error(`${nome}: gli episodi non sono girati allo stesso modo, non si possono unire senza ricodificare:\n  ${sonde.map((s) => `${s.id}: ${s.forma}`).join("\n  ")}\nrigirali allo stesso modo`);
   }
   const lavoro = mkdtempSync(join(RADICE, "cartoni/out", ".monta-"));
   try {
     const lista = join(lavoro, "lista.txt");
-    writeFileSync(lista, presenti.map((id) => `file '${girato(id, narrato).replace(/'/g, "'\\''")}'`).join("\n") + "\n");
+    writeFileSync(lista, presenti.map((id) => `file '${file(id).replace(/'/g, "'\\''")}'`).join("\n") + "\n");
     // i capitoli: uno per episodio, col titolo della sua prosa
     let t = 0;
     const capitoli = sonde.map((s) => {
@@ -108,14 +114,21 @@ function main(): void {
   const parziale = flag("parziale");
   const coda = narrato ? "_narrato" : "";
   if (flag("elenco")) return elenco(serie, narrato);
+  const file = (id: string) => girato(id, narrato);
+  const comeSiGira = `gira.mjs${narrato ? " --narratrice" : ""}`;
+  const quale = arg("film");
+  if (quale === "1" || quale === "2") {
+    const nome = quale === "1" ? "Primo film" : "Secondo film";
+    return monta(nome.toLowerCase(), `Rocco & Zara — ${nome}`, film(serie, Number(quale) as 1 | 2), nelFilm, "cel/gira.ts --episodio epNN --monta --film", parziale, resolve(arg("uscita", `cartoni/out/film${quale}.mp4`)!));
+  }
   if (flag("stagione")) {
     const tutti = serie.flatMap((p) => p.episodi);
-    return monta("la stagione", "Rocco & Zara — la stagione", tutti, narrato, parziale, resolve(arg("uscita", `cartoni/out/stagione${coda}.mp4`)!));
+    return monta("la stagione", "Rocco & Zara — la stagione", tutti, file, comeSiGira, parziale, resolve(arg("uscita", `cartoni/out/stagione${coda}.mp4`)!));
   }
   const n = Number(arg("puntata"));
   const p = serie.find((x) => x.numero === n);
-  if (!p) throw new Error(`uso: monta.ts --elenco | --puntata <1-${serie.length}> | --stagione  [--parziale] [--senza-narratrice] [--uscita file.mp4]`);
-  monta(`la puntata ${p.numero}`, `Rocco & Zara — Puntata ${p.numero}: ${p.titolo}`, p.episodi, narrato, parziale, resolve(arg("uscita", `cartoni/out/puntata${p.numero}${coda}.mp4`)!));
+  if (!p) throw new Error(`uso: monta.ts --elenco | --puntata <1-${serie.length}> | --stagione | --film <1|2>  [--parziale] [--senza-narratrice] [--uscita file.mp4]`);
+  monta(`la puntata ${p.numero}`, `Rocco & Zara — Puntata ${p.numero}: ${p.titolo}`, p.episodi, file, comeSiGira, parziale, resolve(arg("uscita", `cartoni/out/puntata${p.numero}${coda}.mp4`)!));
 }
 
 try {
