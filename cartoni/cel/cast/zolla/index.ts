@@ -133,3 +133,12 @@ const LEI: RazzaZoccoli = {
 };
 export const FALCATA_ZOLLA = falcata(LEI);
 export const pupazzo: Pupazzo<PosaZolla> = { id: "zolla", scala: 3.55, disegna: (pn: Penna, p: Posto, posa: PosaZolla) => zoccoli(pn, p, posa, LEI) };
+
+/**
+ * Il punto del corpo che a schermo sta a (dx, dy) pixel da dove posa lei: per portare la `proboscide` su
+ * qualcosa che non è suo, come la zampa di Rocco (`dove` in rocco/moto.ts).
+ */
+export const puntoA = (dx: number, dy: number, yaw: number, scala = 1): Punto => {
+  const k = 1 / (LEI.scala * scala);
+  return [dx * k * Math.cos(yaw), dy * k, dx * k * Math.sin(yaw)];
+};
