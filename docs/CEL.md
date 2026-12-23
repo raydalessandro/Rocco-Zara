@@ -14,6 +14,7 @@ regia (funzione pura del tempo) → fotogramma (solo dati) → disegno (canvas i
 |---|---|---|
 | `cartoni/cel/motore/` | contratti, camera, luci, inchiostro, palco | si importa |
 | `cartoni/cel/recitazione/` | dà vita ai volti di chi parla e di chi ascolta | `recita(regia, { gesti })` |
+| `cartoni/cel/vita/` | mette la vita dietro la scena: passanti, barche, uccelli, fumo (`docs/VITA.md`) | `popola(regia, { quanto })` |
 | `cartoni/cel/cast/<id>/index.ts` | un pupazzo: `export const pupazzo` | `attori: [{ chi: "<id>", … }]` |
 | `cartoni/cel/cast/<id>/posa.ts` | quello che sa fare in più di `PosaBase` | |
 | `cartoni/cel/luoghi/<id>/index.ts` | un luogo a strati: `export const luogo` | `luogo: "<id>"` |

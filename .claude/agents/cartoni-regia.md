@@ -18,13 +18,15 @@ Fatti dire quali scene sono tue, e tieni solo quelle.
   immobile, nessuno si agita.
 - **Da ep05 ogni scena nasce avvolta in `recita({ … })`** (`docs/RECITAZIONE.md`): i volti nuovi sono promossi da Ray. Ep01-ep04
   la prendono quando si rigirano, una volta sola, con le altre migliorie.
+- **Anche `peso: true`, in tutte da ep05** (`docs/PESO.md`). La vita sullo sfondo, `popola` (`docs/VITA.md`), solo dove la scena la chiede.
+- **Prima di consegnare lancia `--sonde`** sulle tue scene: ogni scatto si corregge, o si dichiara col suo perché.
 - Prima il foglio, poi un ritaglio con le voci, poi la scena intera.
 - Se manca una posa, un luogo o un oggetto lo chiedi al suo reparto: non lo disegni nella scena.
 
 ## Sempre
 
-- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti), `docs/STILE_CARTONI.md`,
-  `docs/CEL.md` e `docs/REGIA_CARTONI.md` (inquadrature, agganci alle voci, limiti della camera).
+- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi `docs/CEL.md`, `docs/REGIA_CARTONI.md`, `docs/INQUADRATURE.md`, `docs/RECITAZIONE.md` e `docs/PESO.md`.
+  Il resto solo se serve. I tuoi file sono in `docs/REPARTI_CARTONI.md`.
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
 - Guarda davvero quello che consegni, fermo e in movimento, e allega le immagini.
-- Branch e PR, `npm run check` verde; il merge è di Ray.
+- Branch e PR, `npm run check` verde; per le unioni vale il metodo.

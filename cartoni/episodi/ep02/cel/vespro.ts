@@ -12,12 +12,12 @@ import { POSE } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import { type Barca, type Dove, barca } from "../../../cel/inserti/barca/bordo";
-import type { Attore, Battuta, Cosa, Istante, OmbraATerra } from "../../../cel/motore/contratti";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
+import type { Attore, Battuta, Cosa, Istante, Luce, OmbraATerra } from "../../../cel/motore/contratti";
 import { TAU, clamp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { ACQUA } from "../../../cel/luoghi/vespro_largo";
 import { MOLO } from "../../../cel/luoghi/vespro_molo";
 import { ciglia, quando as aCheSecondo, roccoSta, zaraSta } from "../../ep01/cel/incontro";
+import { luceFilm } from "../../../film/colori";
 
 export { ciglia, roccoSta, zaraSta };
 
@@ -30,13 +30,19 @@ export function frase(i: Istante, parole: string): Battuta {
 /** A che secondo della scena si sentono queste parole. */
 export const quando = (i: Istante, parole: string): number => aCheSecondo(frase(i, parole), parole);
 
-/** La mattina presto, ancora un poco fredda; e il pomeriggio che scalda, in fondo alla traversata. */
-export const MATTINO = mescolaLuce(LUCI.albaLavata, LUCI.giorno, 0.45);
-export const SCALDA = mescolaLuce(LUCI.giorno, LUCI.tardoPomeriggio, 0.7);
+/**
+ * La luce del film in questa scena, con l'alone del sole abbassato: all'alba e al tramonto sta sopra alle figure, e chi
+ * è da quella parte perde il colore. Zara è l'accento, e deve restare arancione.
+ */
+export function luceLago(i: Istante, scena: string): Luce {
+  const l = luceFilm("ep02", scena, i.t / i.durata);
+  // nel silenzio il colore cala, ma non fino a spegnere lei
+  return { ...l, ...(l.satura === undefined ? {} : { satura: Math.max(0.82, l.satura) }), alone: { ...l.alone, forza: 0.4 * l.alone.forza } };
+}
 
 type Pose = { rocco: PosaRocco; zara: PosaZara; brenta: PosaBrenta; lince: PosaLince; custode: PosaCustode; folaga: PosaFolaga };
-/** Un attore, con la posa controllata sul suo pupazzo. */
-export const att = <C extends keyof Pose>(chi: C, dove: { x: number; y: number; finoA?: number; scala?: number }, posa: Pose[C], altro: Partial<Attore> = {}): Attore => ({ chi, ...dove, posa, bordo: 0.9, ...altro });
+/** Un attore, con la posa controllata sul suo pupazzo. Brénta sta sempre in barca e la folaga in acqua: non poggiano a terra. */
+export const att = <C extends keyof Pose>(chi: C, dove: { x: number; y: number; finoA?: number; scala?: number }, posa: Pose[C], altro: Partial<Attore> = {}): Attore => ({ chi, ...dove, posa, bordo: 0.9, ...(chi === "brenta" || chi === "folaga" ? { appoggia: false } : {}), ...altro });
 
 /** Un gesto che va e torna: 0 → 1 → 0. */
 export const cenno = (t: number, a: number, dura = 1.1): number => rampa(t, a, a + dura * 0.36) - rampa(t, a + dura * 0.55, a + dura);
@@ -69,9 +75,9 @@ export const ANDATURA = 62;
 export const inBarca = (i: Istante, o: Partial<Dove> & Pick<Dove, "x" | "y">): Barca => barca({ t: i.mondo, carico: 1, fase: i.mondo / VOGATA, ...o });
 /** I tre a bordo, dal più lontano al più vicino. */
 export const equipaggio = (b: Barca, pose: { rocco: PosaRocco; zara: PosaZara; brenta: PosaBrenta }): Attore[] => [
-  att("rocco", b.posto(POSTI.rocco, 0, 0), pose.rocco, { bordo: 0.9 * b.poppa.scala }),
-  att("brenta", b.poppa, pose.brenta, { bordo: 0.9 * b.poppa.scala }),
-  att("zara", b.posto(POSTI.zara, -40, 0), pose.zara, { bordo: 0.9 * b.poppa.scala }),
+  att("rocco", b.posto(POSTI.rocco, 0, 0), pose.rocco, { bordo: 0.9 * b.poppa.scala, appoggia: false }),
+  att("brenta", b.poppa, pose.brenta, { bordo: 0.9 * b.poppa.scala, appoggia: false }),
+  att("zara", b.posto(POSTI.zara, -40, 0), pose.zara, { bordo: 0.9 * b.poppa.scala, appoggia: false }),
 ];
 
 /** L'ombra sotto chi è più piccolo di Rocco (per lui c'è `ombraSotto`). */

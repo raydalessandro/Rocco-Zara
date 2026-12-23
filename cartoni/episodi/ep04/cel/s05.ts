@@ -1,9 +1,8 @@
 // s05 · Nessuno comandava (p.3): lontre in acqua, linci che vanno, un Custode che conta le teste.
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { passoLince } from "../../../cel/cast/lince/posa";
-import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { type Attore, NOTTE, argine, linceFerma, ombra, pelo, scena } from "./comune";
+import { gira, type Attore, argine, linceFerma, pelo, scena } from "./comune";
 
 const { b } = scena("s05");
 const STACCO = lerp(b[0].da, b[0].a, 0.6);
@@ -11,13 +10,11 @@ const PIENA = 0.55;
 const XC = 3800;
 const lince = (t: number, x0: number, v: number) => x0 + v * t;
 
-export const regia: Regia = {
+export const regia = gira("s05", {
   luogo: "rive_basse",
-  fondale: "notteTempesta",
   cielo: 9,
   tagli: [{ fino: STACCO, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) => respiro(i.taglio.n ? camTra([3790, 1000, 1.12], [3760, 1005, 1.22], i.taglio.u, true) : camTra([3000, 930, 0.68], [3320, 950, 0.74], i.taglio.u, true), i.mondo),
-  luce: () => NOTTE,
   meteo: () => ({ vento: 0.4, piena: PIENA }),
   attori(i): Attore[] {
     const { t } = i;
@@ -42,5 +39,4 @@ export const regia: Regia = {
       nuota(4500, 3, -14),
     ];
   },
-  ombre: () => [ombra(XC, argine(XC), 240)],
-};
+});

@@ -3,9 +3,9 @@ import { POSE, cammina, nellAcqua } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { VARCO } from "../../../cel/luoghi/rive_basse";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
-import type { Istante, Regia } from "../../../cel/motore/contratti";
+import type { Istante } from "../../../cel/motore/contratti";
 import { batti, lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { type Attore, NOTTE, pausa, pelo, quando, roccoFermo, scena } from "./comune";
+import { gira, type Attore, pausa, pelo, quando, roccoFermo, scena } from "./comune";
 
 const { b } = scena("s13");
 const [entro, sale] = b;
@@ -30,9 +30,8 @@ export function diTraverso(i: Istante, acqua: number, forza = 1): PosaRocco {
   };
 }
 
-export const regia: Regia = {
+export const regia = gira("s13", {
   luogo: "rive_basse",
-  fondale: "notteTempesta",
   cielo: 9,
   tagli: [{ fino: RESTA, primoPiano: false }, { fino: LARGO, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera(i) {
@@ -43,7 +42,6 @@ export const regia: Regia = {
     ]);
     return scossa(respiro(c, i.mondo), i.t, COLPO, 16, 1);
   },
-  luce: () => NOTTE,
   meteo: (i) => ({ vento: 0.45, piena: piena(i.t) }),
   attori(i): Attore[] {
     const { t } = i;
@@ -81,4 +79,4 @@ export const regia: Regia = {
       { tipo: "spruzzi", piano: "dietro", dati: { x: X + 40, y: y - 170, largo: 900, alto: 190 + 170 * urto, forza: 1 - prima, seme: 9 } },
     ];
   },
-};
+});
