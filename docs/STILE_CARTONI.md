@@ -25,7 +25,8 @@
 
 - Inchiostro bruno a spessore variabile, colori pieni, **un'ombra netta** per pezzo, un filo di
   luce sul bordo. I fondali sono dipinti, più morbidi delle figure.
-- Personaggi a **12 disegni al secondo**, camera a 24.
+- **24 disegni al secondo** per tutto, personaggi e camera: il movimento è fluido (con 12 andava a scatti,
+  visto da Ray il 23/12/2026). La morbidezza viene dalle partenze e dagli arrivi, non dal saltare disegni.
 - **Ritmo lento e morbido**, per bambini piccoli: dopo un'emozione si resta un momento a guardarla;
   niente lampi ripetuti, niente stacchi a raffica.
 - Un primo piano sfoca il fondo, un campo largo tiene tutto a fuoco.

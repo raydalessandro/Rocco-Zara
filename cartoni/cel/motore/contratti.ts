@@ -177,9 +177,9 @@ export interface Battuta {
 
 /** Tutto quello che la regia sa di un istante. */
 export interface Istante {
-  /** secondi dall'inizio della scena (camera e luce: 24 al secondo; attori: 12, il passo dell'animazione disegnata) */
+  /** secondi dall'inizio della scena (dentro `attori` va al passo dei disegni, come `q`) */
   t: number;
-  /** lo stesso tempo a 12 disegni al secondo */
+  /** lo stesso tempo al passo dei disegni (`DISEGNI` in ripresa.ts: uno per tutta la saga) */
   q: number;
   /** quanto dura la scena, voci comprese */
   durata: number;
@@ -271,7 +271,7 @@ export interface Penna {
   w: number;
 }
 
-/** Dove e quanto grande si disegna un pupazzo. `t` è il tempo suo (12 al secondo). */
+/** Dove e quanto grande si disegna un pupazzo. `t` è il tempo suo, al passo dei disegni. */
 export interface Posto {
   x: number;
   y: number;
