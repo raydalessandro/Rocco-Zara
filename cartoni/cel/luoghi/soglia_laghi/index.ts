@@ -9,6 +9,7 @@ import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
 import { dipingiLontano, lontanoVivo } from "../soglia/comune/lontano";
 import { alPiede, albero, bosco, stendiErba, masso, sottoI } from "../soglia/comune/natura";
 import { type Verdi, colorePrato, prateria } from "../soglia/comune/prateria";
+import { ERBA } from "../soglia/comune/suolo";
 import { aria, cieloVivo } from "../soglia/comune/tempesta";
 
 const W = 5200;
@@ -37,6 +38,7 @@ export const luogo: Luogo = {
   id: "soglia_laghi",
   misura: { w: W, h: H, cx: 2600, cy: 960, z0: 0.66, zMin: 0.6 },
   terra,
+  suolo: ERBA,
   strati: [
     { id: "cielo", p: 0.1, dipingi: (l) => dipingiCielo(l, { w: W, h: H, or: OR }) },
     { id: "nuvole", p: 0.16, deriva: 3.2, dipingi: (l, n) => dipingiNuvole(l, n + 3, { w: W, h: H, or: OR }), vivo: (pn, f) => cieloVivo(pn, f, { w: W, or: OR }) },

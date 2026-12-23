@@ -7,6 +7,7 @@ import { type P, clamp, dado, lerp, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
 import { nebbia } from "../soglia/comune/lago";
 import { profilo } from "../soglia/comune/natura";
+import { NEVE, NEVE_BATTUTA } from "../soglia/comune/suolo";
 import { tono } from "../soglia/comune/tavolozza";
 import { tempoAria } from "../soglia/comune/vento";
 import { fondoDeiMonti, montagna } from "../forterocca/comune/monti";
@@ -33,6 +34,7 @@ export const luogo: Luogo = {
   id: "valico",
   misura: { w: W, h: H, cx: 4300, cy: 960, z0: 0.64, zMin: 0.61 },
   terra: salita,
+  suolo: (x, y) => (Math.hypot((x - CERCHIO.x) / CERCHIO.a, (y - CERCHIO.y) / CERCHIO.b) < 1 ? NEVE_BATTUTA : NEVE),
   strati: [
     ...fondoDeiMonti({ w: W, h: H, or: 780, alti: 460, seme: 41, neve: 1.3, gelo: 1, nubi: 5 }),
     {

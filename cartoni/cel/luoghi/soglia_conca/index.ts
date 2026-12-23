@@ -10,6 +10,7 @@ import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
 import { dipingiLontano, lontanoVivo } from "../soglia/comune/lontano";
 import { type Masso, alPiede, stendiErba, masso } from "../soglia/comune/natura";
 import { type Verdi, colorePrato, prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
 import { ariaCon, cieloVivo, gocciola } from "../soglia/comune/tempesta";
 
@@ -33,10 +34,12 @@ const ORLO: readonly P[] = [[1176, 582], [1203, 583], [1229, 581], [1248, 580], 
 const VERDI: Verdi = { ombra: "#5f8248", sole: "#a9a84c", fondo: "#476a3a", secco: "#c9bd66", punta: "#ecec9c" };
 const VERDI_ORLO: Verdi = { ombra: "#6a8a50", sole: "#b4ae56", fondo: "#5a7c44", secco: "#cfc070", punta: "#ecec9c" };
 const sullaPietra = (x: number, y: number) => ((x - PIETRA.x) / (PIETRA.a + 26)) ** 2 + ((y - PIETRA.y - 14) / (PIETRA.b + 26)) ** 2 < 1;
+/** Dove l'erba non cresce. */
+const nuda = (x: number, y: number) => sullaPietra(x, y) || (x > 420 && x < 1230 && y < 1236);
 const prato = prateria(W, VERDI, {
   da: 0, a: W, alto, fondo: 1660, fitto: 13, h: [26, 84], seme: 97,
   fiori: { quanti: 0.04, colori: ["#fffaf0", "#a9a4e6"] },
-  libero: (x, y) => sullaPietra(x, y) || (x > 420 && x < 1230 && y < 1236),
+  libero: nuda,
   coperto: (x, y) => x > 736 && x < 1330 && y < 1262,
 });
 const VISTA = { w: W, h: H, or: OR, riva: 1560 };
@@ -125,6 +128,7 @@ export const luogo: Luogo = {
   id: "soglia_conca",
   misura: { w: W, h: H, cx: 1600, cy: 860, z0: 0.66, zMin: 0.645 },
   terra: () => TERRA,
+  suolo: erbaTranne(nuda),
   strati: [
     { id: "cielo", p: 0.12, dipingi: (l) => dipingiCielo(l, { w: W, h: H, or: OR }) },
     { id: "nuvole", p: 0.2, deriva: 3.2, dipingi: (l, n) => dipingiNuvole(l, n + 5, { w: W, h: H, or: OR }), vivo: (pn, f) => cieloVivo(pn, f, { w: W, or: OR }) },

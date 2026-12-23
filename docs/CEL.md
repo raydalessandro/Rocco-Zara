@@ -77,6 +77,8 @@ export const regia: Regia = {
 - **Chi sta in una barca o nell'acqua** ha `finoA`: sotto quella quota y del mondo non si disegna. Il taglio è dritto,
   quindi davanti ci vuole qualcosa che lo copra (lo scafo, il pelo dell'acqua).
 - **Il peso** è `peso: true` sulla regia, da ep05 in tutte: ombre vere, zampe che non scivolano, terreno che cede. Si usa come dice `docs/PESO.md`.
+- **I passi di Rocco** (`passi` nei `suoni` del copione) suonano quando le sue zampe toccano terra, entro la durata scritta: `gira.ts` lo
+  legge dalla regia. Dove non lo si vede camminare resta il `ritmo` del copione. Se cammina anche dopo, si allunga la durata.
 - **Un riflesso nell'acqua** è `riflesso` sull'attore: `{ y: 870, sfuma: 0.4 }` lo capovolge sotto quella quota; senza `y`
   l'acqua è vista dall'alto, da chi ci si specchia, e la figura resta dritta. `sfuma` e `onda` possono cambiare nel
   tempo, `solo: true` lascia il riflesso senza la figura. Prova: `cartoni/cel/prove/riflesso.ts`.
@@ -102,8 +104,12 @@ export const regia: Regia = {
    vuole una cosa speciale per un personaggio la mette nel pupazzo, o chiede al motore un campo che valga per tutti.
 1. `npx vitest run test/cartoni.cel.test.ts`: tagli dentro la scena, numeri veri, bocca che si muove
    quando si parla, occhi aperti sull'attacco di una battuta, file che esistono.
-2. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
-3. `npm run check`.
+2. `npx tsx cartoni/cel/gira.ts --episodio ep01 --sonde --scena s14`: in pochi secondi, senza girare, dice dove una figura salta da
+   un disegno all'altro e quali zampe scivolano oltre 40 px. Uno scatto voluto si dichiara nella regia,
+   `voluti: [{ da: 9.2, a: 9.5, perche: "il crac del ramo" }]`: resta scritto, ma si sa che è giusto. Vede il corpo di chi ha
+   `cast/<id>/punti.ts` (Rocco e Zara); degli altri vede solo se si spostano di colpo. Non vede le figure che si toccano.
+3. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
+4. `npm run check`.
 
 ## Trappole
 

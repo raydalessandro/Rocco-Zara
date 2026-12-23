@@ -57,6 +57,11 @@ function corde(c: C, l: NomeLuce, x: number, y: number, g: number, r: () => numb
       c.stroke();
     }
 }
+/** Un palo del molo da vicino: il tondo, e la vena del legno. */
+export function fusto(c: C, l: NomeLuce, x: number, cima: number, piede: number, g: number, r: () => number, nuovo = false): void {
+  palo(c, l, x, cima, piede, g, r);
+  for (let i = 0; i < 46; i++) pennellata(c, x + (r() - 0.5) * g * 0.8, lerp(cima + 40, piede - 40, r()), 120 + r() * 90, g * 0.07, Math.PI / 2, tono(l)(mix(nuovo ? "#a07d58" : "#5f4c3e", "#d8b88a", r())), r, 0.42);
+}
 const N = 9;
 const L = (MOLO.a - MOLO.da) / N;
 export const PEZZI: readonly Pezzo[] = (() => {
@@ -66,8 +71,7 @@ export const PEZZI: readonly Pezzo[] = (() => {
     out.push({
       x: x - g, y: cima - 30, w: g * 2, h: MOLO.acqua - cima + 40, px: x, py: MOLO.acqua, dx, dy, giro, linea, quando,
       dipingi(c, l, q, nuovo) {
-        palo(c, l, x, cima, MOLO.acqua, g, q);
-        for (let i = 0; i < 46; i++) pennellata(c, x + (q() - 0.5) * g * 0.8, lerp(cima + 40, MOLO.acqua - 40, q()), 120 + q() * 90, g * 0.07, Math.PI / 2, tono(l)(mix(nuovo ? "#a07d58" : "#5f4c3e", "#d8b88a", q())), q, 0.42);
+        fusto(c, l, x, cima, MOLO.acqua, g, q, nuovo);
         for (const y of [500, 850]) if (y > cima + 60) corde(c, l, x, y - 30, g, q);
       },
     });

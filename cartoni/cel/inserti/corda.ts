@@ -25,14 +25,14 @@ export interface NodoNuovo {
   fatto: number;
 }
 
-interface Fibra {
+export interface Fibra {
   fibra: string;
   scura: string;
   chiara: string;
   ink: string;
 }
-const SPAGO: Fibra = { fibra: "#6f9187", scura: "#466259", chiara: "#aac6ba", ink: "#24322f" };
-const CO: Fibra = { fibra: "#b8965f", scura: "#7f6139", chiara: "#e0c490", ink: "#3b2a1c" };
+export const SPAGO: Fibra = { fibra: "#6f9187", scura: "#466259", chiara: "#aac6ba", ink: "#24322f" };
+export const CO: Fibra = { fibra: "#b8965f", scura: "#7f6139", chiara: "#e0c490", ink: "#3b2a1c" };
 /** mezza lunghezza, e raggio della corda */
 const MEZZA = 860;
 const R = 19;
@@ -46,7 +46,8 @@ export const NODO_BRENTA = 0.545;
 /** Un punto della corda, 0…1, rispetto al suo mezzo. `tira` è lo stesso dei dati. */
 export const puntoCorda = (u: number, tira = 0): [number, number] => [lerp(-MEZZA, MEZZA, u) * (1 + tira * 0.012), (Math.sin(u * 5.6 + 0.5) * 34 + Math.sin(u * 11 + 1) * 9) * (1 - tira * 0.86) + (u - 0.5) * -26];
 
-function treccia(pn: Penna, Q: readonly P[], r: number, forza = 1, K = CO): void {
+/** Una corda a trefoli lungo i punti (uno ogni raggio, circa). */
+export function treccia(pn: Penna, Q: readonly P[], r: number, forza = 1, K = CO): void {
   pezzo(pn, new Forma().catena(Q.map((q) => [q[0], q[1], r])), {
     base: K.fibra,
     ink: K.ink,
@@ -92,7 +93,8 @@ function pegno(pn: Penna, x: number, y: number, n: number): void {
   }
 }
 
-function nodo(pn: Penna, x: number, y: number, n: number, giu: number): void {
+/** Uno degli otto nodi di Toraki, col suo pegno. */
+export function nodo(pn: Penna, x: number, y: number, n: number, giu: number): void {
   const r = dado(400 + n);
   const k = (1.0 + r() * 0.14) * (1 - giu * 0.07);
   const s = r() < 0.5 ? -1 : 1;

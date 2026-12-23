@@ -93,6 +93,12 @@ export interface Appoggio {
 /** Dove tocca terra un personaggio, data la posa. Puro: `cartoni/cel/cast/<id>/appoggi.ts`, `export const appoggi`. */
 export type Appoggi<Posa extends PosaBase = PosaBase> = (posto: Posto, posa: Posa) => Appoggio[];
 
+/**
+ * I punti da tenere d'occhio, nel mondo: il corpo (nuca, coda…) e le zampe, che a ogni passo si fermano di colpo ed è giusto così.
+ * Puro: `cartoni/cel/cast/<id>/punti.ts`, `export const punti`.
+ */
+export type Punti<Posa extends PosaBase = PosaBase> = (posto: Posto, posa: Posa) => Record<"corpo" | "zampe", Record<string, readonly [x: number, y: number]>>;
+
 export interface PesoFigura {
   aTerra: boolean;
   /** di quanto il terreno sale o scende sotto di lui (px di y per px di x): le zampe lo seguono */
@@ -293,6 +299,8 @@ export interface Regia {
    * Le `ombre` scritte a mano sotto le figure non si disegnano più
    */
   peso?: boolean;
+  /** gli strappi voluti (un colpo, un crac), in secondi della scena: `--sonde` non li segnala. Non cambiano il disegno */
+  voluti?: readonly { da: number; a: number; perche: string }[];
   /** ombre a terra: ellissi nel mondo */
   ombre?(i: Istante): OmbraATerra[];
   /** un velo a tutto schermo: il lampo, il buio */

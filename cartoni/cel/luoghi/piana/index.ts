@@ -7,6 +7,7 @@ import { pennellata } from "../../motore/pittura";
 import { nebbia } from "../soglia/comune/lago";
 import { profilo, stendiErba } from "../soglia/comune/natura";
 import { type Verdi, colorePrato, prateria } from "../soglia/comune/prateria";
+import { ERBA, NEVE_BATTUTA } from "../soglia/comune/suolo";
 import { tono } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { montagna } from "../forterocca/comune/monti";
@@ -22,12 +23,15 @@ const giu = profilo([[-40, 1130], [1100, 1180], [2300, 1290], [3500, 1370], [W +
 export const FINE_NEVE = 1900;
 export const PIANA = 4200;
 const alto = (x: number) => giu(x) - 180;
-const erba = prateria(W, GRIGI, { da: 900, a: W, alto, fondo: 1790, fitto: 11, h: [18, 60], seme: 7601, libero: (x, y) => x < FINE_NEVE + 500 && Math.sin(x * 0.011 + y * 0.02) + (x - FINE_NEVE) / 420 < 0.3 });
+/** Dove resta la neve, a chiazze. */
+const nevosa = (x: number, y: number) => x < FINE_NEVE + 500 && Math.sin(x * 0.011 + y * 0.02) + (x - FINE_NEVE) / 420 < 0.3;
+const erba = prateria(W, GRIGI, { da: 900, a: W, alto, fondo: 1790, fitto: 11, h: [18, 60], seme: 7601, libero: nevosa });
 
 export const luogo: Luogo = {
   id: "piana",
   misura: { w: W, h: H, cx: 2200, cy: 900, z0: 0.66, zMin: 0.61 },
   terra: giu,
+  suolo: (x, y) => (nevosa(x, y) ? NEVE_BATTUTA : ERBA),
   strati: [
     ...distesa({ w: W, h: H, or: 860, seme: 33, nubi: 4, verdi: GRIGI, neve: 0.15 }),
     {

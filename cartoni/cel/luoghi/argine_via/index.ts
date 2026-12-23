@@ -2,6 +2,7 @@
 
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
+import { DURO, NEVE } from "../soglia/comune/suolo";
 import { aria } from "../soglia/comune/tempesta";
 import { nebbia } from "../soglia/comune/lago";
 import { massoTondo } from "../vespro/comune/sassi";
@@ -23,6 +24,7 @@ export const luogo: Luogo = {
   id: "argine_via",
   misura: { w: W, h: H, cx: 2600, cy: 900, z0: 0.66, zMin: 0.61 },
   terra: () => TERRA,
+  suolo: (_x, y) => (y > 1240 && y < 1520 ? DURO : NEVE), // la Via è sgombra, la neve è ai lati
   strati: [
     ...fondoDeiMonti({ w: W, h: H, or: 640, alti: 600, seme: 23, neve: 0.95, gelo: 1, nudo: true }),
     {
