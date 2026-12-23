@@ -319,6 +319,10 @@ class Qwen(APrese):
         self.ripresa, self.sr_ripresa = sf.read(str(rif / r["file"]), dtype="float32")
         self.dette = {tuple(parole(t)): tratti for t, tratti in r.get("dette", {}).items()}
 
+    def scegli(self, buone, mezzo):
+        """Le battute corte Qwen le corre: tra le riprese capite meglio, la più calma (non strascicata)."""
+        return max(buone, key=lambda a: len(a) if len(a) <= mezzo * 1.5 else -len(a))
+
     def leggi_tutti(self, testi):
         """Le battute già dette nella ripresa scelta si tagliano da lì; le altre si registrano."""
         altre = []

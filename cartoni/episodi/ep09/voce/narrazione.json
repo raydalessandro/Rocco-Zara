@@ -1,0 +1,222 @@
+{
+ "voce": "sibilia",
+ "stato": "definitiva",
+ "impronta": "e1bf9f8a",
+ "clip": {
+  "s01/0/0": {
+   "testo": "Dalla soglia dei monti, l'Aperto si apriva verso sud a perdita d'occhio.",
+   "durata": 3.6,
+   "file": "s01-0-0.ogg"
+  },
+  "s01/1/0": {
+   "testo": "E in mezzo al verde, le Vie: righe chiare che tagliavano la terra senza chiederle mai il permesso di una curva.",
+   "durata": 5.147,
+   "file": "s01-1-0.ogg"
+  },
+  "s01/2/0": {
+   "testo": "Era la casa di Rocco.",
+   "durata": 1.52,
+   "file": "s01-2-0.ogg"
+  },
+  "s02/0/0": {
+   "testo": "Scendendo, incontrarono la prima gente: buoi al lavoro lungo un fosso.",
+   "durata": 4,
+   "file": "s02-0-0.ogg"
+  },
+  "s02/2/0": {
+   "testo": "Da quelle parti si salutava così.",
+   "durata": 1.76,
+   "file": "s02-2-0.ogg"
+  },
+  "s02/3/0": {
+   "testo": "Nell'Aperto le ombre si portano addosso: era la prima legge che Rocco avesse imparato, da piccolo.",
+   "durata": 5.2,
+   "file": "s02-3-0.ogg"
+  },
+  "s02/4/0": {
+   "testo": "La sua, adesso, era la più grande della strada, e la strada se ne accorse.",
+   "durata": 4.32,
+   "file": "s02-4-0.ogg"
+  },
+  "s03/0/0": {
+   "testo": "Zara guardava l'Aperto come si guarda una vecchia paura.",
+   "durata": 3.04,
+   "file": "s03-0-0.ogg"
+  },
+  "s03/1/0": {
+   "testo": "Rocco lo guardava come si guarda una casa che ha continuato senza di te.",
+   "durata": 3.84,
+   "file": "s03-1-0.ogg"
+  },
+  "s03/3/0": {
+   "testo": "Il resto della frase pascolava da qualche parte là in fondo, e non tornò.",
+   "durata": 4.16,
+   "file": "s03-3-0.ogg"
+  },
+  "s04/0/0": {
+   "testo": "Il Mercante delle Vie li vide arrivare da lontano, perché vedere arrivare era il suo mestiere.",
+   "durata": 4.501,
+   "file": "s04-0-0.ogg"
+  },
+  "s04/1/0": {
+   "testo": "Quattrino, si faceva chiamare: un nome piccolo, che entrava dappertutto.",
+   "durata": 3.84,
+   "file": "s04-1-0.ogg"
+  },
+  "s05/2/0": {
+   "testo": "Il Cordone finì arrotolato in mezzo alle corde da lavoro, sul terzo carico: nascosto in piena vista.",
+   "durata": 5.04,
+   "file": "s05-2-0.ogg"
+  },
+  "s06/0/0": {
+   "testo": "In marcia, alle ore alte, i piccoli della carovana vennero da soli a camminare nella sua ombra, come si va al riparo.",
+   "durata": 5.52,
+   "file": "s06-0-0.ogg"
+  },
+  "s07/1/0": {
+   "testo": "Nell'Aperto si dice così di chi va. Senza rabbia, che è il modo che pesa di più.",
+   "durata": 3.84,
+   "file": "s07-1-0.ogg"
+  },
+  "s07/2/0": {
+   "testo": "Rocco sentì entrare quelle parole. Non le sentì uscire.",
+   "durata": 3.52,
+   "file": "s07-2-0.ogg"
+  },
+  "s08/0/0": {
+   "testo": "Il giorno dopo la Via passò accanto all'abbeveratoio dei suoi anni piccoli.",
+   "durata": 3.76,
+   "file": "s08-0-0.ogg"
+  },
+  "s08/1/0": {
+   "testo": "C'era ancora, nel bordo di pietra, il suo segno: un cerchietto storto, inciso col primo corno, un'estate che non finiva mai.",
+   "durata": 7.68,
+   "file": "s08-1-0.ogg"
+  },
+  "s09/0/0": {
+   "testo": "Sopra, più grande, il conto del tributo: righe fitte che il Popolo non sa leggere, ma sa pesare.",
+   "durata": 5.2,
+   "file": "s09-0-0.ogg"
+  },
+  "s09/1/0": {
+   "testo": "Rocco passò senza fermarsi, perché fermarsi si vede.",
+   "durata": 3.2,
+   "file": "s09-1-0.ogg"
+  },
+  "s10/0/0": {
+   "testo": "Al Gran Guado la colonna del tributo scendeva verso sud, e la carovana si mise in coda.",
+   "durata": 5.04,
+   "file": "s10-0-0.ogg"
+  },
+  "s11/0/0": {
+   "testo": "Nella colonna, un bue portava tra le corna una biscia della corte.",
+   "durata": 3.68,
+   "file": "s11-0-0.ogg"
+  },
+  "s11/1/0": {
+   "testo": "Nessuno la guardava. Che è il modo in cui si guarda chi comanda.",
+   "durata": 3.36,
+   "file": "s11-1-0.ogg"
+  },
+  "s13/0/0": {
+   "testo": "L'acqua era bassa, e sapeva esattamente come sapeva l'acqua dei suoi sette anni.",
+   "durata": 3.844,
+   "file": "s13-0-0.ogg"
+  },
+  "s13/1/0": {
+   "testo": "Se chiudo gli occhi— pensò Rocco, e li tenne aperti.",
+   "durata": 3.12,
+   "file": "s13-1-0.ogg"
+  },
+  "s14/0/0": {
+   "testo": "Fu sull'altra riva che il mondo si fermò.",
+   "durata": 2.24,
+   "file": "s14-0-0.ogg"
+  },
+  "s14/1/0": {
+   "testo": "Rocco lo conosceva da prima di conoscere qualunque altra cosa: stessa pozza, stesse estati.",
+   "durata": 4.699,
+   "file": "s14-1-0.ogg"
+  },
+  "s15/0/0": {
+   "testo": "Poi il bufalo abbassò la testa. Non per salutare: per passare oltre.",
+   "durata": 3.84,
+   "file": "s15-0-0.ogg"
+  },
+  "s15/1/0": {
+   "testo": "Ed era peggio di un'accusa, perché a un'accusa si può rispondere.",
+   "durata": 3.2,
+   "file": "s15-1-0.ogg"
+  },
+  "s16/0/0": {
+   "testo": "La sera, al campo della carovana, il bufalo venne fuori dal buio, piano, e si fermò al bordo del fuoco.",
+   "durata": 6.16,
+   "file": "s16-0-0.ogg"
+  },
+  "s16/2/0": {
+   "testo": "Lo disse Sodo, senza punto esclamativo.",
+   "durata": 2.4,
+   "file": "s16-2-0.ogg"
+  },
+  "s16/4/0": {
+   "testo": "E il bufalo, dopo un poco, si sedette dal suo lato del fuoco, che restava comunque un altro lato.",
+   "durata": 5.36,
+   "file": "s16-4-0.ogg"
+  },
+  "s17/2/0": {
+   "testo": "Il bufalo li posava uno per uno, come pesi portati a lungo.",
+   "durata": 3.2,
+   "file": "s17-2-0.ogg"
+  },
+  "s17/5/0": {
+   "testo": "E la frase di tutti, stavolta, aveva una faccia sola.",
+   "durata": 3.2,
+   "file": "s17-5-0.ogg"
+  },
+  "s18/0/0": {
+   "testo": "Quella notte Rocco tornò all'abbeveratoio, da solo.",
+   "durata": 2.8,
+   "file": "s18-0-0.ogg"
+  },
+  "s18/1/0": {
+   "testo": "Sono stato piccolo qui, pensò. E il conto è cresciuto al posto mio.",
+   "durata": 3.12,
+   "file": "s18-1-0.ogg"
+  },
+  "s19/2/0": {
+   "testo": "Il bufalo guardò il terzo carico, quello delle corde, come si guarda una cosa che non si chiede.",
+   "durata": 4.96,
+   "file": "s19-2-0.ogg"
+  },
+  "s19/3/0": {
+   "testo": "Poi si alzò, e tornò nel buio da dov'era venuto, col passo di chi domani si alza presto da tutta la vita.",
+   "durata": 6.08,
+   "file": "s19-3-0.ogg"
+  },
+  "s20/0/0": {
+   "testo": "All'alba, al primo guado piccolo, la carovana trovò il segno: due tagli di corno di bufalo sulla riva.",
+   "durata": 5.6,
+   "file": "s20-0-0.ogg"
+  },
+  "s20/1/0": {
+   "testo": "Freschi, nel punto esatto dove l'acqua teneva.",
+   "durata": 2.32,
+   "file": "s20-1-0.ogg"
+  },
+  "s20/2/0": {
+   "testo": "Tu sei partito, aveva detto. Il guado segnato era il resto della frase.",
+   "durata": 3.751,
+   "file": "s20-2-0.ogg"
+  },
+  "s21/0/0": {
+   "testo": "E prima di entrare nell'acqua, Rocco incise accanto ai tagli, con la punta del corno, un cerchietto storto.",
+   "durata": 6,
+   "file": "s21-0-0.ogg"
+  },
+  "s21/1/0": {
+   "testo": "Piccolo. Come quello di casa, ma senza conto sopra.",
+   "durata": 2.56,
+   "file": "s21-1-0.ogg"
+  }
+ }
+}

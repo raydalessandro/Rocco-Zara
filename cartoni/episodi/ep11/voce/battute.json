@@ -1,0 +1,169 @@
+{
+ "voci": {
+  "tetti": {
+   "voce": "michael-tetti",
+   "stato": "provino",
+   "impronta": "fe41a4b4"
+  },
+  "artiglio": {
+   "voce": "michael-artiglio",
+   "stato": "provino",
+   "impronta": "4e0af5fd"
+  },
+  "bissa": {
+   "voce": "nicole-bissa",
+   "stato": "provino",
+   "impronta": "15923947"
+  },
+  "mercante": {
+   "voce": "eric-mercante",
+   "stato": "provino",
+   "impronta": "829fc203"
+  },
+  "mulo": {
+   "voce": "santa-mulo",
+   "stato": "provino",
+   "impronta": "6df58cb8"
+  },
+  "zara": {
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
+  },
+  "rocco": {
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
+  }
+ },
+ "clip": {
+  "s01/0/0": {
+   "chi": "tetti",
+   "voce": "michael-tetti",
+   "testo": "PER ORDINE— i carichi entrati da nord si presentino al conto. Per ordine.",
+   "durata": 5.431,
+   "file": "s01-0-0.ogg",
+   "bocca": "3886678888754676765353036776752177752677751464767777776554237766505676677762477766500317777652044300000000000000068866688876532455432100"
+  },
+  "s02/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Il mercato grande,",
+   "durata": 1.154,
+   "file": "s02-1-0.ogg",
+   "bocca": "48888876502760685677656645410"
+  },
+  "s07/0/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Registrato l'ingresso a nord,",
+   "durata": 2.098,
+   "file": "s07-0-0.ogg",
+   "bocca": "27885677650878887206776777878887665577677888764311100"
+  },
+  "s07/1/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Il dovuto: due forestieri. Una tigre con una corda al collo. Un grande, col corno.",
+   "durata": 5.82,
+   "file": "s07-1-0.ogg",
+   "bocca": "28765886588815665377873376677704677876534200000000688823686488814787777423887557765034688765544300000000004888758888887775661247630448876423543110"
+  },
+  "s08/0/0": {
+   "chi": "bissa",
+   "voce": "nicole-bissa",
+   "testo": "Il mio turno è oggi,",
+   "durata": 1.572,
+   "file": "s08-0-0.ogg",
+   "bocca": "0888888006788668876577648888643545543100"
+  },
+  "s08/1/0": {
+   "chi": "bissa",
+   "voce": "nicole-bissa",
+   "testo": "Viscardo aspetta troppo. Ditelo ad Artiglio.",
+   "durata": 2.649,
+   "file": "s08-1-0.ogg",
+   "bocca": "2686606886578753077305731568850005754205578826878857730367755654400"
+  },
+  "s10/1/0": {
+   "chi": "mercante",
+   "voce": "eric-mercante",
+   "testo": "buon prezzo, buon prezzo",
+   "durata": 1.59,
+   "file": "s10-1-0.ogg",
+   "bocca": "3688888378886366886788884688762355665440"
+  },
+  "s13/0/0": {
+   "chi": "bissa",
+   "voce": "nicole-bissa",
+   "testo": "ADESSO.",
+   "durata": 0.885,
+   "file": "s13-0-0.ogg",
+   "bocca": "18878888644337877776300"
+  },
+  "s13/1/0": {
+   "chi": "bissa",
+   "voce": "nicole-bissa",
+   "testo": "La firma è mia. Viscardo aspetta troppo — io no.",
+   "durata": 3.007,
+   "file": "s13-1-0.ogg",
+   "bocca": "3872168868887788888766530000376643886568754067402730458870004666677776654200"
+  },
+  "s13/2/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Per ordine—",
+   "durata": 1.059,
+   "file": "s13-2-0.ogg",
+   "bocca": "388761378887654566666542100"
+  },
+  "s13/3/0": {
+   "chi": "bissa",
+   "voce": "nicole-bissa",
+   "testo": "Il mio ordine.",
+   "durata": 1.154,
+   "file": "s13-3-0.ogg",
+   "bocca": "07778888864888754467765422000"
+  },
+  "s14/1/0": {
+   "chi": "mulo",
+   "voce": "santa-mulo",
+   "testo": "Già contati,",
+   "durata": 1.547,
+   "file": "s14-1-0.ogg",
+   "bocca": "056668872026888871047777620226554322000"
+  },
+  "s15/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Scusa,",
+   "durata": 0.581,
+   "file": "s15-1-0.ogg",
+   "bocca": "046478887655520"
+  },
+  "s16/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Adesso il basto lo portiamo noi,",
+   "durata": 1.491,
+   "file": "s16-0-0.ogg",
+   "bocca": "47688558876886430788617623877776654300"
+  },
+  "s18/0/0": {
+   "chi": "mercante",
+   "voce": "eric-mercante",
+   "testo": "Il tuo silenzio l'ho affittato. Qualcuno l'ha pagato meglio.",
+   "durata": 3.11,
+   "file": "s18-0-0.ogg",
+   "bocca": "487448887658888876668788611671028766046530014885038888884575775587777664454320"
+  },
+  "s18/1/0": {
+   "chi": "mercante",
+   "voce": "eric-mercante",
+   "testo": "Il silenzio è finito. La strada no.",
+   "durata": 2.099,
+   "file": "s18-1-0.ogg",
+   "bocca": "58756588888755788606888870576556765307788777777765310"
+  }
+ }
+}
