@@ -1,12 +1,9 @@
 // s29 · Il sì del lago (p.18): dal nodo al lago intero, di colpo. Le orecchie di Zara. Le rane. E poi solo ascoltare.
 import { type PosaRana, coro } from "../../../cel/cast/rana";
-import { ombraSotto } from "../../../cel/cast/rocco/moto";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
 import { Y } from "./corte";
-import { type Attore, ombra, quando, roccoFermo, scena, zaraFerma } from "./comune";
+import { gira, type Attore, quando, roccoFermo, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s29");
 const [riprese] = b;
@@ -16,9 +13,8 @@ const ASCOLTO = riprese.a + 0.3;
 const RANE = [[1735, 1262, 1, 0.55], [1880, 1300, 2, 0.1], [2035, 1268, 3, -0.6], [1600, 1322, 4, 0.8], [2140, 1330, 5, -0.9], [1980, 1352, 6, 0.3]] as const;
 const [XZ, XR] = [1880, 2560];
 
-export const regia: Regia = {
+export const regia = gira("s29", {
   luogo: "rivalba_alto",
-  fondale: "albaLavata",
   cielo: 6,
   tagli: [
     { fino: ORECCHIE, primoPiano: false },
@@ -37,7 +33,6 @@ export const regia: Regia = {
       i.mondo,
     ),
   // il primo sole
-  luce: (i) => mescolaLuce(LUCI.albaLavata, LUCI.giorno, 0.35 + 0.35 * rampa(i.t, 0, ASCOLTO)),
   meteo: (i) => ({ vento: 0.12, luccichii: 0.8, piena: i.taglio.n === 2 ? 0 : 0.25 }),
   attori(i): Attore[] {
     const { t } = i;
@@ -59,6 +54,5 @@ export const regia: Regia = {
       zara,
     ];
   },
-  ombre: (i) => (i.taglio.n === 1 ? [ombra(XZ, Y, 210, 0.45)] : i.taglio.n === 3 ? [...ombraSotto(XR, Y, -0.85, 1, 0.5), ombra(XZ, Y, 210, 0.45)] : []),
   cose: (i) => (i.taglio.n === 2 ? [{ tipo: "canne", piano: "dietro", dati: { da: 1440, a: 2320, y: 1232, quante: 40, seme: 41, alte: 520 } }] : []),
-};
+}, { gesti: [{ chi: "zara", gesto: "allerta", su: "riprese", dopo: 0.3 }, { chi: "zara", gesto: "tenerezza", su: "il sì del lago", dopo: 0.4 }, { chi: "rocco", gesto: "sollievo", su: "il sì del lago", dopo: 0.8 }] });

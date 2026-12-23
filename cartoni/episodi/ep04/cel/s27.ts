@@ -1,11 +1,9 @@
 // s27 · Trent'anni di lago (p.18): Brénta guarda il suo remo, ci morde. La scaglia chiara sulla pietra grigia.
 import type { PosaLontra, Punto } from "../../../cel/cast/lontra/posa";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
 import { POSTI, Y, zara } from "./corte";
-import { type Attore, ombra, pausa, quando, scena } from "./comune";
+import { gira, type Attore, pausa, quando, scena } from "./comune";
 
 const { b } = scena("s27");
 const [rito, stacca, legno, posa] = b;
@@ -22,9 +20,8 @@ export const POGGIA = PIETRA_ + 0.2;
 const mani: [Punto, Punto] = [[-8, -150, 62], [16, -92, 60]];
 const REMO: [Punto, Punto] = [[-10, -168, 62], [40, 0, 58]];
 
-export const regia: Regia = {
+export const regia = gira("s27", {
   luogo: "coppelle",
-  fondale: "albaLavata",
   cielo: 4,
   tagli: [{ fino: LEI, primoPiano: false }, { fino: DICE, primoPiano: false }, { fino: PIETRA_, fuoco: "terra", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) =>
@@ -43,7 +40,6 @@ export const regia: Regia = {
       4,
       0.3,
     ),
-  luce: () => LUCI.albaLavata,
   meteo: () => ({ vento: 0.1, luccichii: 0.25 }),
   attori(i): Attore[] {
     const { t } = i;
@@ -70,7 +66,6 @@ export const regia: Regia = {
     };
     return [{ chi: "brenta", x: POSTI.brenta, y: Y + 10, posa: P }];
   },
-  ombre: (i) => (i.taglio.n === 3 ? [] : [ombra(POSTI.brenta, Y + 8, 120, 0.4), ombra(POSTI.custode, Y + 20, 230, 0.45)]),
   cose(i) {
     if (i.taglio.n < 3) return i.taglio.n ? [{ tipo: "schegge", dati: { x: POSTI.brenta + 70, y: 1000, u: i.q - MORSO } }] : [];
     const k = rampa(i.q, POGGIA - 0.12, POGGIA);
@@ -79,4 +74,4 @@ export const regia: Regia = {
       { tipo: "primo_nodo", dati: { x: C.x, y: C.y + 170 - 40 * (1 - k), corda: false } },
     ];
   },
-};
+}, { gesti: [{ chi: "brenta", gesto: "malinconia", su: "Trent'anni" }, { chi: "custode", gesto: "capisce", su: "La posò", dopo: 0.5 }] });

@@ -20,8 +20,8 @@ Pochi temi, riconoscibili, che tornano per tutta la saga.
 
 ## Sempre
 
-- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti), `docs/STILE_CARTONI.md`
-  e `docs/CEL.md`.
+- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi `docs/ANIMATORE.md` §6 e `docs/REGIA_FILM.md`.
+  Il resto solo se serve. I tuoi file sono in `docs/REPARTI_CARTONI.md`.
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
 - Ascolta davvero quello che consegni, e allega l'audio.
-- Branch e PR, `npm run check` verde; il merge è di Ray.
+- Branch e PR, `npm run check` verde; per le unioni vale il metodo.

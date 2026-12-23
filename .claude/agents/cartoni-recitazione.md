@@ -17,7 +17,8 @@ Un volto vive tra una decisione e l'altra: la regia decide che cosa prova, tu fa
 
 ## Sempre
 
-- Leggi prima `docs/RECITAZIONE.md`, poi `docs/REPARTI_CARTONI.md`, `docs/STILE_CARTONI.md` e `docs/CEL.md`.
+- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi `docs/RECITAZIONE.md` e, in `docs/CEL.md`, «La regia di una scena».
+  Il resto solo se serve. I tuoi file sono in `docs/REPARTI_CARTONI.md`.
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
 - Guarda davvero quello che consegni, fermo e in movimento, e allega le immagini.
-- Branch e PR, `npm run check` verde; il merge è di Ray.
+- Branch e PR, `npm run check` verde; per le unioni vale il metodo.

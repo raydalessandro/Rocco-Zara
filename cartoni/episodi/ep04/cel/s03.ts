@@ -1,12 +1,11 @@
 // s03 · L'acqua alle tane (p.1): il grido dal basso, la marmotta dritta che fischia, i due che si voltano.
-import { cammina, ombraSotto } from "../../../cel/cast/rocco/moto";
+import { cammina } from "../../../cel/cast/rocco/moto";
 import { VEDETTA } from "../../../cel/luoghi/altura";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { passoZara } from "../../../cel/cast/zara/posa";
-import type { Regia } from "../../../cel/motore/contratti";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { type Attore, IMBRUNIRE, ombra, pelo, roccoFermo, scena, zaraFerma } from "./comune";
+import { gira, type Attore, IMBRUNIRE, pelo, roccoFermo, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s03");
 const [grido, arriva] = b;
@@ -20,9 +19,8 @@ const parte = arriva.da + 0.5;
 const piena = (t: number) => 0.18 + 0.16 * rampa(t, 0, ALTURA);
 const R = (t: number) => cammina(t, { da: parte, durata: 4, passi: 9, yaw: -1.1 });
 
-export const regia: Regia = {
+export const regia = gira("s03", {
   luogo: "coppelle",
-  fondale: "tramonto",
   cielo: 2,
   tagli: [
     { fino: ALTURA, luogo: "rive_basse", primoPiano: false },
@@ -38,7 +36,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: (i) => (i.taglio.n ? mescolaLuce(LUCI.tramonto, IMBRUNIRE, 0.7) : IMBRUNIRE),
   meteo: (i) => ({ vento: 0.3, piena: i.taglio.n ? 0 : piena(i.t) }),
   attori(i): Attore[] {
     const { t } = i;
@@ -65,9 +62,4 @@ export const regia: Regia = {
       { chi: "zara", x: xz, y: Y, posa: { ...zaraFerma(i, 1), inPiedi: rampa(t, RITO + 0.6, RITO + 1.1), yaw: lerp(0.6, -1.2, rampa(t, RITO + 0.6, RITO + 1.3)), testaYaw: lerp(0.45, -1.2, lei), orecchie: [-0.25 * lei, -0.25 * lei], sorpresa: 0.5 * lei, corsa: 0.9, passo: passoZara(corre / Math.sin(1.2), 0.9) + 0.01, ampiezza: rampa(d, 0.1, 0.5), coda: 0.2 + 0.7 * lei } },
     ];
   },
-  ombre(i) {
-    if (i.taglio.n < 2) return [];
-    const corre = 520 * Math.max(0, i.q - parte + 0.15);
-    return [...ombraSotto(2560 + R(i.q).dx, Y, -0.9), ombra(1880 - corre, Y, 220, 0.5)];
-  },
-};
+}, { gesti: [{ chi: "zara", gesto: "allerta", su: "L'acqua!", dopo: 0.4 }, { chi: "rocco", gesto: "allerta", su: "L'acqua!", dopo: 0.8, forza: 0.7 }], luce: (film, i) => mescolaLuce(i.taglio.n ? mescolaLuce(LUCI.tramonto, IMBRUNIRE, 0.7) : IMBRUNIRE, film, 0.6 * rampa(i.t, 6, i.durata)) });

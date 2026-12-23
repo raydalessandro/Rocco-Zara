@@ -17,6 +17,7 @@ Decidi da dove si guarda. Chi gira le scene è `cartoni-regia`.
 
 ## Sempre
 
-- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti). Durate e passaggi sono di `docs/REGIA_FILM.md`.
+- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi `docs/INQUADRATURE.md`; durate e passaggi sono di `docs/REGIA_FILM.md`.
+  Il resto solo se serve. I tuoi file sono in `docs/REPARTI_CARTONI.md`.
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
-- Branch e PR, `npm run check` verde.
+- Branch e PR, `npm run check` verde; per le unioni vale il metodo.
