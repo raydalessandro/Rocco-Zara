@@ -10,7 +10,7 @@
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| 1. Motore | `cartoni-motore` | `cartoni/cel/motore/`, `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,REPARTI_CARTONI,STILE_CARTONI}.md` |
+| 1. Motore | `cartoni-motore` | `cartoni/cel/motore/`, `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
 | 2. Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
 | | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |
@@ -76,6 +76,9 @@ tengono da uno stacco all'altro? 8. c'è il tempo di sentire l'emozione? 9. paro
 né si coprono? 10. c'è qualcosa che lo stile vieta?
 
 Ogni nota ha: scena e secondo, che cosa si vede, gravità (**blocca**, **da correggere**, **rifinitura**), reparto.
+
+A episodio finito chi lo ha montato dà a `cartoni-motore` la sua riga per `docs/QUADERNO_CARTONI.md`: scene, durata, che cosa si è
+riusato e che cosa inventato, tempi.
 
 ## Debiti aperti
 
