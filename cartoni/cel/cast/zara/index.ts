@@ -11,7 +11,7 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, type Pezzo, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp } from "../../motore/numeri";
-import { affiora, velo } from "../../motore/passaggio";
+import { affiora, cambio, daOcchio, velo } from "../../motore/passaggio";
 import { colori } from "./colori";
 import { type Striscia, Tubo, type Vista, ciuffo, dritto, pezzoNascente, sfera, strisce, vista, zona } from "./pelle";
 import type { PosaZara } from "./posa";
@@ -91,12 +91,14 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   const gonfia = (posa.gonfia ?? 0) * (1 - bagnato * 0.5);
   const K = colori(bagnato);
   const O = scheletro(posa, t);
-  const V: Vista = vista(x, y, s, yaw);
-  const cosY = Math.cos(yaw);
-  const sinY = Math.sin(yaw);
+  const { occhio } = posa;
+  const V: Vista = vista(x, y, s, yaw, occhio);
+  const yawVisto = yaw + daOcchio(occhio).yaw;
+  const cosY = Math.cos(yawVisto);
+  const sinY = Math.sin(yawVisto);
   const CORPO = new Tubo(O.tronco, [0, -0.7, -0.7]);
   const nuca = V.pro(O.nuca);
-  const T = capo(nuca, posa, O.cenno);
+  const T = capo(nuca, posa, O.cenno, occhio && { x, y, s, nuca: O.nuca, yaw });
   const dorme = posa.dorme ?? 0;
   const siede = 1 - clamp((posa.inPiedi ?? 0) + (posa.acquattata ?? 0) + (posa.sporge ?? 0));
   const base: Pezzo = { base: K.manto, w: ow, ink: K.ink };
@@ -139,7 +141,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   // il pezzo di coda che passa davanti a noi si ridisegna sopra
   const davantiCoda: [da: number, a: number, forza: number][] = [];
   {
-    const soglia = lerp(60 * affiora(cosY, -0.4, 0), 26, siede) * s;
+    const soglia = lerp(60 * cambio(cosY, -0.4, 0, -0.2, occhio), 26, siede) * s;
     let da = -1;
     let alto = 0;
     CODA.C.forEach((q, i) => {
@@ -148,7 +150,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
       if (vicino && da < 0) da = i;
       if (vicino) alto = Math.max(alto, z);
       if ((!vicino || i === nC) && da >= 0) {
-        davantiCoda.push([Math.max(0, da - 2), i, affiora(alto, 0, 22 * s)]);
+        davantiCoda.push([Math.max(0, da - 2), i, occhio ? affiora(alto, 0, 22 * s) : 1]);
         da = -1;
         alto = 0;
       }
@@ -210,7 +212,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   };
   // quale sta davanti al tronco: conta il lato, e se è una zampa davanti o di dietro
   const davantiAlTronco = (z: Zampa) =>
-    dorme > 0.5 ? (V.pro(z.giunti[3])[2] > 20 * s ? 1 : 0) : affiora(-z.d * sinY + cosY * (z.davanti ? 0.72 : -0.5), -0.13, 0.17);
+    dorme > 0.5 ? (V.pro(z.giunti[3])[2] > 20 * s ? 1 : 0) : cambio(-z.d * sinY + cosY * (z.davanti ? 0.72 : -0.5), -0.13, 0.17, 0.02, occhio);
   const fondo = (z: Zampa) => V.pro(z.giunti[3])[2];
   const zampe = [...O.zampe].sort((a, b) => fondo(a) - fondo(b));
   const dietro = zampe.filter((z) => davantiAlTronco(z) < 1);
@@ -300,7 +302,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
     chiudi();
   };
   // girando scivola dietro il fianco: prima si dipinge dietro al corpo, poi quello davanti affiora
-  const involtoDavanti = affiora(V.verso(CORPO.fuori(LEGA.u, LEGA.a)), -0.2, 0.14);
+  const involtoDavanti = cambio(V.verso(CORPO.fuori(LEGA.u, LEGA.a)), -0.2, 0.14, -0.12, occhio);
   const foglie = (pn: Penna) => {
     const { c } = pn;
     const n = CORPO.fuori(LEGA.u, LEGA.a);
@@ -355,7 +357,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   if (involto > 0.5 && !slacciato) cordino();
   const davantiCorpo = sopra.filter((z) => !z.davanti);
   for (const z of davantiCorpo) affiorata(z, "nasce");
-  const sullInvolto = (z: Zampa) => slacciato && z.davanti && z.d === (yaw > 0 ? -1 : 1);
+  const sullInvolto = (z: Zampa) => slacciato && z.davanti && z.d === (occhio?.mano ?? (yaw > 0 ? -1 : 1));
   for (const z of sopra.filter((z) => z.davanti && !sullInvolto(z))) affiorata(z, "nasce");
   // le strisce della schiena passano anche sopra l'attacco: la pelle è una sola
   if (sopra.length) {

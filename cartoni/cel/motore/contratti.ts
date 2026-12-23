@@ -51,6 +51,17 @@ export interface PosaBase {
   bagnato?: number;
   /** di quanto restano indietro le parti molli, punto per punto (unità del pupazzo, a schermo): lo scrive inerzia.ts, mai la regia */
   tira?: readonly (readonly number[])[];
+  /** da dove lo guarda la camera del set (`cartoni/cel/set`): lo scrive il set, mai la regia. Senza: la vista di sempre */
+  occhio?: Occhio;
+}
+
+/** La camera vista da un pupazzo, in unità sue: quanto è lontana, quanto è alta da dove poggia, quanto è spostata di lato (a schermo). */
+export interface Occhio {
+  lontana: number;
+  alto: number;
+  lato: number;
+  /** la zampa davanti che fa i gesti: 1 la sua sinistra, −1 la sua destra. Non cambia mentre la camera gira */
+  mano: 1 | -1;
 }
 
 /** Un personaggio in scena. `x`, `y` = dove poggia, nel mondo del luogo. */
@@ -141,7 +152,9 @@ export interface Riflesso {
 export interface Cosa<Dati = unknown> {
   tipo: string;
   /** dove si disegna rispetto ai personaggi (default "davanti") */
-  piano?: "lontano" | "dietro" | "davanti";
+  piano?: "lontano" | "dietro" | "tra" | "davanti";
+  /** solo per piano "tra": subito dopo l'attore con questo indice, quindi dietro a quelli che vengono poi */
+  dopo?: number;
   /** parallasse, solo per piano "lontano": 0 = cielo, 1 = piano dei personaggi */
   p?: number;
   dati: Dati;

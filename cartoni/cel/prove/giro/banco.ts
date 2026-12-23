@@ -6,7 +6,7 @@
 
 import type { Attore, Prova, Regia } from "../../motore/contratti";
 import { LUCI } from "../../motore/luci";
-import { giraPosa } from "./proietta";
+import { giraPosa } from "../../set/proietta";
 
 const G = Math.PI / 180;
 const regia: Regia = {
@@ -18,8 +18,9 @@ const regia: Regia = {
   attori: (i): Attore[] => {
     const giro = i.t * 12 * G;
     return [
-      { chi: "rocco", x: 520, y: 900, posa: giraPosa({ yaw: 0, testaYaw: 0, sorriso: 0.3, resp: 0 }, giro) },
-      { chi: "zara", x: 1420, y: 900, scala: 1.5, posa: giraPosa({ yaw: 0, testaYaw: 0, sorriso: 0.3, resp: 0 }, giro) },
+      // la camera del set: è lì che i pezzi cambiano posto piano
+      { chi: "rocco", x: 520, y: 900, posa: giraPosa({ yaw: 0, testaYaw: 0, sorriso: 0.3, resp: 0 }, giro, { lontana: 1500, alto: 230, lato: 0, mano: 1 }) },
+      { chi: "zara", x: 1420, y: 900, scala: 1.5, posa: giraPosa({ yaw: 0, testaYaw: 0, sorriso: 0.3, resp: 0 }, giro, { lontana: 1700, alto: 250, lato: 0, mano: 1 }) },
     ];
   },
 };

@@ -4,7 +4,7 @@
 // il camminare e le pose pronte in moto.ts, i volumi in corpo.ts e testa.ts, i colori in colori.ts.
 
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
-import { affiora, passa, velo } from "../../motore/passaggio";
+import { cambio, passa, velo } from "../../motore/passaggio";
 import { type Colori, colori } from "./colori";
 import { type Modo, coda, gocce, tronco, zampa } from "./corpo";
 import { brina, colletto, fumo, gelido, pelli } from "./inverno";
@@ -35,7 +35,7 @@ function rocco(pn: Penna, posto: Posto, posa: PosaRocco): void {
         }
       : C;
   // una zampa che passa di là lo fa in qualche grado, non in un fotogramma
-  const davanti = (o: Osso) => affiora(o.vicina, -0.13, 0.13);
+  const davanti = (o: Osso) => cambio(o.vicina, -0.13, 0.13, 0, posa.occhio);
   const vicine = S.ossa.filter((o) => davanti(o) > 0);
   const T = passa(S.testaDavanti);
   const K = passa(S.codaDavanti);

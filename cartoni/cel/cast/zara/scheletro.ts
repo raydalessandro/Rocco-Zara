@@ -360,7 +360,7 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
 
   // ---- le zampe
   const fermo = { petto: M((p) => p.tronco[4]), anche: M((p) => p.tronco[1]) };
-  const vicina = yaw > 0 ? -1 : 1;
+  const vicina = posa.occhio?.mano ?? (yaw > 0 ? -1 : 1);
   // dove sta l'involto slacciato: poco oltre le zampe davanti (o oltre il muso, se dorme)
   const daToccare = M((p) => (p === DORME ? [-58, -6, 176] : [0, -6, p.davanti[2] + 56]));
   const zampa = (davanti: boolean, d: -1 | 1): Zampa => {

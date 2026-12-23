@@ -1,4 +1,4 @@
-// cartoni/cel/prove/giro/camera.ts — una camera che sta in un posto vero e può girare attorno alle figure. Puro.
+// cartoni/cel/set/camera.ts — una camera che sta in un posto vero e può girare attorno alle figure. Puro.
 //
 // Il mondo, a terra: x verso destra e z verso di noi quando la camera è a giro 0; y è l'altezza, in su.
 // Un'unità è un pixel del quadro quando la figura si vede a grandezza 1, come nel resto di cel.
@@ -45,6 +45,14 @@ export function vista(o: Obiettivo): (x: number, y: number, z: number) => Visto 
 
 /** Dove sta la camera, a terra. */
 export const posto = (o: Obiettivo): [number, number] => [o.mira[0] + Math.sin(o.giro) * o.lontana, o.mira[1] + Math.cos(o.giro) * o.lontana];
+
+/** La camera messa in un posto e puntata su un altro: il posto non si muove, quindi girando la testa fa una panoramica. */
+export const daPosto = (p: readonly [number, number], mira: readonly [number, number], altro: Pick<Obiettivo, "alta" | "guarda" | "lente">): Obiettivo => ({
+  giro: Math.atan2(p[0] - mira[0], p[1] - mira[1]),
+  lontana: Math.hypot(p[0] - mira[0], p[1] - mira[1]),
+  mira,
+  ...altro,
+});
 
 /** Un angolo fra −π e π. */
 export const angolo = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));

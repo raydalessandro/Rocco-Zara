@@ -10,7 +10,7 @@ const STACCO = 14;
 
 export const appoggi: Appoggi<PosaZara> = ({ x, y, s, t }, posa) => {
   const O = scheletro(posa, t);
-  const V = vista(x, y, s, posa.yaw ?? 0.62);
+  const V = vista(x, y, s, posa.yaw ?? 0.62, posa.occhio);
   /** una sfera del corpo: quanto manca perché tocchi */
   const tocca = ([a, b, c, r]: readonly number[], largo: number) => {
     const q = V.pro([a, 0, c]);

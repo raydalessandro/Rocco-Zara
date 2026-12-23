@@ -6,7 +6,7 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, curva3, lerp, mix, ondeggia, palla } from "../../motore/numeri";
-import { affiora, passa, velo } from "../../motore/passaggio";
+import { affiora, cambio, passa, velo } from "../../motore/passaggio";
 import { ANCORE, type Colori, FANGO, INK, OMBRA, PIEGA } from "./colori";
 import { cigliaGelate, pietra } from "./inverno";
 import type { PosaRocco } from "./posa";
@@ -133,7 +133,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     }
   };
   // da davanti le orecchie spuntano da dietro il cranio; di lato e di spalle quella vicina gli sta sopra
-  const davanti = (d: number) => passa(affiora(H.gira([d * 0.75, 0, -0.4])[2], -0.12, 0.16));
+  const davanti = (d: number) => passa(cambio(H.gira([d * 0.75, 0, -0.4])[2], -0.12, 0.16, 0.02, posa.occhio));
   const quanto = (d: number) => (d < 0 ? orecchie[0] : orecchie[1]);
   const lati = [-1, 1].sort((a, b) => H.gira([a, 0, 0])[2] - H.gira([b, 0, 0])[2]);
   for (const d of lati) if (davanti(d).dietro) orecchio(pn, d, quanto(d));
@@ -165,7 +165,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       },
     });
   };
-  const cornoDavanti = passa(affiora(H.gira([0, -0.1, 1])[2], -0.16, 0.16));
+  const cornoDavanti = passa(cambio(H.gira([0, -0.1, 1])[2], -0.16, 0.16, -0.05, posa.occhio));
   if (cornoDavanti.dietro) corno(pn);
 
   // ------------------------------------------------------------ cranio e muso
@@ -250,7 +250,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       linea([[d * 27, 48, 160], [d * 39, 43 - 4 * naso, 154], [d * 50, 50, 144]], 0.9 * f, PIEGA);
     });
   }
-  velo(pn, affiora(viso, -0.5, -0.2), (pn) => {
+  velo(pn, cambio(viso, -0.5, -0.2, -0.45, posa.occhio), (pn) => {
     const { c } = pn;
     const linea = (P: readonly P[], k: number, col: string, punta?: P) => tratto(c, P.map((q) => H.pro(q)), w * k, col, punta);
     // aprendo la bocca gli angoli scendono con la mandibola
@@ -351,7 +351,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
         linea([[d * 42, -52 - pena * 16 - su(d) * 0.8, 88], [d * 64, lerp(-61, -57, pena) - su(d), 73], [d * 88, -46 + pena * 8 - su(d) * 0.7, 46]], 2 * f, INK, [0.2, 0]);
     };
     const n = H.gira([d * 0.66, 0, 0.75])[2];
-    const f = affiora(n, 0.16, 0.42);
+    const f = cambio(n, 0.16, 0.42, 0.28, posa.occhio);
     if (f <= 0) continue;
     if (H.gira([d, 0, 0])[2] < 0 || n < 0.5) dentro(() => velo(pn, f, fai));
     else velo(pn, f, fai);

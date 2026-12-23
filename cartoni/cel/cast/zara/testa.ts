@@ -1,10 +1,10 @@
 // cartoni/cel/cast/zara/testa.ts — la testa di Zara: il segno a Y, le strisce diverse sui due lati,
 // gli occhi, gli ocelli dietro le orecchie. Gira a qualunque angolo, anche di spalle.
 
-import type { Penna } from "../../motore/contratti";
+import type { Occhio, Penna } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp, palla, type Terna, terna } from "../../motore/numeri";
-import { affiora, passa, velo } from "../../motore/passaggio";
+import { affiora, cambio, daOcchio, passa, velo, vistoDa } from "../../motore/passaggio";
 import type { Colori } from "./colori";
 import { type Striscia, Toppa, ciuffo, dritto, pezzoNascente } from "./pelle";
 import type { PosaZara } from "./posa";
@@ -140,8 +140,32 @@ export interface Capo {
   /** il suo cerchio, per l'ombra che fa sul collo */
   cerchio: number[];
 }
+/** La testa vista dalla camera del set: si inclina attorno a dove guarda, e si vede da sopra o da sotto per davvero. */
+function nelSet(occhio: Occhio, { x, y, s, nuca, yaw }: PostoTesta, o: { yaw: number; pitch: number; roll: number }): Capo {
+  const inclina = terna([0, 0, 0], { pitch: o.pitch, roll: o.roll }).gira;
+  const volta = terna([0, 0, 0], { yaw: o.yaw }).gira;
+  const R = (p: P) => volta(inclina(p));
+  const n = terna([0, 0, 0], { yaw }).gira(nuca);
+  const c = R([0, -58, 24]).map((v, j) => n[j] + v * TESTA);
+  const D = daOcchio(occhio, c);
+  const pro = (p: P) => {
+    const q = R(p).map((v, j) => c[j] + v * TESTA);
+    const [a, b, k] = vistoDa(occhio, q);
+    return [x + a * s, y + b * s, q[2] * s, k * s * TESTA];
+  };
+  const m = pro([0, 0, 0]);
+  return { H: { pro, gira: (p) => D.gira(R(p)), s: m[3] }, cerchio: [m[0], m[1], 96 * m[3]] };
+}
+/** Dove poggia Zara nel quadro, la sua nuca (nelle sue misure) e quanto è girato il corpo. */
+interface PostoTesta {
+  x: number;
+  y: number;
+  s: number;
+  nuca: P;
+  yaw: number;
+}
 /** Aggancia la testa alla nuca: gira attorno all'attacco, quindi non se ne stacca mai. */
-export function capo(nuca: P, posa: PosaZara, cenno: number): Capo {
+export function capo(nuca: P, posa: PosaZara, cenno: number, set?: PostoTesta): Capo {
   const { dorme = 0, yaw = 0.62 } = posa;
   const { testaYaw = yaw * 0.85, testaPitch = 0, testaRoll = 0 } = posa;
   const o = {
@@ -150,6 +174,7 @@ export function capo(nuca: P, posa: PosaZara, cenno: number): Capo {
     roll: testaRoll + dorme * 0.13,
     s: nuca[3] * TESTA,
   };
+  if (set && posa.occhio) return nelSet(posa.occhio, set, o);
   // dalla nuca al centro del cranio, nel verso in cui guarda la testa
   const v = terna([0, 0, 0], o).gira([0, lerp(-58, -34, dorme), 24]);
   const c = [nuca[0] + v[0] * o.s, nuca[1] + v[1] * o.s, nuca[2] + v[2] * o.s];
@@ -259,7 +284,7 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
   const testaYaw = Math.atan2(H.gira([0, 0, 1])[0], guarda);
   const lon = Math.sin(testaYaw) < 0 ? -1 : 1;
   // quello lontano sta dietro la testa; quello vicino le passa davanti quando si gira di lato
-  const vicino = (d: number) => passa(affiora(z([d * 0.9, -0.3, -0.45]), 0.14, 0.42));
+  const vicino = (d: number) => passa(cambio(z([d * 0.9, -0.3, -0.45]), 0.14, 0.42, 0.28, posa.occhio));
   const orecchi = (sopra: boolean) => {
     for (const d of [lon, -lon]) {
       const q = vicino(d);
@@ -269,7 +294,7 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
   };
   orecchi(false);
   // passato il profilo il naso sta di là dal muso
-  const musoDavanti = passa(affiora(guarda, -0.22, 0.02));
+  const musoDavanti = passa(cambio(guarda, -0.22, 0.02, -0.05, posa.occhio));
 
   // ---- la sagoma: cranio, muso, mandibola, pelo
   const F = new Forma();
@@ -402,7 +427,7 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
     const k = 1 + sorpresa * 0.1;
     const alto = 1 + sorpresa * 0.14 + 0.1 * Math.max(0, su(d));
     // di scorcio l'occhio gira via con la pelle
-    velo(pn, affiora(z([d * Math.sin(T), 0, Math.cos(T)]), 0.08, 0.34), (pn) => occhio(pn, H, [d * 43, -4, 76], [Math.cos(T) * 27 * k, -d * 3.5, -d * Math.sin(T) * 27 * k], [d * 2, 25.5 * alto, 5], {
+    velo(pn, cambio(z([d * Math.sin(T), 0, Math.cos(T)]), 0.08, 0.34, -2, posa.occhio), (pn) => occhio(pn, H, [d * 43, -4, 76], [Math.cos(T) * 27 * k, -d * 3.5, -d * Math.sin(T) * 27 * k], [d * 2, 25.5 * alto, 5], {
       // un sopracciglio che scende si porta dietro la palpebra
       chiuso: Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.4)),
       gx,

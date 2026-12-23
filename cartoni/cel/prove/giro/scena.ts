@@ -13,8 +13,8 @@ import { LUCI } from "../../motore/luci";
 import { lerp, liscio, rampa } from "../../motore/numeri";
 import { type Voce, boccaDi } from "../../motore/ripresa";
 import { recita } from "../../recitazione";
-import { type Obiettivo, verso } from "./camera";
-import { proietta } from "./proietta";
+import { type Obiettivo, verso } from "../../set/camera";
+import { proietta } from "../../set/proietta";
 import tempi from "./tempi.json";
 
 const G = Math.PI / 180;
