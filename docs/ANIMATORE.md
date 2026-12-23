@@ -454,6 +454,16 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
   battute già dette lì dentro (`dette` in `riferimenti.json`) si usano così come sono. Il
   dizionario `pronuncia` per questi due motori non vale. Senza scheda grafica un episodio
   chiede circa mezz'ora, e i due modelli non vanno fatti girare insieme (15 GB non bastano).
+- **La narratrice la leggerà Ray** (23/12/2026: per ora resta `sibilia`). L'elenco dei pezzi è
+  `episodi/ep01/voce/da_leggere.md` (`narra.ts --episodio ep01 --elenco`); le registrazioni si
+  mettono con `--importa <cartella>` dopo aver messo `voce: "ray"` alla narratrice in
+  `voce.json`: le durate sono quelle vere, e i tempi delle scene le seguono. Fino ad allora
+  non si registra altra narrazione: gli episodi in `rimandati` tengono la voce di prima.
+- **Il timbro si corregge nel missaggio**, non nelle riprese: una candidata può avere il suo
+  `calore` con un `timbro` (taglia-bassi, campane, acuti). Si guarda lo spettro accanto a
+  quello di una voce naturale: `sibilia` aveva 10 dB in meno sopra i 1200 Hz («sembra al
+  telefono»). E sotto chi parla effetti e ambiente scendono di 9-10 dB (`colonna.ts`): vento
+  e passi forti sembrano un difetto della voce.
 - **Una candidata** è un modello con pochi numeri: `motore` (`piper`, `kokoro`, `sibilia` o `qwen`),
   `modello` (il modello Piper, o la voce Kokoro), `lentezza` (1 = il suo passo; di più =
   più lenta), per Piper `variazione` e `cadenza` (quanto variano suono e ritmo), e
