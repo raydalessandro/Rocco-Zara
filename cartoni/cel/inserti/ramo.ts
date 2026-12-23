@@ -3,8 +3,16 @@ import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
 import { type P, clamp, curva, lerp, scatto } from "../motore/numeri";
 
-function ramo(pn: Penna, { u }: { u: number }): void {
+/** `x`, `y`: dove si spezza (senza, è il punto di s12). */
+export interface DatiRamo {
+  u: number;
+  x?: number;
+  y?: number;
+}
+
+function ramo(pn: Penna, { u, x: cx = 1835, y: cy = 1258 }: DatiRamo): void {
   const { c } = pn;
+  c.translate(cx - 1835, cy - 1258);
   const rot = u > 0;
   const y = 1258;
   const pezzoR = (P: readonly P[], W: P) => {
@@ -90,4 +98,4 @@ function ramo(pn: Penna, { u }: { u: number }): void {
         );
 }
 
-export const inserto: Inserto<{ u: number }> = { id: "ramo", disegna: ramo };
+export const inserto: Inserto<DatiRamo> = { id: "ramo", disegna: ramo };

@@ -3,21 +3,32 @@ import type { Inserto, Penna } from "../motore/contratti";
 import { tratto } from "../motore/inchiostro";
 import { TAU, curva, dado } from "../motore/numeri";
 
-function stormo(pn: Penna, { u }: { u: number }): void {
+export interface DatiStormo {
+  u: number;
+  /** da dove partono (il mezzo del canneto), quanto è largo, quanti sono; senza, è quello di s12 */
+  x?: number;
+  y?: number;
+  largo?: number;
+  quanti?: number;
+  seme?: number;
+  scala?: number;
+}
+
+function stormo(pn: Penna, { u, x: cx = 570, y: cy = 1010, largo = 620, quanti = 54, seme = 63, scala = 1 }: DatiStormo): void {
   const { c } = pn;
   if (u < 0 || u > 7) return;
-  const r = dado(63);
-  for (let i = 0; i < 54; i++) {
+  const r = dado(seme);
+  for (let i = 0; i < quanti; i++) {
     const d = r() * 0.9,
       q = u - d * 0.7,
-      x0 = 260 + r() * 620,
+      x0 = cx - largo / 2 + r() * largo,
       vx = 70 + r() * 230,
       vy = 190 + r() * 210,
       f = r() * TAU,
-      k = 0.62 + r() * 0.8;
+      k = (0.62 + r() * 0.8) * scala;
     if (q < 0) continue;
     const x = x0 + vx * q + Math.sin(q * 1.6 + f) * 34,
-      y = 1010 - vy * q + 16 * q * q + Math.sin(q * 2.3 + f) * 14;
+      y = cy - vy * q + 16 * q * q + Math.sin(q * 2.3 + f) * 14;
     const al = Math.sin(q * 17 + f),
       s = 17 * k;
     const w = (d: number) => {
@@ -58,4 +69,4 @@ function stormo(pn: Penna, { u }: { u: number }): void {
   }
 }
 
-export const inserto: Inserto<{ u: number }> = { id: "stormo", disegna: stormo };
+export const inserto: Inserto<DatiStormo> = { id: "stormo", disegna: stormo };

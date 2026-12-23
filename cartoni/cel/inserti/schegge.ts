@@ -3,8 +3,16 @@ import type { Inserto, Penna } from "../motore/contratti";
 import { tratto } from "../motore/inchiostro";
 import { TAU, dado } from "../motore/numeri";
 
-function schegge(pn: Penna, { u }: { u: number }): void {
+/** `x`, `y`: dove si spezza (senza, è il punto di s12). */
+export interface DatiSchegge {
+  u: number;
+  x?: number;
+  y?: number;
+}
+
+function schegge(pn: Penna, { u, x: cx = 1835, y: cy = 1258 }: DatiSchegge): void {
   const { c } = pn;
+  c.translate(cx - 1835, cy - 1258);
   if (u < 0 || u > 1.3) return;
   const r = dado(91);
   for (let i = 0; i < 30; i++) {
@@ -37,4 +45,4 @@ function schegge(pn: Penna, { u }: { u: number }): void {
   }
 }
 
-export const inserto: Inserto<{ u: number }> = { id: "schegge", disegna: schegge };
+export const inserto: Inserto<DatiSchegge> = { id: "schegge", disegna: schegge };

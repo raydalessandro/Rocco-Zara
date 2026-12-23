@@ -9,7 +9,7 @@ import { aScatti } from "../cecca/gesti";
 import type { PosaMartin } from "./posa";
 
 const BUCO = 5.4;
-const ACQUA = { x: 560, y: 1070 };
+const ACQUA = { x: 430, y: 1075 };
 
 function lui(i: Istante): { x: number; y: number; posa: PosaMartin } | null {
   const t = i.t;
@@ -23,7 +23,7 @@ function lui(i: Istante): { x: number; y: number; posa: PosaMartin } | null {
   const s = clamp((u - 0.7) / 0.3);
   const f = (t - 3) * 5;
   const su = lerp(880, 800, rampa(u, 0, 0.66));
-  return { x: lerp(-40, 486, Math.min(1, u / 0.72)) + 74 * s, y: lerp(su, ACQUA.y + 40, s * s) - battito(f) * 5 * (1 - giu), posa: { yaw: 1.35, busto: 1, tuffo: giu, ali: 1, colpo: lerp(battito(f), 0.35, giu), raccolte: 1 } };
+  return { x: lerp(-170, 356, Math.min(1, u / 0.72)) + 74 * s, y: lerp(su, ACQUA.y + 40, s * s) - battito(f) * 5 * (1 - giu), posa: { yaw: 1.35, busto: 1, tuffo: giu, ali: 1, colpo: lerp(battito(f), 0.35, giu), raccolte: 1 } };
 }
 
 export const prova: Prova = {
@@ -31,7 +31,7 @@ export const prova: Prova = {
   regia: {
     luogo: "soglia",
     tagli: [{ fino: 3, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
-    camera: (i) => (i.taglio.n ? camTra([620, 900, 1.5], [660, 960, 1.75], rampa(i.t, 3.2, 5.2), true) : { x: 930, y: 880, z: 4.2 }),
+    camera: (i) => (i.taglio.n ? camTra([600, 880, 1.4], [620, 915, 1.6], rampa(i.t, 3.2, 5.2), true) : { x: 930, y: 880, z: 4.2 }),
     luce: () => LUCI.giorno,
     attori: (i) => {
       const l = lui(i);
