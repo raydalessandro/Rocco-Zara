@@ -322,6 +322,7 @@ export class Palco {
     O.globalCompositeOperation = "destination-out";
     for (let n = 1; n < tratti.length; n++) {
       const [da, a] = [tratti[n - 1].a, tratti[n].da];
+      if (a - da < 20) continue; // due gradini accostati: tra loro non c'è vuoto
       const G = O.createLinearGradient(da - 6, 0, a + 6, 0);
       const bordo = Math.min(0.45, 34 / (a - da + 12));
       for (const [u, k] of [[0, 0], [bordo, 1], [1 - bordo, 1], [1, 0]]) G.addColorStop(u, `rgba(0,0,0,${k})`);
