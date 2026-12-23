@@ -16,6 +16,7 @@ Due cose separate, che viaggiano in due pacchetti:
 - **il motore nuovo** — `cel/`: disegno a inchiostro e colori pieni, una scena per volta e poi il
   montaggio. È quello con cui si rifà la serie; copione, voci e musica sono gli stessi.
   Come si usa: `docs/CEL.md`; lo stile: `docs/STILE_CARTONI.md`.
+  **Per lavorarci si parte da `docs/METODO_CARTONI.md`.** Da qui in giù si parla della prima versione.
 
 Episodi fatti (prima versione):
 - **ep01 — Due mondi** (`episodi/ep01/`): 28 inquadrature dalle 19 pagine della sua

@@ -50,4 +50,4 @@ Le misure sono lo zoom (`z`) usato nel luogo `soglia`, con Rocco e Zara in scena
 2. `--monta --scena s11,s12,…`: le scene non cambiate non si rigirano. A 1080p servono circa 3,5 secondi per ogni secondo.
 3. Si guarda il montato fermo, a fotogrammi, e si misura l'audio.
 
-Ogni gruppo ha il suo file comune, come `incontro.ts`; `quando` e `ciglia` servono a tutti e per ora si importano da lì.
+Ogni gruppo ha il suo file comune, come `incontro.ts`; `quando` negli episodi nuovi si importa da `cartoni/cel/recitazione`; `ciglia` per ora da lì.
