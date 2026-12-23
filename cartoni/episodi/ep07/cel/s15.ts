@@ -47,7 +47,7 @@ export const regia: Regia = recita({
   luogo: "argine",
   mondoDa: 290,
   voluti: [{ da: 4.2, a: 5, perche: "la corda si spezza" }],
-  tagli: [{ fino: 2.6, primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 1.77, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [2900, 920, 0.63], a: [3060, 920, 0.65] }, { da: [3060, 960, 0.68], a: [3080, 950, 0.72] }]), i.mondo * 1.6),
   meteo: () => ({ vento: 0.45, nebbia: 0.25, piena: 0.85 }),
   attori,

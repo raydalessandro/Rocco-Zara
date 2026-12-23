@@ -28,7 +28,7 @@ export const regia: Regia = recita({
   ...FILM("s06"),
   luogo: "argine",
   mondoDa: 110,
-  tagli: [{ fino: 9.2, primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 7.94, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
     respiro(
       perTaglio(i, [

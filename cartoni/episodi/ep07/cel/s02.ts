@@ -8,7 +8,7 @@ export const regia: Regia = {
   ...FILM("s02"),
   luogo: "argine",
   mondoDa: 24,
-  tagli: [{ fino: 7.6, primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 7.46, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
     respiro(
       perTaglio(i, [

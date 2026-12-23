@@ -41,7 +41,7 @@ export const regia: Regia = recita(
     ...FILM("s22"),
     luogo: "argine",
     mondoDa: 430,
-    tagli: [{ fino: 5, primoPiano: false }, { fino: 7.9, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 3.94, primoPiano: false }, { fino: 6.5, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       scossa(
         i.taglio.n === 0

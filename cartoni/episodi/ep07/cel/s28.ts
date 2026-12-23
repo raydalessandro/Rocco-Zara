@@ -25,7 +25,7 @@ export const regia: Regia = recita(
     ...FILM("s28"),
     luogo: "argine_dente",
     mondoDa: 550,
-    tagli: [{ fino: 8.25, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 6.74, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [VUOTO.x - 120, 800, 1.3], a: [VUOTO.x - 60, 850, 1.05], morbida: true }, { da: [VUOTO.x - 60, 850, 1.05], a: [2935, 890, 0.66], morbida: true }]), i.mondo),
     meteo: () => ({ vento: 0.1, nebbia: 0.12 }),
     attori,

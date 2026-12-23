@@ -45,7 +45,7 @@ export const regia: Regia = recita({
   ...FILM("s25"),
   luogo: "argine_chiuso",
   mondoDa: 490,
-  tagli: [{ fino: 6.25, primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 5.64, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [2740, 880, 0.61], a: [2740, 890, 0.62] }, { da: [2820, 1020, 0.95], a: [2800, 1040, 1.05], morbida: true }]), i.mondo),
   meteo: () => ({ vento: 0.08, nebbia: 0.4 }),
   attori,

@@ -23,7 +23,7 @@ export const regia: Regia = recita({
   ...FILM("s14"),
   luogo: "argine",
   mondoDa: 270,
-  tagli: [{ fino: 5.9, primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 5.64, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
     scossa(
       respiro(perTaglio(i, [{ da: [3060, 780, 0.7], a: [3060, 780, 0.7] }, { da: [3060, 930, 1.3], a: [3060, 940, 1.44] }]), i.mondo),

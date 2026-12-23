@@ -33,7 +33,7 @@ export const regia: Regia = recita(
     ...FILM("s23"),
     luogo: "neve_antica",
     mondoDa: 450,
-    tagli: [{ fino: 6.65, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 6.24, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2420, 880, 0.62], a: [2420, 890, 0.65], morbida: true }, { da: [2260, 960, 0.9], a: [2180, 930, 0.8], morbida: true }]), i.mondo),
     meteo: () => ({ vento: 0.3, nebbia: 0.3 }),
     attori,
