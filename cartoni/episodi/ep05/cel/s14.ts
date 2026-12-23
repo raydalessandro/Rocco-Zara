@@ -2,9 +2,9 @@
 import { ACQUA_BASSA } from "../../../cel/luoghi/conca_molo_rotto";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, detta, muto, rocco } from "./comune";
 
 const A = ACQUA_BASSA;
@@ -30,7 +30,7 @@ export const regia: Regia = recita(
     peso: true,
     tagli: [{ fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [3190, 1080, 0.76], a: [3190, 1080, 0.76] }]), i.mondo),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s14", i.t / i.durata),
     meteo: () => ({ vento: 0.12 }),
     attori,
     cose: (i) => {

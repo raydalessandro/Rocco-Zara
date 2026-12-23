@@ -5,7 +5,8 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { POMERIGGIO, alla, capocorda, detta, muto, rocco, zara } from "./comune";
+import { luceFilm } from "../../../film/colori";
+import { alla, capocorda, detta, muto, rocco, zara } from "./comune";
 
 const TOCCA = { ...POSE.misura, yaw: -1, testaYaw: -0.85, avanti: 40, zampaAlta: 1.1 };
 const D = dove(TOCCA, "zampa");
@@ -34,9 +35,9 @@ export const regia: Regia = recita(
     cielo: 1,
     mondoDa: 680,
     peso: true,
-    tagli: [{ fino: 3.4, primoPiano: false }, { fino: 8.55, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 3.8, primoPiano: false }, { fino: 9.1, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2600, 900, 0.76], a: [2600, 900, 0.76] }, { da: [NOCCA.x + 40, NOCCA.y - 40, 1.9], a: [NOCCA.x + 40, NOCCA.y - 40, 1.9] }, { da: [2540, 920, 0.88], a: [2540, 920, 0.9] }]), i.mondo),
-    luce: () => POMERIGGIO,
+    luce: (i) => luceFilm("ep05", "s22", i.t / i.durata),
     meteo: () => ({ vento: 0.1 }),
     attori,
   },

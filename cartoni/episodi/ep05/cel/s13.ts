@@ -1,9 +1,9 @@
 // s13 · Il molo si siede (p.7): lontano, di fronte, fermissimo. Il molo ha tutto il quadro per sedersi; Rocco scende con lui.
 import { ACQUA_BASSA, MAESTRO, MOLO } from "../../../cel/luoghi/conca_molo_vuoto";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, detta, leonessa, muto, rocco, zara } from "./comune";
 
 /** Quanto è caduto: si inclina sul verso lungo, ci pensa, poi un pezzo alla volta. */
@@ -35,7 +35,7 @@ export const regia: Regia = recita(
     peso: true,
     tagli: [{ fino: 99, primoPiano: false }],
     camera: () => ({ x: 2280, y: 910, z: 0.615 }),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s13", i.t / i.durata),
     meteo: () => ({ vento: 0.2, piena: 1 }),
     attori,
     cose: (i) => [{ tipo: "crollo", piano: "dietro", dati: { u: cade(i), durata: 9 } }],

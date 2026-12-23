@@ -4,7 +4,8 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { POMERIGGIO, capocorda, detta, leonessa, muto, quadro, rocco, testa } from "./comune";
+import { luceFilm } from "../../../film/colori";
+import { capocorda, detta, leonessa, muto, quadro, rocco, testa } from "./comune";
 
 const L = { x: 2000, y: MOLO.piedi + 34 };
 const R = { x: 3560, y: MOLO.piedi + 44 };
@@ -30,9 +31,9 @@ export const regia: Regia = recita(
     cielo: 2,
     mondoDa: 700,
     peso: true,
-    tagli: [{ fino: 3.4, primoPiano: false }, { fino: 5.9, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 2.4, primoPiano: false }, { fino: 4.2, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2720, 900, 0.7], a: [2720, 900, 0.7] }, quadro("orgoglio", [testa("leonessa", L.x, L.y, { dx: 200 })], { verso: 1, davanti: 0.6, testa: 0.36, su: 0.4 }), { da: [2740, 890, 0.7], a: [2740, 890, 0.67], morbida: true }]), i.mondo),
-    luce: () => POMERIGGIO,
+    luce: (i) => luceFilm("ep05", "s23", i.t / i.durata),
     meteo: () => ({ vento: 0.12 }),
     attori,
   },

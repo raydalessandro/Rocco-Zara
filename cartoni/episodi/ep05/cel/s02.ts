@@ -3,12 +3,12 @@ import { FALCATA_GIURATO } from "../../../cel/cast/giurato";
 import { FALCATA_RICCIO } from "../../../cel/cast/riccio";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { aPasso, alla, gracchi, muto, riccio, rocco, va, zara } from "./comune";
 
-const STACCO = 10.8;
+const STACCO = 9.5;
 /** Chi va e viene davanti alle mura, piccolo. */
 function gente(i: Istante): Attore[] {
   const { t } = i;
@@ -40,7 +40,7 @@ export const regia: Regia = recita({
   peso: true,
   tagli: [{ fino: STACCO, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [2520, 960, 0.92], a: [2560, 880, 0.64], morbida: true }, { da: [3560, 1120, 1.5], a: [3620, 1120, 1.56] }]), i.mondo),
-  luce: () => LUCI.giorno,
+  luce: (i) => luceFilm("ep05", "s02", i.t / i.durata),
   meteo: (i) => ({ vento: 0.3, nebbia: 0.45 * (1 - rampa(i.t, 0, 6)) }),
   attori,
 });

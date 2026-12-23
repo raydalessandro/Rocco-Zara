@@ -4,7 +4,8 @@ import { camTra, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { POMERIGGIO, alPasso, alla, detta, rocco, va, zara } from "./comune";
+import { luceFilm } from "../../../film/colori";
+import { alPasso, alla, detta, rocco, va, zara } from "./comune";
 import { CAMERA, GIU, R } from "./s15";
 
 /** Lei sul bordo della banchina, dove il muretto finisce: vicino, non attaccata. */
@@ -38,7 +39,7 @@ export const regia: Regia = recita(
     peso: true,
     tagli: [{ fino: 99, primoPiano: false }],
     camera: (i) => respiro(camTra([CAMERA.x, CAMERA.y, CAMERA.z], [1010, 820, 0.96], raddrizza(i), true), i.mondo),
-    luce: () => POMERIGGIO,
+    luce: (i) => luceFilm("ep05", "s16", i.t / i.durata),
     meteo: () => ({ vento: 0.12 }),
     attori,
   },

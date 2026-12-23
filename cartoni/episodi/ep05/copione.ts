@@ -177,7 +177,7 @@ const SCENE: Inquadratura[] = [
     id: "s13",
     titolo: "Il molo si siede",
     pagina: 7,
-    durata: 12.8,
+    durata: 14.6,
     didascalie: [
       { da: 0.4, a: 4.5, pagina: 7, testo: "L'impalcatura fece un verso lungo, di legno che cambia idea." },
       { da: 4.8, a: 10, pagina: 7, testo: "Poi il molo delle conche sedette in acqua, con calma, come chi ha finito il turno." },
@@ -189,7 +189,7 @@ const SCENE: Inquadratura[] = [
     id: "s14",
     titolo: "Volevo",
     pagina: 8,
-    durata: 10.7,
+    durata: 12.4,
     entrata: { tipo: "dissolvenza", durata: 1.5 },
     didascalie: [
       { da: 1.8, a: 3.3, pagina: 8, testo: "«Scusa,»", chi: "rocco" },
@@ -203,7 +203,7 @@ const SCENE: Inquadratura[] = [
     id: "s15",
     titolo: "Contare i danni",
     pagina: 9,
-    durata: 13,
+    durata: 14,
     entrata: { tipo: "dissolvenza", durata: 2 },
     didascalie: [
       { da: 2.3, a: 6.8, pagina: 9, testo: "Lo fecero uscire dall'acqua senza dirgli niente, che è il modo peggiore." },
@@ -273,7 +273,7 @@ const SCENE: Inquadratura[] = [
     id: "s20",
     titolo: "Fermo il grosso",
     pagina: 13,
-    durata: 16.3,
+    durata: 18.6,
     entrata: { tipo: "dissolvenza", durata: 1.5 },
     didascalie: [
       { da: 1.8, a: 5.5, pagina: 13, testo: "Rocco ci mise la spalla, poi la fronte, poi tutto." },
@@ -287,7 +287,7 @@ const SCENE: Inquadratura[] = [
     id: "s21",
     titolo: "Vediamo per cosa",
     pagina: 13,
-    durata: 14.9,
+    durata: 16.2,
     entrata: { tipo: "dissolvenza", durata: 2 },
     didascalie: [
       { da: 2.3, a: 4.6, pagina: 13, testo: "«Grande e basta,»", chi: "leonessa" },
@@ -316,7 +316,7 @@ const SCENE: Inquadratura[] = [
     id: "s23",
     titolo: "Il danno è reso",
     pagina: 14,
-    durata: 8.1,
+    durata: 10.6,
     didascalie: [
       { da: 0.4, a: 4.2, pagina: 14, testo: "«Il comune registra: il danno è reso,»", chi: "leonessa" },
       { da: 4.5, a: 7.1, pagina: 14, testo: "«Reso non è giurato.»", chi: "leonessa" },
@@ -342,7 +342,7 @@ const SCENE: Inquadratura[] = [
     id: "s25",
     titolo: "Due",
     pagina: 15,
-    durata: 14.5,
+    durata: 16.2,
     entrata: { tipo: "dissolvenza", durata: 1.5 },
     didascalie: [
       { da: 1.8, a: 7.1, pagina: 15, testo: "Poi, siccome nessuno guardava, spinse un sassolino piatto sull'acqua, con la nocca." },
@@ -355,7 +355,7 @@ const SCENE: Inquadratura[] = [
     id: "s26",
     titolo: "La fronte sul palo",
     pagina: 16,
-    durata: 17,
+    durata: 18.4,
     entrata: { tipo: "dissolvenza", durata: 2 },
     didascalie: [
       { da: 2.3, a: 6.6, pagina: 16, testo: "La luna salì sopra il ruggito, che di notte sembrava più largo." },

@@ -3,7 +3,8 @@ import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { MATTINO, alPasso, alla, rocco, roccoVa, va, zara } from "./comune";
+import { luceFilm } from "../../../film/colori";
+import { alPasso, alla, rocco, roccoVa, va, zara } from "./comune";
 
 const STACCO = 5.6;
 function attori(i: Istante): Attore[] {
@@ -28,7 +29,7 @@ export const regia: Regia = recita(
     cielo: 3,
     mondoDa: 60,
     peso: true,
-    tagli: [{ fino: STACCO, fuoco: "terra", primoPiano: false, luogo: "forterocca" }, { fino: 10, primoPiano: false, sfuma: 1.2 }, { fino: 99, fuoco: "figure", primoPiano: false }],
+    tagli: [{ fino: STACCO, fuoco: "terra", primoPiano: false, luogo: "forterocca" }, { fino: 9.3, primoPiano: false, sfuma: 1.2 }, { fino: 99, fuoco: "figure", primoPiano: false }],
     camera: (i) => {
       const c = respiro(perTaglio(i, [
         { da: [1660, 1380, 1.5], a: [2420, 1370, 1.36] },
@@ -38,7 +39,7 @@ export const regia: Regia = recita(
       // la terra trema a ogni colpo d'acqua, pianissimo
       return i.taglio.n === 0 ? scossa(c, i.t, 3.4, 5, 1.4) : c;
     },
-    luce: () => MATTINO,
+    luce: (i) => luceFilm("ep05", "s01", i.t / i.durata),
     meteo: () => ({ vento: 0.15, nebbia: 0.8 }),
     velo: (i) => (i.t < 3 ? { colore: "#12110f", forza: 1 - rampa(i.t, 0.6, 2.8) } : null),
     attori,

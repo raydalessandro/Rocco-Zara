@@ -9,14 +9,14 @@ import { recita } from "../../../cel/recitazione";
 import { alla, muto, quadro, rocco, tasso, testa } from "./comune";
 
 const T = { x: 2660, y: 1370 };
-const MOLO = 15.55;
+const MOLO = 11.35;
 const R = { x: 700, y: 1262 };
 function attori(i: Istante): Attore[] {
   const { t } = i;
   if (i.taglio.n === 3) {
     const sente = rampa(t, alla(i, "la sentì") - 0.1, alla(i, "la sentì") + 0.25);
     const freddo = rampa(t, alla(i, "gli mise freddo") - 0.2, alla(i, "gli mise freddo") + 0.5);
-    return [rocco(i, R.x, R.y, { yaw: -0.85, testaYaw: -0.9 + 0.15 * sente, testaPitch: 0.3 - 0.2 * sente, orecchie: [0.4 - 0.5 * sente, 0.4], gx: 0.6 * sente, pena: 0.4 * freddo, trema: 0.7 * freddo * (1 - rampa(t, 19.4, 20.2)), sorriso: -0.1 * freddo, collo: 14 * freddo })];
+    return [rocco(i, R.x, R.y, { yaw: -0.85, testaYaw: -0.9 + 0.15 * sente, testaPitch: 0.3 - 0.2 * sente, orecchie: [0.4 - 0.5 * sente, 0.4], gx: 0.6 * sente, pena: 0.4 * freddo, trema: 0.7 * freddo * (1 - rampa(t, i.durata - 1.6, i.durata - 0.8)), sorriso: -0.1 * freddo, collo: 14 * freddo })];
   }
   const occhi = [3, alla(i, "Mi offro") - 1.4, alla(i, "Volontario") + 0.2].map((q) => occhiAlleUscite(t, q));
   const o = { gx: occhi.reduce((s, q) => s + q.gx!, 0), gy: occhi.reduce((s, q) => s + q.gy!, 0) };
@@ -34,7 +34,7 @@ export const regia: Regia = recita(
     cielo: 3,
     mondoDa: 560,
     peso: true,
-    tagli: [{ fino: 4.75, primoPiano: false }, { fino: 10.6, fuoco: "figure", primoPiano: false }, { fino: MOLO, primoPiano: false }, { fino: 99, luogo: "conca_molo_rotto", primoPiano: false, sfuma: 1.2 }],
+    tagli: [{ fino: 4.25, primoPiano: false }, { fino: 8.0, fuoco: "figure", primoPiano: false }, { fino: MOLO, primoPiano: false }, { fino: 99, luogo: "conca_molo_rotto", primoPiano: false, sfuma: 1.2 }],
     camera: (i) =>
       respiro(
         perTaglio(i, [

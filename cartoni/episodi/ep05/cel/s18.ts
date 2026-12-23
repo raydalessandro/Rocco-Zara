@@ -1,9 +1,9 @@
 // s18 · Solo fermo (p.11): lei in primo piano, controluce. Poi il palo maestro coricato, da un bordo all'altro, e Rocco piccolo accanto.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, detta, leonessa, quadro, rocco, testa } from "./comune";
 import { BAGNATO, L, R, fila } from "./s17";
 
@@ -29,7 +29,7 @@ export const regia: Regia = recita(
     cielo: 5,
     mondoDa: 520,
     peso: true,
-    tagli: [{ fino: 4.9, fuoco: "figure", primoPiano: false }, { fino: 14.6, primoPiano: false }, { fino: 18.8, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 4.95, fuoco: "figure", primoPiano: false }, { fino: 9.9, primoPiano: false }, { fino: 12.35, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(
         perTaglio(i, [
@@ -40,7 +40,7 @@ export const regia: Regia = recita(
         ]),
         i.mondo,
       ),
-    luce: () => LUCI.tramonto,
+    luce: (i) => luceFilm("ep05", "s18", i.t / i.durata),
     meteo: () => ({ vento: 0.15 }),
     attori,
   },

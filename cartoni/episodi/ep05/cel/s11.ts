@@ -2,15 +2,15 @@
 import { MOLO } from "../../../cel/luoghi/conca_molo";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, daLeonessa, detta, leonessa, muto, quadro, riccio, rocco, testa, va } from "./comune";
 
 const Y = MOLO.piedi + 24;
 const L = { x: 2020, y: Y + 6 };
 const R = { x: 2960, y: Y + 16 };
-const FERMA = 5.6;
+const FERMA = 4.9;
 const T = testa("leonessa", L.x, L.y);
 const Q = [
   { da: [1900, 900, 0.7], a: [2150, 900, 0.72] },
@@ -47,9 +47,9 @@ export const regia: Regia = recita(
     cielo: 7,
     mondoDa: 330,
     peso: true,
-    tagli: [{ fino: 5.2, primoPiano: false }, { fino: 10.4, fuoco: "figure", primoPiano: false }, { fino: 13.6, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 4.5, primoPiano: false }, { fino: 9.4, fuoco: "figure", primoPiano: false }, { fino: 12.5, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, Q), i.mondo),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s11", i.t / i.durata),
     meteo: () => ({ vento: 0.2 }),
     attori,
   },

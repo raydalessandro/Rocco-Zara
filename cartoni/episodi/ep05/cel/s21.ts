@@ -2,9 +2,9 @@
 import { MOLO } from "../../../cel/luoghi/conca_molo_nuovo";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, daLeonessa, detta, leonessa, muto, quadro, rocco, testa, va } from "./comune";
 import { R, TIENE } from "./s20";
 
@@ -34,7 +34,7 @@ export const regia: Regia = recita(
     cielo: 11,
     mondoDa: 640,
     peso: true,
-    tagli: [{ fino: 4.6, primoPiano: false }, { fino: 9.9, fuoco: "figure", primoPiano: false }, { fino: 12.6, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+    tagli: [{ fino: 4.6, primoPiano: false }, { fino: 9.75, fuoco: "figure", primoPiano: false }, { fino: 11.55, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
     camera: (i) =>
       respiro(
         perTaglio(i, [
@@ -45,7 +45,7 @@ export const regia: Regia = recita(
         ]),
         i.mondo,
       ),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s21", i.t / i.durata),
     meteo: () => ({ vento: 0.2 }),
     attori,
   },

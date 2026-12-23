@@ -6,9 +6,10 @@ import { POSE, dove } from "../../../cel/cast/rocco/moto";
 import { LUCE_ALBA_ROSA } from "../../../cel/luoghi/forterocca/comune/fuochi";
 import { MAESTRO, MOLO } from "../../../cel/luoghi/conca_molo_vuoto";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
+import { mescolaLuce } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, capocorda, muto, riccio, rocco } from "./comune";
 
 /** Rocco con la fronte sul palo maestro, corno compreso. È la stessa posa in s20 e s21. */
@@ -47,7 +48,7 @@ export const regia: Regia = recita(
     peso: true,
     tagli: [{ fino: 99, primoPiano: false }],
     camera: () => CAMERA,
-    luce: (i) => mescolaLuce(LUCE_ALBA_ROSA, LUCI.giorno, rampa(giornata(i), 0.1, 0.75)),
+    luce: (i) => mescolaLuce(LUCE_ALBA_ROSA, luceFilm("ep05", "s21"), rampa(giornata(i), 0.1, 0.75)),
     meteo: () => ({ vento: 0.2 }),
     attori,
     cose: (i) => [{ tipo: "crollo", piano: "dietro", dati: { u: 0, nuovo: true, fatti: 0.3 + 0.7 * giornata(i) } }],

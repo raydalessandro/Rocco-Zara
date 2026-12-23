@@ -5,9 +5,9 @@ import { aScatti } from "../../../cel/cast/cecca/gesti";
 import { TETTO } from "../../../cel/luoghi/forterocca_mercato";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { aPasso, alla, cecca, detta, muto, riccio, sorcio, va } from "./comune";
 
 const C = { x: TETTO.x + 40, y: TETTO.y + 6 };
@@ -49,7 +49,7 @@ export const regia: Regia = recita(
     cielo: 4,
     mondoDa: 240,
     peso: true,
-    tagli: [{ fino: 4.4, primoPiano: false }, { fino: 7, primoPiano: false }, { fino: 9.4, primoPiano: false }, { fino: 12.4, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 4.9, primoPiano: false }, { fino: 6.6, primoPiano: false }, { fino: 8.7, primoPiano: false }, { fino: 11.6, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(
         perTaglio(i, [
@@ -61,7 +61,7 @@ export const regia: Regia = recita(
         ]),
         i.mondo,
       ),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s07", i.t / i.durata),
     meteo: () => ({ vento: 0.2, luccichii: 0.6 }),
     attori,
     cose,

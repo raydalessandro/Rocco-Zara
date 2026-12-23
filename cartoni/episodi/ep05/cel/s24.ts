@@ -6,7 +6,8 @@ import { camTra, perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { SERA, alla, muto, riccio, rocco } from "./comune";
+import { luceFilm } from "../../../film/colori";
+import { alla, muto, riccio, rocco } from "./comune";
 
 const R = { x: 760, y: 1266 };
 function attori(i: Istante): Attore[] {
@@ -26,9 +27,9 @@ export const regia: Regia = recita(
     cielo: 6,
     mondoDa: 730,
     peso: true,
-    tagli: [{ fino: 9.7, primoPiano: false }, { fino: 99, primoPiano: false }],
-    camera: (i) => respiro(i.taglio.n === 0 ? camTra([2500, 900, 0.66], [2060, 900, 0.66], rampa(i.t, 0, 9.7), true) : perTaglio(i, [{ da: [0, 0, 1], a: [0, 0, 1] }, { da: [1290, 880, 0.88], a: [1240, 890, 0.94], morbida: true }]), i.mondo),
-    luce: () => SERA,
+    tagli: [{ fino: 8.9, primoPiano: false }, { fino: 99, primoPiano: false }],
+    camera: (i) => respiro(i.taglio.n === 0 ? camTra([2500, 900, 0.66], [2060, 900, 0.66], rampa(i.t, 0, 8.9), true) : perTaglio(i, [{ da: [0, 0, 1], a: [0, 0, 1] }, { da: [1290, 880, 0.88], a: [1240, 890, 0.94], morbida: true }]), i.mondo),
+    luce: (i) => luceFilm("ep05", "s24", i.t / i.durata),
     meteo: () => ({ vento: 0.12, piena: 0 }),
     attori,
   },

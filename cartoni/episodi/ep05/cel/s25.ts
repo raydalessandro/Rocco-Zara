@@ -5,7 +5,8 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { SERA, alla, rocco } from "./comune";
+import { luceFilm } from "../../../film/colori";
+import { alla, rocco } from "./comune";
 
 const R = { x: 1880, y: RIVA.piedi + 24 };
 const SPINGE = { ...POSE.misura, yaw: 0.95, testaYaw: 0.85, avanti: 30, zampaAlta: 0.25 };
@@ -34,9 +35,9 @@ export const regia: Regia = recita(
     cielo: 8,
     mondoDa: 760,
     peso: true,
-    tagli: [{ fino: 4.1, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 3.6, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2150, 960, 1.02], a: [2150, 965, 1.05], morbida: true }, { da: [2620, 960, 0.86], a: [2620, 960, 0.86] }]), i.mondo),
-    luce: () => SERA,
+    luce: (i) => luceFilm("ep05", "s25", i.t / i.durata),
     meteo: () => ({ vento: 0.05 }),
     attori,
     cose,

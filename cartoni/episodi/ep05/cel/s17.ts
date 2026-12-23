@@ -1,9 +1,9 @@
 // s17 · Ripara (p.11): la Leonessa contro il tramonto, i giurati in fila dietro. Rocco aspetta la sentenza a testa bassa; alla parola la alza.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { daLeonessa, detta, leonessa, muto, quadro, rocco, testa, va } from "./comune";
 
 /** Lo stesso posto in s17 e s18. */
@@ -35,7 +35,7 @@ export const regia: Regia = recita(
     cielo: 5,
     mondoDa: 500,
     peso: true,
-    tagli: [{ fino: 5.75, primoPiano: false }, { fino: 9.6, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 5.95, primoPiano: false }, { fino: 9.6, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(
         perTaglio(i, [
@@ -45,7 +45,7 @@ export const regia: Regia = recita(
         ]),
         i.mondo,
       ),
-    luce: () => LUCI.tramonto,
+    luce: (i) => luceFilm("ep05", "s17", i.t / i.durata),
     meteo: () => ({ vento: 0.15 }),
     attori,
   },

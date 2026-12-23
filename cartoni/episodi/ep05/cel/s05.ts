@@ -2,8 +2,8 @@
 import { PALO, PORTA } from "../../../cel/luoghi/forterocca_piazza";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { gracchi, muto, riccio, rocco, zara } from "./comune";
 
 const CAPRIOLO = { x: 1960, y: 1330 };
@@ -25,7 +25,7 @@ export const regia: Regia = recita({
   cielo: 6,
   mondoDa: 180,
   peso: true,
-  tagli: [{ fino: 3.6, fuoco: "figure", primoPiano: false }, { fino: 6.2, primoPiano: false }, { fino: 8.75, primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 4.4, fuoco: "figure", primoPiano: false }, { fino: 5.9, primoPiano: false }, { fino: 8.4, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
     respiro(
       perTaglio(i, [
@@ -36,7 +36,7 @@ export const regia: Regia = recita({
       ]),
       i.mondo,
     ),
-  luce: () => LUCI.giorno,
+  luce: (i) => luceFilm("ep05", "s05", i.t / i.durata),
   meteo: () => ({ vento: 0.4 }),
   attori,
 });

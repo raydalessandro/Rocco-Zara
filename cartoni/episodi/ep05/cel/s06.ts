@@ -2,9 +2,9 @@
 import { doppioPasso } from "../../../cel/cast/orso/posa";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, detta, orso, rocco, testa, quadro, zara } from "./comune";
 
 const ORSO = { x: 1540, y: 1310 };
@@ -40,9 +40,9 @@ export const regia: Regia = recita(
     cielo: 2,
     mondoDa: 210,
     peso: true,
-    tagli: [{ fino: 3.55, primoPiano: false }, { fino: 6.4, fuoco: "figure", primoPiano: false }, { fino: 8.35, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 3.8, primoPiano: false }, { fino: 6.4, fuoco: "figure", primoPiano: false }, { fino: 8.8, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, Q), i.mondo),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s06", i.t / i.durata),
     meteo: () => ({ vento: 0.2 }),
     attori,
   },

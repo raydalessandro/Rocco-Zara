@@ -3,9 +3,9 @@
 import { MAESTRO, MOLO } from "../../../cel/luoghi/conca_molo_vuoto";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, detta, muto, quadro, rocco, roccoVa, testa, zara } from "./comune";
 
 const Y = MOLO.piedi + 24;
@@ -36,7 +36,7 @@ export const regia: Regia = recita(
     cielo: 7,
     mondoDa: 360,
     peso: true,
-    tagli: [{ fino: 2.9, primoPiano: false }, { fino: 6.3, primoPiano: false }, { fino: 9.1, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 2.55, primoPiano: false }, { fino: 5.1, primoPiano: false }, { fino: 7.45, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(
         perTaglio(i, [
@@ -47,7 +47,7 @@ export const regia: Regia = recita(
         ]),
         i.mondo,
       ),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s12", i.t / i.durata),
     meteo: (i) => ({ vento: 0.3, piena: rampa(i.t, 0.4, detta(i, "Il guaio").a) }),
     attori,
     cose: (i) => [{ tipo: "crollo", piano: "dietro", dati: { u: pende(i), durata: 9 } }],

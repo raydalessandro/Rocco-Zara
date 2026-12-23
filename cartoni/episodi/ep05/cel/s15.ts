@@ -3,7 +3,8 @@ import { respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { POMERIGGIO, alla, rocco } from "./comune";
+import { luceFilm } from "../../../film/colori";
+import { alla, rocco } from "./comune";
 
 /** Lo stesso posto in s15 e s16. */
 export const R = { x: 560, y: 1262 };
@@ -28,7 +29,7 @@ export const regia: Regia = recita(
     peso: true,
     tagli: [{ fino: 99, primoPiano: false }],
     camera: (i) => respiro(CAMERA, i.mondo),
-    luce: () => POMERIGGIO,
+    luce: (i) => luceFilm("ep05", "s15", i.t / i.durata),
     meteo: () => ({ vento: 0.12 }),
     attori,
   },

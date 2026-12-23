@@ -2,9 +2,9 @@
 import { quadro, taglio } from "../../../cel/inquadrature";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, detta, rocco, testa, zara } from "./comune";
 
 const Z = { x: 1900, y: 1320 };
@@ -28,7 +28,7 @@ export const regia: Regia = recita(
     peso: true,
     tagli: [taglio(Q[0], 99, { primoPiano: false, fuoco: "tutto" })],
     camera: (i) => respiro(perTaglio(i, Q), i.mondo),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s04", i.t / i.durata),
     meteo: () => ({ vento: 0.2 }),
     attori,
   },

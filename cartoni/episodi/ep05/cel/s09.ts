@@ -2,14 +2,14 @@
 import { MOLO } from "../../../cel/luoghi/conca_molo";
 import { respiro } from "../../../cel/motore/camera";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { clamp, dado, lerp, liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, capocorda, muto, rocco, zara } from "./comune";
 
 const Y = MOLO.piedi + 20;
 const PILA = { x: 2120, y: Y + 24 };
-const STACCO = 4.75;
+const STACCO = 5.05;
 const W = 150;
 /** La pila: tre, due, una. */
 const CESTE = [[-1, 0], [0, 0], [1, 0], [-0.5, 1], [0.5, 1], [0, 2]] as const;
@@ -68,7 +68,7 @@ export const regia: Regia = recita(
     peso: true,
     tagli: [{ fino: STACCO, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(i.taglio.n === 0 ? { x: 2420, y: 930, z: 0.78 } : { x: 2320, y: 900, z: 0.8 }, i.mondo),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s09", i.t / i.durata),
     meteo: () => ({ vento: 0.2 }),
     attori,
     cose,

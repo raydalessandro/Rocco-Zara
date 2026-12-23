@@ -3,9 +3,9 @@ import { GIUNTE } from "../../../cel/cast/tasso/gesti";
 import { TRA_I_BANCHI } from "../../../cel/luoghi/forterocca_mercato";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { alla, roccoVa, tasso, zara } from "./comune";
 
 const PIANO = 2.6;
@@ -28,7 +28,7 @@ export const regia: Regia = recita({
   peso: true,
   tagli: [{ fino: 99, primoPiano: false }],
   camera: (i) => respiro(camTra([2050, 940, 0.82], [3260, 950, 0.8], rampa(i.t, 0.1, PIANO), true), i.mondo),
-  luce: () => LUCI.giorno,
+  luce: (i) => luceFilm("ep05", "s08", i.t / i.durata),
   meteo: () => ({ vento: 0.2 }),
   attori,
 });

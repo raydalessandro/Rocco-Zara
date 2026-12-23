@@ -12,7 +12,7 @@ import { TIENE } from "./s20";
 
 const FRONTE = { ...TIENE, pianta: 0, spinta: 0, testaPitch: 0.2, collo: 14 };
 const R = { x: MAESTRO.x + 20 - dove(FRONTE, "base").x, y: MOLO.piedi + 40 };
-const TANA = 11.3;
+const TANA = 10.25;
 const Z = { x: 1980, y: 1330 };
 function attori(i: Istante): Attore[] {
   const { t } = i;

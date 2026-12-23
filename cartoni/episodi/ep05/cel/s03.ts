@@ -4,8 +4,8 @@ import { GIUNTE } from "../../../cel/cast/tasso/gesti";
 import { quadro, taglio } from "../../../cel/inquadrature";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { recita } from "../../../cel/recitazione";
+import { luceFilm } from "../../../film/colori";
 import { aPasso, alla, muto, riccio, rocco, tasso, testa, va, zara } from "./comune";
 
 const TASSO = { x: 2330, y: 1290 };
@@ -43,9 +43,9 @@ export const regia: Regia = recita(
     cielo: 2,
     mondoDa: 130,
     peso: true,
-    tagli: [{ fino: 7.45, primoPiano: false }, { fino: 10.45, primoPiano: false }, taglio({ ...Q[2], fuoco: "figure" } as never, 13.4, { primoPiano: false }), { fino: 99, fuoco: "figure", primoPiano: false }],
+    tagli: [{ fino: 7.3, primoPiano: false }, { fino: 10.3, primoPiano: false }, taglio({ ...Q[2], fuoco: "figure" } as never, 13, { primoPiano: false }), { fino: 99, fuoco: "figure", primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, Q as never), i.mondo),
-    luce: () => LUCI.giorno,
+    luce: (i) => luceFilm("ep05", "s03", i.t / i.durata),
     meteo: () => ({ vento: 0.25 }),
     attori,
   },
