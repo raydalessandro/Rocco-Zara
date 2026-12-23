@@ -27,9 +27,9 @@ const prato = prateria(W, VERDI, {
   da: 0, a: W, alto: (x) => riva(x) + 26 + 34 * clamp((1700 - x) / 700), fondo: 1780, fitto: 11, h: [26, 86], seme: 137,
   fiori: { quanti: 0.03, colori: ["#fffaf0", "#ffd24d"] },
 });
-const VISTA = { w: W, h: H, or: OR, riva: W + 500 };
+const VISTA = { w: W, h: H, or: OR, riva: W + 500, mille: 2.2 };
 /** l'acqua vicina, sullo stesso piano delle canne */
-const VICINA: Specchio = { or: 1010, fondo: 1560, da: () => 0, a: (y) => (y < 1168 ? W : lerp(1500, 300, clamp((y - 1168) / 420))), seme: 143, n: 380, scala: 1.15 };
+const VICINA: Specchio = { or: 1010, fondo: 1560, da: () => 0, a: (y) => (y < 1168 ? W : 1440 - 1500 * Math.pow(clamp((y - 1168) / 520), 1 / 1.35)), seme: 143, n: 380, scala: 1.15, mille: 5.5 };
 
 /** Il canneto: `DIETRO` alle figure, `DAVANTI` solo ai lati, per non coprirle. */
 export const CANNETO = { da: 1250, a: 4100 } as const;
