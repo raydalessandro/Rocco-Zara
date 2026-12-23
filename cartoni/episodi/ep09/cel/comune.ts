@@ -95,7 +95,7 @@ export function marcia(t: number, durata: number, x: number, y: number, verso: 1
   return { x: x + (m.dx - z.dx) / z.scala, y: y + (m.dy - z.dy) / z.scala, scala: m.scala / z.scala, posa: { ...m.posa, testaYaw: 1.35 * verso, testaPitch: 0.16 + (m.posa.testaPitch ?? 0) } };
 }
 /**
- * La posa di `incide` a ogni istante. Quel conto è lungo, quindi si fa quattro volte al secondo mentre la punta gira e
+ * La posa di `incide` a ogni istante. Quel conto è lungo, quindi si fa tre volte al secondo mentre la punta gira e
  * dodici quando si alza; in mezzo si sfuma. Le chiavi cadono sul momento in cui il segno si chiude.
  */
 export function gestoCheIncide(c: Parameters<typeof incide>[1]): (t: number) => PosaRocco {
@@ -103,7 +103,7 @@ export function gestoCheIncide(c: Parameters<typeof incide>[1]): (t: number) => 
   const fatte = new Map<number, Record<string, unknown>>();
   const chiave = (t: number) => fatte.get(t) ?? fatte.set(t, incide(t, c).posa as Record<string, unknown>).get(t)!;
   return (t) => {
-    const n = t < chiude ? 4 : 12;
+    const n = t < chiude ? 3 : 12;
     const u = (clamp(t, c.da - 0.25, chiude + 1.2) - chiude) * n;
     const k = Math.floor(u + 1e-9);
     const [a, b] = [chiave(chiude + k / n), chiave(chiude + (k + 1) / n)];
