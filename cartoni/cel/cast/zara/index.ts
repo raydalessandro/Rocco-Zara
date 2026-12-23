@@ -1,715 +1,348 @@
-// cartoni/cel/cast/zara/index.ts — Zara seduta: strisce che stanno sulla pelle, pelo che si gonfia, coda che parla.
+// cartoni/cel/cast/zara/index.ts — Zara: una schiena sola dalla groppa alla nuca, zampe che ne nascono.
 //
-// È il pupazzo della prova, portato qui com'era. Da rifare sulla scheda
-// (saga/bible/zara.md, «Morfologia di reference»): il segno a Y in fronte, le strisce
-// asimmetriche, i colori sulle ancore; e, chiesto da Ray, il corpo e l'attacco delle zampe.
+// Comanda la scheda (saga/bible/zara.md, «Morfologia di reference»): asciutta, zampe lunghe,
+// strisce fitte su spalle e coda e rade sui fianchi, mai speculari; il segno a Y in fronte; gli
+// ocelli dietro le orecchie; la coda avvolta da seduta. Fanno eccezione gli occhi grandi
+// (docs/STILE_CARTONI.md).
+//
+//   posa.ts        che cosa le si può chiedere        scheletro.ts   dalla posa alle ossa (puro)
+//   pelle.ts       tubi, strisce, ciuffi, attacchi    testa.ts       la testa      colori.ts   le ancore
 
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
-import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
-import { type P, TAU, curva, lerp, ondeggia, palla, type Terna, terna } from "../../motore/numeri";
+import { Forma, type Pezzo, pezzo, tratto } from "../../motore/inchiostro";
+import { type P, TAU, clamp, curva, lerp } from "../../motore/numeri";
+import { colori } from "./colori";
+import { type Striscia, Tubo, type Vista, ciuffo, dritto, pezzoNascente, sfera, strisce, vista, zona } from "./pelle";
 import type { PosaZara } from "./posa";
+import { type Zampa, scheletro } from "./scheletro";
+import { capo, testa } from "./testa";
 
-const ZA = {
-  base: "#e8963f",
-  scuro: "#cf7a33",
-  crema: "#fbeed2",
-  striscia: "#3d241b",
-  ink: "#3b2219",
-  naso: "#d97c70",
-  dentro: "#eeb79c",
+/** Le strisce della schiena [u, a]: u da 0 (groppa) a 1 (nuca), a attorno (− la sua destra). Fitte sulle spalle, rade sui fianchi. Dove nascono le zampe finiscono sul fianco, non sotto. */
+const SCHIENA: readonly Striscia[] = [
+  // la sua destra
+  [[[0.03, -0.1], [0.06, -0.9], [0.04, -1.5]], 9],
+  [[[0.13, 0.12], [0.17, -0.8], [0.15, -1.45]], 10],
+  [[[0.3, -0.05], [0.33, -0.75], [0.31, -1.35], [0.33, -1.85]], 10],
+  [[[0.46, 0.1], [0.475, -0.7], [0.45, -1.2]], 8],
+  [[[0.565, -0.15], [0.585, -0.9], [0.57, -1.6]], 10],
+  [[[0.655, 0.05], [0.665, -0.8], [0.645, -1.4]], 8],
+  [[[0.735, -0.2], [0.735, -1], [0.71, -1.8]], 10],
+  [[[0.82, 0], [0.815, -1], [0.785, -1.9], [0.765, -2.2]], 10],
+  [[[0.9, -0.1], [0.89, -1.1], [0.86, -1.95], [0.845, -2.25]], 10],
+  [[[0.965, -0.3], [0.955, -1.2], [0.935, -1.75]], 8],
+  // la sua sinistra
+  [[[0, 0.3], [0.02, 1], [0, 1.5]], 9],
+  [[[0.09, 0.2], [0.115, 0.9], [0.1, 1.55]], 10],
+  [[[0.21, 0.25], [0.235, 0.9], [0.22, 1.4]], 9],
+  [[[0.385, 0.1], [0.41, 0.9], [0.39, 1.6], [0.41, 2]], 10],
+  [[[0.53, 0.2], [0.54, 0.9], [0.52, 1.5]], 9],
+  [[[0.61, 0.1], [0.625, 0.95], [0.605, 1.7]], 10],
+  [[[0.695, 0.25], [0.7, 1], [0.68, 1.5]], 8],
+  [[[0.775, 0.05], [0.77, 1], [0.745, 1.9], [0.725, 2.2]], 10],
+  [[[0.86, 0.2], [0.85, 1.1], [0.825, 1.9]], 10],
+  [[[0.935, 0.1], [0.925, 1.1], [0.9, 2], [0.885, 2.3]], 9],
+];
+/** Le zampe: a = 0 davanti, ±π/2 di fuori (il lato lo mette chi disegna). Una lista per zampa: tutte diverse. */
+const ZAMPE: Record<string, readonly Striscia[]> = {
+  "davanti-1": [
+    [[[0.4, 0.1], [0.42, 1], [0.4, 1.9]], 8],
+    [[[0.52, -0.3], [0.545, 0.7], [0.53, 1.7]], 8],
+    [[[0.67, 0.3], [0.685, 1.2], [0.67, 2.2]], 7],
+  ],
+  davanti1: [
+    [[[0.36, 0.5], [0.38, 1.2], [0.37, 2.1]], 8],
+    [[[0.47, 0], [0.49, 1], [0.475, 1.7]], 7],
+    [[[0.6, -0.2], [0.62, 0.8], [0.6, 2]], 8],
+    [[[0.74, 0.4], [0.75, 1.2]], 6],
+  ],
+  "dietro-1": [
+    [[[0.19, 0.35], [0.235, 1.3], [0.21, 2.3]], 10],
+    [[[0.34, 0.5], [0.37, 1.3], [0.35, 2.4]], 9],
+    [[[0.51, 0.8], [0.53, 1.6], [0.52, 2.3]], 7],
+    [[[0.7, 1], [0.71, 2], [0.7, 2.8]], 6],
+  ],
+  dietro1: [
+    [[[0.16, 0.4], [0.195, 1.2], [0.18, 2]], 9],
+    [[[0.27, 0.3], [0.3, 1.1], [0.29, 2.4]], 10],
+    [[[0.44, 0.7], [0.46, 1.5], [0.45, 2.4]], 8],
+    [[[0.62, 0.9], [0.63, 1.8]], 6],
+  ],
+};
+/** Quanto sale la crema della pancia: angolo da cui comincia, lungo la schiena. */
+const PANCIA: readonly P[] = [
+  [0.1, 3.0],
+  [0.24, 2.55],
+  [0.45, 2.4],
+  [0.62, 2.3],
+  [0.74, 2.05],
+  [0.86, 1.95],
+  [1, 1.75],
+];
+const pancia = (u: number) => {
+  const i = Math.max(0, PANCIA.findIndex((q, k) => u <= PANCIA[Math.min(k + 1, PANCIA.length - 1)][0]));
+  const [a, b] = [PANCIA[i], PANCIA[Math.min(i + 1, PANCIA.length - 1)]];
+  return b[0] === a[0] ? a[1] : lerp(a[1], b[1], clamp((u - a[0]) / (b[0] - a[0])));
 };
 
 function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   const { c, w: ow } = pn;
-  const {
-    yaw = 0.62,
-    testaYaw = 0.5,
-    testaPitch = 0,
-    testaRoll = 0,
-    chiuso = 0,
-    gx = 0,
-    gy = 0,
-    bocca = 0,
-    sorriso = 0.2,
-    orecchie = [0, 0],
-    gonfia = 0,
-    rabbia = 0,
-    pup = 0.42,
-    felice = 0,
-    coda = 0,
-    schiaccia = 0,
-    sorpresa = 0,
-    alza = 0,
-  } = posa;
-  const g = gonfia,
-    sq = 1 - schiaccia * 0.08;
-  const B = terna([x, y - 150 * s, 0], { yaw, s, sy: sq });
-  const b = (x: number, y: number, z: number, r: number) => palla(B, [x, y, z], r);
-  const lato = yaw > 0 ? -1 : 1;
-  const stri = (c: CanvasRenderingContext2D, T: Terna, P: readonly P[], k = 9) =>
-    tratto(
-      c,
-      P.map((q) => T.pro(q)),
-      k * s,
-      ZA.striscia,
-      [0.25, 0],
-    );
-  // coda: dietro, poi gira davanti ai piedi
-  const co = Math.sin(t * 1.6) * 0.5 + coda;
-  const Q = curva(
-    [
-      [0, 112, -96],
-      [lato * 80, 130, -110],
-      [lato * 158, 124 - co * 8, -90],
-      [lato * 214, 88 - co * 26, -60],
-      [lato * 216 + co * 12, 34 - co * 40, -40],
-    ].map((q) => B.pro(q)),
-    7,
-  );
-  const FC = new Forma();
-  FC.catena(Q.map((q, i) => [q[0], q[1], lerp(17, 14, i / Q.length) * s * (1 + g * 0.35)]));
-  const codaDis = () =>
-    pezzo(pn, FC, {
-      base: ZA.base,
-      w: ow,
-      ink: ZA.ink,
-      luce: [5 * s, -6 * s],
-      deco: (c) => {
-        const n = Q.length;
-        for (let i = 3; i < n - 7; i += 4) {
-          const q = Q[i],
-            e = Q[i + 1];
-          const dx = e[0] - q[0],
-            dy = e[1] - q[1],
-            l = Math.hypot(dx, dy);
-          tratto(
-            c,
-            [
-              [q[0] - (dy / l) * 22 * s, q[1] + (dx / l) * 22 * s],
-              [q[0] + (dx / l) * 4 * s, q[1] + (dy / l) * 4 * s],
-              [q[0] + (dy / l) * 22 * s, q[1] - (dx / l) * 22 * s],
-            ],
-            10 * s,
-            ZA.striscia,
-            [0.6, 0.6],
-          );
+  const { yaw = 0.62, bagnato = 0, involto = 1, passo = 0, corsa = 0, ampiezza = 1 } = posa;
+  const gonfia = (posa.gonfia ?? 0) * (1 - bagnato * 0.5);
+  const K = colori(bagnato);
+  const O = scheletro(posa, t);
+  const V: Vista = vista(x, y, s, yaw);
+  const cosY = Math.cos(yaw);
+  const sinY = Math.sin(yaw);
+  const CORPO = new Tubo(O.tronco, [0, -0.7, -0.7]);
+  const nuca = V.pro(O.nuca);
+  const T = capo(nuca, posa, O.cenno);
+  const dorme = posa.dorme ?? 0;
+  const siede = 1 - clamp((posa.inPiedi ?? 0) + (posa.acquattata ?? 0));
+  const base: Pezzo = { base: K.manto, w: ow, ink: K.ink };
+
+  // ------------------------------------------------------------------ la coda
+  const CODA = new Tubo(O.coda, [0, -1, 1], 7);
+  const nC = CODA.C.length - 1;
+  const coda = (da: number, a: number, nasce: boolean) => {
+    if (a - da < 2) return;
+    const F = new Forma().catena(CODA.C.slice(da, a + 1).map((q) => sfera(V, q)));
+    // la punta tonda, e il pelo che si rizza anche qui
+    if (gonfia > 0.05)
+      for (let i = Math.max(4, da); i <= a; i += 3)
+        for (const an of [0, 1.6, 3.1, 4.7]) {
+          const u = i / nC;
+          F.poli(ciuffo(V.pro, CODA.pelle(u, an, 0.85), CODA.fuori(u, an), CODA.lungo(u), 9, 15 * gonfia));
         }
-        c.fillStyle = ZA.striscia;
-        const f = new Forma().catena(Q.slice(n - 7).map((q) => [q[0], q[1], 17 * s]));
-        c.fill(f.p);
-      },
-    });
-  codaDis();
-  const coscia = (d: number, sc: boolean) => {
-    const F = new Forma().gusci([b(d * 58, 82, -28, 54), b(d * 62, 108, 2, 46)]);
-    const P = new Forma().gusci([b(d * 64, 132, 10, 24), b(d * 66, 133, 52, 25)]);
-    pezzo(pn, P, {
-      base: ZA.base,
-      w: ow,
-      ink: ZA.ink,
-      luce: [5 * s, -7 * s],
+    const o: Pezzo = {
+      ...base,
+      luce: [4.5 * s, -5.5 * s],
       deco: (c) => {
-        const q = B.pro([d * 66, 134, 74]);
-        c.fillStyle = ZA.crema;
+        zona(V, CODA, 0.05, 0.8, () => 2.5, () => 3.78, 24, 6).colora(c, K.crema);
+        const anelli: Striscia[] = [];
+        // fitti, e mai alla stessa distanza
+        for (const [u, l] of [[0.1, 7], [0.195, 8], [0.29, 7], [0.375, 9], [0.47, 8], [0.555, 9], [0.645, 9], [0.725, 9]])
+          for (const k of [-1, 1]) anelli.push([[[u, 0], [u + 0.012 * k, k * 1.3], [u, k * 2.9]], l, [1, 0.25]]);
+        strisce(V, CODA, anelli).colora(c, K.striscia);
+        zona(V, CODA, 0.81, 1, () => 0, () => TAU, 8, 14).colora(c, K.striscia, 2);
+        const p = sfera(V, CODA.C[nC]);
+        c.fillStyle = K.striscia;
         c.beginPath();
-        c.arc(q[0], q[1], 24 * s, 0, TAU);
-        c.fill();
-        dita(c, d * 66, 137, 76);
+        c.arc(p[0], p[1], p[2] * 1.4, 0, TAU);
+        if (a === nC) c.fill();
       },
-    });
-    pezzo(pn, F, {
-      base: sc ? ZA.scuro : ZA.base,
-      w: ow,
-      ink: ZA.ink,
-      luce: [12 * s, -13 * s],
-      deco: (c) => {
-        for (const [y, z, l] of [
-          [52, -30, 40],
-          [72, -14, 46],
-          [94, -2, 42],
-          [114, 8, 30],
-        ])
-          stri(
-            c,
-            B,
-            [
-              [d * 98, y - 12, z - l],
-              [d * 112, y, z - 4],
-              [d * 102, y + 4, z + l * 0.55],
-            ],
-            10,
-          );
-      },
-    });
+    };
+    if (!nasce) return pezzo(pn, F, o);
+    const p = V.pro(CODA.C[da]);
+    const q = V.pro(CODA.C[Math.min(a, da + (da ? 5 : 13))]);
+    pezzoNascente(pn, F, o, p, q);
   };
-  const dita = (c: CanvasRenderingContext2D, x: number, y: number, z: number) => {
-    for (const k of [-8, 8]) {
-      const a = B.pro([x + k, y - 10, z + 16]),
-        e = B.pro([x + k, y + 8, z + 14]);
-      tratto(c, [a, [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2], e], ow * 0.9, ZA.ink, [0.4, 0.4]);
-    }
-  };
-  coscia(-lato, true);
-  const pet = 8 * g;
-  // tronco
-  const T = new Forma()
-    .gusci([b(0, 72, -38, 78), b(0, 18, 8, 64 + pet)])
-    .gusci([b(0, 18, 8, 64 + pet), b(0, -34, 16, 56 + pet * 1.2), b(0, -76 - g * 10, 18, 48 + g * 7)]);
-  // pelo del collo che si rizza
-  if (g > 0.02)
-    for (let i = 0; i < 9; i++) {
-      const a = -2.5 + i * 0.36,
-        q = B.pro([Math.cos(a) * (54 + pet), -44 + i * 7, -6 + Math.sin(a) * (54 + pet)]),
-        r = (26 + (i % 2) * 10) * g * s;
-      const dx = i < 9 ? -1 : 1;
-      T.gusci([
-        [q[0], q[1], 14 * s],
-        [q[0] - r * 1.1, q[1] - r * 0.55, 1.5 * s],
-      ]);
-    }
-  pezzo(pn, T, {
-    base: ZA.base,
-    w: ow,
-    ink: ZA.ink,
-    luce: [14 * s, -14 * s],
-    deco: (c) => {
-      for (const d of [-1, 1])
-        for (const [y, l, k] of [
-          [-46, 30, 9],
-          [-20, 38, 11],
-          [8, 40, 11],
-          [38, 44, 12],
-          [70, 46, 12],
-        ])
-          stri(
-            c,
-            B,
-            [
-              [d * 30, y - 16, -60],
-              [d * (66 + pet), y - 6, -20],
-              [d * (66 + pet), y + 8, l - 8],
-              [d * (56 + pet), y + 16, l + 8],
-            ],
-            k + (d > 0 ? 0 : 2),
-          );
-      const P = [
-        [-34, -86, 46],
-        [34, -86, 46],
-        [46 + pet, -34, 62],
-        [40 + pet, 20, 72 + pet],
-        [26, 84, 66],
-        [0, 110, 60],
-        [-26, 84, 66],
-        [-40 - pet, 20, 72 + pet],
-        [-46 - pet, -34, 62],
-      ].map((q) => B.pro(q));
-      c.fillStyle = ZA.crema;
-      c.beginPath();
-      curva(P, 7, true).forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])));
-      c.fill();
-      // ciuffi del petto
-      for (const [x, y] of [
-        [-14, -22],
-        [10, -8],
-        [-4, 16],
-        [18, 24],
-      ])
-        tratto(
-          c,
-          [
-            [x - 9, y, 78 + pet],
-            [x - 2, y + 14, 80 + pet],
-            [x + 8, y + 2, 79 + pet],
-          ].map((q) => B.pro(q)),
-          ow * 0.8,
-          "rgba(150,100,60,.55)",
-        );
-    },
-  });
-  // la corda e l'involto di foglie
-  const cord = [
-    [-lato * 30, -72, 52],
-    [0, -22, 70 + pet],
-    [lato * 52, 34, 44 + pet],
-    [lato * 76, 56, 0],
-  ].map((q) => B.pro(q));
-  tratto(c, cord, ow * 2.2, ZA.ink, [0.6, 0.6]);
-  tratto(c, cord, ow * 1.2, "#c9a06a", [0.6, 0.6]);
-  coscia(lato, false);
-  const zampa = (d: number, al: number, solo = false) => {
-    const F = new Forma(),
-      a = b(d * 30, 10, 48, 30),
-      k = b(d * 32, 78 - al * 20, 58 + al * 20, 23),
-      p = b(d * 33, 126 - al * 58, 62 + al * 34, 23),
-      pp = b(d * 33, 131 - al * 60, 82 + al * 40, 24);
-    F.arto([a, k, p]).gusci([p, pp]);
-    if (solo) {
-      c.save();
-      c.lineJoin = "round";
-      c.strokeStyle = ZA.ink;
-      c.lineWidth = ow * 2;
-      c.stroke(F.p);
-      c.restore();
-      return;
-    }
-    pezzo(pn, F, {
-      base: ZA.base,
-      w: ow,
-      ink: ZA.ink,
-      luce: [7 * s, -6 * s],
-      sfuma: [a[0], a[1] - 8 * s, a[0], a[1] + 46 * s],
-      deco: (c) => {
-        c.fillStyle = ZA.crema;
-        const q = B.pro([d * 33, 140 - al * 58, 86 + al * 34]);
-        c.beginPath();
-        c.ellipse(q[0], q[1], 32 * s, 26 * s, 0, 0, TAU);
-        c.fill();
-        for (const y of [34, 56, 80])
-          stri(
-            c,
-            B,
-            [
-              [d * 62, y - 6, 56],
-              [d * 52, y + 2, 76],
-              [d * 30, y + 6, 84],
-            ],
-            8,
-          );
-        if (al < 0.3) dita(c, d * 33, 132 - al * 58, 86);
-      },
-    });
-  };
-  zampa(-lato, 0, true);
-  zampa(lato, alza, true);
-  zampa(-lato, 0);
-  zampa(lato, alza);
-  // foglie dell'involto
-  const fb = [lato * 84, 54, -6];
-  const fo: [number, number, string][] = [
-    [-0.5, 64, "#5f8f4e"],
-    [0.1, 74, "#74a55c"],
-    [0.6, 66, "#4f7d47"],
-    [-1.0, 48, "#4f7d47"],
-    [0.3, 56, "#86b56a"],
-  ];
-  fo.forEach(([a, l, col], i) => {
-    const p = B.pro(fb),
-      an = a + Math.PI * 0.58 + Math.sin(t * 1.3 + i) * 0.05,
-      dx = Math.cos(an),
-      dy = Math.sin(an),
-      K = l * s;
-    const f = new Forma().poli(
-      curva(
-        [
-          [p[0] - dx * K * 0.25, p[1] - dy * K * 0.25],
-          [p[0] + dx * K * 0.35 - dy * K * 0.24, p[1] + dy * K * 0.35 + dx * K * 0.24],
-          [p[0] + dx * K, p[1] + dy * K],
-          [p[0] + dx * K * 0.35 + dy * K * 0.24, p[1] + dy * K * 0.35 - dx * K * 0.24],
-        ],
-        7,
-        true,
-      ),
-    );
-    pezzo(pn, f, {
-      base: col,
-      w: ow * 0.8,
-      ink: "#2b3a22",
-      luce: [5 * s, -5 * s],
-      deco: (c) =>
-        tratto(
-          c,
-          [p, [p[0] + dx * K * 0.5, p[1] + dy * K * 0.5], [p[0] + dx * K * 0.92, p[1] + dy * K * 0.92]],
-          ow * 0.8,
-          "rgba(30,50,25,.6)",
-          [0.6, 0],
-        ),
-    });
-  });
+  // il pezzo di coda che passa davanti a noi si ridisegna sopra
+  const davantiCoda: [number, number][] = [];
   {
-    const p = B.pro(fb);
-    for (const k of [-1, 1])
-      tratto(
-        c,
-        [
-          [p[0] - 16 * s, p[1] - 12 * s + k * 4 * s],
-          [p[0], p[1] - 6 * s + k * 4 * s],
-          [p[0] + 17 * s, p[1] - 14 * s + k * 4 * s],
-        ],
-        ow * 1.7,
-        "#a9804f",
-        [0.5, 0.5],
-      );
-    tratto(
-      c,
-      [
-        [p[0], p[1] - 8 * s],
-        [p[0] - 8 * s, p[1] - 30 * s],
-        [p[0] - 22 * s, p[1] - 26 * s],
-      ],
-      ow * 1.6,
-      "#a9804f",
-      [0.6, 0],
-    );
-    tratto(
-      c,
-      [
-        [p[0], p[1] - 8 * s],
-        [p[0] + 10 * s, p[1] - 32 * s],
-        [p[0] + 22 * s, p[1] - 22 * s],
-      ],
-      ow * 1.6,
-      "#a9804f",
-      [0.6, 0],
-    );
-  }
-  // ---- testa
-  const no = B.pro([0, -138 - g * 16, 26]);
-  const H = terna([no[0], no[1], no[2]], { yaw: testaYaw, pitch: testaPitch, roll: testaRoll, s: s * 0.94 });
-  const h = (x: number, y: number, z: number, r: number) => palla(H, [x, y, z], r);
-  const orec = (d: number, gi: number) => {
-    const cx = d * 70,
-      cy = -70 + gi * 26,
-      cz = -6 - gi * 16,
-      ap = d * (0.42 + gi * 0.85);
-    const A = (u: number, v: number, q: number) => [
-      cx + Math.sin(ap) * v + Math.cos(ap) * u,
-      cy - Math.cos(ap) * v + Math.sin(ap) * u,
-      cz + q - Math.abs(u) * 0.3,
-    ];
-    const f = (k: number, q: number) =>
-      curva(
-        [
-          [-34, -18],
-          [-38, 22],
-          [-24, 50],
-          [0, 58],
-          [24, 50],
-          [38, 22],
-          [34, -18],
-        ].map(([u, v]) => H.pro(A(u * k, (v - 14) * k + 14, q))),
-        6,
-        true,
-      );
-    pezzo(pn, new Forma().poli(f(1, 0)), {
-      base: ZA.striscia,
-      w: ow,
-      ink: ZA.ink,
-      luce: [6 * s, -6 * s],
-      forza: 0,
-      deco: (c) => {
-        const P = (k: number, q: number, col: string) => {
-          c.fillStyle = col;
-          c.beginPath();
-          f(k, q).forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])));
-          c.fill();
-        };
-        P(0.86, 2, ZA.base);
-        P(0.68, 5, ZA.dentro);
-        const a = H.pro(A(d * -20, -4, 8));
-        for (let i = 0; i < 4; i++) {
-          const e = H.pro(A(d * (-14 + i * 10), 26 - i * 5, 8));
-          tratto(c, [H.pro(A(d * (-26 + i * 6), -12, 8)), [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2], e], 8 * s, ZA.crema, [1, 0]);
-        }
-      },
-    });
-  };
-  const lon = testaYaw < 0 ? -1 : 1;
-  orec(lon, lon < 0 ? orecchie[0] : orecchie[1]);
-  orec(-lon, lon < 0 ? orecchie[1] : orecchie[0]);
-  const K = new Forma();
-  if (bocca > 0.05) K.gusci([h(0, 62 + bocca * 20, 76, 27), h(0, 44, 50, 50)]);
-  K.gusci([h(-14, -10, 0, 96), h(14, -10, 0, 96), h(-50, 32, 26, 60), h(50, 32, 26, 60), h(0, 40, 70, 48)]);
-  // ciuffi delle guance
-  for (const d of [-1, 1])
-    for (const [x, y, z, l, an] of [
-      [92, 20, 4, 30, 0.35],
-      [88, 44, 8, 34, 0.7],
-      [72, 66, 14, 30, 1.05],
-    ]) {
-      const k = 1 + g * 0.7,
-        q = [d * x * 0.86, y, z],
-        e = [d * (x * 0.86 + Math.cos(an) * l * k), y + Math.sin(an) * l * k, z - 6];
-      K.gusci([h(q[0], q[1], q[2], 17), h(e[0], e[1], e[2], 1.6)]);
-    }
-  // ciuffo in fronte
-  for (const [x, l] of [
-    [-9, 7],
-    [3, 13],
-    [13, 6],
-  ])
-    K.gusci([h(x, -96, 14, 10), h(x * 1.7, -104 - l * (1 + g * 0.5), 10, 1.5)]);
-  const cr = (P: readonly P[]) => {
-    c.fillStyle = ZA.crema;
-    c.beginPath();
-    curva(
-      P.map((q) => H.pro(q)),
-      7,
-      true,
-    ).forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])));
-    c.fill();
-  };
-  pezzo(pn, K, {
-    base: ZA.base,
-    w: ow,
-    ink: ZA.ink,
-    luce: [15 * s, -15 * s],
-    ombra: "rgb(206,158,152)",
-    deco: (c) => {
-      cr([
-        [-40, 24, 92],
-        [-16, 18, 108],
-        [16, 18, 108],
-        [40, 24, 92],
-        [62, 46, 74],
-        [104, 40, 10],
-        [118, 90, 0],
-        [60, 112, 50],
-        [0, 120, 80],
-        [-60, 112, 50],
-        [-118, 90, 0],
-        [-104, 40, 10],
-        [-62, 46, 74],
-      ]);
-      for (const d of [-1, 1]) {
-        cr([
-          [d * 22, -38, 94],
-          [d * 42, -50, 84],
-          [d * 62, -40, 70],
-          [d * 46, -28, 84],
-        ]);
-        const q = H.pro([d * 66, 32, 66]),
-          n = H.gira([d * 0.75, 0, 0.66]);
-        if (n[2] > 0.05) {
-          const r = 27 * s,
-            G = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r);
-          G.addColorStop(0, "rgba(226,96,70,.5)");
-          G.addColorStop(1, "rgba(226,96,70,0)");
-          c.fillStyle = G;
-          c.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
-        }
-        const n2 = H.gira([d * 0.95, 0, 0.3]);
-        if (n2[2] > -0.35) {
-          stri(
-            c,
-            H,
-            [
-              [d * 108, -24, -8],
-              [d * 98, -12, 34],
-              [d * 82, -6, 56],
-            ],
-            11,
-          );
-          stri(
-            c,
-            H,
-            [
-              [d * 112, 10, -6],
-              [d * 102, 18, 30],
-              [d * 86, 20, 52],
-            ],
-            12,
-          );
-          stri(
-            c,
-            H,
-            [
-              [d * 112, 44, 0],
-              [d * 98, 48, 34],
-              [d * 82, 42, 52],
-            ],
-            10,
-          );
-          stri(
-            c,
-            H,
-            [
-              [d * 92, -58, -6],
-              [d * 82, -52, 36],
-              [d * 70, -54, 56],
-            ],
-            10,
-          );
-        }
-        stri(
-          c,
-          H,
-          [
-            [d * 20, -100, 24],
-            [d * 24, -82, 58],
-            [d * 18, -64, 80],
-          ],
-          11,
-        );
-        stri(
-          c,
-          H,
-          [
-            [d * 46, -90, 18],
-            [d * 48, -74, 52],
-            [d * 40, -62, 72],
-          ],
-          10,
-        );
+    const soglia = lerp(cosY < -0.2 ? 0 : 60, 26, siede) * s;
+    let da = -1;
+    CODA.C.forEach((q, i) => {
+      const vicino = V.pro(q)[2] > soglia;
+      if (vicino && da < 0) da = i;
+      if ((!vicino || i === nC) && da >= 0) {
+        davantiCoda.push([Math.max(0, da - 2), i]);
+        da = -1;
       }
-      stri(
-        c,
-        H,
-        [
-          [0, -108, 20],
-          [1, -88, 58],
-          [0, -58, 86],
-        ],
-        13,
-      );
-      // ombra lieve del setto
-      tratto(
-        c,
-        [
-          [-16, -18, 98],
-          [-17, 6, 108],
-          [-20, 24, 112],
-        ].map((q) => H.pro(q)),
-        ow * 0.8,
-        "rgba(140,70,40,.4)",
-      );
-      tratto(
-        c,
-        [
-          [16, -18, 98],
-          [17, 6, 108],
-          [20, 24, 112],
-        ].map((q) => H.pro(q)),
-        ow * 0.8,
-        "rgba(140,70,40,.4)",
-      );
-    },
-  });
-  // bocca
-  const ya = 58,
-    sm = sorriso;
-  const M = [
-    [-40, ya - 6 - sm * 14, 92],
-    [-22, ya + 8, 106],
-    [0, ya - 4, 116],
-    [22, ya + 8, 106],
-    [40, ya - 6 - sm * 14, 92],
-  ];
-  if (bocca > 0.05) {
-    const mo = bocca * 32,
-      up = curva(
-        [
-          [-27, ya + 4, 102],
-          [-12, ya + 6, 110],
-          [0, ya - 2, 116],
-          [12, ya + 6, 110],
-          [27, ya + 4, 102],
-        ].map((q) => H.pro(q)),
-      ),
-      lo = curva(
-        [
-          [25, ya + 8, 100],
-          [13, ya + 7 + mo, 104],
-          [-13, ya + 7 + mo, 104],
-          [-25, ya + 8, 100],
-        ].map((q) => H.pro(q)),
-      );
-    const f = new Path2D();
-    up.concat(lo).forEach((q, i) => (i ? f.lineTo(q[0], q[1]) : f.moveTo(q[0], q[1])));
-    f.closePath();
-    c.fillStyle = "#74302f";
-    c.fill(f);
-    c.save();
-    c.clip(f);
-    const l = H.pro([0, ya + 14 + mo, 96]);
-    c.fillStyle = "#e58b80";
-    c.beginPath();
-    c.ellipse(l[0], l[1], 20 * s, 13 * s, 0, 0, TAU);
-    c.fill();
-    c.restore();
-    c.strokeStyle = ZA.ink;
-    c.lineWidth = ow * 0.8;
-    c.stroke(f);
-  }
-  tratto(
-    c,
-    M.map((q) => H.pro(q)),
-    ow * 1.6,
-    ZA.ink,
-    [0.1, 0.1],
-  );
-  tratto(
-    c,
-    [
-      [0, 38, 120],
-      [0, 46, 119],
-      [0, ya - 3, 116],
-    ].map((q) => H.pro(q)),
-    ow * 1.2,
-    ZA.ink,
-    [0.6, 0.6],
-  );
-  {
-    const N = curva(
-      [
-        [-17, 24, 116],
-        [0, 20, 121],
-        [17, 24, 116],
-        [10, 36, 121],
-        [0, 42, 122],
-        [-10, 36, 121],
-      ].map((q) => H.pro(q)),
-      6,
-      true,
-    );
-    const f = new Forma().poli(N);
-    pezzo(pn, f, { base: ZA.naso, w: ow * 0.8, ink: ZA.ink, luce: [2 * s, -4 * s] });
-    const q = H.pro([5, 26, 122]);
-    c.fillStyle = "rgba(255,240,230,.75)";
-    c.beginPath();
-    c.ellipse(q[0], q[1], 4.5 * s, 2.4 * s, 0, 0, TAU);
-    c.fill();
-  }
-  for (const d of (testaYaw < 0 ? [1, -1] : [-1, 1]).reverse()) {
-    const T = 0.5,
-      u = [Math.cos(T) * 25 * (1 + sorpresa * 0.1), 0, -d * Math.sin(T) * 25];
-    occhio(pn, H, [d * 45, -4, 86], u, [0, 29 * (1 + sorpresa * 0.12), 5], {
-      chiuso,
-      gx,
-      gy,
-      iride: "#b4d977",
-      iride2: "#3f7a3c",
-      pelle: ZA.base,
-      ink: "#2a1712",
-      w: ow * 1.05,
-      pup: pup,
-      rabbia,
-      felice,
-      sotto: felice * 0.4 + rabbia * 0.5,
-      ciglia: 1,
-      irr: 0.9,
     });
   }
-  // vibrisse
-  for (const d of [-1, 1]) {
-    const n = H.gira([d * 0.6, 0, 0.8]);
-    if (n[2] < 0) continue;
-    for (const [y, e, k] of [
-      [44, 34, 0],
-      [52, 54, 1],
-      [60, 74, 2],
+
+  // ------------------------------------------------------------------ le zampe
+  const piede = (F: Forma, z: Zampa) => {
+    const p = z.giunti[3];
+    F.gusci([sfera(V, p), sfera(V, z.punta)]);
+  };
+  const zampa = (z: Zampa, modo: "dietro" | "nasce" | "lontana") => {
+    const ossa = [...z.giunti];
+    const Z = new Tubo(ossa, z.davanti ? [0, 0.1, 1] : [0, -0.3, 1], 6);
+    const F = Z.sagoma(V);
+    piede(F, z);
+    const lontana = modo === "lontana";
+    const o: Pezzo = {
+      ...base,
+      base: lontana ? K.lontano : K.manto,
+      luce: z.davanti ? [6 * s, -5 * s] : [8 * s, -9 * s],
+      deco: (c) => {
+        const crema = lontana ? K.cremaLontana : K.crema;
+        // la crema dentro la zampa
+        const dentro = -z.d;
+        if (z.davanti) zona(V, Z, 0, 0.96, (u) => dentro * lerp(0.1, 1.15, clamp(u / 0.42)), () => dentro * 2.1, 20, 7).colora(c, crema); // continua quella del petto
+        else zona(V, Z, lerp(0.4, 0.72, siede), 0.96, () => dentro * 1.15, () => dentro * 2.1, 14, 5).colora(c, crema);
+        strisce(V, Z, ZAMPE[`${z.davanti ? "davanti" : "dietro"}${z.d}`].map(([P, l]) => [P.map(([u, a]) => [u, a * z.d]), l] as Striscia)).colora(c, K.striscia);
+        // la punta del piede chiara, sfumata a ciuffetti nel manto
+        const q = sfera(V, z.punta);
+        c.fillStyle = crema;
+        c.beginPath();
+        c.ellipse(q[0], q[1] + 2 * s, q[2] * 1.12, q[2] * 0.98, 0, 0, TAU);
+        c.fill();
+      },
+    };
+    if (modo === "nasce") {
+      const a = V.pro(z.giunti[0]);
+      const g = V.pro(z.giunti[1]);
+      const p = V.pro(z.giunti[3]);
+      // la spalla affiora verso il gomito, la coscia verso il ginocchio
+      const [da, al] = z.davanti ? [[lerp(a[0], (g[0] + p[0]) / 2, 0.17), lerp(a[1], (g[1] + p[1]) / 2, 0.17)], [lerp(a[0], (g[0] + p[0]) / 2, 0.52), lerp(a[1], (g[1] + p[1]) / 2, 0.52)]] : [[a[0], a[1] - 16 * s], [lerp(a[0], g[0], 0.55), lerp(a[1], Math.max(g[1], a[1] + 24 * s), 0.75)]];
+      pezzoNascente(pn, F, o, da, al);
+    } else pezzo(pn, F, o);
+    // le dita
+    const { punta, avanti } = z;
+    if (V.verso(avanti) > -0.1)
+      for (const k of [-0.36, 0.34]) {
+        const P = [-0.35, 0.12, 0.62].map((v) => {
+          const h = Math.sqrt(Math.max(0, 1 - k * k - v * v));
+          // la direzione in giù rispetto alle dita
+          const giu = [0, avanti[2], -avanti[1]];
+          return V.pro([0, 1, 2].map((j) => punta[j] + (avanti[j] * h + giu[j] * v + (j === 0 ? k : 0)) * punta[3]));
+        });
+        tratto(c, P, ow * 0.85, K.ink, [0.2, 0.5]);
+      }
+  };
+  // quale sta davanti al tronco: conta il lato, e se è una zampa davanti o di dietro
+  const davantiAlTronco = (z: Zampa) =>
+    dorme > 0.5 ? V.pro(z.giunti[3])[2] > 20 * s : -z.d * sinY + cosY * (z.davanti ? 0.72 : -0.5) > 0.02;
+  const fondo = (z: Zampa) => V.pro(z.giunti[3])[2];
+  const zampe = [...O.zampe].sort((a, b) => fondo(a) - fondo(b));
+  const dietro = zampe.filter((z) => !davantiAlTronco(z));
+  const sopra = zampe.filter(davantiAlTronco);
+
+  // ---------------------------------------------------------------- il tronco
+  const tronco = () => {
+    const F = CORPO.sagoma(V);
+    const pelo = 1 - bagnato * 0.8;
+    // il pelo: un accenno sul collo e sul petto; quando si gonfia si rizza tutta la schiena
+    const nasce = (u: number, a: number, l: number, w = 11) => F.poli(ciuffo(V.pro, CORPO.pelle(u, a, 0.9), CORPO.fuori(u, a), CORPO.lungo(u).map((v) => -v), w, l));
+    for (const [u, a, l] of [
+      [0.93, 0, 9], [0.86, 0.5, 7], [0.87, -0.55, 8], [0.78, 0.1, 8],
+      [0.72, 2.9, 11], [0.76, -2.75, 10], [0.67, 3.2, 10],
+      [0.9, 1.5, 7], [0.89, -1.45, 7], [0.81, 1.65, 6], [0.8, -1.7, 7],
+      [0.9, 2.3, 8], [0.84, -2.3, 8],
     ])
-      tratto(
-        c,
-        [
-          [d * 36, y, 100],
-          [d * 76, (y + e) / 2 - 3, 92],
-          [d * 122, e + Math.sin(t * 2 + k) * 2, 70],
-        ].map((q) => H.pro(q)),
-        ow * 0.55,
-        "rgba(255,250,240,.95)",
-        [0.9, 0],
-      );
+      nasce(u, a, l * pelo * (1 + gonfia * 1.7), 11 + gonfia * 4);
+    if (gonfia > 0.03) {
+      const rizza = (i: number) => 1 + 0.22 * Math.sin(i * 2.4);
+      for (let i = 0; i < 13; i++) {
+        const u = 0.98 - i * 0.075;
+        const k = lerp(1, 0.55, i / 12) * rizza(i);
+        nasce(u, 0.1 * (i % 2 ? 1 : -1), 25 * gonfia * k, 13);
+        if (u > 0.55) for (const a of [0.75, 1.45]) for (const d of [-1, 1]) nasce(u - 0.02 * d, a * d, 20 * gonfia * k, 13);
+      }
+    }
+    pezzo(pn, F, {
+      ...base,
+      luce: [11 * s, -12 * s],
+      deco: (c) => {
+        zona(V, CORPO, 0.1, 1, pancia, (u) => TAU - pancia(u), 30, 14).colora(c, K.crema);
+        strisce(V, CORPO, SCHIENA).colora(c, K.striscia);
+        // ciuffetti sul petto
+        for (const [u, a] of [[0.83, 2.9], [0.77, 3.4], [0.7, 2.85], [0.65, 3.3], [0.88, 3.45]]) {
+          if (V.verso(CORPO.fuori(u, a)) < 0.2) continue;
+          tratto(c, [[u + 0.012, a - 0.2], [u - 0.02, a], [u + 0.008, a + 0.18]].map(([p, q]) => V.pro(CORPO.pelle(p, q, 1.01))), ow * 0.8, "rgba(130,92,58,.55)");
+        }
+        // l'ombra della testa sul collo
+        c.save();
+        c.globalCompositeOperation = "multiply";
+        c.fillStyle = "rgba(168,128,122,.55)";
+        c.beginPath();
+        c.ellipse(T.cerchio[0] - 5 * s * pn.luce.lato, T.cerchio[1] + 15 * s, T.cerchio[2] * 0.98, T.cerchio[2] * 0.98, 0, 0, TAU);
+        c.fill();
+        c.restore();
+      },
+    });
+  };
+
+  // ------------------------------------------------- il cordino e l'involto di foglie
+  const va = passo === 0 ? 0 : clamp(ampiezza);
+  // segue il corpo in ritardo: un quarto di passo dopo
+  const dondola = Math.sin((passo * (corsa > 0.5 ? 1 : 2)) - 1.5) * va * lerp(0.13, 0.3, corsa) + Math.sin(t * 1.3) * 0.025;
+  const sbalzo = Math.sin(passo - 1.1) * va * corsa * 7;
+  const LEGA = { u: 0.47, a: -1.42 };
+  const giroCordino = (k: number) => {
+    // dalla legatura gira sotto la pancia, risale davanti alla spalla sinistra e torna dal collo
+    const a = LEGA.a - k * TAU;
+    return [LEGA.u + (0.79 - LEGA.u) * Math.pow(Math.sin(Math.PI * k), 1.2), a];
+  };
+  const cordino = () => {
+    let via: number[][] = [];
+    const chiudi = () => {
+      if (via.length > 2) {
+        tratto(c, via, ow * 2.5, K.ink, [0.85, 0.85]);
+        tratto(c, via, ow * 1.35, "#b8935f", [0.85, 0.85]);
+      }
+      via = [];
+    };
+    for (let i = 0; i <= 44; i++) {
+      const [u, a] = giroCordino(i / 44);
+      if (V.verso(CORPO.fuori(u, a)) > -0.05) via.push(V.pro(CORPO.pelle(u, a, 1.03)).slice(0, 2));
+      else chiudi();
+    }
+    chiudi();
+  };
+  const foglie = () => {
+    const n = CORPO.fuori(LEGA.u, LEGA.a);
+    const vis = V.verso(n);
+    if (vis < -0.12) return;
+    const o = CORPO.pelle(LEGA.u, LEGA.a, 1.08);
+    const p = V.pro(o);
+    p[1] += sbalzo * s;
+    const stretto = lerp(0.62, 1, clamp(vis * 1.4)); // di scorcio si assottiglia
+    const foglia = (an0: number, l: number, col: string, i: number) => {
+      const an = Math.PI / 2 + an0 * stretto - dondola * (1 + i * 0.12);
+      const [dx, dy] = [Math.cos(an), Math.sin(an)];
+      const L = l * s;
+      const Q = (k: number, h: number) => [p[0] + dx * L * k - dy * L * h * stretto, p[1] + dy * L * k + dx * L * h * stretto];
+      const F = new Forma().poli(dritto(curva([Q(-0.22, 0), Q(0.12, 0.2), Q(0.5, 0.22), Q(1, 0.03), Q(0.5, -0.2), Q(0.12, -0.19)], 7, true)));
+      pezzo(pn, F, {
+        base: col,
+        w: ow * 0.8,
+        ink: "#28321d",
+        luce: [4 * s, -4 * s],
+        deco: (c) => {
+          tratto(c, [Q(-0.1, 0), Q(0.5, 0.015), Q(0.95, 0.03)], ow * 0.8, "rgba(35,48,25,.6)", [0.6, 0]);
+          for (const k of [0.25, 0.48, 0.7]) for (const h of [-1, 1]) tratto(c, [Q(k, 0), Q(k + 0.1, h * 0.12)], ow * 0.45, "rgba(35,48,25,.4)", [0.8, 0]);
+        },
+      });
+    };
+    for (const [i, [a, l, col]] of ([
+      [-0.62, 46, "#54713a"],
+      [0.62, 48, "#4c6836"],
+      [-0.3, 58, "#6d8a48"],
+      [0.32, 57, "#64813f"],
+      [0.02, 62, "#7f9a55"],
+    ] as const).entries())
+      foglia(a, l, col, i);
+    // la legatura: due giri e il fiocco di capi corti
+    for (const k of [-3, 3]) tratto(c, [[p[0] - 13 * s * stretto, p[1] + (k - 1) * s], [p[0], p[1] + (k + 2) * s], [p[0] + 13 * s * stretto, p[1] + (k - 1) * s]], ow * 1.9, "#a37f4d", [0.6, 0.6]);
+    for (const h of [-1, 1]) tratto(c, [[p[0], p[1] - 2 * s], [p[0] + h * 8 * s, p[1] - 14 * s], [p[0] + h * 17 * s, p[1] - (h > 0 ? 7 : 10) * s]], ow * 1.5, "#a37f4d", [0.7, 0]);
+  };
+
+  // ------------------------------------------------------------ in che ordine
+  // di spalle, se la testa è bassa, il corpo le sta davanti: si disegna prima
+  const bassa = (posa.dorme ?? 0) > 0.5 || (posa.collo ?? 0) < -0.4;
+  const testaDietro = bassa && nuca[2] - V.pro(O.tronco[2])[2] < -52 * s;
+  if (testaDietro) testa(pn, T, posa, K, t);
+  coda(0, nC, false);
+  for (const z of dietro) zampa(z, "lontana");
+  for (const z of sopra) zampa(z, "dietro");
+  tronco();
+  if (involto > 0.5) cordino();
+  const davantiCorpo = sopra.filter((z) => !z.davanti);
+  for (const z of davantiCorpo) zampa(z, "nasce");
+  for (const z of sopra.filter((z) => z.davanti)) zampa(z, "nasce");
+  // le strisce della schiena passano anche sopra l'attacco: la pelle è una sola
+  if (sopra.length) {
+    c.save();
+    c.clip(CORPO.sagoma(V).p);
+    strisce(V, CORPO, SCHIENA).colora(c, K.striscia);
+    c.restore();
   }
+  if (involto > 0.5) foglie();
+  for (const [da, a] of davantiCoda) coda(da, a, true);
+  if (!testaDietro) testa(pn, T, posa, K, t);
 }
 
 export const pupazzo: Pupazzo<PosaZara> = { id: "zara", scala: 1.5, disegna: zara };
