@@ -68,7 +68,7 @@ function zara(i: Istante): Attore {
       leggero: 1,
       sulPosto: rampa(t, ACCANTO + 1.3, ACCANTO + 1.6),
       passo: cammina ? passoZara((x - XZ) / 0.75, 0, 1) : giro * rampa(t, peso.da - 0.2, zampa.a),
-      ampiezza: cammina ? 1 : sul,
+      ampiezza: Math.max(1 - rampa(t, ACCANTO + 0.8, ACCANTO + 1.6), sul), // si ferma senza scatto
       sorriso: 0.25 * guarda + 0.35 * rampa(t, POSA + 0.5, POSA + 1.3),
       coda: 0.4,
     },
