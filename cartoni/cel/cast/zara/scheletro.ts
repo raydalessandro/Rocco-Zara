@@ -45,8 +45,8 @@ const IN_PIEDI: Postura = {
   spalla: [25, -146, 62],
   anca: [24, -146, -62],
   davanti: [23, -17, 60],
-  dietro: [26, -17, -74],
-  tallone: [0, -36, -24],
+  dietro: [26, -17, -86],
+  tallone: [0, -31, -23],
   coda: [
     [0, -160, -112],
     [0, -146, -158],
