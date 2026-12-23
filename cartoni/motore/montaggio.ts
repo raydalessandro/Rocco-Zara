@@ -11,7 +11,7 @@
 import { Defs } from "./svg";
 import { type Camera, type Fotogramma, type Livello, type Piano, componiPiano } from "./fotogramma";
 import { clamp, smooth } from "./tempo";
-import { strato, type Didascalia, type Titolo } from "./didascalie";
+import { strato, type Didascalia, type Titolo, type Versione } from "./didascalie";
 import { vitaCamera } from "./vita";
 
 /** Come si entra in un'inquadratura. */
@@ -98,6 +98,8 @@ export interface Inquadratura {
   ambiente?: Ambiente;
   /** Un brano che suona sotto l'inquadratura (una canzone: la ninna-nanna…). */
   brano?: UsoBrano;
+  /** Una coda che c'è solo quando l'episodio si guarda da solo: nel film si salta. Sta in fondo. */
+  solo?: "episodio";
   /**
    * Disegna al tempo locale t della storia (secondi dall'inizio dell'inquadratura).
    * Serve solo alla prima versione dei cartoni: col motore nuovo le immagini stanno in
@@ -126,6 +128,19 @@ export interface Posto {
   indice: number;
   inizio: number;
   fine: number;
+}
+
+/**
+ * L'episodio com'è da solo, o com'è nel film: titoli e code che valgono per l'altra versione
+ * si tolgono (docs/REGIA_FILM.md). I tempi di quello che resta non cambiano, per questo si
+ * possono togliere solo inquadrature in fondo.
+ */
+export function perVersione<E extends Episodio>(ep: E, v: Versione): E {
+  const tenute = ep.inquadrature.filter((q) => !q.solo || q.solo === v);
+  if (tenute.some((q, n) => q !== ep.inquadrature[n])) throw new Error(`${ep.id}: le inquadrature con «solo» stanno in fondo all'episodio`);
+  if (!tenute.length) throw new Error(`${ep.id}: nel ${v} non resta niente`);
+  const inquadrature = tenute.map((q) => (q.titoli?.some((x) => x.solo && x.solo !== v) ? { ...q, titoli: q.titoli.filter((x) => !x.solo || x.solo === v) } : q));
+  return { ...ep, inquadrature };
 }
 
 /** Dove cade ogni inquadratura sulla linea del tempo. */

@@ -4,6 +4,7 @@ import { luogo } from "../../../cel/luoghi/soglia_laghi";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { LUCI } from "../../../cel/motore/luci";
 import { lerp, liscio } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { VELOCE, ombra, vita, zara } from "./zara_sola";
 
 const YAW = 1.3;
@@ -31,7 +32,7 @@ function lei(i: Istante, t: number): { x: number; y: number; posa: PosaZara } {
   };
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s02", {
   luogo: "soglia_laghi",
   cielo: 2,
   tagli: [{ fino: 2.7 }, { fino: 4.4, fuoco: "figure" }, { fino: 99 }],
@@ -55,4 +56,4 @@ export const regia: Regia = {
     const { x, y } = lei(i, i.q);
     return ombra(x, y, 240, 0.5);
   },
-};
+});

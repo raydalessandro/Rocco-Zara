@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { batti, clamp, lerp, rampa, scatto } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { TERRA, quando } from "./incontro";
 import { NOTTE, att, ombre, roccoSta, zaraSta } from "./tempesta";
 
@@ -79,7 +80,7 @@ function iDue(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s16", {
   luogo: "soglia",
   cielo: 5,
   mondoDa: 210,
@@ -102,4 +103,4 @@ export const regia: Regia = {
   },
   attori: (i) => (i.taglio.n ? iDue(i) : [marmotta(i)]),
   ombre: (i) => (i.taglio.n ? ombre(XR, TERRA, XZ, TERRA + 20, i.taglio.n === 1 ? 2.35 : 0.8) : [{ x: 1492, y: 1204, a: 92, b: 15, forza: 0.6 }]),
-};
+});

@@ -4,6 +4,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { FINE_PASSI, RIVA, canneAttorno, ombraZara, rocco, roccoSta, zara, zaraSta } from "./incontro";
 
 const YAW = -1.1;
@@ -67,7 +68,7 @@ function lei(i: Istante): Attore {
   );
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s15a", {
   luogo: "soglia_riva",
   cielo: 1,
   mondoDa: 90,
@@ -87,4 +88,4 @@ export const regia: Regia = {
   attori: (i) => (i.taglio.n === 1 ? [lui(i)] : [lei(i), lui(i)]),
   ombre: (i) => [...ombraSotto(strada(i, i.q).x, RIVA, YAW), ...(i.taglio.n === 1 ? [] : ombraZara(Z, RIVA))],
   cose: (i) => canneAttorno(petto(i, i.q)),
-};
+});

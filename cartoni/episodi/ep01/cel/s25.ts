@@ -6,6 +6,7 @@ import type { Attore, Cosa, Istante, OmbraATerra, Regia } from "../../../cel/mot
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { ombraZara } from "./incontro";
 import { att, roccoSta, zaraSta } from "./tempesta";
 
@@ -100,7 +101,7 @@ function cose(i: Istante): Cosa[] {
   ];
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s25", {
   luogo: "soglia_aperto",
   fondale: "tramonto",
   cielo: 3,
@@ -124,4 +125,4 @@ export const regia: Regia = {
     const [r, z] = vicini({ ...i, t: i.q });
     return [...ombraSotto(r.x, r.y, YAW), ...ombraZara(z.x, z.y)];
   },
-};
+});
