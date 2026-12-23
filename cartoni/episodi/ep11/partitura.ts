@@ -23,7 +23,7 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   // s11-s12: niente. Poi il litigio, dal nero
   { da: "s13", a: "s13", ritardo: 0.8, brano: { id: "tempesta-e-riparo", sezione: "tempesta", vol: 0.28, entra: 0.6, esce: 2.5 } },
   // s14: quattro tratti. Dopo «Scusa», quando la strada si apre, si ricomincia a camminare
-  { da: "s15", a: "s16", ritardo: 8.6, brano: { id: "due-mondi", sezione: "cammino", vol: 0.32, entra: 2.5, esce: 3.5 } },
+  { da: "s15", a: "s16", ritardo: 9.2, brano: { id: "due-mondi", sezione: "cammino", vol: 0.32, entra: 2.5, esce: 3.5 } },
   // il saluto vero
   { da: "s17", a: "s17", ritardo: 1.8, brano: { id: "acqua-e-notte", sezione: "fratello", vol: 0.36, entra: 2, esce: 3 } },
   // l'ultimo inchino, e la strada sua

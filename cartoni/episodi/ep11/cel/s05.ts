@@ -12,8 +12,8 @@ import { bue, davanti, limone, mulo, rocco } from "./comune";
 import { tempi } from "./tempi";
 
 const T = tempi("ep11", "s05");
-const PRIMO = T.quando("un becco") - 1.1;
-const ALTRO = T.quando("tre punte") - 0.15;
+const PRIMO = T.quando("un becco") - 1.7;
+const ALTRO = T.quando("tre punte") - 0.85;
 const TERZO = T.quando("una spira") - 0.15;
 const SUO = T.quando("Il segno del mulo") - 0.35;
 const BASTO = T.quando("un basto, visto") - 0.4;
