@@ -78,6 +78,10 @@ export const regia: Regia = {
 - **Chi sta in una barca o nell'acqua** ha `finoA`: sotto quella quota y del mondo non si disegna. Il taglio è dritto,
   quindi davanti ci vuole qualcosa che lo copra (lo scafo, il pelo dell'acqua).
 - **Il peso** è `peso: true` sulla regia, da ep05 in tutte: ombre vere, zampe che non scivolano, terreno che cede. Si usa come dice `docs/PESO.md`.
+- **Un salto** si fa con `salta(t, { stacco, da, a, alto })` (`motore/salto.ts`): dà posto, volo, carica e atterraggio che assorbe, a ogni
+  secondo. Per Zara la posa la dà `posaSalto` (`cast/zara/salto.ts`). In volo e sulle pietre `appoggia: false`. Esempio: `prove/salto.ts`.
+- **La coda che resta indietro** è `inerzia: true` sulla regia: negli strappi, nelle frenate e negli atterraggi la coda arriva dopo il
+  corpo e si riassesta; andando dritti non cambia niente. Vale per chi ha `cast/<id>/molle.ts` (oggi Zara). Con `--inerzia` si prova senza scriverlo.
 - **I passi di Rocco** (`passi` nei `suoni` del copione) suonano quando le sue zampe toccano terra, entro la durata scritta: `gira.ts` lo
   legge dalla regia. Dove non lo si vede camminare resta il `ritmo` del copione. Se cammina anche dopo, si allunga la durata.
 - **Un riflesso nell'acqua** è `riflesso` sull'attore: `{ y: 870, sfuma: 0.4 }` lo capovolge sotto quella quota; senza `y`
