@@ -169,6 +169,8 @@ export interface Luce {
   filo: { colore: string; forza: number };
   /** la tinta di tutto il quadro, moltiplicata: alto, mezzo, basso */
   tinta: { alto: string; mezzo: string; basso: string; forza: number };
+  /** quanto colore resta nel quadro, dopo tinta e alone: 1 (o niente) tutto, 0 grigio. Il chiaro e lo scuro non cambiano */
+  satura?: number;
   /** il chiarore del sole basso, a schermo */
   alone: { x: number; y: number; raggio: number; colore: string; forza: number };
   /**

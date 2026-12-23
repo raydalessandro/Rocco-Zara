@@ -238,6 +238,7 @@ class APrese:
 
     LOTTO = 7
     BUONE = 1  # riprese capite del tutto che bastano
+    BASTA = 1.0  # dalla terza presa: chi ne ha già una capita così non ne chiede altre
     sr = 24000
 
     def __init__(self, lavoro: dict, cartella: Path):
@@ -257,7 +258,8 @@ class APrese:
             avute: dict[int, list[tuple[float, np.ndarray]]] = {i: [] for i in gruppo}
             for presa in range(self.prese):
                 # chi ne ha già abbastanza capite del tutto non ne chiede altre
-                manca = [i for i in gruppo if sum(v >= 1 for v, _ in avute[i]) < self.BUONE]
+                soglia = 1.0 if presa < 2 else self.BASTA
+                manca = [i for i in gruppo if sum(v >= soglia for v, _ in avute[i]) < self.BUONE]
                 if not manca:
                     break
                 torch.manual_seed(zlib.crc32("|".join(testi[i] for i in manca).encode()) + presa)
@@ -279,6 +281,8 @@ class APrese:
 
 
 class Sibilia(APrese):
+    BASTA = 0.85  # Whisper inciampa su nomi e accenti anche quando la ripresa è buona
+
     def __init__(self, lavoro: dict, cartella: Path):
         super().__init__(lavoro, cartella)
         import torch
