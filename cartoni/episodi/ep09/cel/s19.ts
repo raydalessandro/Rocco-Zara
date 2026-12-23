@@ -4,7 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { FALCATA_BUFALO } from "../../../cel/cast/bufalo";
 import { EP09 } from "../copione";
-import { gira, rocco, tempi, va, zoccoli } from "./comune";
+import { gira, rocco, siVolta, tempi, va, zoccoli } from "./comune";
 import { CAMPO } from "./s07";
 import { sodo } from "./s14";
 
@@ -15,11 +15,11 @@ function attori(i: Istante): Attore[] {
   const guarda = rampa(t, T.su(2, "guardò") - 0.3, T.su(2, "guardò") + 0.9) - rampa(t, T.a(2) - 0.5, T.a(2) + 0.3);
   const alza = rampa(t, T.su(3, "si alzò") - 0.4, T.su(3, "si alzò") + 1.2);
   const volta = rampa(t, T.su(3, "e tornò") - 0.4, T.su(3, "e tornò") + 0.9);
-  const m = va(t, T.su(3, "e tornò") + 0.2, 7, 1750);
+  const m = va(t, T.su(3, "e tornò") + 0.9, 7, 1750);
   return [
     ...(i.taglio.n === 0 ? [rocco(i, CAMPO.rocco, CAMPO.y, { yaw: 0.5, testaYaw: 0.55, testaPitch: 0.02, gx: 0.3, pena: 0.25, sorriso: lerp(-0.05, 0.12, rampa(t, T.da(1), T.a(1))), orecchie: [0.05, 0.05], pup: 0.55 })] : []),
     sodo(i, X + m.d + (i.taglio.n === 0 ? 260 : 0), CAMPO.y - 30, {
-      ...(m.d > 0 ? zoccoli(m, 1.2, FALCATA_BUFALO) : {}), accucciato: 1 - alza, yaw: lerp(-1.05, 1.2, volta), testaYaw: lerp(lerp(-0.95, 0.55, guarda), 1.15, volta), testaPitch: 0.1, collo: lerp(-0.1, -0.35, volta), gx: lerp(-0.3, 0.6, Math.max(guarda, volta)), gy: 0.1 * guarda, triste: 0.3,
+      ...(m.d > 0 ? zoccoli(m, 1.2, FALCATA_BUFALO) : siVolta(t, T.su(3, "e tornò") - 0.4, T.su(3, "e tornò") + 0.9)), accucciato: 1 - alza, yaw: lerp(-1.05, 1.2, volta), testaYaw: lerp(lerp(-0.95, 0.55, guarda), 1.15, volta), testaPitch: 0.1, collo: lerp(-0.1, -0.35, volta), gx: lerp(-0.3, 0.6, Math.max(guarda, volta)), gy: 0.1 * guarda, triste: 0.3,
     }),
   ];
 }
