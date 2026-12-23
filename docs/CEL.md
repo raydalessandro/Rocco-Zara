@@ -64,7 +64,7 @@ export const regia: Regia = {
 - **Stacchi, dissolvenze e neri tra una scena e l'altra** sono nel copione (`entrata`) e li fa il
   montaggio. Prima di una dissolvenza la scena gira qualche fotogramma in più (la coda): la regia deve
   reggere un poco oltre `i.durata`.
-- **Le sei luci** sono in `cartoni/cel/motore/luci.ts`. Si passa dall'una all'altra con `mescolaLuce`.
+- **Le luci** sono in `cartoni/cel/motore/luci.ts`. Si passa dall'una all'altra con `mescolaLuce`.
 
 - **Il tempo che fa** è `meteo: (i) => ({ pioggia: 0.6, vento: 0.8 })`: lo dice la regia, lo dipinge il luogo. Senza,
   c'è una brezza. `cielo` sceglie il disegno delle nuvole (senza, ogni scena ha il suo).
