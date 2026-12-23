@@ -60,8 +60,8 @@ Lo stesso girato serve a due montaggi. Che il film sia uno o siano due non cambi
 | Coda | corta | solo quella di ep01, perché ci sta la canzone |
 | Titoli di coda | no | in fondo a ogni film |
 
-Perché funzioni, i titoli stanno solo in testa o in coda, **mai sotto la narratrice o in una scena di storia**. Il motore
-oggi monta gli episodi così come sono: la versione film è un debito aperto in `docs/REPARTI_CARTONI.md`.
+Perché funzioni, i titoli stanno solo in testa o in coda, **mai sotto la narratrice o in una scena di storia**. Nel
+copione si segnano con `solo` (`docs/CEL.md`); poi `gira.ts --episodio epNN --monta --film` e `monta.ts --film 1`.
 
 ## I passaggi: quando si sfuma e quando si stacca
 

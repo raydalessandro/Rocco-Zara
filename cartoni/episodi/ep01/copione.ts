@@ -56,6 +56,8 @@ const s01: Inquadratura = {
   durata: 13,
   titoli: [
     {
+      // nel film il titolo è uno solo, sulla canzone della partenza (s26)
+      solo: "episodio",
       da: 0.5,
       a: 5,
       righe: [
@@ -945,6 +947,7 @@ const s26: Inquadratura = {
   titoli: [
     { da: 10, a: 15, righe: [{ testo: "Rocco & Zara", corpo: 104, y: 420, peso: 500 }] },
     {
+      solo: "episodio",
       da: 29.5,
       a: 37.6,
       righe: [

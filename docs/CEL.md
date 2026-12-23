@@ -71,11 +71,16 @@ export const regia: Regia = {
 - **Un passaggio sfumato dentro la scena** (cambia il giorno, l'ora, la luce) è `sfuma` sul taglio in cui si entra:
   `{ fino: 17.7, sfuma: 1.2 }`. Il taglio di prima va avanti sotto per quei secondi, e tempi e voci non cambiano: per
   questo il suo `i.taglio.u` arriva a 1 quando la dissolvenza finisce. Fra due scene c'è `entrata`, nel copione.
+- **Un taglio in un altro luogo** (il varco, poi i massi) ha `luogo`, e se serve `fondale`, sul taglio stesso:
+  `{ fino: 99, luogo: "rivalba", sfuma: 1.3 }`. Senza, valgono quelli della regia. Chi esce in dissolvenza resta nel suo.
 - **Chi sta in una barca o nell'acqua** ha `finoA`: sotto quella quota y del mondo non si disegna. Il taglio è dritto,
   quindi davanti ci vuole qualcosa che lo copra (lo scafo, il pelo dell'acqua).
 - **Un riflesso nell'acqua** è `riflesso` sull'attore: `{ y: 870, sfuma: 0.4 }` lo capovolge sotto quella quota; senza `y`
   l'acqua è vista dall'alto, da chi ci si specchia, e la figura resta dritta. `sfuma` e `onda` possono cambiare nel
   tempo, `solo: true` lascia il riflesso senza la figura. Prova: `cartoni/cel/prove/riflesso.ts`.
+- **La versione film** (`docs/REGIA_FILM.md`): nel copione `solo: "episodio"` segna i titoli, e le inquadrature di coda, che nel
+  film non ci sono; `solo: "film"` i titoli che ci sono solo lì (il nome del regno). Si monta con `--monta --film`; i tempi del
+  resto non cambiano, per questo si saltano solo inquadrature in fondo.
 - **I titoli di testa e di coda** sono nel copione (`titoli`) e li mette il motore, sopra a tutto. La regia non fa
   niente: lascia solo un cielo libero dove cadono le righe. Per cambiarne le parole o i tempi si cambia il copione.
 
@@ -89,6 +94,8 @@ export const regia: Regia = {
 
 ## Prima di consegnare
 
+0. Se hai toccato il motore: `test/cartoni.confine.test.ts`. Il motore non importa e non nomina personaggi, luoghi o episodi: chi
+   vuole una cosa speciale per un personaggio la mette nel pupazzo, o chiede al motore un campo che valga per tutti.
 1. `npx vitest run test/cartoni.cel.test.ts`: tagli dentro la scena, numeri veri, bocca che si muove
    quando si parla, occhi aperti sull'attacco di una battuta, file che esistono.
 2. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
