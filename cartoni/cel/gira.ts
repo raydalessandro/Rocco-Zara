@@ -169,8 +169,15 @@ async function video(ff: Fotogramma[], js: string, uscita: string): Promise<void
           { stdio: ["pipe", "inherit", "inherit"] },
         );
         const fine = new Promise<void>((ok, ko) => p.on("close", (c) => (c ? ko(new Error(`ffmpeg ${c}`)) : ok())));
-        for (const f of ff.slice(Math.floor((ff.length * i) / n), Math.floor((ff.length * (i + 1)) / n))) {
-          if (!p.stdin.write(await l.immagine(js, f, LARGA))) await new Promise((r) => p.stdin.once("drain", r));
+        try {
+          for (const f of ff.slice(Math.floor((ff.length * i) / n), Math.floor((ff.length * (i + 1)) / n))) {
+            if (!p.stdin.write(await l.immagine(js, f, LARGA))) await new Promise((r) => p.stdin.once("drain", r));
+          }
+        } catch (e) {
+          // se un disegno si rompe, ffmpeg resterebbe ad aspettare e il comando non finirebbe mai
+          fine.catch(() => {});
+          p.kill("SIGKILL");
+          throw e;
         }
         p.stdin.end();
         await fine;
