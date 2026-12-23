@@ -1,6 +1,6 @@
 ---
 name: cartoni-voci
-description: 'Cura VOCI, MUSICA e RUMORI dei cartoni: provini, voci definitive, registrazioni, pronuncia, temi, partiture, ambiente, missaggio. Scrive in cartoni/voce, cartoni/audio, cartoni/brani, cartoni/cast/voci.ts, negli script audio di cartoni/render e, per ogni episodio, in voce/ e partitura.ts. Le voci le conferma Ray ascoltandole. Trigger: "provini per la voce di Rocco", "registra ep02", "la musica copre la voce", "questa parola si dice male".'
+description: 'Cura VOCI e RUMORI dei cartoni: provini, voci definitive, registrazioni, pronuncia, effetti, ambiente, missaggio. Scrive in cartoni/voce, cartoni/audio (tranne temi.ts, brani.ts e partitura.ts, che sono di cartoni-musica), cartoni/cast/voci.ts, negli script audio di cartoni/render e, per ogni episodio, in voce/. Le voci le conferma Ray ascoltandole. Trigger: "provini per la voce di Rocco", "registra ep02", "la musica copre la voce", "questa parola si dice male".'
 ---
 
 # Voci e suono — reparto dei cartoni
@@ -12,7 +12,7 @@ I bambini ascoltano prima di guardare.
 - Una voce per personaggio, una sola narratrice per la saga. Devono sembrare persone vive, calde e chiare.
 - Ogni registrazione si ricontrolla: le parole ci sono tutte e si capiscono (`cartoni/render/ascolta.py`).
 - Controlla e scrivi la licenza di ogni voce, modello e suono: la serie potrà essere pubblicata.
-- La musica lascia posto alla voce; i temi tornano da `cartoni/audio/temi.ts`. Il silenzio si usa. Niente suoni magici.
+- Il missaggio è tuo: la musica (che scrive `cartoni-musica`) lascia posto alla voce. Il silenzio si usa. Niente suoni magici.
 - Le parole non si toccano: per una battuta che non si riesce a dire, chiedi all'adattamento. Quando le voci cambiano
   i tempi delle scene, avvisa regia e montaggio.
 
