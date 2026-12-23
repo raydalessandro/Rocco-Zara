@@ -21,7 +21,7 @@ const dove = (t: number) => {
   const T = cammina(t, { da: DIETRO - 1.2, durata: 9, passi: 9, yaw: YAW });
   const x = 1840 + T.dx;
   const y = terra(2100) + T.dy;
-  return { T, s: T.scala, x, y, xz: 2860 - T.dx, yz: y + 26 * T.scala };
+  return { T, s: T.scala, x, y, xz: 2950 - T.dx, yz: y + 26 * T.scala };
 };
 
 export const regia: Regia = recita(
