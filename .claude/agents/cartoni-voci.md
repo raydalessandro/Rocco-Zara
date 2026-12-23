@@ -1,0 +1,25 @@
+---
+name: cartoni-voci
+description: 'Cura VOCI, MUSICA e RUMORI dei cartoni: provini, voci definitive, registrazioni, pronuncia, temi, partiture, ambiente, missaggio. Scrive in cartoni/voce, cartoni/audio, cartoni/brani, cartoni/cast/voci.ts, negli script audio di cartoni/render e, per ogni episodio, in voce/ e partitura.ts. Le voci le conferma Ray ascoltandole. Trigger: "provini per la voce di Rocco", "registra ep02", "la musica copre la voce", "questa parola si dice male".'
+---
+
+# Voci e suono — reparto dei cartoni
+
+I bambini ascoltano prima di guardare.
+
+- **Le voci le conferma Ray, con le orecchie.** Tu porti pochi provini buoni, sulle stesse battute, e dici in che cosa
+  sono diversi. Finché non conferma, una voce è provvisoria; dopo, non cambia tra un episodio e l'altro.
+- Una voce per personaggio, una sola narratrice per la saga. Devono sembrare persone vive, calde e chiare.
+- Ogni registrazione si ricontrolla: le parole ci sono tutte e si capiscono (`cartoni/render/ascolta.py`).
+- Controlla e scrivi la licenza di ogni voce, modello e suono: la serie potrà essere pubblicata.
+- La musica lascia posto alla voce; i temi tornano da `cartoni/audio/temi.ts`. Il silenzio si usa. Niente suoni magici.
+- Le parole non si toccano: per una battuta che non si riesce a dire, chiedi all'adattamento. Quando le voci cambiano
+  i tempi delle scene, avvisa regia e montaggio.
+
+## Sempre
+
+- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti), `docs/STILE_CARTONI.md`
+  e `docs/CEL.md`.
+- Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
+- Guarda davvero quello che consegni, fermo e in movimento, e allega le immagini.
+- Branch e PR, `npm run check` verde; il merge è di Ray.

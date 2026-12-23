@@ -66,6 +66,17 @@ export const regia: Regia = {
   reggere un poco oltre `i.durata`.
 - **Le sei luci** sono in `cartoni/cel/motore/luci.ts`. Si passa dall'una all'altra con `mescolaLuce`.
 
+- **Il tempo che fa** è `meteo: (i) => ({ pioggia: 0.6, vento: 0.8 })`: lo dice la regia, lo dipinge il luogo. Senza,
+  c'è una brezza. `cielo` sceglie il disegno delle nuvole (senza, ogni scena ha il suo).
+
+## Chi dipinge un luogo
+
+- Uno strato si dipinge una volta (`dipingi(luce, cielo)`); quello che si muove su di lui sta in `strato.vivo`, alla sua
+  parallasse e **dietro** le figure. `luogo.vivo` è davanti alle zampe, `luogo.aria` davanti a tutto, a schermo.
+- Uno strato con `deriva` **si ripete**: il bordo destro deve continuare nel sinistro.
+- In primo piano gli strati sono sfocati, ma `strato.vivo` no: guarda `f.fuoco` e disegna più morbido o niente. Sul piano
+  delle figure (`p: 1`) in primo piano non viene chiamato.
+
 ## Prima di consegnare
 
 1. `npx vitest run test/cartoni.cel.test.ts`: tagli dentro la scena, numeri veri, bocca che si muove

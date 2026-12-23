@@ -5,7 +5,7 @@
 // ciuffi sfocati → aria (raggi, polline) → tinta e alone della luce → morbidezza
 // e bordi → velo. Gira solo nel browser.
 
-import type { Attore, Camera, Fotogramma, Inserto, Luce, Luogo, Penna, Pupazzo } from "./contratti";
+import type { Attore, Camera, Fotogramma, Inserto, Luce, Luogo, Penna, Pupazzo, Strato } from "./contratti";
 import { contesto, tela } from "./inchiostro";
 import { TAU, clamp, dado, lerp, rgba } from "./numeri";
 
@@ -25,6 +25,7 @@ interface Dipinto {
   deriva: number;
   nitido: HTMLCanvasElement;
   sfocato: HTMLCanvasElement;
+  vivo?: Strato["vivo"];
 }
 
 const POLLINE = (() => {
@@ -63,18 +64,20 @@ export class Palco {
   }
 
   /** Dipinge gli strati di un luogo sotto una luce, una volta sola. */
-  prepara(f: Pick<Fotogramma, "luogo" | "fondale">): Dipinto[] {
-    const chiave = `${f.luogo}/${f.fondale}`;
+  prepara(f: Pick<Fotogramma, "luogo" | "fondale" | "cielo">): Dipinto[] {
+    const chiave = `${f.luogo}/${f.fondale}/${f.cielo}`;
     let d = this.dipinti.get(chiave);
     if (!d) {
       const L = this.luogo(f.luogo);
       d = L.strati.map((s) => {
-        const nitido = s.dipingi(f.fondale);
+        const nitido = s.dipingi(f.fondale, f.cielo);
         const sfocato = tela(nitido.width / 2, nitido.height / 2);
         const c = contesto(sfocato);
         c.filter = "blur(5px)";
         c.drawImage(nitido, 0, 0, sfocato.width, sfocato.height);
-        return { id: s.id, p: s.p, deriva: s.deriva ?? 0, nitido, sfocato };
+        // uno strato che gira si sfoca anche a cavallo del bordo, se no nella giunta si vede una riga
+        if (s.deriva) for (const x of [-sfocato.width, sfocato.width]) c.drawImage(nitido, x, 0, sfocato.width, sfocato.height);
+        return { id: s.id, p: s.p, deriva: s.deriva ?? 0, nitido, sfocato, vivo: s.vivo?.bind(s) };
       });
       this.dipinti.set(chiave, d);
       this.ciuffi.set(f.luogo, L.primoPiano?.() ?? null);
@@ -102,13 +105,16 @@ export class Palco {
     const hw = W / 2 / z;
     const hh = H / 2 / z;
     const dx = s.deriva ? f.mondo * s.deriva + f.nuvole : 0;
-    const cx = clamp(lerp(m.cx, f.camera.x, s.p) - dx, hw, m.w - hw);
+    // le nuvole girano: lo strato si ripete, così la deriva non finisce mai contro il bordo
+    const mod = (v: number) => ((v % m.w) + m.w) % m.w;
+    const cx = s.deriva ? mod(lerp(m.cx, f.camera.x, s.p) - dx - hw) + hw : clamp(lerp(m.cx, f.camera.x, s.p), hw, m.w - hw);
     const cy = clamp(lerp(m.cy, f.camera.y, s.p), hh, m.h - hh);
     const img = f.fuoco === "figure" || (f.fuoco === "terra" && s.p < 1) ? s.sfocato : s.nitido;
     const ix = img.width / m.w;
     const iy = img.height / m.h;
     this.schermo(this.X);
     this.X.drawImage(img, (cx - hw) * ix, (cy - hh) * iy, 2 * hw * ix, 2 * hh * iy, 0, 0, W, H);
+    if (s.deriva && cx + hw > m.w) this.X.drawImage(img, (cx - hw - m.w) * ix, (cy - hh) * iy, 2 * hw * ix, 2 * hh * iy, 0, 0, W, H);
   }
 
   private attore(a: Attore, f: Fotogramma, L: Luogo, w: number): void {
@@ -189,6 +195,12 @@ export class Palco {
     for (const s of strati) {
       this.cose(f, L, w, "lontano", p, s.p);
       this.strato(s, f, L);
+      if (s.vivo && !(vicino && s.p === 1)) {
+        X.save();
+        this.mondo(X, f.camera, L, s.p);
+        s.vivo(this.penna(X, f.luce, w), f);
+        X.restore();
+      }
       p = s.p;
     }
 
@@ -237,6 +249,11 @@ export class Palco {
       X.globalAlpha = 1;
     }
 
+    if (L.aria) {
+      X.save();
+      L.aria(this.penna(X, f.luce, w), f);
+      X.restore();
+    }
     this.aria(f, vicino);
     this.tinta(f.luce);
     this.finitura();
