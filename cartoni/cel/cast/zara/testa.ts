@@ -211,6 +211,8 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
     const F = new Forma().poli(lin(giro(1, 0)));
     // lo spessore della conca, da dietro
     F.poli(lin(giro(0.8, -13, -4)));
+    // di taglio le due conchiglie diventano due fili: questo spicchio le tiene unite
+    F.poli(dritto([A(0, -18, 0), A(0, 52, 0), A(0, 39, -13), A(0, -14, -13)].map(pro)));
     const area = (c: CanvasRenderingContext2D, P: number[][], col: string) => {
       c.fillStyle = col;
       c.beginPath();
