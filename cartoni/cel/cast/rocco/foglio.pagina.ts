@@ -5,7 +5,7 @@ import { LUCI } from "../../motore/luci";
 import { TAU } from "../../motore/numeri";
 import { ANCORE } from "./colori";
 import { pupazzo } from "./index";
-import { POSE, dorme } from "./moto";
+import { DA_PICCOLO, POSE, dorme, incide } from "./moto";
 import type { PosaRocco } from "./posa";
 
 const W = 1620;
@@ -44,6 +44,14 @@ const RIPOSO: [string, PosaRocco, number?][] = [
   ["fango a metà", { ...POSE.infangato, fango: 0.5 }],
   ["diventato riva", POSE.infangato],
 ];
+const INVERNO: [string, PosaRocco, number?][] = [
+  ["in ginocchio", POSE.inGinocchio],
+  ["incide col corno", incide(2, { da: 0 }).posa],
+  ["sdraiato", POSE.sdraiato],
+  ["offre la zampa", POSE.porge],
+  ["il corno verso il cielo", POSE.cornoAlCielo],
+  ["da piccolo", { ...POSE.cornoMostrato, ...DA_PICCOLO }],
+];
 
 (globalThis as unknown as { foglio: () => string }).foglio = () => {
   const righe = [
@@ -56,6 +64,8 @@ const RIPOSO: [string, PosaRocco, number?][] = [
     { titolo: "", h: 630, voci: GESTI.slice(6), s: 0.72 },
     { titolo: "Riposo e fango", h: 640, voci: RIPOSO.slice(0, 3), s: 0.72 },
     { titolo: "", h: 560, voci: RIPOSO.slice(3), s: 0.72 },
+    { titolo: "Inverno, e un'estate", h: 600, voci: INVERNO.slice(0, 3), s: 0.72 },
+    { titolo: "", h: 620, voci: INVERNO.slice(3), s: 0.72 },
   ];
   const H = righe.reduce((a, r) => a + r.h, 0) + 190;
   const k = tela(W, H);

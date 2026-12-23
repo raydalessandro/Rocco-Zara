@@ -26,6 +26,21 @@ export interface PosaRocco extends PosaBase {
   salita?: number;
   /** seduto come un cane, 0…1: il sedere a terra, le zampe davanti dritte */
   siede?: number;
+  /** in ginocchio davanti, 0…1: i polsi a terra, il sedere su */
+  ginocchio?: number;
+  /** sdraiato sulla pancia, 0…1: le zampe piegate sotto */
+  sdraiato?: number;
+  /** la zampa davanti che si vede tesa avanti e in su, col palmo che si offre, 0…1 */
+  tesa?: number;
+  /** la zampa di dietro che si vede portata indietro (px), e quanto è alzata mentre ci va (px) */
+  arretra?: number;
+  arretraAlta?: number;
+  /** il tronco spinto indietro sulle zampe ferme (px): un urto che incassa */
+  scossa?: number;
+  /** il tremito della fatica o del freddo, 0…1: i ginocchi, un poco la testa. Va bene anche camminando */
+  trema?: number;
+  /** Rocco da piccolo, 0…1: metà taglia, la testa più grande, il primo corno appena spuntato */
+  cucciolo?: number;
   /** le zampe strette sotto di sé, 0…1: quando lo spazio è poco (la barca) */
   raccolto?: number;
   /** l'altezza su cui poggia la zampa davanti che si vede (px): il bordo di una barca, un gradino */
