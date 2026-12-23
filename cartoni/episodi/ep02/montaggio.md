@@ -1,6 +1,6 @@
 # ep02 — Il regno senza riflesso · il montaggio
 
-> Le inquadrature e le parole sono in `adattamento.md` .
+> Le inquadrature e le parole sono in `adattamento.md`.
 > Obiettivo di `cartoni/film/ritmo.md`: 6:40, quieto; punto alto s17, «Cosa portate?»; si respira in s06, la ninna-nanna.
 
 ## I gruppi di regia

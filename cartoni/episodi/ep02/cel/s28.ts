@@ -4,7 +4,7 @@ import { LUCI } from "../../../cel/motore/luci";
 import { att, roccoSta, zaraSta } from "./vespro";
 
 /** La riva lontana sta su un altro piano: la camera resta ferma, se no loro scivolano. */
-const LORO = { x: 1830, y: 750, s: 0.062 };
+const LORO = { x: 1420, y: 688, s: 0.062 };
 
 export const regia: Regia = {
   luogo: "vespro_largo",

@@ -22,7 +22,7 @@ export const regia: Regia = {
   tagli: [{ fino: 4.5, fuoco: "figure", primoPiano: false }, { fino: 8.5, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
   camera(i) {
     const c = centro(FERMA);
-    return respiro(perTaglio(i, [{ da: [c.brenta.x + 130, c.brenta.y - 250, 1.5], a: [c.brenta.x + 130, c.brenta.y - 255, 1.7] }, { da: [LEGNO.x, LEGNO.y + 60, 1.5], a: [LEGNO.x, LEGNO.y + 40, 1.7] }, { da: [FERMA, 960, 0.86], a: [FERMA + 60, 910, 0.68], morbida: true }]), i.mondo);
+    return respiro(perTaglio(i, [{ da: [(c.zara.x + c.brenta.x) / 2 + 20, c.brenta.y - 290, 1.78], a: [c.brenta.x + 130, c.brenta.y - 255, 1.7] }, { da: [LEGNO.x, LEGNO.y + 60, 1.5], a: [LEGNO.x, LEGNO.y + 40, 1.7] }, { da: [FERMA, 960, 0.86], a: [FERMA + 60, 910, 0.68], morbida: true }]), i.mondo);
   },
   luce: () => SCALDA,
   meteo: () => ({ vento: 0.12, nebbia: 0.2, luccichii: 0.5 }),
