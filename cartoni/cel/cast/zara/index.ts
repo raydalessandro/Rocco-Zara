@@ -101,18 +101,17 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   const base: Pezzo = { base: K.manto, w: ow, ink: K.ink };
 
   // ------------------------------------------------------------------ la coda
-  const CODA = new Tubo(O.coda, [0, -1, 1], 7);
+  // col pelo ritto si ingrossa tutta, liscia: a scovolo, più piena nel mezzo
+  const piena = (i: number) => 1 + 0.3 * gonfia * Math.sin((Math.PI * i) / (O.coda.length - 1));
+  const CODA = new Tubo(O.coda.map(([x, y, z, r], i) => [x, y, z, r * piena(i)]), [0, -1, 1], 7);
   const nC = CODA.C.length - 1;
   const coda = (da: number, a: number, nasce: boolean) => {
     if (a - da < 2) return;
     const F = new Forma().catena(CODA.C.slice(da, a + 1).map((q) => sfera(V, q)));
-    // la punta tonda, e il pelo che si rizza anche qui
+    // pochi ciuffi, sparsi e mai in fila: uno per striscia farebbe sembrare la coda fatta di anelli
     if (gonfia > 0.05)
-      for (let i = Math.max(4, da); i <= a; i += 3)
-        for (const an of [0, 1.6, 3.1, 4.7]) {
-          const u = i / nC;
-          F.poli(ciuffo(V.pro, CODA.pelle(u, an, 0.85), CODA.fuori(u, an), CODA.lungo(u), 9, 15 * gonfia));
-        }
+      for (const [u, an, l] of [[0.33, 1.5, 11], [0.44, 4.6, 14], [0.63, 1.7, 14], [0.77, 4.8, 11]])
+        if (u * nC >= da && u * nC <= a) F.poli(ciuffo(V.pro, CODA.pelle(u, an, 0.85), CODA.fuori(u, an), CODA.lungo(u), 10, l * gonfia));
     const o: Pezzo = {
       ...base,
       luce: [4.5 * s, -5.5 * s],
