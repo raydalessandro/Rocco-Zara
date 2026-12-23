@@ -770,7 +770,8 @@ describe("cartoni — le battute registrate", () => {
 describe("cartoni — le voci della saga: una per ruolo, e poi sempre quella (cartoni/voce/voce.json)", () => {
   type Ruolo = { stato: string; voce: string | null; provvisoria?: string; provini?: string[] };
   type Saga = {
-    narratrice: Ruolo;
+    /** `rimandati`: gli episodi che tengono la narrazione di prima, come provino, finché non la legge la voce prossima */
+    narratrice: Ruolo & { rimandati?: string[] };
     personaggi: Record<string, Ruolo>;
     candidate: Record<string, { motore: string; modello: string; lentezza: number; variazione?: number; cadenza?: number; tono?: number; licenza: string }>;
   };
@@ -790,7 +791,7 @@ describe("cartoni — le voci della saga: una per ruolo, e poi sempre quella (ca
       for (const pv of r.provini ?? []) expect(nomi, `${nome}: provino ${pv}`).toContain(pv);
     }
     for (const [nome, c] of Object.entries(saga.candidate)) {
-      expect(["piper", "kokoro", "sibilia", "qwen"], nome).toContain(c.motore);
+      expect(["piper", "kokoro", "sibilia", "qwen", "persona"], nome).toContain(c.motore);
       expect(c.lentezza, nome).toBeGreaterThan(0);
       expect(c.licenza.length, nome).toBeGreaterThan(10);
     }
@@ -809,8 +810,13 @@ describe("cartoni — le voci della saga: una per ruolo, e poi sempre quella (ca
       const fn = join(dir, id, "voce/narrazione.json");
       if (existsSync(fn)) {
         const n: Narrazione = JSON.parse(readFileSync(fn, "utf8"));
-        expect(n.voce, `${id}: la narratrice della saga è ${attuale(saga.narratrice)}`).toBe(attuale(saga.narratrice));
-        expect(n.stato, id).toBe(saga.narratrice.stato === "scelta" ? "definitiva" : "provino");
+        if (saga.narratrice.rimandati?.includes(id)) {
+          expect(Object.keys(saga.candidate), id).toContain(n.voce);
+          expect(n.stato, `${id}: la narrazione è rimandata, le sue riprese sono provini`).toBe("provino");
+        } else {
+          expect(n.voce, `${id}: la narratrice della saga è ${attuale(saga.narratrice)}`).toBe(attuale(saga.narratrice));
+          expect(n.stato, id).toBe(saga.narratrice.stato === "scelta" ? "definitiva" : "provino");
+        }
         expect(n.impronta, `${id}: la narrazione è registrata con impostazioni di «${n.voce}» diverse da quelle di voce.json: riregistrala (narra.ts --episodio ${id} --chi narratrice)`).toBe(impronta(saga.candidate[n.voce]));
       }
       const fb = join(dir, id, "voce/battute.json");

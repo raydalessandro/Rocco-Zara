@@ -7,7 +7,13 @@
       "da": "Ray",
       "il": "2026-12-23",
       "come": "Sibilia (cast E): una donna, senza accento straniero"
-    }
+    },
+    "prossima": "ray",
+    "rimandati": [
+      "ep03",
+      "ep04"
+    ],
+    "_rimandati": "Ray vuole leggere di persona la narrazione (23/12/2026). ep03 ed ep04 tengono la voce di prima, come provino, e si registrano una volta sola con la sua."
   },
   "personaggi": {
     "rocco": {
@@ -350,6 +356,13 @@
       "modello": "Qwen3-TTS-12Hz-1.7B-Base@fratello",
       "lentezza": 1,
       "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
+    },
+    "ray": {
+      "descrizione": "Ray che legge di persona: le registrazioni si mettono con narra.ts --importa (episodi/<id>/voce/da_leggere.md)",
+      "motore": "persona",
+      "modello": "ray",
+      "lentezza": 1,
+      "licenza": "la voce è di Ray"
     }
   },
   "pronuncia": {
