@@ -8,7 +8,7 @@ import { gira, tempi } from "./comune";
 
 const T = tempi(EP10, "s07");
 /** Le quattro soglie, e la stessa inquadratura per tutte: la ripete s13. */
-export const QUALI = [0, 2, 4, 6].map((n) => SOGLIE[n]);
+export const QUALI = [1, 2, 4, 5].map((n) => SOGLIE[n]);
 export const soglia = (n: number, z = 0.98) => ({ da: [QUALI[n].x + 60, QUALI[n].y - 330, z], a: [QUALI[n].x + 60, QUALI[n].y - 380, z] }) as const;
 const PASSO = (T.a(0) + 0.6) / 4;
 const CIMA = T.su(1, "una lastra") - 0.4;

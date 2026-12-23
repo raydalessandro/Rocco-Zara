@@ -9,7 +9,7 @@ import { alPasso, gira, rocco, tempi, va, zara, zoccoli, zolla } from "./comune"
 import { cammina } from "../../../cel/cast/rocco/moto";
 
 const T = tempi(EP10, "s08");
-const LEI = { x: 4330, y: 1350 };
+const LEI = { x: 4260, y: 1330 };
 const ARRIVA = T.a(0) - 0.2;
 const P = { da: -2, durata: ARRIVA + 1.6, passi: 11, yaw: 1.1 };
 const F = cammina(99, P);
@@ -24,8 +24,8 @@ function attori(i: Istante): Attore[] {
   const pt = puntoA(MEZZA.x - 130 + 60 * passa - LEI.x, MEZZA.y + 40 - 40 * passa - LEI.y, 0.95);
   const guarda = rampa(t, SCOSTA, SCOSTA + 1);
   return [
-    zara(i, 2560 + z.d, 1440, { ...(z.vivo > 0 ? alPasso(z, 1.2) : { inPiedi: 1, ampiezza: 0, yaw: 1.15, testaYaw: 1 }), testaPitch: -0.05, gx: 0.35, pup: 0.6 + 0.12 * guarda }),
-    rocco(i, 3420 + r.dx - F.dx, 1470 + r.dy - F.dy, { ...r.posa, testaYaw: 1.05, testaPitch: 0.06 + (r.posa.testaPitch ?? 0), gx: 0.4, pup: 0.55 + 0.1 * guarda, pena: 0.3 }, { scala: r.scala / F.scala }),
+    zara(i, 1850 + z.d, 1440, { ...(z.vivo > 0 ? alPasso(z, 1.2) : { inPiedi: 1, ampiezza: 0, yaw: 1.15, testaYaw: 1 }), testaPitch: -0.05, gx: 0.35, pup: 0.6 + 0.12 * guarda }),
+    rocco(i, 3060 + r.dx - F.dx, 1470 + r.dy - F.dy, { ...r.posa, testaYaw: 1.05, testaPitch: 0.06 + (r.posa.testaPitch ?? 0), gx: 0.4, pup: 0.55 + 0.1 * guarda, pena: 0.3 }, { scala: r.scala / F.scala }),
     zolla(i, LEI.x - 900 + m.d, LEI.y, { ...(m.vivo > 0 ? zoccoli(m, 0.95, FALCATA_ZOLLA) : { yaw: 0.95 }), testaYaw: 0.95, collo: -0.35, testaPitch: 0.16, gx: 0.3, gy: 0.35, chiuso: 0.12, ...(mostra > 0 ? { proboscide: pt, proboscideSu: mostra, riccio: 0.4 } : {}) }),
   ];
 }
@@ -34,11 +34,10 @@ export const regia: Regia = gira(T, {
   mondoDa: 173,
   tagli: [{ fino: ARRIVA + 0.5 }, { fino: T.su(1, "murata") + 0.4, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [
-    { da: [3500, 900, 0.66], a: [3950, 890, 0.66], morbida: true },
+    { da: [3350, 900, 0.64], a: [3700, 890, 0.62], morbida: true },
     { da: [MEZZA.x - 60, 1000, 1.5], a: [MEZZA.x - 20, 1030, 1.75], morbida: true },
-    { da: [4250, 880, 0.72], a: [4270, 870, 0.68], morbida: true },
+    { da: [3850, 880, 0.66], a: [3850, 870, 0.63], morbida: true },
   ]), i.mondo),
   meteo: () => ({ vento: 0.05, nebbia: 0.1 }),
   attori,
-  cose: (i) => (i.t > SCOSTA ? [{ tipo: "sbuffo", dati: { x: MEZZA.x - 60, y: MEZZA.y + 130, u: i.t - SCOSTA, grande: 0.4, verso: -1 } }] : []),
 }, { vita: { zolla: 0.3 } });

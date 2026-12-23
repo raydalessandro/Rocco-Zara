@@ -14,7 +14,7 @@ const fila = (i: Istante, da: number, y: number, n: number, v: number, ogni: num
   });
 function attori(i: Istante): Attore[] {
   if (i.taglio.n === 0) return [...fila(i, 2900, 1350, 5, 120, 560, 0.86), guardia(i, 3560, 1370, 1, { yaw: -0.8, testaYaw: -0.7, ritta: 1 })];
-  if (i.taglio.n === 1) return [...fila(i, 2500, 1330, 5, 130, 620), ...fila(i, 2900, 1650, 5, -150, 760, 1.2)];
+  if (i.taglio.n === 1) return [...fila(i, 2500, 1310, 5, 130, 640), ...fila(i, 3300, 1720, 2, -150, 1500, 1.15)];
   return [];
 }
 export const regia: Regia = gira(T, {
@@ -23,7 +23,7 @@ export const regia: Regia = gira(T, {
   tagli: [{ fino: T.a(0) + 0.15 }, { fino: T.su(1, "fumava") - 0.3, luogo: "anguicorte_mercato", primoPiano: false }, { fino: 99, sfuma: 1.4, luogo: "anguicorte_crepa", primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [
     { da: [2350, 1080, 0.82], a: [2450, 900, 0.62], morbida: true },
-    { da: [2760, 1300, 1], a: [2700, 1310, 1.12], morbida: true },
+    { da: [2800, 1330, 1.24], a: [2700, 1350, 1.4], morbida: true },
     { da: [2400, 1080, 0.86], a: [2300, 1110, 0.98], morbida: true },
   ]), i.mondo),
   meteo: () => ({ vento: 0.08, nebbia: 0.25 }),

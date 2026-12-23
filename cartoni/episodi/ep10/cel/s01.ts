@@ -39,7 +39,7 @@ export const regia: Regia = gira(T, {
   tagli: [{ fino: T.a(0) + 0.1, primoPiano: false }, { fino: FERMI, sfuma: 1.4 }, { fino: 99, sfuma: 1.2, primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [
     { da: [900, 1330, 1.5], a: [1120, 1250, 1.2], morbida: true },
-    { da: [2550, 1000, 0.72], a: [2900, 860, 0.62], morbida: true },
+    { da: [2700, 1130, 1], a: [2900, 860, 0.62], morbida: true },
     { da: [3020, 880, 0.92], a: [3050, 850, 1.05], morbida: true },
   ]), i.mondo),
   // la nebbia si apre mentre lo si ascolta, e la riga entra dritta
