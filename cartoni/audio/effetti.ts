@@ -66,7 +66,7 @@ function soffio(bus: Bus, t: number, durata: number, vol: number, fc: number, q:
   }
 }
 
-export function effetto(bus: Bus, nome: string, t: number, vol = 1, durata?: number, ritmo?: number): void {
+export function effetto(bus: Bus, nome: string, t: number, vol = 1, durata?: number, ritmo?: number, colpi?: readonly number[]): void {
   const seme = fnv1a32(nome + "@" + t.toFixed(3));
   const r = casoN(seme);
   switch (nome) {
@@ -85,10 +85,15 @@ export function effetto(bus: Bus, nome: string, t: number, vol = 1, durata?: num
     }
     case "passi": {
       // i passi di Rocco: pesanti ma attutiti dall'erba
+      const passo = (k: number, quando: number) => tonfo(bus, t + quando, vol * (0.8 + 0.2 * (k % 2)), 52, 0.3, seme + k, k % 2 ? 0.15 : -0.15);
+      if (colpi) {
+        colpi.forEach((c, k) => passo(k, c));
+        break;
+      }
       const d = durata ?? 1;
       const hzPasso = ritmo ?? 1.7;
       for (let k = 0; k * (1 / hzPasso) < d; k++) {
-        tonfo(bus, t + k / hzPasso + r.segno(0.02), vol * (0.8 + 0.2 * (k % 2)), 52, 0.3, seme + k, k % 2 ? 0.15 : -0.15);
+        passo(k, k / hzPasso + r.segno(0.02));
       }
       break;
     }
