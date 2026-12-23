@@ -17,7 +17,7 @@ function attori(i: Istante): Attore[] {
     // Cervara dice i massi con lo sguardo; Zara si abbassa, pronta
     const pronta = rampa(t, passo.a - 0.6, passo.a + 0.5);
     return [
-      cervara(i, 800, PIANO, { yaw: 0.8, testaYaw: lerp(0.35, 0.95, rampa(t, 2.6, 3.4)), testaPitch: -0.05 }),
+      cervara(i, 640, PIANO, { yaw: 0.8, testaYaw: lerp(0.35, 0.95, rampa(t, 2.6, 3.4)), testaPitch: -0.05 }),
       zara(i, VIA.x, VIA.y, { inPiedi: 1, yaw: 1.1, testaYaw: lerp(1, 0.9, pronta), testaPitch: 0.1 * pronta, acquattata: 0.55 * pronta, coda: 0.4 * pronta, gy: 0.1 }),
     ];
   }
@@ -36,7 +36,7 @@ export const regia: Regia = {
   mondoDa: 210,
   tagli: [{ fino: 9.4, primoPiano: false }, { fino: 13.6, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) => {
-    if (i.taglio.n === 0) return respiro(camTra([1330, 930, 0.72], [1420, 940, 0.86], i.taglio.u, true), i.mondo);
+    if (i.taglio.n === 0) return respiro(camTra([1260, 930, 0.72], [1380, 940, 0.86], i.taglio.u, true), i.mondo);
     if (i.taglio.n === 1) return { x: lerp(1330, 4980, rampa(i.t, i.battute[1].da - 0.2, i.battute[1].da + 3.9)) + 60, y: 960, z: 0.84 };
     return respiro(camTra([5080, 790, 1.3], [5070, 760, 1.5], i.taglio.u, true), i.mondo);
   },

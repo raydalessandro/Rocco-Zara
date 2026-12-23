@@ -24,7 +24,7 @@ export const regia: Regia = {
   cielo: 3,
   mondoDa: 262,
   tagli: [{ fino: 7.1, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
-  camera: (i) => respiro(perTaglio(i, [{ da: [5300, 600, 1.0], a: [5270, 570, 1.12], morbida: true }, { da: [5250, PIANO - 390, 1.5], a: [5250, PIANO - 410, 1.75], morbida: true }]), i.mondo),
+  camera: (i) => respiro(perTaglio(i, [{ da: [5440, 600, 1.0], a: [5430, 570, 1.12], morbida: true }, { da: [5250, PIANO - 390, 1.5], a: [5250, PIANO - 410, 1.75], morbida: true }]), i.mondo),
   luce: () => POMERIGGIO,
   meteo: () => ({ vento: 0.15, nebbia: 0.1, luccichii: 0.6 }),
   attori,

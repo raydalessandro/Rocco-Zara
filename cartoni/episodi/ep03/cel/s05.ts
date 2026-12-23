@@ -21,9 +21,9 @@ function attori(i: Istante): Attore[] {
   const u = i.t - i.taglio.da;
   const x = lontani ? 700 : 0;
   const g = va(u, -2, 14, 1600);
-  const r = cammina(u, { da: -2, durata: 14, passi: 28, yaw: 1.2 });
+  const r = cammina(u, { da: -2, durata: 14, passi: 26, yaw: 1.2 });
   return [
-    rocco(i, 1700 + x + r.dx, Y, { ...r.posa, testaYaw: 1.05, testaPitch: 0.14 + r.posa.testaPitch, sorriso: 0.35 }),
+    rocco(i, 1560 + x + r.dx, Y, { ...r.posa, testaYaw: 1.05, testaPitch: 0.14 + (r.posa.testaPitch ?? 0), sorriso: 0.35 }),
     zara(i, 2330 + x + g.d, Y, { ...alPasso(g, 1.15), testaYaw: 0.9, sorriso: 0.15 }),
     cervara(i, 2760 + x + g.d, Y, { ...alPasso(g, 1.2), testaPitch: -0.06 }),
   ];
@@ -37,7 +37,7 @@ export const regia: Regia = {
     respiro(
       perTaglio(i, [
         { da: [2500, 850, 0.72], a: [2950, 850, 0.72] },
-        { da: [1080, 1000, 0.95], a: [1050, 1130, 1.45], morbida: true },
+        { da: [1080, 1000, 0.95], a: [1230, 1130, 1.45], morbida: true },
         { da: [2040, 900, 0.62], a: [2040, 900, 0.65] },
       ]),
       i.mondo,
