@@ -41,22 +41,32 @@
       }
     },
     "cecca": {
-      "stato": "da-scegliere",
-      "voce": null,
-      "provvisoria": "sara-gazza",
+      "stato": "scelta",
+      "voce": "qwen-cecca",
       "provini": [
-        "sara-gazza"
+        "sara-gazza",
+        "qwen-cecca"
       ],
-      "come": "la gazza: femmina, rapida, pettegola, si interrompe da sola (saga/bible/comprimari/cecca.md)"
+      "come": "la gazza: femmina, rapida, pettegola, si interrompe da sola (saga/bible/comprimari/cecca.md)",
+      "scelta": {
+        "da": "Ray",
+        "il": "2026-12-23",
+        "come": "provino C: acuta e squillante, la più lontana da Zara"
+      }
     },
     "fratello": {
-      "stato": "da-scegliere",
-      "voce": null,
-      "provvisoria": "riccardo-ricordo",
+      "stato": "scelta",
+      "voce": "qwen-fratello",
       "provini": [
-        "riccardo-ricordo"
+        "riccardo-ricordo",
+        "qwen-fratello"
       ],
-      "come": "il fratello di Zara, nel ricordo: più grande, poche parole, di chi ha già capito (saga/bible/toraki.md, «Voce»)"
+      "come": "il fratello di Zara, nel ricordo: più grande, poche parole, di chi ha già capito (saga/bible/toraki.md, «Voce»)",
+      "scelta": {
+        "da": "Ray",
+        "il": "2026-12-23",
+        "come": "provino C: profonda e ferma, la più diversa da Rocco"
+      }
     },
     "brenta": {
       "stato": "da-scegliere",
@@ -291,6 +301,20 @@
       "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/zara.flac): una bambina di dieci anni, chiara, asciutta e diretta",
       "motore": "qwen",
       "modello": "Qwen3-TTS-12Hz-1.7B-Base@zara",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
+    },
+    "qwen-cecca": {
+      "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/cecca.flac): una gazza adulta, acuta, squillante e pettegola",
+      "motore": "qwen",
+      "modello": "Qwen3-TTS-12Hz-1.7B-Base@cecca",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
+    },
+    "qwen-fratello": {
+      "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/fratello.flac): un uomo dalla voce profonda e ferma, che parla piano",
+      "motore": "qwen",
+      "modello": "Qwen3-TTS-12Hz-1.7B-Base@fratello",
       "lentezza": 1,
       "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
     }

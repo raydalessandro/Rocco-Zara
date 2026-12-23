@@ -1,25 +1,39 @@
 {
-  "_cosa": "Le riprese scelte da Ray da cui nascono le voci col motore qwen: il modello le ascolta e dice le battute con quella stessa voce. Il nome è quello dopo la @ in voce.json (modello). Cambiare un riferimento = cambiare voce: serve un nome nuovo. In «dette» ci sono le battute già pronunciate nella ripresa, coi secondi da dove a dove: quelle si usano così come Ray le ha ascoltate.",
+  "_cosa": "Le riprese scelte da Ray da cui nascono le voci col motore qwen: il modello le ascolta e dice le battute con quella stessa voce. Il nome è quello dopo la @ in voce.json (modello). Cambiare un riferimento = cambiare voce: serve un nome nuovo. In «dette» ci sono le battute già pronunciate nella ripresa, coi secondi da dove a dove (più tratti = una pausa accorciata): quelle si usano così come Ray le ha ascoltate.",
   "rocco": {
     "file": "rocco.flac",
     "testo": "Scusa! ... Sei piccola. ... Anch'io. ... Rocco. ... Dove va, il resto? ... Vengo anch'io.",
     "dette": {
-      "Scusa!": [0, 0.6],
-      "Anch'io.": [4.64, 5.3],
-      "Rocco.": [6.24, 6.8],
-      "Dove va, il resto?": [7.84, 8.9],
-      "Vengo anch'io.": [9.68, 10.42]
+      "Scusa!": [[0, 0.6]],
+      "Anch'io.": [[4.64, 5.3]],
+      "Rocco.": [[6.24, 6.8]],
+      "Dove va, il resto?": [[7.84, 8.9]],
+      "Vengo anch'io.": [[9.68, 10.42]]
     }
   },
   "zara": {
     "file": "zara.flac",
     "testo": "Sono giovane. ... Zara. ... Dove passo io, passi tu. ... Nella tua ombra mi sono sentita al sicuro. ... Avanti. Dove i regni si toccano.",
     "dette": {
-      "Sono giovane.": [0, 1.08],
-      "Zara.": [1.66, 2.34],
-      "Dove passo io, passi tu.": [3.1, 4.95],
-      "Nella tua ombra mi sono sentita al sicuro.": [5.7, 8.2],
-      "Avanti. Dove i regni si toccano.": [8.92, 11.62]
+      "Sono giovane.": [[0, 1.08]],
+      "Zara.": [[1.66, 2.34]],
+      "Dove passo io, passi tu.": [[3.1, 4.95]],
+      "Nella tua ombra mi sono sentita al sicuro.": [[5.7, 8.2]],
+      "Avanti. Dove i regni si toccano.": [[8.92, 11.62]]
+    }
+  },
+  "cecca": {
+    "file": "cecca.flac",
+    "testo": "Tu saresti quella che... aspetta, cos'è quel... ... L'ho vista io per prima: la tigre, il cordone, il rinoceronte. Aspetta, cos'è quel...",
+    "dette": {
+      "Tu saresti quella che— aspetta, cos'è quel—": [[0, 1.69], [2.39, 4.23]]
+    }
+  },
+  "fratello": {
+    "file": "fratello.flac",
+    "testo": "Ora tocca a te. ... Il peso prima. Poi la zampa.",
+    "dette": {
+      "Ora tocca a te,": [[0, 1.39]]
     }
   }
 }

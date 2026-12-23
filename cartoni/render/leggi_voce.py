@@ -237,7 +237,7 @@ class APrese:
     """Un motore che improvvisa: più riprese per pezzo, e si tiene la migliore."""
 
     LOTTO = 7
-    BUONE = 2  # riprese capite del tutto che bastano
+    BUONE = 1  # riprese capite del tutto che bastano
     sr = 24000
 
     def __init__(self, lavoro: dict, cartella: Path):
@@ -256,7 +256,7 @@ class APrese:
             gruppo = ordine[k : k + self.LOTTO]
             avute: dict[int, list[tuple[float, np.ndarray]]] = {i: [] for i in gruppo}
             for presa in range(self.prese):
-                # chi ha già abbastanza riprese capite del tutto non ne chiede altre
+                # chi ne ha già abbastanza capite del tutto non ne chiede altre
                 manca = [i for i in gruppo if sum(v >= 1 for v, _ in avute[i]) < self.BUONE]
                 if not manca:
                     break
@@ -313,19 +313,19 @@ class Qwen(APrese):
         r = json.loads((rif / "riferimenti.json").read_text(encoding="utf-8"))[nome]
         self.voce = self.m.create_voice_clone_prompt(ref_audio=str(rif / r["file"]), ref_text=r["testo"])
         self.ripresa, self.sr_ripresa = sf.read(str(rif / r["file"]), dtype="float32")
-        self.dette = {tuple(parole(t)): tratto for t, tratto in r.get("dette", {}).items()}
+        self.dette = {tuple(parole(t)): tratti for t, tratti in r.get("dette", {}).items()}
 
     def leggi_tutti(self, testi):
         """Le battute già dette nella ripresa scelta si tagliano da lì; le altre si registrano."""
         altre = []
         for i, t in enumerate(testi):
-            tratto = self.dette.get(tuple(parole(t)))
-            if not tratto:
+            tratti = self.dette.get(tuple(parole(t)))
+            if not tratti:
                 altre.append(i)
                 continue
             self.sr = self.sr_ripresa
-            da, a = (int(x * self.sr) for x in tratto)
-            yield i, rifila(self.ripresa[da:a], self.sr)
+            pezzi = [self.ripresa[int(da * self.sr) : int(a * self.sr)] for da, a in tratti]
+            yield i, rifila(np.concatenate(pezzi), self.sr)
         for k, a in super().leggi_tutti([testi[i] for i in altre]):
             yield altre[k], a
 

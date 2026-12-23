@@ -1,14 +1,14 @@
 {
  "voci": {
   "fratello": {
-   "voce": "riccardo-ricordo",
-   "stato": "provino",
-   "impronta": "a3d9604f"
+   "voce": "qwen-fratello",
+   "stato": "definitiva",
+   "impronta": "9cd3c825"
   },
   "cecca": {
-   "voce": "sara-gazza",
-   "stato": "provino",
-   "impronta": "b1082851"
+   "voce": "qwen-cecca",
+   "stato": "definitiva",
+   "impronta": "b994e915"
   },
   "rocco": {
    "voce": "qwen-rocco",
@@ -22,22 +22,6 @@
   }
  },
  "clip": {
-  "s07/4/0": {
-   "chi": "fratello",
-   "voce": "riccardo-ricordo",
-   "testo": "Ora tocca a te,",
-   "durata": 1.001,
-   "file": "s07-4-0.ogg",
-   "bocca": "28888777216500576000067500"
-  },
-  "s10/1/0": {
-   "chi": "cecca",
-   "voce": "sara-gazza",
-   "testo": "Tu saresti quella che— aspetta, cos'è quel—",
-   "durata": 2.091,
-   "file": "s10-1-0.ogg",
-   "bocca": "77785488787168087882388863218860077338688028877655400"
-  },
   "s12/2/0": {
    "chi": "rocco",
    "voce": "qwen-rocco",
@@ -197,6 +181,22 @@
    "durata": 2.65,
    "file": "s24-0-0.ogg",
    "bocca": "2552455553003310000000000000005487576666677888862364077300255554300"
+  },
+  "s07/4/0": {
+   "chi": "fratello",
+   "voce": "qwen-fratello",
+   "testo": "Ora tocca a te,",
+   "durata": 1.39,
+   "file": "s07-4-0.ogg",
+   "bocca": "48888766520068600465300046654444320"
+  },
+  "s10/1/0": {
+   "chi": "cecca",
+   "voce": "qwen-cecca",
+   "testo": "Tu saresti quella che— aspetta, cos'è quel—",
+   "durata": 3.516,
+   "file": "s10-1-0.ogg",
+   "bocca": "3775337768875540255100677687402477777765400687540687000277630000000003885887004888765540"
   }
  }
 }
