@@ -1,10 +1,10 @@
 # I REPARTI DEI CARTONI — chi fa che cosa, per tutta la saga
 
 > Doc-compagno degli agenti `cartoni-*`. Confermati da Ray il 23/12/2026 (la musica l'ha chiesta lui
-> lo stesso giorno, e così la regia del film intero, le inquadrature, la recitazione e il peso): tredici reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
+> lo stesso giorno, e così la regia del film intero, le inquadrature, la recitazione, il peso e la vita dei luoghi): quattordici reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
 > lo stile è `docs/STILE_CARTONI.md`; la serie, il copione e le voci sono in `docs/ANIMATORE.md`.
 
-## I tredici reparti
+## I quattordici reparti
 
 **Costruiscono una volta per tutte** (quello che fanno serve a tutti gli episodi dopo):
 
@@ -15,7 +15,8 @@
 | 2. Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
 | | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |
-| 3. Luoghi | `cartoni-luoghi` | `cartoni/cel/luoghi/`, `cartoni/cel/inserti/` (paesaggi, meteo, oggetti, macro) |
+| 3. Luoghi | `cartoni-luoghi` | `cartoni/cel/luoghi/`, `cartoni/cel/inserti/` tranne `vita_*.ts` (paesaggi, meteo, oggetti, macro) |
+| 14. Vita | `cartoni-vita` | `cartoni/cel/vita/`, `cartoni/cel/inserti/vita_*.ts`, `docs/VITA.md` (chi abita i luoghi, dietro la scena) |
 | 4. Voci e suono | `cartoni-voci` | `cartoni/voce/`, `cartoni/audio/` (tranne i tre file della musica), `cartoni/cast/voci.ts`, `cartoni/render/{narra.ts,suona.ts,ascolta.py,leggi_voce.py}`, e di ogni episodio `voce/` |
 | 13. Recitazione | `cartoni-recitazione` | `cartoni/cel/recitazione/`, `docs/RECITAZIONE.md` (sguardi, palpebre, orecchie, respiro, reazioni: di tutti, senza conoscere nessuno) |
 | 5. Musica | `cartoni-musica` | `cartoni/brani/`, `cartoni/audio/{temi.ts,brani.ts,partitura.ts}`, e di ogni episodio `partitura.ts` |
