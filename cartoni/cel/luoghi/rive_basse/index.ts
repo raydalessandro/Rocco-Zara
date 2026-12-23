@@ -25,8 +25,7 @@ const H = 1800;
 const OR = 800;
 /** Il varco nell'argine: Rocco ci sta di traverso, coi piedi a `y`. */
 export const VARCO = { x: 1900, largo: 860, y: 1400 } as const;
-/** Il fondo asciutto davanti alle tane, e l'acqua: quella di sempre e quella del punto più alto. */
-const TERRA = 1420;
+/** L'acqua: quella di sempre, e quanto sale al punto più alto. */
 export const ACQUA = 1500;
 export const SALE = 270;
 /** Le tane: il centro della soglia. */
@@ -121,7 +120,8 @@ function getto({ c }: Penna, f: Fotogramma, y: number, forza: number): void {
 export const luogo: Luogo = {
   id: "rive_basse",
   misura: { w: W, h: H, cx: 2600, cy: 960, z0: 0.66, zMin: 0.61 },
-  terra: (x) => (Math.abs(x - VARCO.x) < VARCO.largo / 2 ? VARCO.y : TERRA),
+  // si cammina sulla cima dell'argine, che nel varco scende fino al fondo; il fango davanti alle tane sta più giù
+  terra: (x) => cimaArgine(x) + 34,
   // nel varco l'acqua finisce dove comincia la riva
   suolo: (x, y) => (Math.abs(x - VARCO.x) < VARCO.largo / 2 && y < cimaArgine(x) - 8 ? ACQUA_BASSA : DURO),
   strati: [
@@ -138,7 +138,7 @@ export const luogo: Luogo = {
       },
       vivo(pn, f) {
         const Q = f.meteo.piena ?? 0;
-        if (Q > 0) lenzuolo(pn, f, { da: 0, a: W, y: 1240 - 130 * Q, fondo: H, corrente: 60, forza: Q * 4 });
+        if (Q > 0) lenzuolo(pn, f, { da: -700, a: W + 700, y: 1240 - 130 * Q, fondo: H, corrente: 60, forza: Q * 4 });
         else acquaViva(pn, f, { or: 1040, fondo: 1400, da: () => 0, a: () => W, seme: 1249, n: 420, scala: 1, mille: 4 });
       },
     },
@@ -188,7 +188,7 @@ export const luogo: Luogo = {
         const Q = f.meteo.piena ?? 0;
         const y = livello(f);
         // dentro le tane l'acqua arriva sulla soglia, dietro a chi è in scena
-        lenzuolo(pn, f, { da: 0, a: W, y: y - 8, fondo: H, corrente: 40 * (1 - tappo(f)) + 8, forza: Q * 4 });
+        lenzuolo(pn, f, { da: -700, a: W + 700, y: y - 8, fondo: H, corrente: 40 * (1 - tappo(f)) + 8, forza: Q * 4 });
         getto(pn, f, y - 8, Q * (1 - tappo(f)));
         nebbia(pn, f, { da: -200, a: W + 200, y: 1150, h: 170, seme: 1277, forza: 0.5 });
       },
@@ -200,7 +200,7 @@ export const luogo: Luogo = {
     // davanti alle zampe: chi sta nell'acqua ci sta dentro
     const y = livello(f) + 26;
     const chiuso = tappo(f);
-    lenzuolo(pn, f, { da: 0, a: W, y, fondo: H, corrente: 40 * (1 - chiuso) + 8, forza: Q * 4 });
+    lenzuolo(pn, f, { da: -700, a: W + 700, y, fondo: H, corrente: 40 * (1 - chiuso) + 8, forza: Q * 4 });
     for (const a of f.attori) if (a.y > y + 20) schiuma(pn, f, { x: a.x, y: y + 4, w: a.chi === "rocco" ? 760 * (a.scala ?? 1) : 220 * (a.scala ?? 1), corrente: 50 * (1 - chiuso), forza: 0.8 * clamp(Q * 3), seme: 1279 });
   },
   aria,

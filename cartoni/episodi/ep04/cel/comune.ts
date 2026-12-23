@@ -163,11 +163,13 @@ export const va = (t: number, da: number, a: number, x0: number, x1: number): nu
 // ---------------------------------------------------------- come si gira --
 /**
  * Dove poggia: sui massi di rivalba si sta dritti (il terreno lì è a gradini, non è una salita), e chi è
- * sulla cima dell'argine è a terra anche se il terreno del luogo è più in basso.
+ * sulla cima dell'argine è a terra, chi è nell'acqua no.
  */
 function sta(a: Chiunque, luogo: string): Chiunque {
   if (luogo === "rivalba") return { ...a, posa: { salita: 0, ...a.posa } as Chiunque["posa"] };
   if (luogo === "rive_basse" && a.finoA === undefined && Math.abs(a.y - argine(a.x)) < 60) return { appoggia: true, ...a };
+  // chi è nell'acqua del varco non cerca il fondo con le zampe: lo regge la scena
+  if (luogo === "rive_basse" && a.finoA === undefined) return { appoggia: false, ...a };
   return a;
 }
 interface Giro extends Recitazione {

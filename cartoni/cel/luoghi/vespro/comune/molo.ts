@@ -12,8 +12,8 @@ import { colorePrato, prateria } from "../../soglia/comune/prateria";
 import { aria } from "../../soglia/comune/tempesta";
 import { conRiflesso, rompi, sciaDiLuna } from "./acqua";
 import { VERDI_VESPRO, acquaVicina } from "./base";
-import { palo, passerella } from "./legni";
-import { type MassoTondo, bagnasciuga, ghiaia, massoTondo, riquadro } from "./sassi";
+import { assiVive, palo, passerella } from "./legni";
+import { type MassoTondo, bagnasciuga, cima, ghiaia, massoTondo, riquadro } from "./sassi";
 
 export const MW = 5000;
 export const MH = 1800;
@@ -31,11 +31,23 @@ const MASSI: MassoTondo[] = [
   { x: 4330, y: 1330, w: 300, h: 150, seme: 711 },
 ];
 
+const GIU = assiVive(MOLO.da, MOLO.a, 420, 723);
+/** Il sasso tra il molo e la riva: ci si passa sopra per salire a bordo. */
+const SASSO = MASSI[2];
+const LARGO = SASSO.w * 0.36;
+function terra(x: number): number {
+  if (x < MOLO.a) return MOLO.y + (x > MOLO.da ? GIU(x) : 0);
+  if (Math.abs(x - SASSO.x) <= LARGO) return cima(SASSO, x) + 14;
+  return Math.max(MOLO.y, riva(x) + 34);
+}
+
 export function creaMolo(o: { id: string; fondo: readonly Strato[]; luna?: number }): Luogo {
   return {
     id: o.id,
     misura: MOLO_MISURA,
-    terra: (x) => (x < MOLO.a ? MOLO.y : Math.max(MOLO.y, riva(x) + 34)),
+    terra,
+    // le assi, il sasso, la riva; dalla testa del molo in là c'è l'acqua
+    tratti: [{ da: MOLO.da + 14, a: MOLO.a - 12 }, { da: SASSO.x - LARGO, a: SASSO.x + LARGO }, { da: SASSO.x + LARGO + 20, a: 1e5 }],
     strati: [
       ...o.fondo,
       {
@@ -52,7 +64,7 @@ export function creaMolo(o: { id: string; fondo: readonly Strato[]; luna?: numbe
             const r = dado(719);
             // due pali alti per gli ormeggi, alla testa del molo e più in là
             for (const [x, y] of [[MOLO.da - 60, 940], [MOLO.da + 640, 960]]) palo(d, l, x, y, MOLO.acqua, 34, r, 6);
-            passerella(d, l, { da: MOLO.da, a: MOLO.a, y: MOLO.y + 26, acqua: MOLO.acqua, seme: 723, fondo: 96, passo: 420 });
+            passerella(d, l, { da: MOLO.da, a: MOLO.a, y: MOLO.y + 26, acqua: MOLO.acqua, seme: 723, fondo: 96, passo: 420, giu: GIU });
           });
           rompi(c, l, { da: MOLO.da - 200, a: 3900, or: MOLO.acqua + 6, fondo: MOLO.acqua + 330, seme: 727, n: 240, v0: 0.6 });
           for (const m of MASSI) massoTondo(c, l, m);

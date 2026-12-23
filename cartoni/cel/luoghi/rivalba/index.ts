@@ -8,7 +8,7 @@ import { aria } from "../soglia/comune/tempesta";
 import { conRiflesso, rompi, sciaDiLuna } from "../vespro/comune/acqua";
 import { acquaVicina, fondoDelLago } from "../vespro/comune/base";
 import { citta, colleDelleCoppelle } from "../vespro/comune/citta";
-import { type Rete, gocceDiRete, palafitta, palo, passerella, reti } from "../vespro/comune/legni";
+import { type Rete, assiVive, gocceDiRete, palafitta, palo, passerella, reti } from "../vespro/comune/legni";
 import { lenzuolo, schiuma } from "../vespro/comune/piena";
 import { type MassoTondo, cima, contorno, massoTondo, riquadro } from "../vespro/comune/sassi";
 import { dado } from "../../motore/numeri";
@@ -22,6 +22,7 @@ export const SALE = 122;
 /** Il piano delle passerelle, a sinistra e a destra dei massi. */
 export const PASSERELLE = [{ da: -40, a: 1330 }, { da: 4900, a: 6240 }] as const;
 export const PIANO = 1180;
+const GIU = PASSERELLE.map((q, i) => assiVive(q.da, q.a, 400, 983 + i));
 
 const masso = (x: number, w: number, h: number, seme: number): MassoTondo => ({ x, y: ACQUA, w, h, seme, acqua: true, piatto: 0.8, pancia: 30 });
 /** I Massi del Consiglio, da sinistra; il quarto è quello da cui si parla. */
@@ -41,7 +42,8 @@ export const luogo: Luogo = {
   id: "rivalba",
   misura: MISURA,
   terra(x) {
-    if (x < PASSERELLE[0].a || x > PASSERELLE[1].da) return PIANO;
+    if (x < PASSERELLE[0].a) return PIANO + GIU[0](x);
+    if (x > PASSERELLE[1].da) return PIANO + GIU[1](x);
     for (const m of M) if (Math.abs(x - m.x) < m.w * 0.48) return cima(m, x) + 12;
     return ACQUA;
   },
@@ -66,7 +68,7 @@ export const luogo: Luogo = {
         conRiflesso(c, { w: W, h: H, y: ACQUA, giu: 340, forza: 0.62 }, (d) => {
           const r = dado(979);
           for (const x of [1395, 4830]) palo(d, l, x, 970, ACQUA, 34, r, 5);
-          PASSERELLE.forEach((q, i) => passerella(d, l, { ...q, y: PIANO + 42, acqua: ACQUA, seme: 983 + i, fondo: 96, passo: 400 }));
+          PASSERELLE.forEach((q, i) => passerella(d, l, { ...q, y: PIANO + 42, acqua: ACQUA, seme: 983 + i, fondo: 96, passo: 400, giu: GIU[i] }));
           reti(d, l, RETE);
           for (const m of M) massoTondo(d, l, { ...m, acqua: false, pancia: 2 });
         });
@@ -79,7 +81,7 @@ export const luogo: Luogo = {
         if (P > 0) {
           const y = livello(f);
           const corrente = 70 * f.meteo.verso;
-          lenzuolo(pn, f, { da: 0, a: W, y, fondo: H, corrente, forza: P * 5 });
+          lenzuolo(pn, f, { da: -700, a: W + 700, y, fondo: H, corrente, forza: P * 5 });
           M.forEach((m, i) => schiuma(pn, f, { x: m.x, y: y + 4, w: m.w * 0.94, corrente, forza: P, seme: 991 + i }));
           for (let i = 0; i < 4; i++) for (const q of PASSERELLE) schiuma(pn, f, { x: q.da + 120 + i * 370, y: y + 6, w: 60, corrente, forza: P, seme: 1001 + i });
         } else acquaViva(pn, f, { or: 1050, fondo: 1790, da: () => 0, a: () => W, seme: 1011, n: 640, scala: 1.1, mille: 5, davanti: DAVANTI });
