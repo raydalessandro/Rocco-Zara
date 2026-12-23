@@ -867,13 +867,14 @@ const SCENE: Inquadratura[] = [
     durata: 10.4,
     titoli: [
       {
+        // nel film il titolo è uno solo, in ep01
         solo: "episodio",
         da: 0.5,
         a: 5.4,
         righe: [
           { testo: "Rocco & Zara", corpo: 136, y: 440, peso: 500 },
           { testo: "le Terre Annodate", corpo: 40, y: 512, spaziatura: 6, corsivo: true },
-          { testo: "ep03 — Lo specchio", corpo: 54, y: 620 },
+          { testo: "ep03 — Lo specchio", corpo: 54, y: 700 },
         ],
       },
     ],
@@ -951,6 +952,12 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.15, lago: 0.6 },
     ...quadri([q08, [[0, 0], [12.9, 9.6], [14.1, 10.45], [26, 12.4]]]),
+    // i passi prima e dopo la barca; il «tec» quando si muove il telo
+    suoni: [
+      { t: 0, nome: "passi", durata: 6.3, vol: 0.4 },
+      { t: 14.1, nome: "tec", vol: 0.9 },
+      { t: 20.3, nome: "passi", durata: 5.6, vol: 0.3 },
+    ],
   },
   {
     id: "s06",
@@ -966,6 +973,13 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.2, lago: 0.5 },
     ...quadri([q09, [[0, 0], [6.3, 3.8], [11.1, 7.6], [12.6, 9.8]]], [q10, [[12.6, 0], [18.1, 6], [21.3, 9.2]]]),
+    // l'asse canta quando la zampa scivola
+    suoni: [
+      { t: 0, nome: "passi", durata: 11.8, vol: 0.35 },
+      { t: 12, nome: "passi", durata: 2.5, vol: 0.3 },
+      { t: 14.7, nome: "asse", vol: 0.85 },
+      { t: 15.8, nome: "passi", durata: 1.4, vol: 0.3 },
+    ],
   },
   {
     id: "s07",
@@ -979,6 +993,17 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.15, lago: 0.5 },
     ...quadri([q11, [[0, 0], [7.4, 6.8]]], [q12, [[7.4, 0]]]),
+    // un sasso a ogni atterraggio di Zara: il suo passo suona
+    suoni: [
+      { t: 8.41, nome: "sasso", vol: 0.75 },
+      { t: 8.84, nome: "sasso", vol: 0.85 },
+      { t: 9.27, nome: "sasso", vol: 0.75 },
+      { t: 9.7, nome: "sasso", vol: 0.85 },
+      { t: 10.13, nome: "sasso", vol: 0.75 },
+      { t: 10.56, nome: "sasso", vol: 0.85 },
+      { t: 10.99, nome: "sasso", vol: 0.75 },
+      { t: 11.42, nome: "zampa", vol: 0.8 },
+    ],
   },
   {
     id: "s08",
@@ -1002,6 +1027,14 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.15, lago: 0.45 },
     ...quadri([q14, [[0, 0], [4.4, 4.1]]]),
+    // quattro tocchi appena, e il soffio di là
+    suoni: [
+      { t: 1.42, nome: "sasso", vol: 0.3 },
+      { t: 2.04, nome: "sasso", vol: 0.3 },
+      { t: 2.66, nome: "sasso", vol: 0.3 },
+      { t: 3.28, nome: "sasso", vol: 0.3 },
+      { t: 5.6, nome: "soffio", vol: 0.7, durata: 0.8 },
+    ],
   },
   {
     id: "s10",
@@ -1028,6 +1061,8 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.1, lago: 0.35 },
     ...quadri([q16, [[0, 0], [6.9, 3], [13, 9.2]]]),
+    // Zara è già seduta: solo il lago
+    suoni: [],
   },
   {
     id: "s11b",
@@ -1050,6 +1085,14 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.08, lago: 0.3 },
     ...quadri([q18, [[0, 0], [6.5, 8.6], [10.2, 9.6]]]),
+    // Rocco arriva, le assi lo sentono, e si siede
+    suoni: [
+      { t: 0, nome: "passi", durata: 3.9, vol: 0.35 },
+      { t: 0.9, nome: "asse", vol: 0.5 },
+      { t: 2.2, nome: "asse", vol: 0.5 },
+      { t: 3.5, nome: "asse", vol: 0.55 },
+      { t: 6.4, nome: "legno", vol: 0.8, durata: 1.1 },
+    ],
   },
   {
     id: "s13",
@@ -1081,6 +1124,8 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.15, lago: 0.45 },
     ...quadri([q21, [[0, 0], [4.1, 6.7], [10.6, 13]]], [q22, [[10.6, 0], [16.6, 7.2]]]),
+    // niente si gonfia, qui: solo il mattino
+    suoni: [],
   },
   {
     id: "s15a",
@@ -1119,6 +1164,31 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.05, lago: 0.2, notte: 1, grilli: 0.5 },
     ...quadri([q25, [[0, 0], [1.8, 1.8], [7.1, 4.2], [8.4, 5.4], [20.2, 10.4]]]),
+    // sotto il telo si lavora a scatti (gli stessi di `lavora` nella regia), e qualcuno russa
+    suoni: [
+      { t: 2.4, nome: "tec", vol: 0.6 },
+      { t: 2.9, nome: "tec", vol: 0.6 },
+      { t: 3.18, nome: "tec", vol: 0.6 },
+      { t: 4.7, nome: "tec", vol: 0.6 },
+      { t: 5.2, nome: "tec", vol: 0.6 },
+      { t: 5.48, nome: "tec", vol: 0.6 },
+      { t: 7.0, nome: "tec", vol: 0.7 },
+      { t: 7.5, nome: "tec", vol: 0.7 },
+      { t: 7.78, nome: "tec", vol: 0.7 },
+      { t: 9.3, nome: "tec", vol: 0.7 },
+      { t: 9.8, nome: "tec", vol: 0.7 },
+      { t: 10.08, nome: "tec", vol: 0.7 },
+      { t: 11.6, nome: "tec", vol: 0.7 },
+      { t: 12.1, nome: "tec", vol: 0.7 },
+      { t: 12.38, nome: "tec", vol: 0.7 },
+      { t: 13.9, nome: "tec", vol: 0.4 },
+      { t: 14.4, nome: "tec", vol: 0.4 },
+      { t: 14.68, nome: "tec", vol: 0.4 },
+      { t: 16.2, nome: "tec", vol: 0.4 },
+      { t: 16.7, nome: "tec", vol: 0.4 },
+      { t: 16.98, nome: "tec", vol: 0.4 },
+      { t: 9.0, nome: "russare", vol: 0.8, durata: 11 },
+    ],
   },
   {
     id: "s17",
@@ -1157,6 +1227,8 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.06, lago: 0, notte: 1, grilli: 0.8 },
     ...quadri([q29, [[0, 0], [4, 4.6], [8.7, 9.7], [12, 13.2]]], [q30, [[12, 0], [18.8, 6.2]]]),
+    // Zara arriva in punta di zampe solo dopo lo stacco
+    suoni: [{ t: 9.7, nome: "passi", durata: 2.7, vol: 0.22 }],
   },
   {
     id: "s20",
@@ -1230,6 +1302,7 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.12, lago: 0.1 },
     ...quadri([q37, [[0, 0], [6.9, 6.2], [13.5, 11.8]]]),
+    suoni: [{ t: 0, nome: "passi", durata: 3.4, vol: 0.25 }],
   },
   {
     id: "s25",
@@ -1274,17 +1347,17 @@ const SCENE: Inquadratura[] = [
     titolo: "Coda",
     pagina: 17,
     durata: 7,
+    // la coda col «continua» è del solo episodio
     solo: "episodio",
     entrata: { tipo: "dissolvenza", durata: 2 },
     titoli: [
       {
-        da: 0.4,
-        a: 6.3,
+        da: 1.6,
+        a: 6.6,
         righe: [
           { testo: "Rocco & Zara", corpo: 104, y: 420, peso: 500 },
           { testo: "ep03 — Lo specchio", corpo: 46, y: 500 },
           { testo: "continua in ep04 — Il primo nodo", corpo: 34, y: 610, corsivo: true },
-          { testo: "animatica · disegnata e animata in codice", corpo: 26, y: 690, spaziatura: 2, colore: "#e9dcc0" },
         ],
       },
     ],
