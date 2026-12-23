@@ -17,7 +17,7 @@ function attori(i: Istante): Attore[] {
   const c = carica(t, { da: PARTE, urto: URTO });
   const u = incassa(t, { da: URTO, forza: 0.8, yaw: 1.2 });
   const dopo = rampa(t, URTO + 1.4, URTO + 2.6);
-  const cane = t < URTO + 0.7
+  const cane = t < URTO + 0.35
     ? lui(i, c.x, Y, { ...c.posa, testaPitch: 0.1 })
     : lui(i, URTO_X + 370, Y, { yaw: -1.1, testaPitch: lerp(0.2, 0.02, dopo), carica: 0.4 * (1 - dopo) });
   return [

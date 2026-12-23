@@ -26,7 +26,7 @@ function attori(i: Istante): Attore[] {
   const giu = rampa(t, LEI + 2.7, LEI + 3.9);
   return [
     rocco(i, R, TERRA + 30, { yaw: -0.95, testaYaw: lerp(-0.85, -0.7, giu), testaPitch: lerp(0.08, 0.26, giu), gx: -0.3 * giu, gy: 0.4 * giu, sorriso: 0.2 * giu, orecchie: [0.1, 0.1] }),
-    zara(i, 2440 + z.d, TERRA + 110, { ...alPasso(z, 1.2), inPiedi: 1 - giu, yaw: lerp(1.2, 1, giu), testaYaw: lerp(1.1, 0.95, giu), testaPitch: lerp(-0.05, -0.1, giu), orecchie: [0.1, 0.1], sorriso: 0.2 * giu, coda: 0 }),
+    zara(i, 2440 + z.d, TERRA + 110, { ...alPasso(z, 1.2), inPiedi: 1 - giu, yaw: 1.2, testaYaw: lerp(1.1, 0.95, giu), testaPitch: lerp(-0.05, -0.1, giu), orecchie: [0.1, 0.1], sorriso: 0.2 * giu, coda: 0 }),
   ];
 }
 export const regia: Regia = recita(

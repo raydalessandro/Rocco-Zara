@@ -24,7 +24,7 @@ function attori(i: Istante): Attore[] {
   // la zampa va indietro quando lo si dice, vista da vicino
   const b = incassa(t, { da: PASSO + 0.5, forza: 0.35, passo: true, yaw: 1.2 });
   const spinge = 1 - rampa(t, LEI - 1.5, LEI);
-  const cane = t < URTO + 0.7 ? lui(i, c.x, Y, { ...c.posa, testaPitch: 0.16, rabbia: 0.7 }) : lui(i, URTO_X + 250 + b.dx, Y, { yaw: -1.1, carica: 0.75 * spinge, testaPitch: 0.12, rabbia: 0.4 * spinge });
+  const cane = t < URTO + 0.35 ? lui(i, c.x, Y, { ...c.posa, testaPitch: 0.16, rabbia: 0.7 }) : lui(i, URTO_X + 250 + b.dx, Y, { yaw: -1.1, carica: 0.75 * spinge, testaPitch: 0.12, rabbia: 0.4 * spinge });
   return [
     cane,
     rocco(i, R + a.dx + b.dx, Y, { ...ASPETTA, ...a.posa, arretra: b.posa.arretra, arretraAlta: b.posa.arretraAlta, spinta: 0.45 * spinge + (a.posa.spinta ?? 0), testaPitch: 0.3 + (a.posa.testaPitch ?? 0) + 0.5 * (b.posa.testaPitch ?? 0), chiuso: Math.max(0.35 * rampa(t, URTO, URTO + 0.1), rampa(t, URTO - 0.2, URTO - 0.05) * (1 - rampa(t, URTO + 1.6, URTO + 2.2))), resp: 1.6 * Math.sin(t * 2.8) }),

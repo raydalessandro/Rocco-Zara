@@ -30,7 +30,7 @@ function attori(i: Istante): Attore[] {
   const guarda = { testaYaw: lerp(lerp(1.35, 1.1, a), lerp(-0.2, 2, d), Math.max(b, d)), testaPitch: lerp(lerp(0.08, -0.4, a), lerp(0.25, 0.1, d), Math.max(b, d)) };
   return [
     rocco(i, R.x + c.dx, R.y + c.dy, t < VA + 0.1
-      ? { yaw: lerp(1.5, 2.05, rampa(t, VA - 0.7, VA + 0.1)), ...guarda, pena: 0.3, sorriso: 0.1 * b, orecchie: [0.1, 0.1] }
+      ? { yaw: lerp(1.85, 2.05, rampa(t, VA - 0.7, VA + 0.1)), ...guarda, pena: 0.3, sorriso: 0.1 * b, orecchie: [0.1, 0.1] }
       : { ...c.posa, testaYaw: 2, testaPitch: 0.1 + (c.posa.testaPitch ?? 0), orecchie: [0.05, 0.05] }, { scala: c.scala }),
     lei,
   ];
