@@ -1,4 +1,4 @@
-// Quello che le scene dell'incontro (s11–s14) hanno in comune: dove stanno i due in cima alla
+// Quello che le scene dell'incontro (s11–s15c) hanno in comune: dove stanno i due in cima alla
 // Soglia, come stanno quando nessuno fa niente, e come ci si aggancia alle parole.
 //
 // Nessun secondo scritto a mano nella recitazione: `quando(b, "le zampe")` dice a che punto
@@ -8,7 +8,7 @@
 import { fermo, ombraSotto } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import type { PosaZara } from "../../../cel/cast/zara/posa";
-import type { Attore, Battuta, Istante, OmbraATerra } from "../../../cel/motore/contratti";
+import type { Attore, Battuta, Cosa, Istante, OmbraATerra } from "../../../cel/motore/contratti";
 import { batti, lerp, ondeggia } from "../../../cel/motore/numeri";
 
 /** Dove poggiano, in cima. */
@@ -81,4 +81,19 @@ export const ombreDeiDue = (xr: number, xz: number, avanza = 0): OmbraATerra[] =
   ...ombraSotto(xr, TERRA, -0.85),
   ...(avanza > 0 ? [{ x: lerp(xr - 60, (xr + xz) / 2 - 60, avanza), y: TERRA + 14, a: lerp(380, (xr - xz) / 2 + 330, avanza), b: 64, forza: 0.6 }] : []),
   ...ombraZara(xz),
+];
+
+// ---- il canneto (s15a, s15b): un altro luogo, `soglia_riva`
+/** Dove poggiano sulla riva. */
+export const RIVA = 1262;
+/** Il canneto che non ci fu più: da qui a qui, davanti alla radura. */
+export const CANNETO = { da: 1620, a: 2480 } as const;
+/** Dove si ferma Rocco dopo i tre passi. */
+export const FINE_PASSI = 1960;
+
+/** Le canne attorno a Rocco: due file dietro di lui e una, più rada, davanti. `petto` = fin dove è arrivato. */
+export const canneAttorno = (petto?: number): Cosa[] => [
+  { tipo: "canne", piano: "dietro", dati: { da: CANNETO.da - 60, a: CANNETO.a - 40, y: RIVA - 46, quante: 34, seme: 21, alte: 470, fronte: petto, verso: -1 } },
+  { tipo: "canne", piano: "dietro", dati: { da: CANNETO.da, a: CANNETO.a, y: RIVA - 14, quante: 30, seme: 12, alte: 430, fronte: petto, verso: -1 } },
+  { tipo: "canne", dati: { da: CANNETO.da + 20, a: CANNETO.a - 60, y: RIVA + 44, quante: 15, seme: 5, alte: 340, fronte: petto, verso: -1 } },
 ];
