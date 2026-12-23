@@ -1,10 +1,8 @@
 // s25 · La custodia era vuota (p.17): il muso di Rèmolo solleva la corteccia. Dentro, solo il segno. I musi, uno a uno.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { POSTI, Y, cervara, ombre, rocco, zara } from "./corte";
-import { type Attore, pausa, quando, scena } from "./comune";
+import { POSTI, Y, cervara, rocco, zara } from "./corte";
+import { gira, type Attore, pausa, quando, scena } from "./comune";
 
 const { b } = scena("s25");
 const [apre, vuota] = b;
@@ -15,9 +13,8 @@ const MUSI = vuota.a + 0.35;
 const C = { x: 1500, y: 860 };
 const CUSTODIA = { x: 2286, y: Y + 42 };
 
-export const regia: Regia = {
+export const regia = gira("s25", {
   luogo: "coppelle",
-  fondale: "albaLavata",
   cielo: 4,
   tagli: [{ fino: DENTRO, primoPiano: false }, { fino: MUSI, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
@@ -30,7 +27,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => LUCI.albaLavata,
   meteo: () => ({ vento: 0.1, luccichii: 0.25 }),
   attori(i): Attore[] {
     if (i.taglio.n === 1) return [];
@@ -44,7 +40,6 @@ export const regia: Regia = {
     const brenta: Attore = { chi: "brenta", x: POSTI.brenta, y: Y + 10, posa: { yaw: 0.75, testaYaw: 0.8, testaPitch: 0.1 + basso * 0.4, sorpresa: dopo ? 0.5 : 0, resp: Math.sin(i.mondo * 2) } };
     return [triste(rocco(i)), triste(cervara(i)), brenta, custode, triste(zara(i))];
   },
-  ombre: (i) => (i.taglio.n === 1 ? [] : ombre()),
   cose(i) {
     if (i.taglio.n === 1)
       return [
@@ -53,4 +48,4 @@ export const regia: Regia = {
       ];
     return [{ tipo: "custodia", piano: "dietro", dati: { ...CUSTODIA, apre: i.taglio.n ? 1 : rampa(i.q, SU, SU + 2.2), alto: 0.3, scala: 0.7 } }];
   },
-};
+}, { gesti: [{ chi: "custode", gesto: "malinconia", su: "vuota", dopo: 0.5 }] });
