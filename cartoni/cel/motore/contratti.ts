@@ -57,6 +57,11 @@ export interface Attore<Posa extends PosaBase = PosaBase> {
   bordo?: number;
   /** l'ombra di qualcun altro che gli passa addosso: dal bordo x (a schermo) verso destra */
   ombraAddosso?: { x: number; forza: number; colore?: string };
+  /**
+   * fin dove si disegna: la quota y del mondo sotto la quale non si vede (chi sta in una barca o
+   * nell'acqua). Il taglio è dritto: davanti ci va qualcosa che lo copre
+   */
+  finoA?: number;
 }
 
 /** Un oggetto o un effetto: ramo, schegge, stormo, pietra… */

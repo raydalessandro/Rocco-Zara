@@ -12,6 +12,7 @@ Una storia letta e una storia ascoltata non hanno lo stesso passo.
 - **Mai fatti, battute o morali nuove.** Si taglia, si accorcia, si sposta; ogni riscrittura sta accanto alla frase da
   cui viene, col perché.
 - La voce non ripete quello che l'immagine già mostra. Un periodo per respiro. I ritornelli restano alla lettera.
+- **Durata, parole e punto alto** dell'episodio sono in `cartoni/film/ritmo.md`: sono obiettivi, se non reggono dillo a `cartoni-film`.
 - Dividi in scene col senso di un regista: ogni scena una cosa che succede e una che si sente.
 - **Approva Ray, sempre.** `stato: approvato` lo scrivi solo dopo che l'ha detto lui. Da lì il copione passa al
   montaggio e le parole non cambiano più senza di lui.
