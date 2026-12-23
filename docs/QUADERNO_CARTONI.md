@@ -9,7 +9,6 @@
 | Ep | Scene | Dura | Riusato | Inventato | Render | Lavoro |
 |---|---|---|---|---|---|---|
 | 01 | 28 | 6′43″, poi 7′02″ coi passaggi più lenti | solo voci, audio e montaggio della prima versione | motore, Rocco, Zara, Cècca, martin pescatore, marmotta, la Soglia in sei punti | circa 30′ (1080p, una scena per processo, 3 lavoratori) | circa 4 ore dal motore al primo montato intero, coi reparti in parallelo; 8 correzioni nel primo giro, 20 passaggi nel secondo |
-| 02 | 28 | 7′02″ | Rocco, Zara, Cècca, il martin pescatore, le linci, voci e rumori | Brénta e i suoi gesti, il Custode, la folaga, il Lago del Vespro in sette punti, la barca, le zampe di Brénta da vicino | circa 35′, più 7-8 di montaggio | non misurato |
 | 03 | 32 | 7′11″ | Rocco, Zara, le voci scelte, i rumori, la partitura della prima versione da riadattare | Cervara e le linci, il camoscio, la barca di Brénta, Rivalba e le Coppelle, il riflesso nell'acqua | circa 28′, più 6 di montaggio | circa 2 ore e mezza di regia e montaggio; 4 correzioni in un giro |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
@@ -40,6 +39,3 @@
   sono spostati soprattutto i tagli, che sono secondi fissi: 17 scene su 32 in un quarto d'ora.
 - **Gli oggetti si provano da tutte le direzioni, con la gente dentro.** La barca era stata guardata di spalle con la sola Brénta: con Rocco a bordo,
   a prua lo scafo era bucato, e in ep02 l'ha visto Ray. Un foglio con 18 direzioni lo mostra in pochi secondi.
-- **Chi sta su una cosa che non è terreno lo dice.** Vicino alla quota del suolo il peso crede a terra anche chi è in barca: chi ha `finoA`
-  (lo dà `posto()`) è a posto, gli altri vogliono `appoggia: false`.
-- **L'alone di certe luci sta sopra alle figure.** Con `albaLavata` e `tramonto` Zara sbiadiva: in ep02 è bastato portarlo al 40%.
