@@ -141,6 +141,8 @@ export const luogo: Luogo = {
   ],
   vivo(pn: Penna, f: Fotogramma) {
     erba.davanti(pn, f);
+    // col peso l'acqua davanti alle zampe la fa già il terreno (docs/PESO.md)
+    if (f.peso) return;
     // l'acqua davanti alle zampe: chiara, e i cerchi attorno a chi ci cammina dentro
     const { c } = pn;
     const t = tempoAria(f);
