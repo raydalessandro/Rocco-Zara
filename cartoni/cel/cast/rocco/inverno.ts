@@ -68,10 +68,11 @@ export function brina(S: Scheletro, quanta: number): { testa: Pittura; tronco: P
 }
 
 /** Le ciglia e le sopracciglia gelate: un filo bianco sulla riga scura. `su` = di quanto è alzato il sopracciglio di quel lato. */
-export function cigliaGelate({ c, w }: Penna, H: Spazio, quanta: number, chiuso: number, pena: number, su: (d: number) => number): void {
+export function cigliaGelate({ c, w }: Penna, H: Spazio, quanta: number, chiusoDi: (d: number) => number, pena: number, su: (d: number) => number): void {
   const col = `rgba(248,251,253,${0.95 * clamp(quanta * 1.4)})`;
   for (const d of [-1, 1]) {
     if (H.gira([d * 0.66, 0, 0.75])[2] < 0.34) continue;
+    const chiuso = chiusoDi(d);
     const a = 0.72;
     const occhio = (u: number, v: number) => H.pro([d * 67 + Math.cos(a) * 25 * u, -8 + 28 * v, 74 - d * Math.sin(a) * 25 * u + 4 * v]);
     for (let i = 0; i < 6; i++) {

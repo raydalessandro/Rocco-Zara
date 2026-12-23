@@ -313,12 +313,13 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
   }
   // occhi e sopracciglia: prima quello lontano
   const su = (d: number) => 20 * (d < 0 ? ciglio[0] : ciglio[1]);
+  // un sopracciglio che scende si porta dietro la palpebra
+  const chiusoDi = (d: number) => Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.02));
   for (const d of lati) {
     const fai = () => {
       const a = 0.72;
       occhio(pn, H, [d * 67, -8, 74], [Math.cos(a) * 25, 0, -d * Math.sin(a) * 25], [0, 28, 4], {
-        // un sopracciglio che scende si porta dietro la palpebra
-        chiuso: Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.02)),
+        chiuso: chiusoDi(d),
         gx,
         gy,
         iride: "#80664a",
@@ -340,7 +341,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     if (H.gira([d, 0, 0])[2] < 0 || n < 0.5) dentro(fai);
     else fai();
   }
-  if (brina > 0) dentro(() => cigliaGelate(pn, H, brina, chiuso, pena, su));
+  if (brina > 0) dentro(() => cigliaGelate(pn, H, brina, chiusoDi, pena, su));
   if (!cornoDietro) corno();
   for (const d of lati) if (davanti(d)) orecchio(d, quanto(d));
 }

@@ -45,3 +45,7 @@ insieme si sommano e si confondono. Una reazione comincia 0,3-0,6 secondi dopo l
 
 Tre campi facoltativi di `PosaBase`: `ciglio: [sinistra, destra]` (a schermo, come `orecchie`), `strizza`, `naso`. Chi non li
 disegna recita lo stesso con occhi, orecchie, testa e respiro. Un sopracciglio che scende porta con sé la sua palpebra.
+
+Un limite di Rocco: quasi di fronte, con la testa girata di poco, il sopracciglio lontano alzato del tutto (`ciglio` 1) esce
+dal bordo della testa e se ne vede solo un pezzetto. Per quello lontano meglio restare sotto 0,5 circa (stima: provato solo
+a 1); con un gesto si abbassa `forza`, soprattutto `allerta` e `capisce`, che lo alzano di più.
