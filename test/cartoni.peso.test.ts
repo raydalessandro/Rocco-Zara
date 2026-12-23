@@ -128,6 +128,16 @@ describe("cartoni — le zampe sul terreno", () => {
     expect(malferme(ff, r, T2).map((v) => v.che)).toContain("stacca");
   });
 
+  it("sale una scala, una pedata per volta", () => {
+    const scala = (x: number) => 1000 - 30 * Math.max(0, Math.min(12, Math.floor((x - 1500) / 120) + 1));
+    const tratti = [{ da: -1e5, a: 1500 }, ...Array.from({ length: 11 }, (_, k) => ({ da: 1500 + k * 120, a: 1620 + k * 120 })), { da: 2820, a: 1e5 }];
+    const S3: Terreno = { ...T2, terra: { rivalba: scala }, tratti: { rivalba: tratti } };
+    const r = strada(true);
+    const ff = conPeso({ ...r, attori: (i) => r.attori(i).map((q) => ({ ...q, y: scala(q.x) })) }, R, S3, 0, fine);
+    expect(malferme(ff, r, S3)).toEqual([]);
+    ff.slice(1).forEach((f, k) => expect(Math.abs(f.attori[0].y - ff[k].attori[0].y)).toBeLessThan(10));
+  });
+
   it("un pezzo della scena è uguale alla scena intera, ed è fatto solo di dati", () => {
     const tutti = conPeso(strada(true), R, T2, 0, fine);
     expect(conPeso(strada(true), R, T2, 120, 200)).toEqual(tutti.slice(120, 200));

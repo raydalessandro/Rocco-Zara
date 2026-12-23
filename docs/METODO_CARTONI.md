@@ -92,6 +92,7 @@ Due segnalazioni sullo stesso difetto vogliono dire che manca un controllo, non 
 | `npm run check` (`test/cartoni.*`) | testi non approvati, voci mancanti, tempi che si accavallano, bocche ferme, occhi chiusi sull'attacco, scene fuori mappa |
 | `test/cartoni.confine.test.ts` | un motore che conosce i personaggi |
 | `gira.ts --sonde` | figure che saltano, zampe che scivolano: si lancia a mano, prima di consegnare una scena |
+| `gira.ts --sonde --terreno` | zampe che scivolano, si staccano o reggono sul vuoto, su sassi, gradini e passerelle: a mano (nelle scene con `terreno: true` basta `--sonde`) |
 | `gira.ts --zampe` | di quanto scivola ogni zampa: a mano |
 
 Tutto il resto lo vedono gli occhi: di chi consegna, del critico, di Ray.
@@ -118,7 +119,7 @@ Cinque mestieri intorno a ogni inquadratura. Quattro ci sono già e si allargano
 | Luce | **manca**: oggi divisa tra motore, luoghi e mappa dei colori | un reparto nuovo, `cartoni-luce`. Primo compito: una luce ferma nel mondo; se la camera gira, ombre, controluce e cielo la seguono insieme |
 | Recitazione | `cartoni-recitazione` | il corpo e il suo asse, oltre al volto |
 
-Il set e la camera, come codice, sono del motore. **La forma del terreno è una sola**, di `cartoni-peso`: il set la legge, nessuno ne fa una seconda.
+Il set e la camera, come codice, sono del motore. **La forma del terreno è una sola**, di `cartoni-peso` (`docs/PESO.md`): il set la legge, nessuno ne fa una seconda.
 
 **È una proposta, d'accordo con chi costruisce la 360, non ancora in vigore.** Ray (23/12/2026): la camera a 360 gradi si usa «nella seconda rigenerazione che facciamo del primo
 film dopo quella gia avviata». Gli agenti si aggiornano quando il set funziona; fino ad allora si gira come adesso.

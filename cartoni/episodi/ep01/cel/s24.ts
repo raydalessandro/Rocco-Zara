@@ -33,7 +33,6 @@ function attori(i: Istante): Attore[] {
     }),
     att("zara", Z_PIETRA, CONCA, {
       ...Z,
-      involto: 0,
       testaYaw: 0.62 + 0.25 * sud,
       testaPitch: -0.2 + 0.1 * sud,
       gx: 0.45,
