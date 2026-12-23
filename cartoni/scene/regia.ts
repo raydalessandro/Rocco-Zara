@@ -251,7 +251,7 @@ function daScenaAQuadro(nodi: TempiQuadro, t: number): number {
  * approvato, e i gesti di ogni quadro cadono sulle parole nuove. I suoni di un quadro
  * vengono con lui (chi va a tempo coi passi rallenta coi passi).
  */
-export function quadri(...fila: readonly (readonly [Quadro, TempiQuadro])[]): Pick<Inquadratura, "disegna" | "suoni"> {
+export function quadri(...fila: readonly (readonly [Quadro, TempiQuadro])[]): Pick<Quadro, "disegna" | "suoni"> {
   const suoni = fila.flatMap(([q, nodi], k): Suono[] => {
     const rovescio: TempiQuadro = nodi.map(([a, b]) => [b, a]);
     const uscita = fila[k + 1]?.[1][0][0] ?? Infinity;
