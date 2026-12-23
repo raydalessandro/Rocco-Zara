@@ -14,7 +14,7 @@ import { conRiflesso, stendiAcqua } from "../vespro/comune/acqua";
 import { VERDI_VESPRO, acquaVicina, fondoDelLago } from "../vespro/comune/base";
 import { colle } from "../vespro/comune/colli";
 import { type Rete, barcaInSecco, gocceDiRete, palafitta, passerella, reti } from "../vespro/comune/legni";
-import { type MassoTondo, cima, ghiaia, massoTondo, bagnasciuga } from "../vespro/comune/sassi";
+import { type MassoTondo, bagnasciuga, cima, contorno, ghiaia, massoTondo, riquadro } from "../vespro/comune/sassi";
 
 const W = 5400;
 const H = 1800;
@@ -34,7 +34,7 @@ const MASSO: MassoTondo = { x: 4060, y: 1216, w: 760, h: 330, seme: 505, piatto:
 export const CUSTODE = { x: MASSO.x, y: Math.round(cima(MASSO, MASSO.x)) + 14 } as const;
 const MASSI: MassoTondo[] = [{ x: 3640, y: 1244, w: 210, h: 104, seme: 507 }, { x: 4500, y: 1250, w: 260, h: 130, seme: 511 }, { x: 1010, y: 1196, w: 170, h: 84, seme: 513, acqua: true }, { x: 1130, y: 1172, w: 96, h: 44, seme: 515, acqua: true }];
 
-const VICINA: Specchio = { or: 1040, fondo: 1700, da: () => 0, a: (y) => (y < 1130 ? W : 1150 - 1150 * Math.pow(clamp((y - 1128) / 560), 1 / 1.5)), seme: 517, n: 300, scala: 1.1, mille: 5 };
+const VICINA: Specchio = { or: 1040, fondo: 1700, da: () => 0, a: (y) => (y < 1130 ? W : 1150 - 1150 * Math.pow(clamp((y - 1128) / 560), 1 / 1.5)), seme: 517, n: 300, scala: 1.1, mille: 5, davanti: [...[MASSO, ...MASSI].map(contorno), ...BARCHE.map((x, i) => riquadro(x - [400, 330][i], x + [400, 330][i], 1010, 1200)), riquadro(0, PASSERELLA.a, 1040, PASSERELLA.y + 70)] };
 const CANNE: Canneto = { da: 4760, a: 5400, y: [1120, 1180], h: [330, 540], n: 210, seme: 519, fitto: (x) => clamp((x - 4760) / 260) };
 const prato = prateria(W, VERDI_VESPRO, { da: 3700, a: W, alto: prato0, fondo: 1790, fitto: 12, h: [26, 84], seme: 521, libero: (x, y) => y < prato0(x) + 6 || y > 1790 });
 

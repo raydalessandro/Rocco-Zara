@@ -10,7 +10,7 @@ import { acquaVicina, fondoDelLago } from "../vespro/comune/base";
 import { citta, colleDelleCoppelle } from "../vespro/comune/citta";
 import { type Rete, gocceDiRete, palafitta, palo, passerella, reti } from "../vespro/comune/legni";
 import { lenzuolo, schiuma } from "../vespro/comune/piena";
-import { type MassoTondo, cima, massoTondo } from "../vespro/comune/sassi";
+import { type MassoTondo, cima, contorno, massoTondo, riquadro } from "../vespro/comune/sassi";
 import { dado } from "../../motore/numeri";
 
 const W = 6200;
@@ -31,6 +31,7 @@ export const MASSI = M.map((m) => ({ x: m.x, y: Math.round(cima(m, m.x)) + 12, l
 export const ALTO = MASSI[3];
 const RETE: Rete = { x: 5480, y: 1300, w: 560, h: 330, seme: 961, campate: 1 };
 
+const DAVANTI = [...M.map(contorno), ...PASSERELLE.map((q) => riquadro(q.da, q.a, 960, PIANO + 88)), riquadro(5200, 5760, 960, 1300)];
 const livello = (f: Fotogramma) => ACQUA + 4 - SALE * (f.meteo.piena ?? 0);
 
 const LUNA = { x: 3420, y: 300, r: 46 };
@@ -79,7 +80,7 @@ export const luogo: Luogo = {
           lenzuolo(pn, f, { da: 0, a: W, y, fondo: H, corrente, forza: P * 5 });
           M.forEach((m, i) => schiuma(pn, f, { x: m.x, y: y + 4, w: m.w * 0.94, corrente, forza: P, seme: 991 + i }));
           for (let i = 0; i < 4; i++) for (const q of PASSERELLE) schiuma(pn, f, { x: q.da + 120 + i * 370, y: y + 6, w: 60, corrente, forza: P, seme: 1001 + i });
-        } else acquaViva(pn, f, { or: 1050, fondo: 1790, da: () => 0, a: () => W, seme: 1011, n: 640, scala: 1.1, mille: 5 });
+        } else acquaViva(pn, f, { or: 1050, fondo: 1790, da: () => 0, a: () => W, seme: 1011, n: 640, scala: 1.1, mille: 5, davanti: DAVANTI });
         sciaDiLuna(pn, f, { x: LUNA.x, m: MISURA, p: 1, or: ACQUA + 30, fondo: 1760, largo: 280, seme: 1013 });
         gocceDiRete(pn, f, RETE);
         nebbia(pn, f, { da: -200, a: W + 200, y: 1120, h: 170, seme: 1017, forza: 0.4 });
