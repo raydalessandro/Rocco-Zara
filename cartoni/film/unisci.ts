@@ -70,10 +70,11 @@ function gruppo(pezzi: Pezzo[], primo: boolean, larga: number, base: string): { 
     const dalNero = !entra && !primo;
     const testa = dalNero ? SILENZIO : 0;
     const coda = esce ? FERMA : 0;
-    const v = [`trim=start_frame=${da}:end_frame=${a}`, "setpts=PTS-STARTPTS", `scale=${larga}:-2:flags=lanczos`, "setsar=1", "format=yuv420p"];
+    // prima il passo fisso, poi i tagli: con `fps` in fondo a volte cade l'ultimo fotogramma
+    const v = [`fps=${FPS}`, `settb=1/${FPS}`, `trim=start_frame=${da}:end_frame=${a}`, "setpts=PTS-STARTPTS", `scale=${larga}:-2:flags=lanczos`, "setsar=1", "format=yuv420p"];
     if (dalNero) v.push(`fade=t=in:start_frame=${BUIO}:nb_frames=${APRE}`, `tpad=start=${testa}:start_mode=add:color=black`);
     if (coda) v.push(`tpad=stop=${coda}:stop_mode=clone`);
-    f.push(`[${i}:v]${v.join(",")},fps=${FPS},settb=1/${FPS}[v${i}]`);
+    f.push(`[${i}:v]${v.join(",")}[v${i}]`);
     const lunga = corpo + testa + coda;
     const au = [`atrim=start=${sec(da)}:end=${sec(a)}`, "asetpts=PTS-STARTPTS", "aresample=48000", "aformat=sample_fmts=fltp:channel_layouts=stereo", `volume=${p.db.toFixed(2)}dB`];
     if (testa) au.push(`afade=t=in:d=0.6`, `adelay=${Math.round((testa / FPS) * 1000)}:all=1`);
