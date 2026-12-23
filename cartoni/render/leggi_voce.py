@@ -286,13 +286,15 @@ class Sibilia(APrese):
 
         d = scarica(f"DeepMount00/{lavoro['modello']}", cartella / lavoro["modello"])
         self.p = AutoProcessor.from_pretrained(d)
-        self.m = CsmForConditionalGeneration.from_pretrained(d, dtype=torch.float32).eval()
+        # mezza precisione per il modello (quasi il doppio più svelto), intera per chi fa il suono
+        self.m = CsmForConditionalGeneration.from_pretrained(d, dtype=torch.bfloat16).eval()
+        self.m.codec_model.float()
 
     def lotto(self, testi):
         dialoghi = [[{"role": "0", "content": [{"type": "text", "text": t}]}] for t in testi]
         i = self.p.apply_chat_template(dialoghi, tokenize=True, return_dict=True, padding=True)
         tetto = int(18 + max(len(t) for t in testi) * 1.1)  # 12,5 passi al secondo
-        return [a.cpu().numpy() for a in self.m.generate(**i, output_audio=True, max_new_tokens=tetto)]
+        return [a.float().cpu().numpy() for a in self.m.generate(**i, output_audio=True, max_new_tokens=tetto)]
 
 
 class Qwen(APrese):
