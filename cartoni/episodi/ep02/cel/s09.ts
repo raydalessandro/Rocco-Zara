@@ -5,9 +5,10 @@ import { RIPOSO, annoda, tocca, traMani } from "../../../cel/cast/lontra/gesti";
 import { MOLO } from "../../../cel/luoghi/vespro_molo";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { att, brentaSta, ciglia, frase, ombraDi, ormeggio, quando, zaraSta } from "./vespro";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm } from "../../../film/colori";
+import { att, brentaSta, ciglia, frase, luceLago, ombraDi, ormeggio, quando, zaraSta } from "./vespro";
 
 const X_ZARA = 2290;
 const X_ROCCO = 2860;
@@ -50,44 +51,55 @@ function lei(i: Istante): PosaBrenta {
   };
 }
 
-export const regia: Regia = {
-  luogo: "vespro_molo",
-  cielo: 2,
-  tagli: [
-    { fino: 8.0, fuoco: "figure", primoPiano: false },
-    { fino: 10.55, primoPiano: false },
-    { fino: 14.9, fuoco: "figure", primoPiano: false },
-    { fino: 20.4, fuoco: "figure", primoPiano: false },
-    { fino: 99, primoPiano: false },
-  ],
-  camera(i) {
-    const p = ormeggio(i, { onda: 0 }).poppa;
-    return respiro(
-      perTaglio(i, [
-        { da: [p.x + 10, p.y - 165, 2.9], a: [p.x + 30, p.y - 290, 1.9], morbida: true },
-        { da: [2160, 930, 0.72], a: [2180, 935, 0.76] },
-        { da: [p.x + 330, p.y - 290, 1.35], a: [p.x + 320, p.y - 295, 1.45] },
-        { da: [p.x + 40, p.y - 210, 1.95], a: [p.x + 40, p.y - 230, 2.15], morbida: true },
-        { da: [1900, 950, 0.8], a: [1880, 940, 0.72], morbida: true },
-      ]),
-      i.mondo,
-    );
+export const regia: Regia = recita(
+  {
+    luogo: "vespro_molo",
+    fondale: fondaleFilm("ep02", "s09"),
+    peso: true,
+    inerzia: true,
+    cielo: 2,
+    tagli: [
+      { fino: 8.0, fuoco: "figure", primoPiano: false },
+      { fino: 10.55, primoPiano: false },
+      { fino: 14.9, fuoco: "figure", primoPiano: false },
+      { fino: 20.4, fuoco: "figure", primoPiano: false },
+      { fino: 99, primoPiano: false },
+    ],
+    camera(i) {
+      const p = ormeggio(i, { onda: 0 }).poppa;
+      return respiro(
+        perTaglio(i, [
+          { da: [p.x + 10, p.y - 165, 2.9], a: [p.x + 30, p.y - 290, 1.9], morbida: true },
+          { da: [2160, 930, 0.72], a: [2180, 935, 0.76] },
+          { da: [p.x + 330, p.y - 290, 1.35], a: [p.x + 320, p.y - 295, 1.45] },
+          { da: [p.x + 40, p.y - 210, 1.95], a: [p.x + 40, p.y - 230, 2.15], morbida: true },
+          { da: [1900, 950, 0.8], a: [1880, 940, 0.72], morbida: true },
+        ]),
+        i.mondo,
+      );
+    },
+    luce: (i) => luceLago(i, "s09"),
+    meteo: () => ({ vento: 0.2, nebbia: 0.2, luccichii: 0.35 }),
+    attori(i) {
+      const b = barca(i);
+      const E = zaraSta(i, [2.4, 9.6, 18.8, 22.9]);
+      const f = fermo(i.mondo, -0.9);
+      const chiede = rampa(i.t, 8.2, 9);
+      const soli = i.taglio.n === 0 || i.taglio.n === 3;
+      if (soli) return [att("brenta", b.poppa, lei(i))];
+      return [
+        att("rocco", { x: X_ROCCO, y: MOLO.y - 8 }, { ...f, testaYaw: -0.85, testaPitch: 0.16, gx: -0.4, gy: 0.4, sorriso: 0.15, chiuso: ciglia(i, "rocco", [8.8, 21.4]) }),
+        att("brenta", b.poppa, lei(i)),
+        att("zara", { x: X_ZARA, y: MOLO.y + 10 }, { ...E, inPiedi: 1, yaw: -0.95, testaYaw: -0.95, testaPitch: 0.02, gx: -0.4, gy: 0.05, collo: 0.2 * chiede, sorriso: 0.1 }),
+      ];
+    },
+    cose: (i) => [barca(i).dietro, barca(i).davanti],
+    ombre: () => [...ombraSotto(X_ROCCO, MOLO.y - 8, -0.9), ombraDi(X_ZARA, MOLO.y + 10, 215)],
   },
-  luce: () => LUCI.giorno,
-  meteo: () => ({ vento: 0.2, nebbia: 0.2, luccichii: 0.35 }),
-  attori(i) {
-    const b = barca(i);
-    const E = zaraSta(i, [2.4, 9.6, 18.8, 22.9]);
-    const f = fermo(i.mondo, -0.9);
-    const chiede = rampa(i.t, 8.2, 9);
-    const soli = i.taglio.n === 0 || i.taglio.n === 3;
-    if (soli) return [att("brenta", b.poppa, lei(i))];
-    return [
-      att("rocco", { x: X_ROCCO, y: MOLO.y - 8 }, { ...f, testaYaw: -0.85, testaPitch: 0.16, gx: -0.4, gy: 0.4, sorriso: 0.15, chiuso: ciglia(i, "rocco", [8.8, 21.4]) }),
-      att("brenta", b.poppa, lei(i)),
-      att("zara", { x: X_ZARA, y: MOLO.y + 10 }, { ...E, inPiedi: 1, yaw: -0.95, testaYaw: -0.95, testaPitch: 0.02, gx: -0.4, gy: 0.05, collo: 0.2 * chiede, sorriso: 0.1 }),
-    ];
+  {
+    gesti: [
+      { chi: "zara", gesto: "dubbio", su: "Se la barca dice", dopo: 0.6 },
+      { chi: "rocco", gesto: "sollievo", su: "disse di sì", dopo: 0.4 },
+    ],
   },
-  cose: (i) => [barca(i).dietro, barca(i).davanti],
-  ombre: () => [...ombraSotto(X_ROCCO, MOLO.y - 8, -0.9), ombraDi(X_ZARA, MOLO.y + 10, 215)],
-};
+);
