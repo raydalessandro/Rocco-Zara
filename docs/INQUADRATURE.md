@@ -92,7 +92,7 @@ camera: (i) => respiro(perTaglio(i, Q), i.mondo),
 - Quello che non è una testa (una nocca, un nodo) è un cerchio: `{ x, y, h }` attorno alla cosa, con `sforzo` o `nostalgia`.
 
 Nei testi di ep05-ep12 (`adattamento.md`, tabella «Le inquadrature») l'ultima colonna dice l'emozione e che cosa ne viene. Chi gira parte da lì; se
-sul set l'emozione è un'altra, si cambia la colonna e non solo la scena. Ep01-ep04 restano come sono finché Ray non decide.
+sul set l'emozione è un'altra, si cambia la colonna e non solo la scena. Ep01-ep04 la prendono nella rigenerazione (Ray, 23/12/2026).
 
 ## Provata su
 
