@@ -25,15 +25,16 @@ function asse({ pn, V, R }: Banco, a: P, b: P, r: number, base = LEGNO): void {
   pezzo(pn, new Forma().gusci([p, q]), { base, w: pn.w * 0.9, ink: INK, luce: [2 * s, -3 * s], forza: 0.8, deco: (c) => tratto(c, [p, [lerp(p[0], q[0], 0.5), lerp(p[1], q[1], 0.5) + r * 0.2 * s], q], pn.w * 0.6, "rgba(60,38,22,.55)", [0.1, 0.1]) });
 }
 
-function basto(b: Banco): void {
+/** Il basto e quello che porta. `cima`: a che altezza sta la schiena; `da`…`a`: fra che z. */
+export function basto(b: Banco, cimaFerma = -217, da = -46, a = 30): void {
   const { pn, V, CORPO, R, posa, pezzi } = b;
   const quanto = (posa as PosaMulo).basto ?? 1;
   if (quanto < 0.5) return;
   const s = V.s;
   // vuoto balla: legni che toccano legni
   const balla = quanto < 1.5 && posa.passo ? Math.sin(2 * posa.passo + 0.8) * 2.5 : 0;
-  const cima = -217 + balla;
-  const [z0, z1] = [-46, 30];
+  const cima = cimaFerma + balla;
+  const [z0, z1] = [da, a];
   const vicino = V.pro([1, 0, 0])[2] > V.pro([-1, 0, 0])[2] ? 1 : -1;
   const lato = (d: number) => {
     // la coperta sotto, poi l'arcione, poi il carico
