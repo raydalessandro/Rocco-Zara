@@ -19,8 +19,8 @@ Fatti dire quali scene sono tue, e tieni solo quelle.
 
 ## Sempre
 
-- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti), `docs/STILE_CARTONI.md`
-  e `docs/CEL.md`.
+- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti), `docs/STILE_CARTONI.md`,
+  `docs/CEL.md` e `docs/REGIA_CARTONI.md` (inquadrature, agganci alle voci, limiti della camera).
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
 - Guarda davvero quello che consegni, fermo e in movimento, e allega le immagini.
 - Branch e PR, `npm run check` verde; il merge è di Ray.
