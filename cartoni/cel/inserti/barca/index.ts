@@ -7,11 +7,10 @@ import type { Inserto, Penna } from "../../motore/contratti";
 import { Forma, pezzo, segui, tratto } from "../../motore/inchiostro";
 import { type P, clamp, dado, lerp } from "../../motore/numeri";
 import { vista } from "../../cast/zara/pelle";
-import { BRENTA, type DatiBarca, MEZZA, POPPA, orlo, remo, sullaBarca } from "./bordo";
+import { BRENTA, type DatiBarca, FETTE, type Lato, MEZZA, POPPA, orlo, remo, scafoDi, sullaBarca } from "./bordo";
 
 const LEGNO = { fuori: "#94683f", chiaro: "#c79a64", dentro: "#5d4130", fondo: "#77543a", remo: "#a8865c", ink: "#33221a", corda: "#b59a68" };
-const N = 30;
-const U = Array.from({ length: N + 1 }, (_, i) => -1 + (2 * i) / N);
+const N = 30; // le fette larghe: oltre ci sono quelle fitte della punta
 
 /** Da lontano si rimpicciolisce tutto attorno a (x, y); l'inchiostro cala meno, così la barca non svanisce. */
 function barca(pn: Penna, d: DatiBarca): void {
@@ -28,17 +27,8 @@ function scafo(pn: Penna, d: DatiBarca): void {
   const { c } = pn;
   const w = pn.w;
   const B = sullaBarca(d);
-  const vicina = Math.sin(d.yaw) > 0 ? -1 : 1; // la fiancata dalla nostra parte
-  const bordo = (l: number, giu = 0, dentro = 0) => U.map((u) => {
-    const [b, h] = orlo(u);
-    return B([l * Math.max(0, b - dentro), h + giu, u * MEZZA]).slice(0, 2);
-  });
-  /** la fiancata a una certa altezza: 0 l'orlo, 1 il fondo */
-  const corso = (l: number, k: number) => U.map((u) => {
-    const [b, h] = orlo(u);
-    const prua = Math.max(0, u);
-    return B([l * b * lerp(1, 0.72, k * k), lerp(h, 66 - 60 * Math.pow(prua, 4), k), u * MEZZA - 58 * k * Math.pow(prua, 3) + 26 * k * Math.pow(Math.max(0, -u), 6)]).slice(0, 2);
-  });
+  const S = scafoDi(d);
+  const { vicina, viaDaNoi, bordo, corso } = S;
   const riga = (Q: P[], col: string, sp: number) => {
     c.beginPath();
     segui(c, Q);
@@ -53,6 +43,18 @@ function scafo(pn: Penna, d: DatiBarca): void {
     riga(Q, LEGNO.chiaro, sp);
     riga(Q.map((q) => [q[0], q[1] - sp * 0.22]), "rgba(255,236,196,.45)", sp * 0.22);
   };
+  /** l'orlo di una fiancata, solo dove dà il fuori (davanti a chi è a bordo) o il dentro (dietro) */
+  const orlaTratti = (l: Lato, fuori: boolean, sp: number) => {
+    for (const [a, b] of S.tratti(l, fuori)) orla(bordo(l).slice(a, b + 1), sp);
+  };
+  /** il dritto di prua: davanti quando la barca viene, dietro la gente quando va via */
+  const dritto = () => {
+    const pr = [B([0, orlo(1)[1] - 34, MEZZA + 16]), B([0, -80, MEZZA - 6]), B([0, 0, MEZZA - 44])];
+    galla(() => {
+      riga(pr, LEGNO.ink, 20 + w * 2);
+      riga(pr, LEGNO.chiaro, 20);
+    });
+  };
   /** solo quello che sta fuori dall'acqua */
   const galla = (fai: () => void) => {
     c.save();
@@ -62,7 +64,7 @@ function scafo(pn: Penna, d: DatiBarca): void {
     fai();
     c.restore();
   };
-  const disegnaRemo = (l: -1 | 1) => {
+  const disegnaRemo = (l: Lato) => {
     const R = remo(l, d.fase, d.fermo);
     const p0 = B(POPPA);
     const V = vista(p0[0], p0[1], BRENTA, d.yaw);
@@ -105,7 +107,7 @@ function scafo(pn: Penna, d: DatiBarca): void {
     }
   };
   // lo scalmo: due pioli e il giro di corda, dove gira il remo
-  const scalmo = (l: -1 | 1) => {
+  const scalmo = (l: Lato) => {
     const p0 = B(POPPA);
     const V = vista(p0[0], p0[1], BRENTA, d.yaw);
     const [sx, sy, sz] = remo(l, 0, 0).scalmo;
@@ -162,20 +164,21 @@ function scafo(pn: Penna, d: DatiBarca): void {
     } }));
     orla([S(-1, 0), S(1, 0)], fuori ? 15 : 12);
   };
-  const viaDaNoi = -Math.cos(d.yaw);
 
   if (d.parte === "dietro") {
     if (viaDaNoi < -0.12) specchio(LEGNO.dentro, false);
-    disegnaRemo(-vicina as -1 | 1);
-    const F = new Forma().poli([...bordo(-vicina), ...bordo(vicina, 26).reverse()]);
+    const lontana = -vicina as Lato;
+    disegnaRemo(lontana);
+    if (viaDaNoi > 0) dritto();
+    const F = new Forma().poli([...bordo(lontana), ...bordo(vicina, 26).reverse()]);
     pezzo(pn, F, {
       base: LEGNO.dentro, w, ink: LEGNO.ink, forza: 0,
       deco: (c) => {
         // il fasciame di dentro, le costole
-        for (const g of [20, 40]) riga(bordo(-vicina, g), "rgba(34,22,16,.5)", 2.4);
+        for (const g of [20, 40]) riga(bordo(lontana, g), "rgba(34,22,16,.5)", 2.4);
         for (let i = 3; i < N; i += 3) {
-          const [b, h] = orlo(U[i]);
-          const Q = [B([-vicina * b, h, U[i] * MEZZA]), B([-vicina * b * 0.9, h + 90, U[i] * MEZZA])];
+          const [b, h] = orlo(FETTE[i]);
+          const Q = [B([-vicina * b, h, FETTE[i] * MEZZA]), B([-vicina * b * 0.9, h + 90, FETTE[i] * MEZZA])];
           riga(Q, "#73513a", 12);
           riga(Q.map((q) => [q[0] + 6, q[1]]), "rgba(30,20,15,.45)", 3);
         }
@@ -187,8 +190,9 @@ function scafo(pn: Penna, d: DatiBarca): void {
       const q = (x: number, dz: number, dy = 0) => B([x * b * 0.96, h + 22 + dy, z * MEZZA + dz]).slice(0, 2);
       pezzo(pn, new Forma().poli([q(-1, -34), q(-1, 34), q(1, 34), q(1, -34)]), { base: LEGNO.fondo, w: w * 0.8, ink: LEGNO.ink, forza: 0 });
     }
-    orla(bordo(-vicina), 13);
-    scalmo(-vicina as -1 | 1);
+    orlaTratti(lontana, false, 13);
+    orlaTratti(vicina, false, 15);
+    scalmo(lontana);
     if (d.telo) telo();
     // la cima arrotolata a prua
     const p = B([0, orlo(0.72)[1] - 4, 0.72 * MEZZA]);
@@ -204,24 +208,29 @@ function scafo(pn: Penna, d: DatiBarca): void {
     return;
   }
 
-  // ---- davanti: la fiancata
-  const F = new Forma().poli([...corso(vicina, 0), ...corso(vicina, 1).reverse()]);
+  // ---- davanti: tutto il legno che ci dà il fuori
+  const F = new Forma();
+  for (const q of S.riquadri()) F.poli(q);
   galla(() => pezzo(pn, F, {
     base: LEGNO.fuori, w, ink: LEGNO.ink, luce: [10, -16], ombra: "rgb(188,160,164)",
     deco: (c) => {
       const venature = dado(31);
       for (const k of [0.27, 0.52, 0.77]) {
-        riga(corso(vicina, k), "rgba(52,32,20,.75)", 3.4);
-        riga(corso(vicina, k + 0.022), "rgba(226,180,124,.35)", 2.6);
+        for (const l of [-1, 1] as const)
+          for (const [a, b] of S.tratti(l, true)) {
+            riga(corso(l, k).slice(a, b + 1), "rgba(52,32,20,.75)", 3.4);
+            riga(corso(l, k + 0.022).slice(a, b + 1), "rgba(226,180,124,.35)", 2.6);
+          }
       }
       // le venature e i chiodi: pochi, sparsi
       for (let i = 0; i < 34; i++) {
         const k = 0.05 + venature() * 0.68;
         const C = corso(vicina, k);
         const a = Math.floor(venature() * (N - 5));
-        tratto(c, C.slice(a, a + 2 + Math.floor(venature() * 3)), 2.6, "rgba(66,40,24,.34)");
+        const V = C.slice(a, a + 2 + Math.floor(venature() * 3));
+        if (S.fuori(vicina, a + V.length - 2)) tratto(c, V, 2.6, "rgba(66,40,24,.34)");
       }
-      for (let i = 2; i < N; i += 5)
+      for (let i = 2; i < N && S.fuori(vicina, i); i += 5)
         for (const k of [0.2, 0.45]) {
           const q = corso(vicina, k)[i];
           c.fillStyle = "rgba(48,30,20,.7)";
@@ -235,13 +244,9 @@ function scafo(pn: Penna, d: DatiBarca): void {
     },
   }));
   if (viaDaNoi > 0.12) specchio("#855c37", true);
-  // il dritto di prua
-  const pr = [B([0, orlo(1)[1] - 34, MEZZA + 16]), B([0, -80, MEZZA - 6]), B([0, 0, MEZZA - 44])];
-  galla(() => {
-    riga(pr, LEGNO.ink, 20 + w * 2);
-    riga(pr, LEGNO.chiaro, 20);
-  });
-  orla(bordo(vicina), 15);
+  orlaTratti(-vicina as Lato, true, 15);
+  if (viaDaNoi <= 0) dritto();
+  orlaTratti(vicina, true, 15);
   // il bordo dove la zampa batte da anni è lucido
   const L = bordo(vicina).slice(5, 9);
   riga(L.map((q) => [q[0], q[1] - 3]), "rgba(255,240,205,.55)", 5);
