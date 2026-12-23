@@ -1287,7 +1287,7 @@ const SCENE: Inquadratura[] = [
     id: "s02",
     titolo: "Il coro di ogni sera",
     pagina: 2,
-    durata: 8.8,
+    durata: 9.8,
     entrata: { tipo: "dissolvenza", durata: 2 },
     didascalie: [
       { da: 2, a: 7.2, pagina: 2, testo: "Le rane cantavano: il coro di ogni sera, il lago d'accordo con se stesso." },
@@ -1306,12 +1306,16 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.3, lago: 0.2, rane: 0.4 },
     ...quadri([q02, [[0, 0], [2.8, 3.4]]], [q03, [[2.8, 0]]], [q04, [[7.7, 2.8], [12.4, 7.8]]]),
+    suoni: [
+      { t: 3.36, nome: "fischio", vol: 0.4, durata: 0.95 },
+      { t: 5.11, nome: "fischio", vol: 0.4, durata: 0.95 },
+    ],
   },
   {
     id: "s04",
     titolo: "Dall'alto",
     pagina: 2,
-    durata: 8,
+    durata: 9.6,
     entrata: { tipo: "dissolvenza", durata: 2 },
     didascalie: [
       { da: 2, a: 7, pagina: 2, testo: "Il lago gonfio spingeva nelle rive basse, e le tane avevano già l'acqua alla soglia." },
@@ -1323,19 +1327,22 @@ const SCENE: Inquadratura[] = [
     id: "s05",
     titolo: "Nessuno comandava",
     pagina: 3,
-    durata: 7.8,
+    durata: 8.4,
     entrata: { tipo: "dissolvenza", durata: 1.5 },
     didascalie: [
       { da: 1.5, a: 6.8, pagina: 3, testo: "Il regno si mosse da solo, com'era abituato: nessuno comandava, tutti sapevano." },
     ],
     ambiente: { ...ARIA_PIENA, pioggia: 0 },
     ...quadri([q21, [[0, 9], [7.8, 12.8]]]),
+    suoni: [
+      { t: 0.4, nome: "galoppo", vol: 0.22, durata: 3.2, ritmo: 1.6 },
+    ],
   },
   {
     id: "s06",
     titolo: "Due denti",
     pagina: 3,
-    durata: 15.8,
+    durata: 16.8,
     didascalie: [
       { da: 0.4, a: 3.5, pagina: 3, testo: "Ma la piena aveva due denti, quella notte." },
       { da: 3.8, a: 9.6, pagina: 3, testo: "Un varco, dove la corrente entrava dritta alle tane e nessuna schiena di lontra la reggeva." },
@@ -1343,12 +1350,16 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { ...ARIA_PIENA, pioggia: 0, corrente: 0.8 },
     ...quadri([q07, [[0, 0], [10, 7.8]]], [q08, [[10, 0], [15.8, 6.4]]]),
+    suoni: [
+      { t: 6.54, nome: "schizzo", vol: 0.7 },
+      { t: 7.44, nome: "schizzo", vol: 0.4 },
+    ],
   },
   {
     id: "s07",
     titolo: "Dal bordo",
     pagina: 4,
-    durata: 16.6,
+    durata: 17.6,
     entrata: { tipo: "dissolvenza", durata: 1.5 },
     didascalie: [
       { da: 1.5, a: 5.6, pagina: 4, testo: "Zara guardava dal bordo, e le zampe le dicevano dentro" },
@@ -1357,6 +1368,10 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { ...ARIA_PIENA, pioggia: 0 },
     ...quadri([q09, [[0, 0], [6.2, 5.4], [11, 10.6]]], [q10, [[11, 0], [16.6, 5.6]]]),
+    suoni: [
+      { t: 12.41, nome: "crollo", vol: 0.85 },
+      { t: 15.11, nome: "strillo", vol: 0.8, durata: 0.32 },
+    ],
   },
   {
     id: "s08",
@@ -1371,12 +1386,13 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { ...ARIA_PIENA, pioggia: 0 },
     ...quadri([q11, [[0, 0], [7.5, 8.2]]], [q12, [[7.5, 0], [10.3, 3.6], [14, 7.2]]]),
+    suoni: [],
   },
   {
     id: "s09",
     titolo: "Il peso prima",
     pagina: 6,
-    durata: 20.8,
+    durata: 22,
     didascalie: [
       { da: 0.4, a: 7.7, pagina: 6, testo: "La lince piccola, quella che le aveva guardato le strisce, tremava con un batuffolo di fratello in bocca, e i massi davanti." },
       { da: 8.3, a: 10.3, pagina: 6, testo: "«Il peso prima,»", chi: "zara" },
@@ -1385,6 +1401,9 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { ...ARIA_PIENA, pioggia: 0 },
     ...quadri([q13, [[0, 0], [8.4, 8.2]]], [q14, [[8.4, 0], [10.9, 5.6], [15.4, 10.4]]], [q15, [[15.4, 0.6], [20.8, 5.6]]]),
+    suoni: [
+      { t: 17.9, nome: "zampa", vol: 0.7 },
+    ],
   },
   {
     id: "s10",
@@ -1399,12 +1418,13 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { ...ARIA_PIENA, pioggia: 0, corrente: 0.8 },
     ...quadri([q16, [[0, 0], [1.8, 2.7], [6.5, 7.2]]], [q17, [[6.5, 0], [12.3, 7]]]),
+    suoni: [],
   },
   {
     id: "s11",
     titolo: "Reggo io",
     pagina: 7,
-    durata: 6.3,
+    durata: 7.7,
     didascalie: [
       { da: 0.4, a: 2, pagina: 7, testo: "«Reggo io,»", chi: "rocco" },
       { da: 2.3, a: 4.7, pagina: 7, testo: "Nessuno gli chiese come." },
@@ -1426,12 +1446,15 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { ...ARIA_PIENA, pioggia: 0 },
     ...quadri([q19, [[0, 0], [8.2, 8.2]]], [q20, [[8.2, 1], [11.5, 4.8], [13.5, 7.4], [17, 10.2]]]),
+    suoni: [
+      { t: 0.3, nome: "galoppo", vol: 0.25, durata: 3.4, ritmo: 1.7 },
+    ],
   },
   {
     id: "s13",
     titolo: "Un rinoceronte dappertutto",
     pagina: 10,
-    durata: 17.2,
+    durata: 18.4,
     entrata: { tipo: "dissolvenza", durata: 1.5 },
     didascalie: [
       { da: 1.5, a: 8.1, pagina: 10, testo: "Rocco entrò nel varco e ci si mise di traverso, tutto. La corrente lo prese in pieno, e lui restò." },
@@ -1439,6 +1462,11 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { ...ARIA_PIENA, pioggia: 0, corrente: 0.9 },
     ...quadri([q22, [[0, 0], [8.5, 8.4]]], [q23, [[8.5, 0], [17.2, 7.2]]]),
+    suoni: [
+      { t: 0.6, nome: "guado", vol: 0.55, durata: 4.6, ritmo: 1.1 },
+      { t: 6.2, nome: "schizzo", vol: 1.1 },
+      { t: 6.55, nome: "schizzo", vol: 0.6 },
+    ],
   },
   {
     id: "s14",
@@ -1456,7 +1484,7 @@ const SCENE: Inquadratura[] = [
     id: "s15",
     titolo: "Le staffette",
     pagina: 12,
-    durata: 10,
+    durata: 11.6,
     entrata: { tipo: "dissolvenza", durata: 1.5 },
     didascalie: [
       { da: 1.5, a: 8.4, pagina: 12, testo: "Le staffette partirono. Un piccolo, poi un altro, poi una nidiata intera di topi d'acqua dentro una cesta di giunchi." },
@@ -1474,12 +1502,26 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { ...ARIA_PIENA, pioggia: 0 },
     ...quadri([q28, [[0, 0], [8.7, 7.2]]]),
+    suoni: [
+      { t: 0.3, nome: "zampa", vol: 0.5 },
+      { t: 0.93, nome: "zampa", vol: 0.5 },
+      { t: 1.55, nome: "zampa", vol: 0.5 },
+      { t: 2.17, nome: "zampa", vol: 0.5 },
+      { t: 2.8, nome: "zampa", vol: 0.5 },
+      { t: 3.42, nome: "zampa", vol: 0.5 },
+      { t: 4.05, nome: "zampa", vol: 0.5 },
+      { t: 4.67, nome: "zampa", vol: 0.5 },
+      { t: 5.3, nome: "zampa", vol: 0.5 },
+      { t: 5.92, nome: "zampa", vol: 0.5 },
+      { t: 6.55, nome: "zampa", vol: 0.5 },
+      { t: 7.17, nome: "zampa", vol: 0.5 },
+    ],
   },
   {
     id: "s17",
     titolo: "Il punto più alto",
     pagina: 13,
-    durata: 12.9,
+    durata: 14.9,
     entrata: { tipo: "dissolvenza", durata: 2 },
     didascalie: [
       { da: 2, a: 6.7, pagina: 13, testo: "A metà della notte l'acqua trovò il suo punto più alto e ci rimase, a pensarci." },
@@ -1505,7 +1547,7 @@ const SCENE: Inquadratura[] = [
     id: "s19",
     titolo: "Un passo di lato",
     pagina: 15,
-    durata: 10.7,
+    durata: 11.5,
     didascalie: [
       { da: 0.6, a: 8.7, pagina: 15, testo: "Cervara, in testa, si voltò a cercarla. E fece la cosa che nessuno, a Rivalba, le aveva mai visto fare: un passo di lato." },
     ],
@@ -1516,7 +1558,7 @@ const SCENE: Inquadratura[] = [
     id: "s20",
     titolo: "Tu lo porti meglio",
     pagina: 15,
-    durata: 6.8,
+    durata: 8.2,
     didascalie: [
       { da: 0.8, a: 2.9, pagina: 15, testo: "«Il peso prima,»", chi: "cervara" },
       { da: 3.2, a: 5.8, pagina: 15, testo: "«Tu lo porti meglio. Vai.»", chi: "cervara" },
@@ -1528,7 +1570,7 @@ const SCENE: Inquadratura[] = [
     id: "s21",
     titolo: "Zara andò",
     pagina: 15,
-    durata: 11.5,
+    durata: 13.5,
     didascalie: [
       { da: 0.6, a: 2.4, pagina: 15, testo: "Zara andò." },
       { da: 3.2, a: 9.5, pagina: 15, testo: "Dietro di lei la fila riprese la conta, e i massi non dissero niente fino all'ultimo piccolo passato." },
@@ -1540,7 +1582,7 @@ const SCENE: Inquadratura[] = [
     id: "s22",
     titolo: "La piena stanca",
     pagina: 16,
-    durata: 7.2,
+    durata: 8.6,
     entrata: { tipo: "nero", durata: 2.6 },
     didascalie: [
       { da: 1.3, a: 5.6, pagina: 16, testo: "L'alba arrivò grigia e poi meno grigia, e trovò la piena stanca." },
@@ -1552,7 +1594,7 @@ const SCENE: Inquadratura[] = [
     id: "s23",
     titolo: "Freddo alle ginocchia",
     pagina: 16,
-    durata: 14.3,
+    durata: 15.5,
     didascalie: [
       { da: 0.4, a: 5.6, pagina: 16, testo: "Nel varco Rocco era ancora lì. C'era entrato rinoceronte ed era diventato riva." },
       { da: 6.4, a: 8.6, pagina: 16, testo: "«Ho freddo alle ginocchia,»", chi: "rocco" },
@@ -1560,12 +1602,15 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.1, lago: 0.4, rane: 0 },
     ...quadri([q37, [[0, 0], [6.5, 10.4]]], [q38, [[6.5, 0], [14.3, 4.6]]]),
+    suoni: [
+      { t: 9.9, nome: "guado", vol: 0.45, durata: 4.2, ritmo: 0.8 },
+    ],
   },
   {
     id: "s24",
     titolo: "Alla luce nuova",
     pagina: 17,
-    durata: 7.5,
+    durata: 8.8,
     entrata: { tipo: "dissolvenza", durata: 2 },
     didascalie: [
       { da: 2, a: 6.5, pagina: 17, testo: "Alle Coppelle salirono tutti, bagnati, alla luce nuova." },
@@ -1577,19 +1622,22 @@ const SCENE: Inquadratura[] = [
     id: "s25",
     titolo: "La custodia era vuota",
     pagina: 17,
-    durata: 14.1,
+    durata: 16.9,
     didascalie: [
       { da: 0.4, a: 7.8, pagina: 17, testo: "Il Custode aprì la custodia del pegno: la scaglia del fuoco del regno, che viaggiava sulla barca di Brénta." },
       { da: 9, a: 11.5, pagina: 17, testo: "La custodia era vuota." },
     ],
     ambiente: { vento: 0.1, lago: 0, rane: 0 },
     ...quadri([q40, [[0, 0], [9.3, 10.4], [14.1, 13]]]),
+    suoni: [
+      { t: 1.17, nome: "coperchio", vol: 0.8 },
+    ],
   },
   {
     id: "s26",
     titolo: "Nessuno disse ladro",
     pagina: 17,
-    durata: 10.4,
+    durata: 12,
     didascalie: [
       { da: 0.8, a: 3, pagina: 17, testo: "Nessuno disse ladro." },
       { da: 3.8, a: 8.8, pagina: 17, testo: "Brénta guardava la sua barca, giù al molo, come si guarda una zampa che ti ha tradito." },
@@ -1601,7 +1649,7 @@ const SCENE: Inquadratura[] = [
     id: "s27",
     titolo: "Trent'anni di lago",
     pagina: 18,
-    durata: 17.6,
+    durata: 18.2,
     didascalie: [
       { da: 0.4, a: 4.3, pagina: 18, testo: "«Il rito non aspetta due volte,»", chi: "custode" },
       { da: 5.1, a: 9.8, pagina: 18, testo: "Fu Brénta a risolvere: staccò col dente una scaglia dal suo remo" },
@@ -1610,34 +1658,46 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.1, lago: 0, rane: 0 },
     ...quadri([q43, [[0, 0], [5.2, 7]]], [q44, [[5.2, 0], [10.4, 4.6], [14.6, 8.4], [17.6, 11]]]),
+    suoni: [
+      { t: 7.75, nome: "scheggia", vol: 0.9 },
+      { t: 14.31, nome: "zampa", vol: 0.8 },
+    ],
   },
   {
     id: "s28",
     titolo: "Il primo nodo",
     pagina: 18,
-    durata: 9.1,
+    durata: 7.4,
     didascalie: [
       { da: 1, a: 6.5, pagina: 18, testo: "Zara annodò. Il primo nodo del suo tratto di corda, stretto attorno alla scaglia di remo" },
     ],
     ambiente: { rane: 0 },
     ...quadri([q45, [[0, 0], [9.1, 7.25]]]),
+    suoni: [
+      { t: 1.7, nome: "stringe", vol: 0.35, durata: 0.6 },
+      { t: 3.58, nome: "stringe", vol: 0.45, durata: 0.6 },
+      { t: 6.36, nome: "stringe", vol: 1, durata: 0.7 },
+    ],
   },
   {
     id: "s29",
     titolo: "Il sì del lago",
     pagina: 18,
-    durata: 13.4,
+    durata: 14.4,
     didascalie: [
       { da: 1.2, a: 8.2, pagina: 18, testo: "E nell'attimo esatto in cui il nodo chiuse, il coro delle rane riprese. Tutto insieme, a piena voce: il sì del lago." },
     ],
     ambiente: { vento: 0.1, lago: 0.3, rane: 1 },
     ...quadri([q46, [[0, 0], [4.5, 6.6]]], [q47, [[4.5, 0], [13.4, 5.2]]]),
+    suoni: [
+      { t: 0, nome: "rane", vol: 1.1, durata: 1.8 },
+    ],
   },
   {
     id: "s30",
     titolo: "Il nodino vecchio",
     pagina: 18,
-    durata: 14.3,
+    durata: 15.8,
     didascalie: [
       { da: 0.4, a: 6.7, pagina: 18, testo: "Fu lì che la zampa di Zara trovò, sul bordo della pietra, un nodino vecchio, piccolo, consumato." },
       { da: 7.3, a: 11.9, pagina: 18, testo: "Lo riconobbe prima degli occhi, come si riconosce un passo in casa." },
@@ -1649,7 +1709,7 @@ const SCENE: Inquadratura[] = [
     id: "s31",
     titolo: "Seconda",
     pagina: 19,
-    durata: 16.2,
+    durata: 17.8,
     entrata: { tipo: "dissolvenza", durata: 2 },
     didascalie: [
       { da: 2, a: 10.2, pagina: 19, testo: "In testa, davanti a tutto il regno, andava Zara. E Cervara dietro di lei, seconda, col passo di chi ha scelto il posto e lo tiene." },
@@ -1657,12 +1717,16 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.2, lago: 0.5, rane: 1 },
     ...quadri([q49, [[0, 0], [10.9, 12.6]]], [q50, [[10.9, 0], [16.2, 3.4]]]),
+    suoni: [
+      { t: 11.54, nome: "fiato", vol: 0.8, durata: 0.8 },
+      { t: 13.74, nome: "fiato", vol: 0.8, durata: 0.8 },
+    ],
   },
   {
     id: "s32",
     titolo: "Uno che è avanti",
     pagina: 19,
-    durata: 18.1,
+    durata: 19.3,
     entrata: { tipo: "dissolvenza", durata: 2 },
     didascalie: [
       { da: 2, a: 7.1, pagina: 19, testo: "Il Custode anziano, ultimo della fila, si fermò un momento accanto alla pietra." },
@@ -1675,12 +1739,12 @@ const SCENE: Inquadratura[] = [
     id: "s33",
     titolo: "Coda",
     pagina: 19,
-    durata: 7,
+    durata: 9.2,
     solo: "episodio",
     titoli: [
       {
         da: 0.4,
-        a: 6.9,
+        a: 9,
         righe: [
           { testo: "Rocco & Zara", corpo: 104, y: 330, peso: 500 },
           { testo: "ep04 — Il primo nodo", corpo: 46, y: 410 },
