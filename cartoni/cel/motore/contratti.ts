@@ -70,6 +70,43 @@ export interface Attore<Posa extends PosaBase = PosaBase> {
   finoA?: number;
   /** la sua immagine nell'acqua, sotto a tutte le figure */
   riflesso?: Riflesso;
+  /**
+   * sta a terra, e quindi pesa (solo con `peso`). Senza, lo si capisce: `y` è vicina al terreno del luogo e non c'è
+   * `finoA`. Si scrive per chi sta su un gradino alto (`true`) o su una cosa che non è terreno (`false`)
+   */
+  appoggia?: boolean;
+}
+
+// -------------------------------------------------------------------- peso --
+/** Un punto in cui una figura tocca terra, nel mondo del luogo. */
+export interface Appoggio {
+  /** il nome della zampa, sempre lo stesso: serve alle impronte e a vedere se scivola. Senza: pancia, coda */
+  zampa?: string;
+  /** dove tocca (o toccherebbe, se è alzata) */
+  x: number;
+  y: number;
+  /** quanto è larga, a metà */
+  r: number;
+  /** quanto regge: 0 è alzata … 1 è piantata */
+  carico: number;
+}
+/** Dove tocca terra un personaggio, data la posa. Puro: `cartoni/cel/cast/<id>/appoggi.ts`, `export const appoggi`. */
+export type Appoggi<Posa extends PosaBase = PosaBase> = (posto: Posto, posa: Posa) => Appoggio[];
+
+export interface PesoFigura {
+  aTerra: boolean;
+  /** di quanto il terreno sale o scende sotto di lui (px di y per px di x): le zampe lo seguono */
+  inclina: number;
+  /** senza: il palco li trova dalla sagoma */
+  appoggi?: Appoggio[];
+}
+/** Un'impronta lasciata. */
+export type Orma = Pick<Appoggio, "x" | "y" | "r">;
+
+/** Di che cosa è fatto il terreno, e quanto cede sotto un peso (0…1; ogni tipo ha il suo di partenza). */
+export interface Suolo {
+  tipo: "duro" | "erba" | "sabbia" | "fango" | "neve" | "acqua";
+  cede?: number;
 }
 
 /** Una figura riflessa nell'acqua. Tutto può cambiare nel tempo: una foglia lo rompe, poi si ricompone. */
@@ -128,6 +165,11 @@ export interface Luce {
   tinta: { alto: string; mezzo: string; basso: string; forza: number };
   /** il chiarore del sole basso, a schermo */
   alone: { x: number; y: number; raggio: number; colore: string; forza: number };
+  /**
+   * l'ombra portata a terra (solo con `peso`): `lunga` quanto è alta la figura per uno, `forza` 0…1, `morbida` 0…1.
+   * Cade dalla parte opposta a `lato`, verso di noi
+   */
+  portata?: { lunga: number; forza: number; morbida: number };
   /** raggi e polline nell'aria, 0…1 */
   raggi: number;
   polline: number;
@@ -179,6 +221,8 @@ export interface Luogo {
   misura: { w: number; h: number; cx: number; cy: number; z0: number; zMin: number };
   /** l'altezza del terreno in x: dove poggiano le zampe */
   terra(x: number): number;
+  /** di che cosa è fatto lì dove si cammina (default: duro). Lo sentono le zampe, con `peso` */
+  suolo?: Suolo | ((x: number, y: number) => Suolo);
   strati: readonly Strato[];
   /** quello che si muove davanti alle zampe (l'erba): dipinto a ogni fotogramma */
   vivo?(pn: Penna, f: Fotogramma): void;
@@ -244,6 +288,11 @@ export interface Regia {
   /** dal più lontano al più vicino */
   attori(i: Istante): Attore[];
   cose?(i: Istante): Cosa[];
+  /**
+   * i personaggi pesano: ombre vere sotto ogni zampa, ombra portata, terreno che cede, colore del luogo addosso.
+   * Le `ombre` scritte a mano sotto le figure non si disegnano più
+   */
+  peso?: boolean;
   /** ombre a terra: ellissi nel mondo */
   ombre?(i: Istante): OmbraATerra[];
   /** un velo a tutto schermo: il lampo, il buio */
@@ -308,6 +357,8 @@ export interface Fotogramma {
   cose: Cosa[];
   ombre: OmbraATerra[];
   velo: Velo | null;
+  /** solo nelle scene col peso (lo aggiunge peso.ts): una voce per ogni attore, e le impronte */
+  peso?: { figure: PesoFigura[]; orme: Orma[] };
   /** solo dove ce ne sono: sopra a tutto */
   titoli?: TitoloInQuadro[];
   /** solo durante una dissolvenza dentro la scena: il taglio che se ne va, e quanto si vede ancora (0..1) */

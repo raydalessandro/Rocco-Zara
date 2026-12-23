@@ -7,6 +7,7 @@
 
 import type { Luce, NomeLuce } from "./contratti";
 import { lerp, mix } from "./numeri";
+import { portata } from "./terreno";
 
 const BIANCO = "#ffffff";
 const SENZA_TINTA = { alto: BIANCO, mezzo: BIANCO, basso: BIANCO, forza: 0 };
@@ -15,6 +16,7 @@ const SENZA_ALONE = { x: 960, y: 540, raggio: 900, colore: BIANCO, forza: 0 };
 export const LUCI: Record<NomeLuce, Luce> = {
   /** Prima del sole: grigio azzurro, ombre morbide e fredde, appena un filo chiaro da sinistra. */
   albaFredda: {
+    portata: { lunga: 0.5, forza: 0.16, morbida: 0.9 },
     ombra: "#d9e0f7",
     lato: -1,
     filo: { colore: "#e6ecff", forza: 0.6 },
@@ -25,6 +27,7 @@ export const LUCI: Record<NomeLuce, Luce> = {
   },
   /** Il pomeriggio della Soglia: è la luce della prova, senza tinta. */
   giorno: {
+    portata: { lunga: 0.42, forza: 0.4, morbida: 0.3 },
     ombra: BIANCO,
     lato: 1,
     filo: { colore: "#ffe9b0", forza: 1 },
@@ -35,6 +38,7 @@ export const LUCI: Record<NomeLuce, Luce> = {
   },
   /** Il sole che scende: oro, non ancora arancio. */
   tardoPomeriggio: {
+    portata: { lunga: 0.75, forza: 0.42, morbida: 0.35 },
     ombra: "#f3e4ee",
     lato: 1,
     filo: { colore: "#ffdc9a", forza: 1 },
@@ -45,6 +49,7 @@ export const LUCI: Record<NomeLuce, Luce> = {
   },
   /** La sera della prova. */
   tramonto: {
+    portata: { lunga: 1.05, forza: 0.44, morbida: 0.45 },
     ombra: "#ecd6e6",
     lato: 1,
     filo: { colore: "#ffcf86", forza: 1 },
@@ -55,6 +60,7 @@ export const LUCI: Record<NomeLuce, Luce> = {
   },
   /** Notte d'acqua: blu, ma i musi si leggono sempre. */
   notteTempesta: {
+    portata: { lunga: 0.3, forza: 0.12, morbida: 1 },
     ombra: "#a9b4dc",
     lato: 1,
     filo: { colore: "#bccdf5", forza: 0.55 },
@@ -65,6 +71,7 @@ export const LUCI: Record<NomeLuce, Luce> = {
   },
   /** Dopo la pioggia: tutto pulito, chiaro, un po' freddo; il sole è basso a sinistra. */
   albaLavata: {
+    portata: { lunga: 0.95, forza: 0.36, morbida: 0.45 },
     ombra: "#dfe3f8",
     lato: -1,
     filo: { colore: "#fff0d6", forza: 0.95 },
@@ -75,6 +82,7 @@ export const LUCI: Record<NomeLuce, Luce> = {
   },
   /** Notte serena: la luna fa le ombre nette e il bordo chiaro, e intorno si vede lontano. */
   notteLuna: {
+    portata: { lunga: 0.55, forza: 0.42, morbida: 0.3 },
     ombra: "#aebbe4",
     lato: 1,
     filo: { colore: "#d6e2ff", forza: 0.7 },
@@ -113,6 +121,15 @@ export function mescolaLuce(a: Luce, b: Luce, k: number): Luce {
       colore: mix(a.alone.colore, b.alone.colore, ka),
       forza: lerp(a.alone.forza, b.alone.forza, k),
     },
+    ...(a.portata || b.portata
+      ? {
+          portata: {
+            lunga: lerp(portata(a).lunga, portata(b).lunga, k),
+            forza: lerp(portata(a).forza, portata(b).forza, k),
+            morbida: lerp(portata(a).morbida, portata(b).morbida, k),
+          },
+        }
+      : {}),
     raggi: lerp(a.raggi, b.raggi, k),
     polline: lerp(a.polline, b.polline, k),
   };
