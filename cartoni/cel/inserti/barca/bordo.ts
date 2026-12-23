@@ -73,6 +73,86 @@ export function sullaBarca(d: DatiBarca): (p: P) => number[] {
   };
 }
 
+/** Le fette dello scafo, da poppa (−1) a prua (1): in punta, dove l'orlo si chiude di colpo, sono più fitte. */
+export const FETTE: readonly number[] = [...Array.from({ length: 30 }, (_, i) => -1 + (2 * i) / 30), 0.955, 0.972, 0.985, 0.994, 1];
+/** Le quote della fiancata: 0 l'orlo, 1 il fondo. */
+const QUOTE = [0, 0.25, 0.5, 0.75, 1];
+
+export type Lato = -1 | 1;
+export interface Scafo {
+  /** la fiancata dalla nostra parte */
+  vicina: Lato;
+  /** quanto la barca se ne va da noi: −1 ci viene incontro, 0 di profilo, 1 di spalle */
+  viaDaNoi: number;
+  bordo(l: Lato, giu?: number): P[];
+  /** la fiancata a una certa altezza: 0 l'orlo, 1 il fondo */
+  corso(l: Lato, k: number): P[];
+  /** la fetta i di quella fiancata mostra a noi il fuori: lì il legno copre chi è a bordo */
+  fuori(l: Lato, i: number): boolean;
+  /** i tratti di fila che danno il fuori (o il dentro), come indici di FETTE */
+  tratti(l: Lato, fuori: boolean): [number, number][];
+  /** il legno che ci dà il fuori, a riquadri tutti dello stesso verso: l'unione non si buca */
+  riquadri(): P[][];
+}
+
+/**
+ * Lo scafo visto da qui. Che cosa sta davanti si decide fetta per fetta, non fiancata per fiancata: di scorcio la
+ * prua gira, e della fiancata vicina si vede il dentro (la barca va via) o di quella lontana il fuori (viene).
+ */
+export function scafoDi(d: DatiBarca): Scafo {
+  const B = sullaBarca(d);
+  const bordo = (l: Lato, giu = 0): P[] => FETTE.map((u) => {
+    const [b, h] = orlo(u);
+    return B([l * b, h + giu, u * MEZZA]).slice(0, 2);
+  });
+  const corso = (l: Lato, k: number): P[] => FETTE.map((u) => {
+    const [b, h] = orlo(u);
+    const prua = Math.max(0, u);
+    return B([l * b * lerp(1, 0.72, k * k), lerp(h, 66 - 60 * Math.pow(prua, 4), k), u * MEZZA - 58 * k * Math.pow(prua, 3) + 26 * k * Math.pow(Math.max(0, -u), 6)]).slice(0, 2);
+  });
+  const orli = { [-1]: bordo(-1), 1: bordo(1) } as Record<Lato, P[]>;
+  const fuori = (l: Lato, i: number) => (orli[l][i + 1][0] - orli[l][i][0]) * l < 0;
+  return {
+    vicina: Math.sin(d.yaw) > 0 ? -1 : 1,
+    viaDaNoi: -Math.cos(d.yaw),
+    bordo,
+    corso,
+    fuori,
+    tratti(l, f) {
+      const T: [number, number][] = [];
+      for (let i = 0; i + 1 < FETTE.length; i++) {
+        if (fuori(l, i) !== f) continue;
+        const u = T[T.length - 1];
+        if (u && u[1] === i) u[1] = i + 1;
+        else T.push([i, i + 1]);
+      }
+      return T;
+    },
+    riquadri() {
+      const R: P[][] = [];
+      for (const l of [-1, 1] as const) {
+        const C = QUOTE.map((k) => corso(l, k));
+        for (let j = 0; j + 1 < C.length; j++)
+          for (let i = 0; i + 1 < FETTE.length; i++) {
+            const Q = [C[j][i], C[j][i + 1], C[j + 1][i + 1], C[j + 1][i]];
+            const area = Q.reduce((s, p, n) => s + p[0] * Q[(n + 1) % 4][1] - Q[(n + 1) % 4][0] * p[1], 0);
+            // sotto un orlo che sta davanti il legno c'è sempre, anche dove la fiancata comincia a girare
+            if (area * l < 0 || fuori(l, i)) R.push(area > 0 ? Q : Q.reverse());
+          }
+      }
+      return R;
+    },
+  };
+}
+
+/** La quota sotto cui chi è a bordo non si disegna: appena sotto il punto più basso dell'orlo che lo copre. */
+function sottoOrlo(d: DatiBarca): number {
+  const S = scafoDi(d);
+  const y = ([-1, 1] as const).flatMap((l) => S.tratti(l, true).flatMap(([a, b]) => S.bordo(l).slice(a, b + 1).map((q) => q[1])));
+  if (S.viaDaNoi > 0.12) y.push(S.bordo(-1)[0][1], S.bordo(1)[0][1]);
+  return Math.min(d.y, Math.max(...y) + 12);
+}
+
 /** Un remo: il pugno e la pala, nello spazio di chi voga (la lontra), da una parte. */
 export function remo(d: -1 | 1, fase: number, fermo: number): { pugno: Punto; scalmo: Punto; pala: Punto } {
   const f = ((fase % 1) + 1) % 1;
@@ -93,7 +173,7 @@ export function remo(d: -1 | 1, fase: number, fermo: number): { pugno: Punto; sc
   return { pugno: lungo(-lerp(l, 40, k)), scalmo: S as Punto, pala: lungo(LUNGO / BRENTA) };
 }
 
-/** Dove poggia chi è a bordo, e la quota sotto cui non si disegna: le zampe non spuntano sotto lo scafo. */
+/** Dove poggia chi è a bordo, e la quota sotto cui non si disegna: chi è più largo della barca non spunta di fianco allo scafo. */
 export interface Posto {
   x: number;
   y: number;
@@ -114,9 +194,10 @@ export interface Barca {
 export function barca(o: Dove): Barca {
   const d = { yaw: Math.PI / 2 - 0.16, carico: 0, onda: 1, fase: 0, fermo: 0, telo: 0, scostato: 0, muove: 0, scala: 1, ...o };
   const B = sullaBarca({ ...d, parte: "dietro" });
+  const finoA = lerp(d.y, sottoOrlo({ ...d, parte: "dietro" }), d.scala);
   const qui = (p: P): Posto => {
     const q = B(p);
-    return { x: lerp(d.x, q[0], d.scala), y: lerp(d.y, q[1], d.scala), finoA: d.y, scala: d.scala };
+    return { x: lerp(d.x, q[0], d.scala), y: lerp(d.y, q[1], d.scala), finoA, scala: d.scala };
   };
   return {
     dietro: { tipo: "barca", piano: "dietro", dati: { ...d, parte: "dietro" } },
