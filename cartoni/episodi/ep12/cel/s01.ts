@@ -4,6 +4,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { lui, rocco } from "./duello";
 import { tempi } from "../../ep11/cel/tempi";
@@ -18,7 +19,7 @@ function attori(i: Istante): Attore[] {
   if (n !== 1) return [la];
   return [la, rocco(i, 4560, 1560, { yaw: 2.35, testaYaw: 2.2, testaPitch: 0.02 + 0.05 * rampa(i.t, LONTANO + 1, LONTANO + 2), orecchie: [0.1, 0.1] }, { scala: 0.72 })];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "valico",
     fondale: fondaleFilm("ep12", "s01"),
@@ -37,4 +38,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: { mastino: 0.2, rocco: 0.5 } },
-);
+), { quanto: 0.6 });

@@ -4,6 +4,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { respiro } from "../../../cel/motore/camera";
 import { lerp, liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { rocco, zara } from "./duello";
 import { tempi } from "../../ep11/cel/tempi";
@@ -13,7 +14,7 @@ const attori = (i: Istante): Attore[] => [
   rocco(i, 3440, TERRA + 20, { yaw: 2.6, testaYaw: 2.5, testaPitch: 0.02, orecchie: [0, 0] }, { scala: 0.62 }),
   zara(i, 3130, TERRA + 40, { yaw: 2.7, testaYaw: lerp(2.7, 2.9, rampa(i.t, 6, 8)), testaPitch: -0.1, orecchie: [0, 0], coda: 0 }, { scala: 0.62 }),
 ];
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "gran_fiume",
     fondale: fondaleFilm("ep12", "s20"),
@@ -31,4 +32,4 @@ export const regia: Regia = recita(
     attori,
   },
   {},
-);
+), { quanto: 0.7 });

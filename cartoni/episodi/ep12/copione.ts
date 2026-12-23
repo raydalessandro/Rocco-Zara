@@ -19,9 +19,9 @@ const SCENE: Inquadratura[] = [
         da: 0.5,
         a: 5.4,
         righe: [
-          { testo: "Rocco & Zara", corpo: 136, y: 440, peso: 500 },
-          { testo: "le Terre Annodate", corpo: 40, y: 512, spaziatura: 6, corsivo: true },
-          { testo: "ep12 — A viso aperto", corpo: 54, y: 620 },
+          { testo: "Rocco & Zara", corpo: 136, y: 230, peso: 500 },
+          { testo: "le Terre Annodate", corpo: 40, y: 302, spaziatura: 6, corsivo: true },
+          { testo: "ep12 — A viso aperto", corpo: 54, y: 392 },
         ],
       },
     ],
