@@ -64,9 +64,13 @@ si trovano. Prati, neve, pietre e buio vengono bene; folle, case e acqua coi rif
 Passa dal banco: fermo, con la vista che gli gira attorno mezzo grado per fotogramma. Se un pezzo scatta, lì il pupazzo non sa ancora girare.
 
 ```bash
-npm run cartone:cel -- --prova cartoni/cel/prove/giro/banco.ts --larghezza 960
+CHI=bufalo npm run cartone:cel -- --prova cartoni/cel/prove/giro/banco.ts --larghezza 960
 python3 cartoni/cel/prove/giro/scatti.py
 ```
+
+`CHI` è la cartella in `cast/`; `SCALA=1.5` ingrandisce chi è piccolo (Zara ce l'ha già). `scatti.py` esce con errore se lo scatto più forte supera
+**25**. La soglia viene da sei personaggi, il 23/12/2026: Rocco 15 e Zara 19, sistemati e guardati; bufalo 35, orso 47, mastino 104 e
+Cervara 173, da sistemare. Misura quanto cambia il grigio: su un pupazzo molto scuro, come il bufalo, uno scatto pesa meno, quindi l'elenco si guarda anche sotto soglia.
 
 I segni che spariscono dietro il corpo svaniscono (`affiora`), i pezzi che si scambiano di posto passano piano (`passa`): sono in
 `cartoni/cel/motore/passaggio.ts`. La prova completa del set è `cartoni/cel/prove/giro/set.ts`.
