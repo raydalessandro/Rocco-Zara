@@ -16,6 +16,8 @@ export interface PosaSerpe extends PosaBase {
   lingua?: number;
   /** tiene in bocca una sacca: 1 sì. Per scuoterla, muovi `testaRoll` */
   sacca?: number;
+  /** la punta della coda che scrive nell'aria, 0…1 */
+  coda?: number;
   triste?: number;
   rabbia?: number;
 }
@@ -36,7 +38,10 @@ export interface Serpe {
   lunga: number;
   /** la testa larga a triangolo, 0…1 */
   larga: number;
+  /** le losanghe sul dorso, delle vipere */
   zigzag: boolean;
+  /** lucida di muta nuova */
+  lucida?: boolean;
 }
 
 export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serpe): void {
@@ -66,6 +71,9 @@ export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serp
       const h = 118 * alzata * K.lunga;
       q = [lerp(p0[0], 0, v) + Math.sin(v * 3) * oscilla, p0[1] - h * v - 6 * v, lerp(p0[2], 26, v) + Math.sin(v * TAU * 0.9) * -20 * alzata];
     }
+    // la punta della coda si alza e scrive, piano
+    const sc = (posa.coda ?? 0) * Math.pow(clamp(1 - u / 0.16), 1.3) * (1 - striscia);
+    q = [q[0] + sc * (Math.sin(t * 2.3) * 5 + 8), q[1] - sc * (44 + Math.sin(t * 3.1) * 4), q[2] + sc * 14];
     const L = 330 * K.lunga;
     const d = [Math.sin(u * 13 - onda) * 24 * (1 - clamp((u - 0.8) * 3)), -r - 58 * alzata * Math.pow(clamp((u - 0.76) / 0.24), 1.6), lerp(-L * 0.72, L * 0.28, u)];
     C.push([...q.map((v, j) => lerp(v, d[j], striscia)), r]);
@@ -89,6 +97,7 @@ export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serp
         const P1 = Q.map((q) => V.pro([q[0], q[1] + 1, q[2] + q[3] * 0.9]));
         if (V.verso([0, 0, 1]) > 0.1) tratto(c, P1, Q[0][3] * 1.15 * s * V.verso([0, 0, 1]), K.ventre, [1, 1]);
       }
+      if (K.lucida) tratto(c, Q.map((q) => { const p = V.pro([q[0], q[1] - q[3] * 0.55, q[2]]); return [p[0] + pn.luce.lato * q[3] * 0.25 * s, p[1]]; }), 3.4 * s, "rgba(255,240,205,.55)", [0.6, 0.6]);
       Q.forEach((q, i) => {
         const j = da + i;
         if (K.zigzag) {

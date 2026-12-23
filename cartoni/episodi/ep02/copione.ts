@@ -383,7 +383,7 @@ const q15: Quadro = {
 const q16: Quadro = {
   durata: 9,
   suoni: [
-    { t: 0.95, nome: "zampa", vol: 0.8 },
+    { t: 2.0, nome: "zampa", vol: 0.8 },
     { t: 2.9, nome: "legno", vol: 1, durata: 1.2 },
     { t: 5.0, nome: "legno", vol: 0.9, durata: 1.0 },
     { t: 7.2, nome: "legno", vol: 1, durata: 1.4 },
@@ -420,7 +420,7 @@ const q16: Quadro = {
 /** Fermo come un sasso in secca (p.8). */
 const q17: Quadro = {
   durata: 10,
-  suoni: [{ t: 2.0, nome: "legno", vol: 0.8, durata: 1.6 }],
+  suoni: [{ t: 2.5, nome: "legno", vol: 0.8, durata: 1.6 }],
   disegna(t, defs, v) {
     const L = LUCI.giorno;
     // la barca ci pensa (dopo la battuta di Brénta), poi decide di reggere
@@ -439,7 +439,7 @@ const q18: Quadro = {
   durata: 11,
   suoni: [
     { t: 0, nome: "remo", durata: 11, ritmo: 0.55, vol: 0.6 },
-    { t: 6.2, nome: "schiocco", vol: 0.8 },
+    { t: 4.9, nome: "schiocco", vol: 0.8 },
   ],
   disegna(t, defs, v) {
     const L = LUCI.giorno;
@@ -587,7 +587,7 @@ const q26: Quadro = {
 /** Lo strappo da lavoro: il nodo non si mosse (p.13). */
 const q27: Quadro = {
   durata: 6,
-  suoni: [{ t: 1.6, nome: "zampa", vol: 0.9 }],
+  suoni: [{ t: 2.4, nome: "zampa", vol: 0.9 }],
   disegna(t, defs) {
     // la zampa va sul nodo a metà (l'ultimo di Toraki) e dà lo strappo
     const strappo = rampa(t, 1.5, 2.6, ease.lineare);
@@ -977,11 +977,12 @@ const SCENE: Inquadratura[] = [
     id: "s20",
     titolo: "La solitudine se ne va",
     pagina: 12,
-    durata: 17.2,
+    durata: 17.9,
+    entrata: { tipo: "dissolvenza", durata: 1 },
     didascalie: [
-      { da: 0.4, a: 6.1, pagina: 12, testo: "Tra cento musi quasi uguali al suo, Zara era stata più sola che tra le canne con un rinoceronte." },
-      { da: 6.4, a: 9.9, pagina: 12, testo: "Qualcuno, adesso, guardava cosa portava." },
-      { da: 10.2, a: 15.2, pagina: 12, testo: "E la solitudine, che non aveva fatto rumore arrivando, se ne andò facendone un po'." },
+      { da: 1.1, a: 6.8, pagina: 12, testo: "Tra cento musi quasi uguali al suo, Zara era stata più sola che tra le canne con un rinoceronte." },
+      { da: 7.1, a: 10.6, pagina: 12, testo: "Qualcuno, adesso, guardava cosa portava." },
+      { da: 10.9, a: 15.9, pagina: 12, testo: "E la solitudine, che non aveva fatto rumore arrivando, se ne andò facendone un po'." },
     ],
     ambiente: { vento: 0.03, lago: 0.15 },
     ...quadri([q25, [[0, 0], [10.5, 6.5], [17.2, 11]]]),
@@ -1070,7 +1071,7 @@ const SCENE: Inquadratura[] = [
     id: "s27",
     titolo: "Uno che rispondeva",
     pagina: 16,
-    durata: 7.4,
+    durata: 8.6,
     didascalie: [
       { da: 0.4, a: 6.4, pagina: 16, testo: "Zara toccò l'involto. Accanto al nodo di suo fratello, adesso, ce n'era uno che rispondeva." },
     ],

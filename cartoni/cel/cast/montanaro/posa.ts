@@ -20,6 +20,8 @@ export interface PosaZoccoli extends PosaBase {
   /** dove arriva lo zoccolo davanti dal nostro lato. Con `zoccoloSu` 0…1 ci va piano */
   zoccoloA?: Punto;
   zoccoloSu?: number;
+  /** l'inchino: giù davanti, una zampa stesa e una piegata, 0…1 */
+  inchino?: number;
   triste?: number;
   rabbia?: number;
   sorpresa?: number;

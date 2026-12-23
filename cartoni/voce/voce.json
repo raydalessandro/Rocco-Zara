@@ -9,7 +9,9 @@
       "come": "Sibilia (cast E): una donna, senza accento straniero"
     },
     "prossima": "ray",
-    "rimandati": [],
+    "rimandati": [
+      "ep04"
+    ],
     "_rimandati": "Ray leggerà di persona la narrazione più avanti (23/12/2026); intanto gli episodi si producono con la voce di `voce`, e le sue registrazioni la sostituiscono dopo (narra.ts --elenco e --importa). Qui si mette un episodio solo se la narrazione resta quella di prima, come provino."
   },
   "personaggi": {
@@ -110,6 +112,186 @@
         "voce-rive"
       ],
       "come": "la Gente delle Rive: lontre, aironi, rane, gente d'acqua e di barca che parla insieme — «non era una voce sola» (ep04, p.1); concreta, proverbiale (saga/cartografia/regni/laghi_occidente/societa.md; saga/bible/comprimari/traghettatrice-delle-rive.md, «Voce», registro di gruppo)"
+    },
+    "leonessa": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "dora-leonessa",
+      "provini": [
+        "dora-leonessa"
+      ],
+      "come": "la Leonessa civica: femmina adulta, solenne, ferma, parla in «noi» (saga/bible/comprimari/la-leonessa-civica.md, «Voce»)"
+    },
+    "giurato": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "onyx-giurato",
+      "provini": [
+        "onyx-giurato"
+      ],
+      "come": "il Giurato, l'orso di guardia: maschio, corto, ruvido, perentorio — «detto è detto» (saga/bible/comprimari/il-giurato.md, «Voce»)"
+    },
+    "giurati": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "liam-giurati",
+      "provini": [
+        "liam-giurati"
+      ],
+      "come": "i giurati della Conca, uno qualunque della guardia: maschio, asciutto, di parola data (registro «i Giurati»)"
+    },
+    "riccio": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "santa-riccio",
+      "provini": [
+        "santa-riccio"
+      ],
+      "come": "il riccio capocorda (e gli altri ricci): maschio, piccolo, svelto, abituato a farsi sentire sopra l'acqua"
+    },
+    "tasso": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "lewis-tasso",
+      "provini": [
+        "lewis-tasso"
+      ],
+      "come": "il tasso impeccabile: maschio, voce pulita, senza spigoli, il «noi» civico levigato e vuoto (saga/bible/comprimari/il-quinto-colonna.md, «Voce»)"
+    },
+    "sorcio": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "puck-sorcio",
+      "provini": [
+        "puck-sorcio"
+      ],
+      "come": "Sòrcio, il ratto: maschio, parla fitto, si annuncia professionista e si interrompe da solo (saga/bible/comprimari/sorcio.md, «Voce»)"
+    },
+    "fagotto": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "alex-fagotto",
+      "provini": [
+        "alex-fagotto"
+      ],
+      "come": "Fagotto, l'aiutante: maschio, svelto, comico, si propone per ogni cosa — «ci penso io!» (saga/bible/comprimari/l-aiutante-arlecchino.md, «Voce»)"
+    },
+    "capocava": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "daniel-capocava",
+      "provini": [
+        "daniel-capocava"
+      ],
+      "come": "il capocava: maschio maturo, pratico, di cava e di pietra (registro della Conca, breve)"
+    },
+    "mulo": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "santa-mulo",
+      "provini": [
+        "santa-mulo"
+      ],
+      "come": "il mulo: maschio, vecchio, bassissimo, dice il minimo"
+    },
+    "montanaro": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "fable-montanaro",
+      "provini": [
+        "fable-montanaro"
+      ],
+      "come": "il Montanaro delle incisioni: maschio, secco, sentenze brevi di tempo e di roccia (saga/bible/comprimari/il-montanaro-delle-incisioni.md, «Voce»)"
+    },
+    "artiglio": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "michael-artiglio",
+      "provini": [
+        "michael-artiglio"
+      ],
+      "come": "Artiglio, il braccio della Serpe: maschio, ufficiale, freddo come un registro, conta (saga/bible/comprimari/artiglio.md, «Voce»)"
+    },
+    "mercante": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "eric-mercante",
+      "provini": [
+        "eric-mercante"
+      ],
+      "come": "il Mercante delle Vie: maschio, parlata veloce, prezza tutto (saga/bible/comprimari/il-mercante-delle-vie.md, «Voce»)"
+    },
+    "sodo": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "fenrir-sodo",
+      "provini": [
+        "fenrir-sodo"
+      ],
+      "come": "Sodo, quello che è rimasto: maschio, un pari di Rocco ma stanco, brontola piano — «si tira avanti» (saga/bible/comprimari/quello-che-e-rimasto.md, «Voce»)"
+    },
+    "bue": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "omega-bue",
+      "provini": [
+        "omega-bue"
+      ],
+      "come": "un bue al giogo: maschio, largo, paziente (registro «Popolo dell'Aperto»)"
+    },
+    "conducente": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "adam-conducente",
+      "provini": [
+        "adam-conducente"
+      ],
+      "come": "un conducente di carri, sulla Via: maschio, di strada, a mezza voce"
+    },
+    "elefantessa": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "dora-elefantessa",
+      "provini": [
+        "dora-elefantessa"
+      ],
+      "come": "l'elefantessa, la memoria sepolta: femmina, vecchia, lenta, ferma, torna sempre al «prima» (saga/bible/comprimari/la-memoria-sepolta.md, «Voce»)"
+    },
+    "guardia": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "echo-guardia",
+      "provini": [
+        "echo-guardia"
+      ],
+      "come": "un mastino di guardia: maschio, annoiato, sbrigativo"
+    },
+    "bissa": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "nicole-bissa",
+      "provini": [
+        "nicole-bissa"
+      ],
+      "come": "Bissa, la giovane Vipera: femmina, fredda e affilata, taglia corto, vuole tutto adesso (saga/bible/comprimari/bissa.md, «Voce»)"
+    },
+    "tetti": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "michael-tetti",
+      "provini": [
+        "michael-tetti"
+      ],
+      "come": "la voce dai tetti di Anguicorte: gli ordini della Serpe gridati da lontano; parente stretta di Artiglio, con l'eco nel missaggio"
+    },
+    "mastino": {
+      "stato": "da-scegliere",
+      "voce": null,
+      "provvisoria": "fenrir-mastino",
+      "provini": [
+        "fenrir-mastino"
+      ],
+      "come": "il Mastino dei valichi: maschio, fiero, cavalleresco, sfida a viso aperto (saga/bible/comprimari/il-mastino.md, «Voce»)"
     }
   },
   "candidate": {
@@ -360,6 +542,166 @@
       "modello": "ray",
       "lentezza": 1,
       "licenza": "la voce è di Ray"
+    },
+    "dora-leonessa": {
+      "descrizione": "una donna adulta, ferma e solenne (Kokoro, if_sara × 0.35, pf_dora × 0.35, af_heart × 0.3)",
+      "motore": "kokoro",
+      "modello": "if_sara*0.35+pf_dora*0.35+af_heart*0.3",
+      "lentezza": 1.18,
+      "tono": -3,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "onyx-giurato": {
+      "descrizione": "un uomo grosso, ruvido, breve (Kokoro, im_nicola × 0.45, am_onyx × 0.55)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.45+am_onyx*0.55",
+      "lentezza": 1.12,
+      "tono": -3.5,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "liam-giurati": {
+      "descrizione": "un uomo giovane, asciutto (Kokoro, im_nicola × 0.5, am_liam × 0.5)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.5+am_liam*0.5",
+      "lentezza": 1.06,
+      "tono": -0.5,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "santa-riccio": {
+      "descrizione": "un ometto svelto e acuto, che grida gli ordini (Kokoro, im_nicola × 0.5, em_alex × 0.5)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.5+em_alex*0.5",
+      "lentezza": 0.95,
+      "tono": 6,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "lewis-tasso": {
+      "descrizione": "un uomo adulto, levigato e pulito (Kokoro, im_nicola × 0.55, bm_lewis × 0.45)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.55+bm_lewis*0.45",
+      "lentezza": 1.12,
+      "tono": 0,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "puck-sorcio": {
+      "descrizione": "una voce maschile acuta e fitta, nervosa (Kokoro, im_nicola × 0.5, am_puck × 0.5)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.5+am_puck*0.5",
+      "lentezza": 0.92,
+      "tono": 7,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "alex-fagotto": {
+      "descrizione": "un ragazzo svelto, comico, allegro (Kokoro, im_nicola × 0.45, pm_alex × 0.3, am_puck × 0.25)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.45+pm_alex*0.3+am_puck*0.25",
+      "lentezza": 1.0,
+      "tono": 3.5,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "daniel-capocava": {
+      "descrizione": "un uomo maturo, pratico (Kokoro, im_nicola × 0.5, bm_daniel × 0.5)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.5+bm_daniel*0.5",
+      "lentezza": 1.12,
+      "tono": -2,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "santa-mulo": {
+      "descrizione": "una voce maschile bassissima e lenta (Kokoro, im_nicola × 0.45, pm_santa × 0.55)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.45+pm_santa*0.55",
+      "lentezza": 1.25,
+      "tono": -4.5,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "fable-montanaro": {
+      "descrizione": "un uomo di montagna, secco (Kokoro, im_nicola × 0.5, bm_fable × 0.3, bm_george × 0.2)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.5+bm_fable*0.3+bm_george*0.2",
+      "lentezza": 1.15,
+      "tono": -1.5,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "michael-artiglio": {
+      "descrizione": "un uomo freddo, preciso, che legge un registro (Kokoro, im_nicola × 0.45, am_michael × 0.55)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.45+am_michael*0.55",
+      "lentezza": 1.08,
+      "tono": 1,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "eric-mercante": {
+      "descrizione": "un uomo svelto, da banco, piacevole (Kokoro, im_nicola × 0.45, am_eric × 0.3, em_alex × 0.25)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.45+am_eric*0.3+em_alex*0.25",
+      "lentezza": 0.95,
+      "tono": 1.5,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "fenrir-sodo": {
+      "descrizione": "un uomo grande, stanco, che brontola piano (Kokoro, im_nicola × 0.5, am_fenrir × 0.25, pm_alex × 0.25)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.5+am_fenrir*0.25+pm_alex*0.25",
+      "lentezza": 1.3,
+      "tono": -3,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "omega-bue": {
+      "descrizione": "una voce maschile larga e paziente (Kokoro, im_nicola × 0.5, hm_omega × 0.5)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.5+hm_omega*0.5",
+      "lentezza": 1.2,
+      "tono": -4,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "adam-conducente": {
+      "descrizione": "un uomo qualunque, di strada (Kokoro, im_nicola × 0.5, am_adam × 0.5)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.5+am_adam*0.5",
+      "lentezza": 1.02,
+      "tono": -1,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "dora-elefantessa": {
+      "descrizione": "una vecchia lenta, ferma, molto grave (Kokoro, if_sara × 0.4, ef_dora × 0.3, bf_emma × 0.3)",
+      "motore": "kokoro",
+      "modello": "if_sara*0.4+ef_dora*0.3+bf_emma*0.3",
+      "lentezza": 1.35,
+      "tono": -6.5,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "echo-guardia": {
+      "descrizione": "un uomo di guardia, annoiato (Kokoro, im_nicola × 0.5, am_echo × 0.5)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.5+am_echo*0.5",
+      "lentezza": 1.02,
+      "tono": -2.5,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "nicole-bissa": {
+      "descrizione": "una donna giovane, fredda, tesa (Kokoro, if_sara × 0.55, bf_isabella × 0.45)",
+      "motore": "kokoro",
+      "modello": "if_sara*0.55+bf_isabella*0.45",
+      "lentezza": 0.98,
+      "tono": 0.5,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "michael-tetti": {
+      "descrizione": "la voce fredda di Artiglio, più lenta, gridata da lontano (Kokoro, im_nicola × 0.4, am_michael × 0.6)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.4+am_michael*0.6",
+      "lentezza": 1.18,
+      "tono": 0,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "fenrir-mastino": {
+      "descrizione": "un uomo grande, fiero, che ringhia un poco (Kokoro, im_nicola × 0.45, am_fenrir × 0.35, am_onyx × 0.2)",
+      "motore": "kokoro",
+      "modello": "im_nicola*0.45+am_fenrir*0.35+am_onyx*0.2",
+      "lentezza": 1.1,
+      "tono": -4,
+      "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
     }
   },
   "pronuncia": {

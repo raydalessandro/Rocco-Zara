@@ -43,6 +43,16 @@ export interface RazzaZoccoli {
   orecchio: number;
   /** lo zoccolo è spaccato in due (non nel mulo) */
   spaccato: boolean;
+  /** quanto il collo si raddrizza a metà strada (0,22): tanto nel dromedario */
+  colloPiega?: number;
+  /** le spalle più alte della groppa */
+  garrese?: number;
+  /** la zampa tonda da elefante, con le unghie di questo colore, al posto dello zoccolo */
+  unghioni?: string;
+  /** altre masse nella sagoma del tronco: la gobba */
+  sagoma?(F: Forma, b: Banco): void;
+  /** una testa tutta sua, al posto di quella col muso lungo */
+  testaSua?(b: Banco, H: Terna): void;
   coda: "corta" | "ciuffo" | "lunga";
   /** sul tronco: macchie, segni, il pelo consumato */
   mantello?(c: CanvasRenderingContext2D, b: Banco): void;
@@ -72,13 +82,22 @@ export interface Banco {
 
 const APRE = 0.27;
 const TERRA = 0.6;
+/** La parte che si vede di un giro attorno al tronco (un collare), da un capo all'altro. Visto di testa, solo il davanti. */
+export function giroCollo({ V, CORPO }: Pick<Banco, "V" | "CORPO">, u: number, fuori = 1): P[] {
+  const v = (a: number) => V.verso(CORPO.fuori(u, a));
+  const giri = [...Array(48)].map((_, i) => (i / 48) * TAU);
+  const c = giri.reduce((m, a) => (v(a) > v(m) ? a : m), Math.PI);
+  const davanti = Math.abs(c - Math.PI) < 2;
+  return [...Array(49)].map((_, i) => c - Math.PI + (i / 48) * TAU).filter((a) => v(a) > -0.08 && (!davanti || Math.abs(a - Math.PI) < 2.2)).map((a) => V.pro(CORPO.pelle(u, a, fuori)));
+}
+
 /** Pixel di strada per un ciclo del passo, di profilo. */
 export const falcata = (R: RazzaZoccoli): number => ((2 * APRE * R.gamba) / TERRA) * R.scala;
 
 export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: RazzaZoccoli): void {
   const { c, w } = pn;
-  const { yaw = 0.7, testaYaw = yaw * 0.9, testaPitch = 0, testaRoll = 0, chiuso = 0, gx = 0, gy = 0, orecchie = [0, 0], passo = 0, ampiezza = 1, collo = 0, accucciato = 0, spinge = 0, bocca = 0, triste = 0, rabbia = 0, sorpresa = 0, felice = 0, sorriso = 0, bagnato = 0, resp = Math.sin(t * 2) } = posa;
-  const china = (posa.china ?? 0) - 0.16 * spinge;
+  const { yaw = 0.7, testaYaw = yaw * 0.9, testaPitch = 0, testaRoll = 0, chiuso = 0, gx = 0, gy = 0, orecchie = [0, 0], passo = 0, ampiezza = 1, collo = 0, accucciato = 0, spinge = 0, bocca = 0, triste = 0, rabbia = 0, sorpresa = 0, felice = 0, sorriso = 0, bagnato = 0, inchino = 0, resp = Math.sin(t * 2) } = posa;
+  const china = (posa.china ?? 0) - 0.16 * spinge + 0.24 * inchino;
   const cammina = passo ? ampiezza * (1 - accucciato) : 0;
   const giro = passo / TAU;
   const bagna = (k: string) => mix(k, "#3f352c", 0.3 * bagnato);
@@ -98,13 +117,14 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
 
   // ---- il tronco e il collo, un tubo solo
   const Y = -G - 14 * g;
-  const base = [0, Y - 14 * g, 1.02 * L] as const;
-  const abbassa = clamp(-collo);
+  const gar = K.garrese ?? 0;
+  const base = [0, Y - 14 * g - gar, 1.02 * L] as const;
+  const abbassa = clamp(-collo + 0.45 * inchino);
   const via = lerp(K.colloVia - 0.28 * clamp(collo), 2.15, abbassa) + 0.3 * spinge + cammina * Math.sin(2 * passo + 0.6) * 0.025;
-  const via2 = via - 0.22 * (1 - abbassa);
+  const via2 = via - (K.colloPiega ?? 0.22) * (1 - abbassa);
   const N1 = [0, base[1] - Math.cos(via) * K.collo * 0.5, base[2] + Math.sin(via) * K.collo * 0.5];
   const N2 = [0, N1[1] - Math.cos(via2) * K.collo * 0.5, N1[2] + Math.sin(via2) * K.collo * 0.5];
-  const T = [[0, Y, -1.33 * L, 28 * g], [0, Y - 3, -0.9 * L, 36 * g], [0, Y + 5 * g, -0.12 * L, 37 * g + resp * 0.6], [0, Y + 3 * g, 0.6 * L, 39 * g], [...base, 31 * g * K.colloGrosso], [...N1, 23 * g * K.colloGrosso], [...N2, 19 * g * K.colloGrosso]].map(R);
+  const T = [[0, Y, -1.33 * L, 28 * g], [0, Y - 3, -0.9 * L, 36 * g], [0, Y + 5 * g, -0.12 * L, 37 * g + resp * 0.6], [0, Y + 3 * g - gar, 0.6 * L, 39 * g + gar * 0.35], [...base, 31 * g * K.colloGrosso], [...N1, 23 * g * K.colloGrosso], [...N2, 19 * g * K.colloGrosso]].map(R);
   const CORPO = new Tubo(T, [0, -1, 0]);
   const col: Pezzo = { base: pelo, w, ink: K.ink, ombra: "rgb(188,164,164)", luce: [9 * s, -10 * s] };
   const pezzi: Banco["pezzi"] = [];
@@ -131,6 +151,7 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
       const A = R(dav ? [d * 19 * g, Y + 16 * g, 0.72 * L] : [d * 21 * g, Y + 10 * g, -1.0 * L]);
       const riposo = dav ? [d * 18 * g, -8, 0.78 * L] : [d * 20 * g, -8, -1.14 * L];
       let F = [riposo[0] * lerp(1, 0.8, cammina), riposo[1] - cammina * alza * (dav ? 0.2 : 0.15) * G, riposo[2] + cammina * passoZ * G - spinge * (dav ? 0.42 : 0.3) * G * (dav ? -1 : -0.6)];
+      if (dav && inchino > 0) F = F.map((v, j) => lerp(v, (d === vicina ? [d * 17 * g, -8, 1.5 * L] : [d * 19 * g, -8, 0.42 * L])[j], inchino));
       F = F.map((v, j) => lerp(v, (dav ? [d * 26 * g, -9, 1.05 * L] : [d * 34 * g, -9, -0.55 * L])[j], accucciato));
       const alto = dav && d === vicina ? clamp(posa.zoccoloSu ?? (posa.zoccoloA ? 1 : 0)) : 0;
       let meta: P | undefined = posa.zoccoloA;
@@ -168,7 +189,23 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
         const piatto = 1 - clamp(alto + accucciato);
         const Pz = [0, 1, 2].map((j) => F[j] + lerp(giuU[j] * 7, [0, 3, 6][j], piatto) * fine);
         const zoc = (dx: number) => new Forma().gusci([sfera(V, [F[0] + dx, F[1], F[2], r * (K.spaccato ? 0.8 : 1)]), sfera(V, [Pz[0] + dx, Pz[1], Pz[2], r * (K.spaccato ? 0.78 : 1.05)])]);
-        for (const dx of K.spaccato ? [(-r * 0.42) * Math.sign(cosY || 1), r * 0.42 * Math.sign(cosY || 1)] : [0]) pezzo(pn, zoc(dx), { base: K.zoccolo, w: w * 0.8, ink: K.ink, forza: 0.4, luce: [2 * s, -2 * s] });
+        if (K.unghioni) {
+          const q = sfera(V, [F[0], F[1] + 1, F[2] + 3, r * 1.04]);
+          for (const k of [-0.75, 0, 0.75]) {
+            const n = [Math.sin(k) , 0, Math.cos(k)];
+            const v = V.verso(n);
+            if (v < 0.1) continue;
+            const e = V.pro([F[0] + n[0] * r * 0.98, F[1] + 2, F[2] + 3 + n[2] * r * 0.98]);
+            c.fillStyle = K.ink;
+            c.beginPath();
+            c.ellipse(e[0], e[1], q[2] * 0.25 * v + w * 0.7, q[2] * 0.23 + w * 0.7, 0, 0, TAU);
+            c.fill();
+            c.fillStyle = K.unghioni;
+            c.beginPath();
+            c.ellipse(e[0], e[1], q[2] * 0.25 * v, q[2] * 0.23, 0, 0, TAU);
+            c.fill();
+          }
+        } else for (const dx of K.spaccato ? [(-r * 0.42) * Math.sign(cosY || 1), r * 0.42 * Math.sign(cosY || 1)] : [0]) pezzo(pn, zoc(dx), { base: K.zoccolo, w: w * 0.8, ink: K.ink, forza: 0.4, luce: [2 * s, -2 * s] });
         if (dav) K.polso?.(b, [0, 1, 2].map((j) => lerp(mezzo[j], F[j], 0.62)), giuU, d);
       };
       const aria = alto > 0.15;
@@ -183,7 +220,12 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
   pezzi.push({ z: cosY > 0 ? -60 : 66, fai: () => pezzo(pn, new Forma().arto(co.map((p) => sfera(V, R(p)))), { ...col, base: K.coda === "ciuffo" ? K.ventre : calze, forza: 0.5, luce: [3 * s, -3 * s] }) });
 
   // ---- il tronco
-  pezzi.push({ z: 0, fai: () => pezzo(pn, CORPO.sagoma(V), { ...col, deco: (c) => {
+  const tronco = () => {
+    const F = CORPO.sagoma(V);
+    K.sagoma?.(F, b);
+    return F;
+  };
+  pezzi.push({ z: 0, fai: () => pezzo(pn, tronco(), { ...col, deco: (c) => {
     zona(V, CORPO, 0.1, 0.62, () => 2.3, () => TAU - 2.3, 18, 8).colora(c, bagna(K.ventre));
     for (const [u, a] of [[0.12, 0.8], [0.2, 1.3], [0.32, 0.7], [0.36, 1.5], [0.48, 1.0], [0.58, 1.5], [0.68, 0.9]])
       for (const d of [-1, 1]) if (V.verso(CORPO.fuori(u, a * d)) > 0.15) tratto(c, [V.pro(CORPO.pelle(u, a * d)), V.pro(CORPO.pelle(u - 0.045, a * d * 1.07))], w, "rgba(50,38,30,.4)", [0.1, 0.1]);
@@ -229,6 +271,7 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
   const dietro = guarda < -0.25;
   const [mx, mz] = [14 * lerp(1, m, 0.5), 48 * m];
   const testa = () => {
+    if (K.testaSua) return K.testaSua(b, H);
     for (const d of [lon, -lon]) if (vede([d, 0, -0.3]) < 0.1) orecchio(d);
     const cornaDopo = guarda < 0.15;
     if (K.corno && !cornaDopo) {

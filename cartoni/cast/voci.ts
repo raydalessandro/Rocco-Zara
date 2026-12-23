@@ -180,6 +180,59 @@ const GENTE: ProfiloVoce = {
   pan: 0,
 };
 
+/**
+ * I comprimari da ep05 in poi (Conca Ruggente e Gran Ducato). Le voci sono provvisorie finché Ray non le
+ * sceglie (cartoni/voce/voce.json); qui il posto nel missaggio e i numeri del grammelot di ripiego.
+ */
+const COMPRIMARIO: Pick<ProfiloVoce, "alfabeto" | "pause" | "finale"> = {
+  alfabeto: { nessuno: "", labiale: "mb", nasale: "n", occlusiva: "td", fricativa: "sv", liquida: "l", vibrante: "r" },
+  pause: { virgola: 0.25, punto: 0.4 },
+  finale: 1.25,
+};
+
+const COMPRIMARI: Readonly<Record<string, ProfiloVoce>> = {
+  // solenne e ferma, chiama al dovere senza alzare la voce
+  leonessa: { ...COMPRIMARIO, id: "leonessa", nome: "la Leonessa", f0: 170, estensione: 4, ritmo: 3.3, formanti: 0.95, soffio: 0.25, grana: 0.3, vol: 0.98, pan: 0.1 },
+  // corta, ruvida, perentoria: «detto è detto»
+  giurato: { ...COMPRIMARIO, id: "giurato", nome: "il Giurato", f0: 92, estensione: 3, ritmo: 3.2, formanti: 0.76, soffio: 0.3, grana: 0.6, vol: 1, pan: 0.1 },
+  // uno della guardia: asciutto, di parola data
+  giurati: { ...COMPRIMARIO, id: "giurati", nome: "un giurato", f0: 130, estensione: 4, ritmo: 3.8, formanti: 0.9, soffio: 0.25, grana: 0.4, vol: 0.92, pan: 0.16 },
+  // piccolo e svelto, grida sopra l'acqua
+  riccio: { ...COMPRIMARIO, id: "riccio", nome: "il riccio", f0: 260, estensione: 6, ritmo: 4.8, formanti: 1.3, soffio: 0.3, grana: 0.5, vol: 0.9, pan: -0.12 },
+  // pulita, senza spigoli; non si scompone mai
+  tasso: { ...COMPRIMARIO, id: "tasso", nome: "il tasso", f0: 125, estensione: 2, ritmo: 3.6, formanti: 0.92, soffio: 0.2, grana: 0.1, vol: 0.92, pan: -0.1 },
+  // fitta e nervosa, si interrompe da sola
+  sorcio: { ...COMPRIMARIO, id: "sorcio", nome: "Sòrcio", f0: 300, estensione: 7, ritmo: 5.8, formanti: 1.35, soffio: 0.3, grana: 0.55, vol: 0.85, pan: 0.18 },
+  // svelta e comica, si offre per tutto
+  fagotto: { ...COMPRIMARIO, id: "fagotto", nome: "Fagotto", f0: 215, estensione: 8, ritmo: 5.2, formanti: 1.18, soffio: 0.3, grana: 0.35, vol: 0.92, pan: -0.12 },
+  // matura e pratica
+  capocava: { ...COMPRIMARIO, id: "capocava", nome: "il capocava", f0: 108, estensione: 3, ritmo: 3.4, formanti: 0.84, soffio: 0.3, grana: 0.55, vol: 0.92, pan: 0.08 },
+  // bassissima: dice il minimo
+  mulo: { ...COMPRIMARIO, id: "mulo", nome: "il mulo", f0: 82, estensione: 2, ritmo: 2.7, formanti: 0.74, soffio: 0.4, grana: 0.5, vol: 0.95, pan: -0.06 },
+  // secca, sentenze di tempo e di roccia
+  montanaro: { ...COMPRIMARIO, id: "montanaro", nome: "il Montanaro", f0: 118, estensione: 2, ritmo: 3.1, formanti: 0.86, soffio: 0.35, grana: 0.6, vol: 0.92, pan: 0.12 },
+  // ufficiale e fredda come un registro
+  artiglio: { ...COMPRIMARIO, id: "artiglio", nome: "Artiglio", f0: 145, estensione: 2, ritmo: 4, formanti: 1, soffio: 0.15, grana: 0.45, vol: 0.95, pan: 0.1 },
+  // svelta, da banco: prezza tutto
+  mercante: { ...COMPRIMARIO, id: "mercante", nome: "il Mercante", f0: 170, estensione: 6, ritmo: 5.2, formanti: 1.05, soffio: 0.3, grana: 0.3, vol: 0.92, pan: -0.14 },
+  // grande e stanca, brontola piano
+  sodo: { ...COMPRIMARIO, id: "sodo", nome: "Sodo", f0: 98, estensione: 3, ritmo: 2.7, formanti: 0.77, soffio: 0.45, grana: 0.4, vol: 0.95, pan: 0.14 },
+  // larga e paziente
+  bue: { ...COMPRIMARIO, id: "bue", nome: "un bue", f0: 88, estensione: 2, ritmo: 2.8, formanti: 0.75, soffio: 0.45, grana: 0.45, vol: 0.92, pan: -0.1 },
+  // di strada, a mezza voce
+  conducente: { ...COMPRIMARIO, id: "conducente", nome: "un conducente", f0: 128, estensione: 4, ritmo: 4.2, formanti: 0.92, soffio: 0.3, grana: 0.4, vol: 0.88, pan: 0.2 },
+  // lenta e ferma, torna sempre al «prima»
+  elefantessa: { ...COMPRIMARIO, id: "elefantessa", nome: "l'elefantessa", f0: 135, estensione: 3, ritmo: 2.6, formanti: 0.8, soffio: 0.45, grana: 0.45, vol: 0.96, pan: 0.08 },
+  // annoiata e sbrigativa
+  guardia: { ...COMPRIMARIO, id: "guardia", nome: "un mastino di guardia", f0: 112, estensione: 3, ritmo: 3.9, formanti: 0.83, soffio: 0.3, grana: 0.6, vol: 0.9, pan: -0.16 },
+  // fredda e affilata d'impazienza
+  bissa: { ...COMPRIMARIO, id: "bissa", nome: "Bissa", f0: 240, estensione: 3, ritmo: 4.4, formanti: 1.1, soffio: 0.5, grana: 0.2, vol: 0.94, pan: -0.1 },
+  // gli ordini gridati da lontano, con l'eco
+  tetti: { ...COMPRIMARIO, id: "tetti", nome: "una voce dai tetti", f0: 140, estensione: 2, ritmo: 3.4, formanti: 1, soffio: 0.25, grana: 0.45, vol: 0.7, pan: 0.25, eco: 0.5 },
+  // fiera, sfida a viso aperto
+  mastino: { ...COMPRIMARIO, id: "mastino", nome: "il Mastino", f0: 90, estensione: 5, ritmo: 3.4, formanti: 0.74, soffio: 0.25, grana: 0.7, vol: 1, pan: 0.1 },
+};
+
 /** Il cast delle voci: `chi` nelle didascalie è una di queste chiavi (o "narratrice"). */
 export const VOCI: Readonly<Record<string, ProfiloVoce>> = {
   rocco: ROCCO,
@@ -190,4 +243,5 @@ export const VOCI: Readonly<Record<string, ProfiloVoce>> = {
   custode: CUSTODE,
   cervara: CERVARA,
   gente: GENTE,
+  ...COMPRIMARI,
 };
