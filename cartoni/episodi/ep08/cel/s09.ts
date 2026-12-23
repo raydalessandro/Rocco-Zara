@@ -19,7 +19,7 @@ function attori(i: Istante): Attore[] {
   const saggia = rampa(i.t, c - 0.3, c - 0.05) * (1 - rampa(i.t, c + 0.15, c + 0.45));
   const si = rampa(i.t, c + 0.7, c + 0.95) - rampa(i.t, c + 1, c + 1.3);
   const vivo = Math.max(m.vivo, riparte.vivo);
-  const passa = (chi: "giurato" | "capocava" | "riccio", seme: number, x0: number, da_: number, v: number) => {
+  const passa = (chi: "giurato" | "capocava" | "stambecco", seme: number, x0: number, da_: number, v: number) => {
     const u = i.t - da_;
     const vivo = rampa(u, 0, 0.5);
     const d = Math.max(0, u - 0.25 * Math.min(1, Math.max(0, u) * 2)) * v;
@@ -30,7 +30,7 @@ function attori(i: Istante): Attore[] {
   return [
     passa("giurato", 4, 1440, 5.6, 230),
     passa("capocava", 1, 1650, 4.3, 220),
-    passa("riccio", 3, 1830, 3, 180),
+    passa("stambecco", 3, 1830, 3, 180),
     uno(i, "riccio", 0, x, strada(x), m.d + riparte.d, vivo, { capo: 1, ritta: 1 - vivo, yaw: tra(0.5, 1.25, vivo), testaYaw: tra(0.35, 1.1, vivo), testaPitch: 0.05 + 0.3 * saggia + 0.34 * si, gy: 0.6 * saggia, bocca: i.bocca("riccio") }, { appoggia: true }),
     rocco(i, SALTO.x, SALTO.gradino, {
       ...fermo(i.mondo, -1.35), yaw: -1.35, testaYaw: tra(-1.05, -0.7, sotto), testaPitch: tra(0.1, 0, sotto), pianta: 1, spinta: 0.2, gx: 0.3, gy: -0.6, sorriso: 0.2 + 0.25 * sotto, orecchie: [0.15, 0.15], resp: 0.3 * Math.sin(i.mondo * 1.6),

@@ -16,8 +16,8 @@ export interface Cerchio {
 export const TASSO = { x: 3620, y: 1125 } as const;
 const POSTI: readonly { chi: Gente; seme: number; x: number; y: number; s: number }[] = [
   { chi: "stambecco", seme: 3, x: 1240, y: 1120, s: 0.72 },
-  { chi: "giurato", seme: 1, x: 1560, y: 1130, s: 0.74 },
-  { chi: "giurato", seme: 4, x: 3120, y: 1130, s: 0.74 },
+  { chi: "camoscio", seme: 1, x: 1560, y: 1130, s: 0.74 },
+  { chi: "camoscio", seme: 4, x: 3120, y: 1130, s: 0.74 },
   { chi: "stambecco", seme: 6, x: 3380, y: 1118, s: 0.72 },
   { chi: "capocava", seme: 1, x: 1390, y: 1185, s: 0.86 },
   { chi: "riccio", seme: 0, x: 1690, y: 1192, s: 0.9 },

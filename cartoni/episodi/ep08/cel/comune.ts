@@ -19,6 +19,7 @@ export const FILM = colori("ep08", 1);
 const PASSI = {
   giurato: (d: number) => passoZoccoli(d, FALCATA_GIURATO),
   stambecco: (d: number) => passoZoccoli(d, FALCATA_STAMBECCO),
+  camoscio: (d: number) => passoZoccoli(d, FALCATA_GIURATO),
   montanaro: (d: number) => passoZoccoli(d, FALCATA_MONTANARO),
   tasso: (d: number) => passoDi(d, FALCATA_TASSO),
   capocava: (d: number) => passoDi(d, FALCATA_TASSO),
