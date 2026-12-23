@@ -138,8 +138,8 @@ describe("cel · il motore", () => {
 });
 
 describe("cel · le luci", () => {
-  it("ci sono tutte e sei, con colori scritti per intero", () => {
-    expect(Object.keys(LUCI).sort()).toEqual(["albaFredda", "albaLavata", "giorno", "notteTempesta", "tardoPomeriggio", "tramonto"]);
+  it("ci sono tutte, con colori scritti per intero", () => {
+    expect(Object.keys(LUCI).sort()).toEqual(["albaFredda", "albaLavata", "giorno", "notteLuna", "notteTempesta", "tardoPomeriggio", "tramonto"]);
     const colori = (L: Luce) => [L.ombra, L.filo.colore, L.tinta.alto, L.tinta.mezzo, L.tinta.basso, L.alone.colore];
     for (const L of Object.values(LUCI)) for (const c of colori(L)) expect(c).toMatch(/^#[0-9a-f]{6}$/);
   });
