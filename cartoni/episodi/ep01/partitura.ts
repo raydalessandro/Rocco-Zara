@@ -12,6 +12,10 @@ import { PASSI_ROCCO } from "../../audio/temi";
 
 const SPIA: Nota[] = [[0, 0.5, 76], [0.5, 0.5, 75], [1, 0.5, 76], [2, 0.5, 79], [2.5, 0.5, 78], [3, 0.5, 76], [4, 0.5, 71], [4.5, 0.5, 72], [5, 0.5, 71], [6, 1, 76]];
 
+/** Quando parte la canzone in s25, e dopo quanti secondi il suo ritornello si aggancia all'apertura (45,95 − 34,075). */
+const CANTO = 0.2;
+const SALTO = 11.875;
+
 const SEZIONI: (Sezione | SezioneBrano)[] = [
   // la collina dall'alto, piano: l'acqua dei laghi prima di tutto il resto
   { da: "s01", a: "s01", brano: { id: "acqua-e-notte", sezione: "riva", vol: 0.4, entra: 1.5, esce: 2 } },
@@ -40,7 +44,11 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   { da: "s20", a: "s20", ritardo: 1, brano: { id: "acqua-e-notte", sezione: "lume", vol: 0.38, entra: 1.2, esce: 2.5 } },
   { da: "s21", a: "s21", bpm: 100, accordi: ["Em", "A", "Em", "A"], bpa: 4, arpa: "staccato", melodia: SPIA, attacco: 8, vel: 0.7 },
   { da: "s22", a: "s24", ritardo: 0.5, brano: { id: "due-mondi", sezione: "sottovoce", vol: 0.32, entra: 0.8, esce: 2 } },
-  { da: "s25", a: "s26", brano: { id: "due-mondi", sezione: "insieme", vol: 0.36, entra: 0.6, esce: 3.5 } },
+  // la partenza: «Rocco e Zara», la canzone. L'apertura suonata sta sotto la narratrice; il canto entra
+  // quando lei ha finito, col salto a tempo (SALTO) da «apertura» a «si-sono-incontrati». Serve che s26 regga
+  // fino alla fine del ritornello: s25 + s26 almeno 52 secondi
+  { da: "s25", a: "s26", ritardo: CANTO, brano: { id: "rocco-e-zara", sezione: "apertura", vol: 0.36, entra: 1, esce: 0.12 } },
+  { da: "s25", a: "s26", ritardo: CANTO + SALTO, brano: { id: "rocco-e-zara", sezione: "si-sono-incontrati", vol: 0.5, entra: 0.12, esce: 0.6 } },
 ];
 
 /** Tutta la musica dell'episodio: le sezioni, suonate dal suonatore del motore. */
