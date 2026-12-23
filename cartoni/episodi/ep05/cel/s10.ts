@@ -1,14 +1,14 @@
 // s10 · La nocca (p.5): una nocca sola su una cesta. Aspetta. Poi la cesta scivola via, intera.
 import { POSE, dove } from "../../../cel/cast/rocco/moto";
-import { MOLO } from "../../../cel/luoghi/conca_molo";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
-import { alla, detta, muto, rocco, testa, quadro } from "./comune";
+import { SUL_MOLO, alla, detta, muto, rocco, testa, quadro } from "./comune";
 
-const Y = MOLO.piedi + 40;
+const Y = SUL_MOLO;
 const R = { x: 2700, y: Y };
 const FERMA = { ...POSE.misura, nocca: 1, avanti: 40, zampaAlta: 0.62 };
 const PUNTO = dove(FERMA, "zampa");
@@ -25,10 +25,10 @@ function attori(i: Istante): Attore[] {
     ...FERMA, nocca: k * (1 - finito), avanti: (40 + 26 * via) * (1 - finito), zampaAlta: (0.62 * k + 0.12 * Math.sin(Math.PI * k)) * (1 - finito),
     testaPitch: lerp(0.3, 0.12, finito), testaYaw: lerp(-0.75, -0.9, finito), gy: lerp(0.75, 0.1, finito), sorriso: 0.1 + 0.35 * via, pena: 0.3 * (1 - via),
   });
-  return i.taglio.n === 0 ? [lui] : [muto(i, 1700, Y - 14, { seme: 2, yaw: 0.7, testaPitch: 0.25 * finito, sorriso: 0.3 * finito }), lui];
+  return i.taglio.n === 0 ? [lui] : [muto(i, 1700, Y + 16, { seme: 2, yaw: 0.7, testaPitch: 0.25 * finito, sorriso: 0.3 * finito }), lui];
 }
 const cose = (i: Istante): Cosa[] => [{ tipo: "cestino", piano: "davanti", dati: { x: CESTA.x - 520 * scivola(i), y: CESTA.y, w: 230, gira: 0, piena: "pesce", seme: 11 } }];
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "conca_molo",
     fondale: "giorno",
@@ -44,4 +44,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "rocco", gesto: "sollievo", su: "si rompeva meno", dopo: 0.1 }] },
-);
+));

@@ -5,6 +5,7 @@ import { camTra, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { alla, roccoVa, tasso, zara } from "./comune";
 
@@ -20,7 +21,7 @@ function attori(i: Istante): Attore[] {
     roccoVa(i, 4080, 1440, { da: vede + 0.9, durata: 4.5, passi: 8, yaw: -0.95 }, { gx: -0.5 * gira + 0.35 * rampa(t, vede + 0.6, vede + 1), testaPitch: 0.05 * gira, sorriso: 0, pup: 0.48 }),
   ];
 }
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   luogo: "forterocca_mercato",
   fondale: "giorno",
   cielo: 4,
@@ -31,4 +32,4 @@ export const regia: Regia = recita({
   luce: (i) => luceFilm("ep05", "s08", i.t / i.durata),
   meteo: () => ({ vento: 0.2 }),
   attori,
-});
+}), { quanto: 0.2 });

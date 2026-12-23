@@ -4,7 +4,9 @@ import { ALTO, MASSI } from "../../../cel/luoghi/rivalba";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { MATTINO, cervara, ombreDi, quando, zara } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { cervara, quando, soloSotto, zara } from "./comune";
 
 const SOTTO = MASSI[2];
 function attori(i: Istante): Attore[] {
@@ -30,25 +32,30 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = {
-  luogo: "rivalba",
-  fondale: "albaLavata",
-  cielo: 2,
-  mondoDa: 400,
-  tagli: [{ fino: 7.1, primoPiano: false }, { fino: 9.1, fuoco: "figure", primoPiano: false }, { fino: 11.1, fuoco: "figure", primoPiano: false }, { fino: 14.7, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
-  camera: (i) =>
-    respiro(
-      perTaglio(i, [
-        { da: [2920, 860, 0.8], a: [2930, 830, 1.0], morbida: true },
-        { da: [SOTTO.x + 60, SOTTO.y - 380, 1.55], a: [SOTTO.x + 60, SOTTO.y - 385, 1.62] },
-        { da: [ALTO.x - 60, ALTO.y - 400, 1.5], a: [ALTO.x - 60, ALTO.y - 405, 1.56] },
-        { da: [SOTTO.x, SOTTO.y - 385, 1.62], a: [SOTTO.x, SOTTO.y - 395, 1.78], morbida: true },
-        { da: [ALTO.x - 50, ALTO.y - 400, 1.5], a: [ALTO.x - 40, ALTO.y - 420, 1.85], morbida: true },
-      ]),
-      i.mondo,
-    ),
-  luce: () => MATTINO,
-  meteo: () => ({ vento: 0.12, nebbia: 0.35, luccichii: 0.4 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "rivalba",
+    fondale: fondaleFilm("ep03", "s13"),
+    cielo: 2,
+    mondoDa: 400,
+    tagli: [{ fino: 7.1, primoPiano: false }, { fino: 9.1, fuoco: "figure", primoPiano: false }, { fino: 11.1, fuoco: "figure", primoPiano: false }, { fino: 14.7, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+    camera: (i) =>
+      respiro(
+        perTaglio(i, [
+          { da: [2920, 860, 0.8], a: [2930, 830, 1.0], morbida: true },
+          { da: [SOTTO.x + 60, SOTTO.y - 380, 1.55], a: [SOTTO.x + 60, SOTTO.y - 385, 1.62] },
+          { da: [ALTO.x - 60, ALTO.y - 400, 1.5], a: [ALTO.x - 60, ALTO.y - 405, 1.56] },
+          { da: [SOTTO.x, SOTTO.y - 385, 1.62], a: [SOTTO.x, SOTTO.y - 395, 1.78], morbida: true },
+          { da: [ALTO.x - 50, ALTO.y - 400, 1.5], a: [ALTO.x - 40, ALTO.y - 420, 1.85], morbida: true },
+        ]),
+        i.mondo,
+      ),
+    luce: (i) => soloSotto(luceFilm("ep03", "s13", i.t / i.durata)),
+    peso: true,
+    terreno: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.12, nebbia: 0.35, luccichii: 0.4 }),
+    attori,
+  },
+  { gesti: [{ chi: "cervara", gesto: "fierezza", su: "Il mio posto", dopo: 0.1 }, { chi: "cervara", gesto: "dubbio", su: "E com'è?", dopo: 0.6, forza: 0.7 }, { chi: "zara", gesto: "esita", su: "Nascere", dopo: -1 , forza: 0.7 }, { chi: "cervara", gesto: "malinconia", su: "non rispose", dopo: 0.4, forza: 0.7 }] },
+);

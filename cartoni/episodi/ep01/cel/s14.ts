@@ -61,7 +61,8 @@ function arriva(i: Istante, t: number) {
   const v = clamp((t - i.taglio.da) / 2.1);
   const fatto = v < 0.7 ? v / 0.85 : (0.7 + (v - 0.7) - ((v - 0.7) * (v - 0.7)) / 0.6) / 0.85;
   const strada = 420 * fatto;
-  const x = X_ZARA + 60 - 420 + strada;
+  // si ferma un passo prima di lui: i musi non si toccano
+  const x = X_ZARA - 70 - 420 + strada;
   // viene su dall'orlo
   return { x, y: TERRA + 34 * (1 - rampa(fatto, 0, 0.7)), strada, siede: rampa(t, i.taglio.da + 1.85, i.taglio.da + 2.7) };
 }
