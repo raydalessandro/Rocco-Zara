@@ -22,6 +22,7 @@ function attori(i: Istante): Attore[] {
       testaYaw: lerp(0.75, -1.1, g),
       testaPitch: -0.03 + 0.12 * tu + 0.05 * g,
       male: 1 - su,
+      triste: 0.6 * (1 - su),
       ciuffi: [0.8, 0.1],
       pup: 0.58,
       sorriso: 0.1,

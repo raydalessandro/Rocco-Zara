@@ -25,7 +25,7 @@ function attori(i: Istante): Attore[] {
     zara(i, ZARA - 520 + m.d, suolo(ZARA), { ...alPasso(m, 1.1), inPiedi: 1, involto: 0, yaw: 1.0, testaYaw: 0.85, testaPitch: -0.03 + 0.05 * capisce, testaRoll: 0.09 * capisce, gx: 0.4, pup: lerp(0.52, 0.64, capisce), sorriso: 0.12 * capisce, chiuso: Math.max(0.03, batti(t, [3.2, vide.a + 0.4])) }),
     cervara(i, LEI - 520 + m.d, suolo(LEI), {
       ...alPasso(m, 1.15), inPiedi: 1 - siede, yaw: lerp(1.15, 0.55, siede), testaYaw: lerp(1, 0.4, siede),
-      testaPitch: -0.02 + 0.1 * z, zampaAlCiuffo: z + trema + liscia, ciuffi: [1 - rampa(t, g + 1.2, fine), 0.1], gx: 0.2, gy: 0.3 * z, sorriso: 0, chiuso: Math.max(0.05, batti(t, [g + 2.2])),
+      testaPitch: -0.02 + 0.1 * z, zampaAlCiuffo: z + trema + liscia, ciuffi: [1 - rampa(t, g + 1.2, fine), 0.1], gx: 0.2, gy: 0.3 * z, sorriso: 0, triste: 0.7 * z, chiuso: Math.max(0.05, batti(t, [g + 2.2])),
     }),
   ];
 }
