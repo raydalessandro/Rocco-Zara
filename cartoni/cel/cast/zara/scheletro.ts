@@ -241,6 +241,8 @@ export interface Scheletro {
   nuca: V;
   /** quanto è bassa la testa in più mentre va: la segue in ritardo */
   cenno: number;
+  /** dove sta l'involto quando è slacciato, a terra */
+  daToccare?: V;
 }
 
 /** Il piede nel ciclo: a terra va indietro a velocità costante, in aria torna avanti. */
@@ -266,8 +268,8 @@ const LEGGERO = { appoggio: 0.78, lunga: 62.4, alta: 27, sfasi: [0, 0.25, 0.5, 0
 const CORSA = { appoggio: 0.34, lunga: 150, alta: 42, sfasi: [0, 0.46, 0.1, 0.58] };
 
 export function scheletro(posa: PosaZara, t: number): Scheletro {
-  const { inPiedi = 0, acquattata = 0, dorme = 0, sporge = 0, storta = 0, corsa = 0, leggero = 0, passo = 0, ampiezza = 1, frena = 0 } = posa;
-  const { gonfia: g = 0, schiaccia = 0, alza = 0, annoda = 0, giro = 0, collo = 0, coda = 0, resp = 0, yaw = 0.62 } = posa;
+  const { inPiedi = 0, acquattata = 0, dorme = 0, sporge = 0, storta = 0, corsa = 0, leggero = 0, sulPosto = 0, passo = 0, ampiezza = 1, frena = 0 } = posa;
+  const { gonfia: g = 0, schiaccia = 0, alza = 0, annoda = 0, giro = 0, tocca = 0, scorre = 0, posato = 0, collo = 0, coda = 0, resp = 0, yaw = 0.62 } = posa;
   // le posture, a pesi: quello che avanza è seduta
   const chieste = [clamp(inPiedi), clamp(acquattata), clamp(dorme), clamp(sporge), clamp(storta)];
   const tot = Math.max(1, chieste.reduce((s, k) => s + k, 0));
@@ -280,6 +282,8 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
   const kc = clamp(corsa);
   const kl = clamp(leggero) * (1 - kc);
   const kn = clamp(annoda) * ks;
+  const kf = clamp(sulPosto) * kl;
+  const kz = clamp(tocca) * (1 - kn);
 
   // ---- la schiena
   const T = IN_PIEDI.tronco.map((_, i) => M((p) => p.tronco[i]));
@@ -287,7 +291,7 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
   const su = Math.cos(2 * TAU * (fase - 0.06)) * 3.2 * va * (1 - kc) * (1 - kl);
   const ondeggia = Math.sin(TAU * (fase - 0.1)) * lerp(4, 7, kl) * va * (1 - kc);
   // il passo leggero: bassa, e a ogni zampa il corpo arriva un attimo prima
-  const prima = Math.sin(4 * TAU * (fase - 0.04)) * 5 * va * kl;
+  const prima = Math.sin(4 * TAU * (fase - 0.04)) * lerp(5, 9, kf) * va * kl;
   const tende = Math.cos(TAU * (fase - 0.4)) * va * kc; // 1 distesa, −1 raccolta
   const becca = Math.sin(TAU * (fase - 0.42)) * va * kc; // le spalle vanno giù quando toccano davanti
   T.forEach((q, i) => {
@@ -332,6 +336,8 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
   // ---- le zampe
   const fermo = { petto: M((p) => p.tronco[4]), anche: M((p) => p.tronco[1]) };
   const vicina = yaw > 0 ? -1 : 1;
+  // dove sta l'involto slacciato: poco oltre le zampe davanti (o oltre il muso, se dorme)
+  const daToccare = M((p) => (p === DORME ? [-58, -6, 176] : [0, -6, p.davanti[2] + 56]));
   const zampa = (davanti: boolean, d: -1 | 1): Zampa => {
     const n = (d < 0 ? 0 : 2) + (davanti ? 1 : 0);
     const largo = (v: V): V => [v[0] * d, v[1], v[2]];
@@ -346,7 +352,7 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
     if (kt > 0) piede0 = piu(piede0, STORTE[n], kt);
     const pc = piede(fase - CAMMINO.sfasi[n], CAMMINO.appoggio, CAMMINO.lunga, CAMMINO.alta);
     const pl = piedeLeggero(fase - LEGGERO.sfasi[n], LEGGERO);
-    const w = { z: lerp(pc.z, pl.z, kl), y: lerp(pc.y, pl.y, kl), aria: lerp(pc.aria, pl.aria, kl) };
+    const w = { z: lerp(pc.z, pl.z, kl) * (1 - kf), y: lerp(pc.y, pl.y, kl), aria: lerp(pc.aria, pl.aria, kl) };
     const r = piede(fase - CORSA.sfasi[n], CORSA.appoggio, CORSA.lunga, CORSA.alta);
     const dz = lerp(w.z, r.z + (davanti ? 16 : -4), kc) * va;
     const dy = lerp(w.y, r.y, kc) * va;
@@ -367,6 +373,14 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
       F = F.map((v, j) => lerp(v, Q[j] + (j === 0 ? centro[0] * 0.5 : 0), kn));
       giu += (lavora ? 0.55 + 0.3 * Math.cos(giro) : 0.2) * kn;
     }
+    // tocca: la zampa va avanti rasoterra e scorre, senza mai portare il peso
+    if (davanti && d === vicina && kz > 0) {
+      const lungo = 20 * clamp(scorre, -1, 1);
+      const sopra = clamp(posato);
+      const Q = [lerp(F[0] - d * 6, daToccare[0], sopra), lerp(F[1], -30, sopra), lerp(F[2] + 34, daToccare[2] - 26, sopra) + lungo];
+      F = F.map((v, j) => lerp(v, Q[j], kz));
+      F[1] -= lerp(6, 16, sopra) * Math.sin(Math.PI * kz);
+    }
     const av: V = [0, Math.sin(giu), Math.cos(giu)];
     if (davanti) {
       const polso = piu(F, [0, lerp(-24, -20, aria), lerp(-5, -13, clamp(aria + su))]);
@@ -377,7 +391,7 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
         giunti: [[...A, 31], [...gomito, 21], [...polso, 15.5], [...F, 17]],
         punta: [...piu(F, av, 15), 16.5],
         avanti: av,
-        poggia: aria < 0.02 && su < 0.02 && kn < 0.02,
+        poggia: aria < 0.02 && su < 0.02 && kn < 0.02 && (d !== vicina || kz < 0.02),
       };
     }
     const tl = M((p) => p.tallone);
@@ -402,9 +416,10 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
 
   // ---- la coda: parte dalla groppa, qualunque cosa faccia la groppa
   const G = T[0];
-  const alta = clamp(coda, 0, 1.25);
+  const alta = clamp(coda, 0, 1.25) * (1 - kd); // nel sonno la coda chiude il cerchio, e lì resta
   const salto = meno(G, M((p) => p.tronco[0]));
-  const avvolta = kb * (1 - kn); // chi annoda toglie la coda di mezzo
+  const libera = Math.max(kn, kz); // chi lavora con le zampe toglie la coda di mezzo
+  const avvolta = kb * (1 - libera);
   const sei = (C: V[]) => (C.length === 7 ? C.slice(1) : C);
   const C = CODA_ALTA.map((q, i) => {
     let r = mescola([
@@ -412,15 +427,15 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
       [ACQUATTATA.coda[i], ka],
       [DORME.coda[i], kd],
       [SPORGE.coda[i], ko],
-      [STORTA.coda[i], kt + kb * kn],
+      [STORTA.coda[i], kt + kb * libera],
       [sei(SEDUTA.coda)[i], avvolta],
     ]);
     // la groppa la porta con sé: tutta all'attacco, meno verso la punta
     r = r.map((v, j) => v + salto[j] * lerp(1, 0.45, i / 5));
     r = r.map((v, j) => lerp(v, G[j] + q[j], alta));
-    const libera = i / 5;
-    const onda = Math.sin(t * 1.5 - i * 0.75) * libera;
-    const battuta = Math.sin(TAU * fase * (kc > 0.5 ? 1 : 2) - i * 0.9) * libera * va;
+    const punta = i / 5;
+    const onda = Math.sin(t * 1.5 - i * 0.75) * punta;
+    const battuta = Math.sin(TAU * fase * (kc > 0.5 ? 1 : 2) - i * 0.9) * punta * va;
     const kq = 1 - ks - kd + alta * (ks + kd); // avvolta sta quasi ferma: si muove solo la punta
     r[0] += onda * lerp(0, 15, clamp(kq));
     r[1] += onda * 4 * clamp(kq) + battuta * lerp(5, 15, kc);
@@ -432,5 +447,5 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
   const r = (u: number) => lerp(15.5, 12.5, u) * (1 + g * 0.4);
   const codaOssa = [[...seduta0, 16], ...C.map((q, i) => [...q, r(i / 5)])];
 
-  return { tronco: T, zampe, coda: codaOssa, nuca: T[6], cenno: Math.cos(2 * TAU * (fase - 0.2)) * 0.05 * va * (1 - kc) + Math.sin(TAU * (fase - 0.5)) * 0.1 * va * kc };
+  return { tronco: T, zampe, coda: codaOssa, nuca: T[6], daToccare, cenno: Math.cos(2 * TAU * (fase - 0.2)) * 0.05 * va * (1 - kc) + Math.sin(TAU * (fase - 0.5)) * 0.1 * va * kc };
 }
