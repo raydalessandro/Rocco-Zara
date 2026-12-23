@@ -20,5 +20,57 @@
     "testo": "saga/bible/prima_tigre.md",
     "fonte": "Fatta da Ray con Suno il 26/9/2026 (brano 212d2abb-3fd9-4284-b1a7-450d09ba09b7), dal testo del canone: la terza versione, scelta perché ha «un cantato più da filastrocca». Introduzione suonata, strofa cantata, poi canticchiata che sfuma. I momenti dei versi sono presi con Whisper (a orecchio da confermare).",
     "licenza": "Generata con Suno: l'uso fuori dalla sala (pubblicare, vendere) dipende dal piano Suno con cui è stata fatta — da controllare prima di pubblicare."
+  },
+  "due-mondi": {
+    "file": "due_mondi.mp3",
+    "titolo": "Due mondi (l'amicizia)",
+    "durata": 239.5,
+    "sezioni": {
+      "incontro": [0, 55.5],
+      "gioco": [55.5, 78.5],
+      "sottovoce": [78.5, 117],
+      "ripresa": [117, 125.85],
+      "cammino": [125.85, 153.6],
+      "respiro": [153.6, 157.65],
+      "insieme": [157.65, 212],
+      "commiato": [212, 239.5]
+    },
+    "versi": [],
+    "fonte": "Suno, dicembre 2026 (brano f6f15ec3-a51d-41be-9b57-c09297412e1b), scelta da Ray: strumentale rifatto sulla melodia della vecchia canzone «Rocco & Zara». Re maggiore, circa 81 battiti al minuto. Tagli presi dai respiri del suono e dalle sezioni di Suno, da confermare a orecchio.",
+    "licenza": "Generata con Suno (piano Pro): per ora il film resta in casa; da ricontrollare prima di pubblicare."
+  },
+  "acqua-e-notte": {
+    "file": "acqua_e_notte.mp3",
+    "titolo": "L'acqua e la notte",
+    "durata": 262.7,
+    "sezioni": {
+      "riva": [0, 30.5],
+      "acqua": [30.5, 69.1],
+      "lume": [69.1, 91.15],
+      "largo": [91.15, 151.75],
+      "fratello": [151.75, 174.3],
+      "ricordo": [174.3, 191],
+      "ritorno": [191, 235.95],
+      "buonanotte": [235.95, 262.7]
+    },
+    "versi": [],
+    "fonte": "Suno, dicembre 2026 (brano b250d4c0-c277-47ff-b42a-00978b82baa5), scelta da Ray. Re maggiore, circa 63 battiti al minuto. Tagli presi dai silenzi del brano, da confermare a orecchio.",
+    "licenza": "Generata con Suno (piano Pro): per ora il film resta in casa; da ricontrollare prima di pubblicare."
+  },
+  "tempesta-e-riparo": {
+    "file": "tempesta_e_riparo.mp3",
+    "titolo": "La tempesta e il riparo",
+    "durata": 213.1,
+    "sezioni": {
+      "nubi": [0, 41],
+      "pioggia": [41, 101.45],
+      "vento": [101.45, 139.8],
+      "attesa": [139.8, 148.7],
+      "tempesta": [148.7, 177.85],
+      "riparo": [177.85, 213.1]
+    },
+    "versi": [],
+    "fonte": "Suno, dicembre 2026 (brano b8f034c1-e203-4167-8c1f-5fd076f0793a), scelta da Ray. DO MINORE, circa 64 battiti al minuto: non si attacca alla musica in Re senza un silenzio o un nero in mezzo. Tagli presi dai respiri del brano, da confermare a orecchio.",
+    "licenza": "Generata con Suno (piano Pro): per ora il film resta in casa; da ricontrollare prima di pubblicare."
   }
 }
