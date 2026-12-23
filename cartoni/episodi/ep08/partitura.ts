@@ -18,7 +18,7 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   { da: "s01", a: "s01", brano: { id: "acqua-e-notte", sezione: "riva", vol: 0.32, entra: 2, esce: 4 } },
   { da: "s02", a: "s02", ritardo: 1.5, brano: { id: "due-mondi", sezione: "incontro", vol: 0.28, entra: 2, esce: 3.5 } },
   // s03: alla porta manca un suono. Zara legge il muro del pozzo
-  { da: "s04", a: "s04", bpm: 62, accordi: ["D", "G", "Bm", "A"], bpa: 4, arpa: "rado", melodia: ZARA_LENTA, attacco: 2, vel: 0.5, ritardo: 1.5 },
+  { da: "s04", a: "s04", bpm: 62, accordi: ["D", "G", "Bm", "A"], bpa: 4, arpa: "rado", melodia: ZARA_LENTA, attacco: 2, vel: 1, ritardo: 1.5 },
   // il falco; s06 comincia dopo il nero
   { da: "s05", a: "s05", ritardo: 1.2, brano: { id: "tempesta-e-riparo", sezione: "nubi", vol: 0.26, entra: 2, esce: 4.5 } },
   // la salita
@@ -37,7 +37,7 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   { da: "s24", a: "s24", ritardo: 0.6, brano: { id: "due-mondi", sezione: "insieme", vol: 0.38, entra: 1.5, esce: 4 } },
   // s25: il passo c'è già. Il falco, dritto
   { da: "s26", a: "s26", ritardo: 1.4, brano: { id: "tempesta-e-riparo", sezione: "attesa", vol: 0.3, entra: 1.5, esce: 3 } },
-  { da: "s27", a: "s27", bpm: 60, accordi: ["D", "Bm", "G", "A"], bpa: 4, arpa: "rado", melodia: CORDA, attacco: 0, vel: 0.6, ritardo: 2 },
+  { da: "s27", a: "s27", bpm: 60, accordi: ["D", "Bm", "G", "A"], bpa: 4, arpa: "rado", melodia: CORDA, attacco: 0, vel: 1.2, ritardo: 2 },
   { da: "s28", a: "s29", ritardo: 1, brano: { id: "acqua-e-notte", sezione: "buonanotte", vol: 0.38, entra: 2, esce: 3 } },
 ];
 

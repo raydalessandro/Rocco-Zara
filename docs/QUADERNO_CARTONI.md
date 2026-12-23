@@ -10,6 +10,7 @@
 |---|---|---|---|---|---|---|
 | 01 | 28 | 6′43″, poi 7′02″ coi passaggi più lenti | solo voci, audio e montaggio della prima versione | motore, Rocco, Zara, Cècca, martin pescatore, marmotta, la Soglia in sei punti | circa 30′ (1080p, una scena per processo, 3 lavoratori) | circa 4 ore dal motore al primo montato intero, coi reparti in parallelo; 8 correzioni nel primo giro, 20 passaggi nel secondo |
 | 03 | 32 | 7′11″ | Rocco, Zara, le voci scelte, i rumori, la partitura della prima versione da riadattare | Cervara e le linci, il camoscio, la barca di Brénta, Rivalba e le Coppelle, il riflesso nell'acqua | circa 28′, più 6 di montaggio | circa 2 ore e mezza di regia e montaggio; 4 correzioni in un giro |
+| 07 | 30 | 6′40″ | Rocco, Zara, tasso, ricci, orso, gli altri animali, l'Argine e i suoi punti, brani, rumori | le pose di Rocco nella breccia (gancio, brina, pietra), la corda tesa, lo specchio fra s13 e s16 | circa 30′, più 6 di montaggio | circa 5 ore di regia insieme a ep08, prima delle voci; all'arrivo delle voci un solo giro di riallineo |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
 
@@ -39,3 +40,9 @@
   sono spostati soprattutto i tagli, che sono secondi fissi: 17 scene su 32 in un quarto d'ora.
 - **Gli oggetti si provano da tutte le direzioni, con la gente dentro.** La barca era stata guardata di spalle con la sola Brénta: con Rocco a bordo,
   a prua lo scafo era bucato, e in ep02 l'ha visto Ray. Un foglio con 18 direzioni lo mostra in pochi secondi.
+- **Le pause e i suoni si scrivono legati alle parole, non ai secondi.** In ep07 un foglio solo teneva pause, passaggi e suoni («su questa
+  parola»): arrivate le voci, uno script ha riscritto copione e tagli di 30 scene in una passata. Restava da guardare, non da spostare.
+- **Il personaggio che parla è il primo della sua specie nell'elenco.** La prova sulle bocche guarda quello: le comparse uguali a lui vanno dopo,
+  oppure si sceglie un altro animale.
+- **Dopo aver preso il main si rigira, poi si monta, e in mezzo non si riprende il main.** Basta un attacco di zampa cambiato e le scene con
+  quell'animale si rifanno.

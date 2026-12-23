@@ -17,7 +17,7 @@ const DA_SOLO: Nota[] = AMICIZIA.slice(0, 9).map(([b, d, m]) => [b * 2, d * 2, m
 const SEZIONI: (Sezione | SezioneBrano)[] = [
   { da: "s01", a: "s01", brano: { id: "acqua-e-notte", sezione: "riva", vol: 0.34, entra: 2, esce: 3.5 } },
   // corno e incastro nello stesso quadro
-  { da: "s04", a: "s04", bpm: 58, accordi: ["Bm", "G"], bpa: 4, basso: PASSI_ROCCO, vel: 0.5, ritardo: 0.3 },
+  { da: "s04", a: "s04", bpm: 58, accordi: ["Bm", "G"], bpa: 4, basso: PASSI_ROCCO, vel: 0.9, ritardo: 0.3 },
   // i danni col nome; il cordino senza nome resta senza musica
   { da: "s05", a: "s05", ritardo: 1.2, brano: { id: "acqua-e-notte", sezione: "ricordo", vol: 0.32, entra: 1.5, esce: 4 } },
   // il tasso, il Giurato
@@ -26,7 +26,7 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   { da: "s11", a: "s11", ritardo: 0.8, brano: { id: "due-mondi", sezione: "gioco", vol: 0.24, entra: 1, esce: 5 } },
   // «Serve storta»
   { da: "s12", a: "s12", ritardo: 2, brano: { id: "due-mondi", sezione: "sottovoce", vol: 0.28, entra: 2, esce: 3 } },
-  { da: "s13", a: "s13", bpm: 56, accordi: ["Bm", "G", "D", "A"], bpa: 4, arpa: "rado", melodia: DA_SOLO, attacco: 1, vel: 0.5, ritardo: 2 },
+  { da: "s13", a: "s13", bpm: 56, accordi: ["Bm", "G", "D", "A"], bpa: 4, arpa: "rado", melodia: DA_SOLO, attacco: 1, vel: 1.1, ritardo: 2 },
   // la piena arriva prima
   { da: "s14", a: "s15", ritardo: 2.5, brano: { id: "tempesta-e-riparo", sezione: "tempesta", vol: 0.34, entra: 0.6, esce: 1.2 } },
   // s16: tutto si allontana. Si muove, e il rumore torna: la musica con lui, fino alla breccia
@@ -34,7 +34,7 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   // s18: acqua, e l'aggancio. Poi la luce che corre di torre in torre, e le corde sbagliate che sono quelle giuste
   { da: "s19", a: "s20", ritardo: 3, brano: { id: "due-mondi", sezione: "cammino", vol: 0.34, entra: 1.5, esce: 3.5 } },
   // s21-s22: solo lui. Lontano, una tigre bianca: la sua corda, nella notte
-  { da: "s23", a: "s23", bpm: 58, accordi: ["D", "Bm", "G", "A"], bpa: 4, arpa: "rado", melodia: CORDA, attacco: 0, vel: 0.6, ritardo: 1.6 },
+  { da: "s23", a: "s23", bpm: 58, accordi: ["D", "Bm", "G", "A"], bpa: 4, arpa: "rado", melodia: CORDA, attacco: 0, vel: 1.2, ritardo: 1.6 },
   // l'alba; «Ha un nome» resta quasi da sola
   { da: "s25", a: "s26", ritardo: 0.8, brano: { id: "acqua-e-notte", sezione: "ritorno", vol: 0.36, entra: 2, esce: 4 } },
   { da: "s28", a: "s28", ritardo: 1.5, brano: { id: "acqua-e-notte", sezione: "lume", vol: 0.32, entra: 1.5, esce: 2 } },
