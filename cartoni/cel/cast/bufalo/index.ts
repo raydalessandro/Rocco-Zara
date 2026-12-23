@@ -44,7 +44,7 @@ export function cornoLiscio(pn: Penna, H: Terna, w: number, Q0: readonly P[], gr
   }
 }
 
-function razza(posa: PosaBufalo): RazzaZoccoli {
+export function razza(posa: PosaBufalo): RazzaZoccoli {
   const seme = posa.seme ?? 0;
   const r = dado(seme * 71 + 19);
   const lui = seme === 0;

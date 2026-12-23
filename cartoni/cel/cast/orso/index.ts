@@ -39,7 +39,7 @@ const TESTA = new Cranio([
   [0, 26, 8, 38],
 ]);
 
-const SALDO: Razza = {
+export const SALDO: Razza = {
   pelo: K.pelo,
   ink: K.ink,
   quattro: [[0, -134, -108, 48], [0, -140, -76, 60], [0, -134, -24, 61], [0, -138, 30, 64], [0, -160, 74, 64], [0, -160, 114, 47], [0, -160, 138, 42]],
