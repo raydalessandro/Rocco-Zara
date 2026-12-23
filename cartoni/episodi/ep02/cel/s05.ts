@@ -18,7 +18,7 @@ const lui = (i: Istante) => {
 export const regia: Regia = {
   luogo: "vespro_tana",
   fondale: "notteLuna",
-  tagli: [{ fino: 7.25, primoPiano: false }, { fino: 99, fuoco: "terra", primoPiano: false, sfuma: 1.2 }],
+  tagli: [{ fino: 6.1, primoPiano: false }, { fino: 99, fuoco: "terra", primoPiano: false, sfuma: 1.2 }],
   camera: (i) => respiro(perTaglio(i, [{ da: [2080, 890, 0.64], a: [2260, 930, 0.74], morbida: true }, { da: [2690, 1130, 1.9], a: [2670, 1150, 2.15], morbida: true }]), i.mondo),
   luce: (i) => mescolaLuce(LUCI.tramonto, LUCI.notteLuna, 0.35 + 0.65 * buio(i)),
   // un velo caldo che se ne va: il fondale è già quello della notte

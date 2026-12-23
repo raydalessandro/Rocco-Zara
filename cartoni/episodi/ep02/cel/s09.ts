@@ -54,7 +54,7 @@ export const regia: Regia = {
   luogo: "vespro_molo",
   cielo: 2,
   tagli: [
-    { fino: 8.1, fuoco: "figure", primoPiano: false },
+    { fino: 8.0, fuoco: "figure", primoPiano: false },
     { fino: 10.55, primoPiano: false },
     { fino: 14.9, fuoco: "figure", primoPiano: false },
     { fino: 20.4, fuoco: "figure", primoPiano: false },

@@ -11,16 +11,16 @@ const X = 1800;
 /** Dove sta il muso nell'acqua, visto con i suoi occhi. */
 const MUSO = { x: X, y: 1290 };
 /** La foglia tocca l'acqua dopo «le facce di tutti». */
-const TOCCA = 13.4;
+const TOCCA = 10.6;
 
 export const regia: Regia = {
   luogo: "vespro_specchio",
   cielo: 2,
   tagli: [
-    { fino: 4.9, primoPiano: false },
-    { fino: 10.4, primoPiano: false, sfuma: 0.8 },
-    { fino: 17.1, primoPiano: false },
-    { fino: 22.8, primoPiano: false, sfuma: 1.2 },
+    { fino: 4.2, primoPiano: false },
+    { fino: 9.3, primoPiano: false, sfuma: 0.8 },
+    { fino: 14.1, primoPiano: false },
+    { fino: 18.6, primoPiano: false, sfuma: 1.2 },
     { fino: 99, primoPiano: false, sfuma: 1.2 },
   ],
   camera: (i) =>

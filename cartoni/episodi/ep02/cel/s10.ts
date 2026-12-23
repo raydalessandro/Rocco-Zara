@@ -36,8 +36,8 @@ export const regia: Regia = {
   cielo: 2,
   tagli: [
     { fino: 3.6, fuoco: "figure", primoPiano: false },
-    { fino: 8.35, primoPiano: false },
-    { fino: 12.75, fuoco: "figure", primoPiano: false },
+    { fino: 7.4, primoPiano: false },
+    { fino: 12.0, fuoco: "figure", primoPiano: false },
     { fino: 99, primoPiano: false },
   ],
   camera: (i) =>

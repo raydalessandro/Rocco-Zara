@@ -8,7 +8,7 @@ import { lerp, rampa } from "../../../cel/motore/numeri";
 import { ACQUA, cammina, roccoA, terra } from "./approdo";
 import { VOGATA, att, brentaSta, frase, inBarca, ombraDi, zaraSta } from "./vespro";
 
-const DIETRO = 6.6;
+const DIETRO = 7.0;
 /** La barca: piccola, poi minuta, poi acqua e basta. */
 const barca = (i: Istante) => {
   const u = rampa(i.t, -1.5, frase(i, "acqua e basta").a + 0.6);

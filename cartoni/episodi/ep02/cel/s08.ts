@@ -35,8 +35,8 @@ export const regia: Regia = {
   luogo: "vespro_riva",
   cielo: 1,
   tagli: [
-    { fino: 7.45, primoPiano: false },
-    { fino: 11.85, primoPiano: false },
+    { fino: 6.3, primoPiano: false },
+    { fino: 12.1, primoPiano: false },
     { fino: 17.5, fuoco: "figure", primoPiano: false },
     { fino: 99, primoPiano: false },
   ],

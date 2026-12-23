@@ -1,6 +1,6 @@
 # ep02 — Il regno senza riflesso · il montaggio
 
-> Le inquadrature e le parole sono in `adattamento.md` (testo in stato `proposta`: Ray lo giudica sull'episodio finito).
+> Le inquadrature e le parole sono in `adattamento.md` .
 > Obiettivo di `cartoni/film/ritmo.md`: 6:40, quieto; punto alto s17, «Cosa portate?»; si respira in s06, la ninna-nanna.
 
 ## I gruppi di regia
@@ -31,6 +31,7 @@ Regola in `docs/REGIA_FILM.md`, «I passaggi». La prima parola viene almeno 0,3
 | s13 | dissolvenza 2 s | dal molo al lago aperto |
 | s23 | dissolvenza 2 s | la luce si scalda |
 | s24, s26, s28 | dissolvenza 2 s | l'approdo, il tramonto, la sera |
+| s20 | dissolvenza 1 s | un ricordo: la riva piena di musi |
 | le altre | stacco | stesso posto, stessa luce |
 
 ## I silenzi da tenere
@@ -40,14 +41,14 @@ Regola in `docs/REGIA_FILM.md`, «I passaggi». La prima parola viene almeno 0,3
 - s19: lo sguardo di Brénta sulla corda, prima di «Poi guardò Zara».
 - s22: dopo «Grazie», le due restano a guardarsi.
 
-## Che cosa manca, e chi lo fa
+## Gesti che cadono su un rumore
 
-| Che cosa | Scene | Reparto |
+Se una voce si rifà e cambia durata, questi punti si rimisurano sull'audio finito: il rumore sta nel copione, il gesto nella scena.
+
+| Scena | Rumore | Gesto |
 |---|---|---|
-| lago nella nebbia, ciglio, riva, tana, molo, lago aperto, approdo | tutte | cartoni-luoghi |
-| il riflesso sfumato di Zara, e la foglia che lo rompe | s11 | cartoni-luoghi |
-| Brénta, la barca e i remi, la folaga, il Custode, le linci, la lince piccola | s01, s03, s04, s08-s25 | cartoni-cast |
-| Rocco seduto in barca, Rocco che dorme in piedi | s07, s12-s23 | cartoni-rocco |
-| Zara che si sporge sull'acqua | s11 | cartoni-zara |
-| la corda posata sul legno, il nodo di Brénta accanto all'ultimo di Toraki | s18, s21, s22, s27 | cartoni-luoghi (`inserti/corda.ts`) |
-| copione sulle 28 scene, voci provvisorie | tutte | cartoni-voci |
+| s09 | i due colpetti | la zampa di Brénta sul bordo |
+| s12 | la zampa sul legno; la barca che cede e s'inclina | Zara che atterra; Rocco che saggia, due volte; poi il dondolio |
+| s13 | lo schiocco dell'acqua | il tuffo del martin pescatore |
+| s21 | la zampa sulla corda | lo strappo, su «colpetto secco» |
+| s23 | i due colpetti; il legno | Brénta sul bordo; le zampe di Zara che lo sentono |

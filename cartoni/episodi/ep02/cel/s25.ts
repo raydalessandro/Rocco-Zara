@@ -19,9 +19,9 @@ export const regia: Regia = {
   fondale: "tardoPomeriggio",
   cielo: 1,
   tagli: [
-    { fino: 4.7, primoPiano: false },
-    { fino: 7.35, fuoco: "figure", primoPiano: false },
-    { fino: 10.25, fuoco: "figure", primoPiano: false },
+    { fino: 4.1, primoPiano: false },
+    { fino: 6.6, fuoco: "figure", primoPiano: false },
+    { fino: 9.5, fuoco: "figure", primoPiano: false },
     { fino: 16.2, primoPiano: false },
     { fino: 99, primoPiano: false },
   ],
