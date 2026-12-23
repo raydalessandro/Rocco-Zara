@@ -1,7 +1,7 @@
 # ep01 — critica del montato intero
 
 Primo giro, 23/12/2026. Montato: `main` + PR 81 (s01-s10) + PR 82 (s16-s26) + voci di `claude/project-thread-mjiq0a`,
-6′43″. I secondi sono dell'episodio intero; tra parentesi quelli della scena. Guardato un fotogramma al secondo, poi
+6′43″. I secondi sono dell'episodio intero; tra parentesi quelli della scena. Guardati i video dei tre blocchi, un fotogramma al secondo, poi
 più fitto nei punti dubbi. **Non ascoltato**: dell'audio sono misurati solo i volumi.
 
 ## Correzioni, dalla più grave
@@ -28,3 +28,23 @@ più fitto nei punti dubbi. **Non ascoltato**: dell'audio sono misurati solo i v
 
 La corsa di Zara, la pietra e la corda da vicino, le zampe di Rocco, il canneto, la sera di s15c, il fronte di
 tempesta che avanza alle loro spalle, l'alba, la partenza sulla canzone.
+
+## Secondo giro, 23/12/2026
+
+Rigirate tutte le scene con le correzioni e la colonna nuova (voci del commit 4265c46), 6′43″. Guardati 16 fotogrammi
+per ogni scena corretta e uno ogni 3,4 secondi dell'episodio intero. **Non ascoltato** nemmeno questa volta.
+
+| N. | Esito |
+|---|---|
+| 1 | Risolta: Zara sta all'asciutto sotto la roccia, Rocco accanto. |
+| 2 | Risolta: Cècca passa sopra le teste. |
+| 3 | Risolta: i luccichii sul lago si vedono bene. |
+| 4 | Risolta: teste e occhi interi. In s18, nel taglio basso sulle zampe di Rocco, Zara resta tagliata al bordo di passaggio. |
+| 5 | Risolta: la coda resta attorno alle zampe. |
+| 6 | Risolta: il ramo è intero e poi si spezza. |
+| 7 | Risolta: si vede solo l'erba. |
+| 8 | Risolta: la luce resta di giorno. |
+
+- Suono e immagine insieme: controllate otto scene lungo l'episodio, scarto zero fotogrammi.
+- Volume: −18,0 LUFS, 5,4 LU di escursione, picco −1,4 dBFS.
+- Nessuna correzione nuova. Resta da sentire la narratrice a orecchio.
