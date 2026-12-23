@@ -1,0 +1,86 @@
+# Note sui luoghi, per chi gira
+
+Una riga per luogo, con quello che serve sapere prima di metterci la camera. Le misure e i punti
+dove stanno le cose sono **esportati** dal file del luogo (`cartoni/cel/luoghi/<nome>/index.ts`):
+si importano, non si ricopiano a mano.
+
+Esempi in movimento, da copiare: `luoghi/forterocca/prova.ts` (ep05-ep08) e `luoghi/aperto/prova.ts`
+(ep09-ep12). Per esempio `RIPRESA=nuvola npm run cartone:cel -- --prova cartoni/cel/luoghi/aperto/prova.ts`.
+
+## Le luci dei luoghi di montagna e di città
+
+Stanno in `luoghi/forterocca/comune/fuochi.ts`. Ognuna va col suo `fondale`:
+
+| Luce | Fondale | Quando |
+|---|---|---|
+| `LUCE_TORCE` | `notteLuna` | notte coi fuochi accesi |
+| `LUCE_GELO` | `albaLavata` | mattina di brina, senza sole |
+| `LUCE_ALBA_ROSA` | `tramonto` | alba rosa |
+| `LUCI.albaLavata` | `albaLavata` | giorno d'inverno, neve |
+
+La brina e i tetti bianchi della città si dipingono da soli con i fondali `notteLuna`,
+`notteTempesta`, `albaLavata` e `albaFredda`. Col `giorno` la città è asciutta.
+
+## `meteo.piena` (0 → 1): non solo acqua
+
+In questi luoghi `piena` muove la cosa che cambia nella scena. Si anima piano, con `liscio`.
+
+| Luogo | Che cosa fa |
+|---|---|
+| `argine` | l'acqua che entra dalla breccia |
+| `fuochi_alti` | il fuoco che cala |
+| `aperto_campo` | il fuoco che diventa brace |
+| `anguicorte_cerchio` | la brina che si ritira attorno alle zampe |
+| `anguicorte_alto` | le ombre dei mastini che prendono posto, una dopo l'altra |
+| `anguicorte_mercato_grande` | le grate dei due varchi che scendono |
+| `anguicorte_varco` | la riga di luce che avanza; a **0.5** taglia il varco esattamente a metà |
+| `valico` | i solchi della frenata nel cerchio |
+
+## Gli inserti
+
+| Inserto | Dove | Come |
+|---|---|---|
+| `crollo` | `conca_molo_vuoto`, piano "dietro" | `u` 0→1 il molo si siede in acqua; agli estremi è uguale a `conca_molo` e `conca_molo_rotto`. Con `nuovo` e `fatti` 0→1 lo rimonta |
+| `lumi` | `torri`, `forterocca_porta`, i campi | `accesi` conta i fuochi, uno alla volta. Torri: `TORRI.vicine` e `TORRI.lontane` (il punto è `.lume`), piano "lontano" con `P_VICINE` / `P_LONTANE`. Porta: `FINESTRE` |
+| `cerchietto` | `abbeveratoio` (`SEGNO`), `guado_piccolo` (`SEGNO`) | `fatto` 0→1: il cerchio che si traccia |
+| `capovolta` | `anguicorte_soglia` (`che: "nuvola"`), `anguicorte_lastra` (`che: "lastra"`), piano "dietro" | `giro` 0→1: si gira tutto il quadro. Camera ferma al centro (`LATO / 2`), z da 0,78 in su. Sulla lastra `segni` 0→1 fa uscire le spirali |
+| `orme` | `valico_alto`, piano "dietro" | `entrano`, `escono` 0→1; `zara: false` se è passato solo Rocco |
+
+## Ep05-ep08
+
+* **Forterocca**: `forterocca` (da fuori), `forterocca_porta`, `forterocca_piazza`, `forterocca_mercato`, `forterocca_dentro`, `forterocca_tana`, `forterocca_pozzo`.
+* **La Conca e l'Orlo**: `conca_molo`, `conca_molo_rotto`, `conca_molo_vuoto`, `conca_molo_nuovo`, `conca_ferma`, `conca_gelata`; `orlo`, `orlo_ciglio`, `orlo_mercato`, `orlo_piombo`.
+* **L'Argine**: `torri`, `argine`, `argine_via`, `argine_vecchio`, `argine_dente`, `argine_chiave`, `argine_chiuso`, `neve_antica`. In `argine` Rocco a x 3120, y 1300 ha il corno davanti all'incastro (`INCASTRO`).
+* **La salita**: `salita_pietre` (`TAPPE`), `canalone`, `fuochi_alti`, `pietre_incise`, `pietre_incise_lastra`. Nel `canalone` Rocco sta a `SALTO.x`, `SALTO.gradino`, con la schiena pari agli orli. In `pietre_incise` i due stanno a `DISPARTE`; chi passa sul sentiero va a `SENTIERO`, con `P_SENTIERO`.
+* Non ci sono primi piani dedicati della pietra chiave e del sassolino piatto: si chiedono al reparto luoghi, se servono.
+
+## Ep09
+
+* `aperto` (la prima vista), `aperto_via` (sulla Via), `aperto_crocevia`, `aperto_campo` (la sera dei carichi).
+* `abbeveratoio`: la lastra coi conti; il cerchio piccolo si traccia a `SEGNO`.
+* `gran_guado`: `RIVE.nord` e `RIVE.sud` sono i bordi dell'acqua, il falco si posa in cima a `PALO`. `gran_guado_alto` è lo stesso visto da sopra, con la colonna che cammina e il `NODO`.
+* `guado_piccolo`: il ruscello, con la lastra dei `TAGLI`.
+
+## Ep10
+
+* `anguicorte`: la città dalla Via. Con `meteo.nebbia` a 1 non si vede, a 0.3 è scoperta. `ULTIMA` è l'ultima pietra della città: a sinistra selciato, a destra terra.
+* `anguicorte_porta`: la porta nord (`VANO`).
+* `anguicorte_mercato`: il mercato vecchio. `MURO` è dove sta ferma Zolla, `RAMI` dove si posano le gazze, `MEZZA` la mezza spirale, `CREPA` la crepa che fuma, `CERCHIO` le pietre lise.
+* `anguicorte_crepa`: la crepa da vicino; la punta del corno va a `BOCCA`. `anguicorte_cerchio`: il cerchio dall'alto, le tre zampe a `ZAMPE`.
+* `anguicorte_vie`: la strada lunga che sale, da `SOGLIE[0]` a `PALAZZO`. I due primi piani sono `anguicorte_soglia` e `anguicorte_lastra`.
+
+## Ep11
+
+* `anguicorte_carichi`: il campo col gelo; loro stanno sotto il `TELO`, e guardano da `TELO.falda`. `anguicorte_telo` è da dentro: le `FESSURE` sono buchi veri, chi passa fuori si mette nel piano "lontano".
+* `anguicorte_alto`: le strade a imbuto, dall'alto.
+* `anguicorte_mercato_grande`: la corte sta sul bordo a `LOGGIA.piano`, il falco su `PALO`, Zara ferma ai `SACCHI`.
+* `anguicorte_ombra`: Aspide, il ripiano con le scaglie; la prossima va a `PROSSIMA`. I graffi non sono lettere.
+* `anguicorte_varco`: il posto di blocco. Tacca sta a `REGISTRO`; `rigaDiLuce(piena)` dice a che x cade la luce.
+* `anguicorte_lontana`: la città dietro, e il posto di blocco piccolo a `BLOCCO` (piano "lontano", `p` 0.6, figure a scala 0.3 circa). Il tramonto di s19 si gira in `anguicorte`.
+
+## Ep12
+
+* `valico`: accucciati a `RIPARO`, il masso è subito a destra. Nel `CERCHIO` Rocco sta a `CERCHIO.rocco`, il Mastino a `CERCHIO.mastino`. Si passa dal `TAGLIO`.
+* `valico_alto`: il cerchio da sopra, con l'inserto `orme`.
+* `piana`: la discesa, da sinistra a destra: la neve finisce a `FINE_NEVE`, la piana vuota comincia a `PIANA`.
+* `gran_fiume`: il canneto si apre tra `APERTURA.da` e `APERTURA.a`. L'ultima inquadratura del film è la ripresa `fine` della prova: fondale `notteLuna`, camera quasi ferma.

@@ -1,0 +1,358 @@
+// cartoni/episodi/ep12/copione.ts — «A viso aperto», il copione del cartone.
+//
+// Le scene e le parole sono quelle di adattamento.md (approvato da Ray): una riga detta, una didascalia, stessi id.
+// Le immagini stanno in cel/<scena>.ts (docs/CEL.md). I tempi seguono le riprese in voce/; entrate, pause, ambiente
+// e suoni di partenza vengono dalle tabelle dell'adattamento e li rifinisce chi gira l'episodio, mai le parole.
+
+import type { Episodio, Inquadratura } from "../../motore/montaggio";
+
+const SCENE: Inquadratura[] = [
+  {
+    // Il valico del Ducato · giorno d'inverno, luce ferma
+    id: "s01",
+    titolo: "Uno",
+    pagina: 1,
+    durata: 23.9,
+    titoli: [
+      {
+        solo: "episodio",
+        da: 0.5,
+        a: 5.4,
+        righe: [
+          { testo: "Rocco & Zara", corpo: 136, y: 440, peso: 500 },
+          { testo: "le Terre Annodate", corpo: 40, y: 512, spaziatura: 6, corsivo: true },
+          { testo: "ep12 — A viso aperto", corpo: 54, y: 620 },
+        ],
+      },
+    ],
+    didascalie: [
+      { da: 5.7, a: 11.8, pagina: 1, testo: "Il valico del Ducato era un taglio tra due rocce, largo quanto serve e non di più." },
+      { da: 12.1, a: 15.6, pagina: 1, testo: "E nel taglio, fermo, c'era il Mastino." },
+      { da: 15.9, a: 21, pagina: 1, testo: "Rocco lo guardò da lontano e contò quel che c'era da contare. Uno." },
+      { da: 21.3, a: 22.9, pagina: 1, testo: "Bastava." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Sotto il valico · giorno d'inverno
+    id: "s02",
+    titolo: "Il cane è il dente",
+    pagina: 2,
+    durata: 20.5,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 8.8, pagina: 2, testo: "Un valico con un guardiano solo è più chiuso di cento porte: le porte non hanno un onore da difendere." },
+      { da: 9.1, a: 11.2, pagina: 2, testo: "«Un dente solo,»", chi: "zara" },
+      { da: 11.5, a: 14, pagina: 2, testo: "«E il cane è il dente.»", chi: "zara" },
+      { da: 14.3, a: 19.5, pagina: 2, testo: "Artiglio non aveva fretta — che è il modo peggiore di avere fretta." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // La salita al valico · giorno d'inverno
+    id: "s03",
+    titolo: "Avanti. Solo.",
+    pagina: 3,
+    durata: 23.8,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 9.3, pagina: 3, testo: "Rocco guardò il valico, poi il cielo, poi Zara. E fece la cosa che cambiò la giornata: si mosse. Avanti. Solo." },
+      { da: 9.6, a: 11.4, pagina: 3, testo: "«Aspetta—»", chi: "zara" },
+      { da: 11.7, a: 16.7, pagina: 3, testo: "Guardarlo andare, stavolta, era il suo modo di andargli accanto." },
+      { da: 17, a: 22.8, pagina: 3, testo: "Rocco camminava contando i passi, perché contare teneva dritto. Dieci. Venti." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il valico · giorno d'inverno
+    id: "s04",
+    titolo: "Nessuno passa",
+    pagina: 4,
+    durata: 18.3,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 3, pagina: 4, testo: "«Voi.»", chi: "mastino" },
+      { da: 3.3, a: 7.8, pagina: 4, testo: "«Fermatevi. Nessuno passa. Il mio valico, il mio onore.»", chi: "mastino" },
+      { da: 8.1, a: 13, pagina: 4, testo: "«A viso aperto, se ne avete. Oppure tornate, e nessuno saprà.»", chi: "mastino" },
+      { da: 13.3, a: 14.9, pagina: 4, testo: "«Passo,»", chi: "rocco" },
+      { da: 15.2, a: 17.3, pagina: 4, testo: "«A viso aperto.»", chi: "rocco" },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio di neve battuta · giorno d'inverno
+    id: "s05",
+    titolo: "Il campo",
+    pagina: 5,
+    durata: 19,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 7.7, pagina: 5, testo: "Davanti al passo, la neve era battuta in un cerchio largo, dura come pietra vecchia." },
+      { da: 8, a: 14.6, pagina: 5, testo: "Generazioni di sfide l'avevano calcato, e il bordo sud non aveva mai visto un'orma uscire." },
+      { da: 14.9, a: 18, pagina: 5, testo: "Rocco toccò il limite. Ed entrò." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio di neve battuta · giorno d'inverno
+    id: "s06",
+    titolo: "Tre cariche",
+    pagina: 6,
+    durata: 24.8,
+    didascalie: [
+      { da: 0.4, a: 2.4, pagina: 6, testo: "«Tre cariche,»", chi: "mastino" },
+      { da: 2.7, a: 8, pagina: 6, testo: "«È l'uso. La prima misura. La seconda dice il vero. La terza decide.»", chi: "mastino" },
+      { da: 8.3, a: 14.8, pagina: 6, testo: "«Chi resta in piedi, parla. Chi cade, torna. E il corno usalo: a viso aperto vale tutto.»", chi: "mastino" },
+      { da: 15.1, a: 20.2, pagina: 6, testo: "Rocco mise in fila quello che aveva. Il peso. Il fiato. La fronte." },
+      { da: 20.5, a: 23.8, pagina: 6, testo: "Il corno lo lasciò fuori dalla fila." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio di neve battuta · giorno d'inverno
+    id: "s07",
+    titolo: "Storto",
+    pagina: 7,
+    durata: 8.5,
+    didascalie: [
+      { da: 0.4, a: 2.1, pagina: 7, testo: "«Storto,»", chi: "mastino" },
+      { da: 2.4, a: 6.1, pagina: 7, testo: "Solo quello. Come si sputa via un difetto." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio di neve battuta · giorno d'inverno
+    id: "s08",
+    titolo: "Una",
+    pagina: 8,
+    durata: 11.1,
+    didascalie: [
+      { da: 0.4, a: 1.8, pagina: 8, testo: "Una." },
+      { da: 2.1, a: 4, pagina: 8, testo: "Rocco tenne." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio di neve battuta · sole basso
+    id: "s09",
+    titolo: "L'ombra",
+    pagina: 9,
+    durata: 14.6,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 9.4, pagina: 9, testo: "L'ombra di Rocco attraversava la neve battuta: l'unico riparo in un posto fatto apposta per non averne." },
+      { da: 9.7, a: 13.6, pagina: 9, testo: "Il Mastino ci passò attraverso. Non la guardò." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio di neve battuta · sole basso
+    id: "s10",
+    titolo: "Due",
+    pagina: 10,
+    durata: 18.7,
+    didascalie: [
+      { da: 0.4, a: 1.8, pagina: 10, testo: "Due." },
+      { da: 2.1, a: 6.5, pagina: 10, testo: "La seconda dice il vero, e il vero del Mastino pesava." },
+      { da: 6.8, a: 13.4, pagina: 10, testo: "Rocco arretrò d'un passo. Uno. E il passo finì dentro la sua stessa ombra, e lì si piantò." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio, e il cielo sopra · sole basso
+    id: "s11",
+    titolo: "Ne mancava una",
+    pagina: 11,
+    durata: 13.6,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 5.6, pagina: 11, testo: "Il Mastino tornò al suo lato più piano di prima." },
+      { da: 5.9, a: 11.6, pagina: 11, testo: "Tre cariche. Ne mancava una, ed era quella per cui esistevano le altre due." },
+    ],
+    ambiente: { vento: 0.25 },
+  },
+  {
+    // Il cerchio di neve battuta · sole basso
+    id: "s12",
+    titolo: "Tre",
+    pagina: 12,
+    durata: 17,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 2.9, pagina: 12, testo: "Tre." },
+      { da: 3.2, a: 7.3, pagina: 12, testo: "E Rocco smise di tenere il fiato, e restò fermo." },
+      { da: 7.6, a: 9.8, pagina: 12, testo: "L'urto non arrivò." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio di neve battuta · sole basso
+    id: "s13",
+    titolo: "Un palmo",
+    pagina: 13,
+    durata: 19.6,
+    didascalie: [
+      { da: 0.4, a: 3.8, pagina: 13, testo: "Il Mastino si era fermato a un palmo." },
+      { da: 4.1, a: 8, pagina: 13, testo: "Nessuno, alla terza, era mai rimasto in piedi." },
+      { da: 8.3, a: 13.3, pagina: 13, testo: "E nessuno, mai, a memoria di valico, aveva rinunciato al corno." },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio di neve battuta · sole basso
+    id: "s14",
+    titolo: "E non l'hai usato",
+    pagina: 14,
+    durata: 10.2,
+    didascalie: [
+      { da: 0.4, a: 2.1, pagina: 14, testo: "«Storto,»", chi: "mastino" },
+      { da: 2.4, a: 4.8, pagina: 14, testo: "«E non l'hai usato.»", chi: "mastino" },
+    ],
+    ambiente: { vento: 0.4 },
+  },
+  {
+    // Il cerchio, davanti al taglio · sole basso
+    id: "s15",
+    titolo: "Il campo è vostro",
+    pagina: 15,
+    durata: 22.1,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 3.6, pagina: 15, testo: "«Nessuno passa,»", chi: "mastino" },
+      { da: 3.9, a: 9.7, pagina: 15, testo: "Ma lo disse come si ripete una consegna vecchia, per sentire se tiene ancora." },
+      { da: 10, a: 16.5, pagina: 15, testo: "Scegliere gli prese il tempo che prendono le cose che si fanno una volta sola nella vita." },
+      { da: 16.8, a: 19.2, pagina: 15, testo: "«Il campo è vostro.»", chi: "mastino" },
+    ],
+    ambiente: { vento: 0.25 },
+  },
+  {
+    // Il taglio tra le rocce · sole basso
+    id: "s16",
+    titolo: "Resta tuo",
+    pagina: 15,
+    durata: 11.7,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 3.6, pagina: 15, testo: "«Il tuo valico,»", chi: "rocco" },
+      { da: 3.9, a: 5.8, pagina: 15, testo: "«resta tuo.»", chi: "rocco" },
+      { da: 6.1, a: 8.2, pagina: 15, testo: "«A viso aperto,»", chi: "mastino" },
+      { da: 8.5, a: 10.7, pagina: 15, testo: "Ed era un congedo." },
+    ],
+    ambiente: { vento: 0.25 },
+  },
+  {
+    // Il cerchio, dall'alto · ultimo sole
+    id: "s17",
+    titolo: "Orme",
+    pagina: 16,
+    durata: 11.9,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 9.8, pagina: 16, testo: "Per la prima volta a memoria di valico, delle orme entrarono nel cerchio da un lato e ne uscirono dall'altro." },
+    ],
+    ambiente: { vento: 0.25 },
+  },
+  {
+    // La prima discesa · pomeriggio, meno neve
+    id: "s18",
+    titolo: "Acqua",
+    pagina: 16,
+    durata: 12.4,
+    entrata: { tipo: "nero", durata: 2.6 },
+    didascalie: [
+      { da: 1.3, a: 4.5, pagina: 16, testo: "Alla prima discesa l'odore cambiò." },
+      { da: 4.8, a: 11.4, pagina: 16, testo: "Acqua larga, da qualche parte davanti, che ancora non si vedeva e già si sentiva nel naso." },
+    ],
+    ambiente: { vento: 0.25 },
+  },
+  {
+    // La piana · pomeriggio grigio
+    id: "s19",
+    titolo: "Il passo sul suo passo",
+    pagina: 17,
+    durata: 25.5,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 6.3, pagina: 17, testo: "Fu sulla piana, mezz'ora dopo, che Rocco cominciò a tremare." },
+      { da: 6.6, a: 13.3, pagina: 17, testo: "Un tremito lungo, di quelli che il corpo si tiene da parte per dopo, quando il dopo arriva." },
+      { da: 13.6, a: 19.1, pagina: 17, testo: "Zara gli camminò accanto per tutta l'ora, zitta, il passo sul suo passo." },
+      { da: 19.4, a: 21.8, pagina: 17, testo: "Non ne parlarono mai." },
+    ],
+    ambiente: { vento: 0.25 },
+  },
+  {
+    // Il Gran Fiume, la riva col canneto · tramonto
+    id: "s20",
+    titolo: "Il Gran Fiume",
+    pagina: 18,
+    durata: 15.3,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 9.6, pagina: 18, testo: "Il Gran Fiume apparve al tramonto: l'acqua più larga del mondo, grigia e lenta, da una riva a non-si-vede." },
+    ],
+    ambiente: { vento: 0.2, lago: 0.45 },
+  },
+  {
+    // Il primo canneto · tramonto
+    id: "s21",
+    titolo: "Senza appigli",
+    pagina: 18,
+    durata: 15.3,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 3.4, pagina: 18, testo: "«Registrato—»", chi: "artiglio" },
+      { da: 3.7, a: 7, pagina: 18, testo: "Sull'acqua, il falco non ha appigli." },
+      { da: 7.3, a: 13.3, pagina: 18, testo: "Zara si sistemò nell'ombra di Rocco: al riparo dal vento, e dagli occhi in alto." },
+    ],
+    ambiente: { vento: 0.2, lago: 0.45 },
+  },
+  {
+    // Il canneto, la riva · notte
+    id: "s22",
+    titolo: "Il fiume parla",
+    pagina: 19,
+    durata: 18.2,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 6, pagina: 19, testo: "La notte venne dal fiume, insieme al suo suono." },
+      { da: 6.3, a: 14.4, pagina: 19, testo: "Era un parlare largo, senza fretta: l'acqua che raccontava tutto quello che aveva attraversato per arrivare fin lì." },
+      { da: 14.7, a: 17.2, pagina: 19, testo: "Rocco chiuse gli occhi." },
+    ],
+    ambiente: { vento: 0.2, lago: 0.45, notte: 1 },
+  },
+  {
+    // Il Gran Fiume · notte
+    id: "s23",
+    titolo: "Fine del primo film",
+    pagina: 19,
+    durata: 18.5,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    titoli: [
+      {
+        solo: "episodio",
+        da: 12,
+        a: 18,
+        righe: [
+          { testo: "Rocco & Zara", corpo: 104, y: 330, peso: 500 },
+          { testo: "ep12 — A viso aperto", corpo: 46, y: 410 },
+          { testo: "fine della terza puntata · il Gran Ducato", corpo: 34, y: 490, corsivo: true },
+          { testo: "continua in ep13 — Il Gran Fiume", corpo: 30, y: 545, corsivo: true },
+        ],
+      },
+    ],
+    didascalie: [
+      { da: 1.5, a: 6, pagina: 19, testo: "Il Ducato finiva lì. Il fiume lo stava già raccontando." },
+    ],
+    ambiente: { vento: 0.2, lago: 0.45, notte: 1 },
+  },
+];
+
+export const EP12: Episodio = {
+  id: "ep12",
+  titolo: "A viso aperto",
+  prosa: "saga/prosa/ep12.md",
+  sfondo: "#1d1b17",
+  inquadrature: SCENE,
+};
+
+export default EP12;
