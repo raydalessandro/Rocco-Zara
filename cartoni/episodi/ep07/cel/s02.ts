@@ -2,7 +2,7 @@
 // centro. Lì ci si ferma.
 import type { Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { } from "./comune";
+import { FILM } from "./comune";
 
 export const regia: Regia = {
   ...FILM("s02"),

@@ -26,7 +26,7 @@ export const regia: Regia = recita({
   tagli: [{ fino: 5.9, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
     scossa(
-      respiro(perTaglio(i, [{ da: [3060, 760, 0.7], a: [3060, 760, 0.7] }, { da: [3060, 930, 1.3], a: [3060, 940, 1.44] }]), i.mondo),
+      respiro(perTaglio(i, [{ da: [3060, 780, 0.7], a: [3060, 780, 0.7] }, { da: [3060, 930, 1.3], a: [3060, 940, 1.44] }]), i.mondo),
       i.t, colpo(i), 16, 0.9,
     ),
   meteo: (i) => ({ vento: 0.35, nebbia: 0.3, piena: 0.2 + 0.12 * rampa(i.t, 0, colpo(i)) + 0.3 * rampa(i.t, colpo(i), colpo(i) + 0.5) + 0.2 * rampa(i.t, colpo(i) + 0.8, i.durata) }),

@@ -15,7 +15,7 @@ const S = 0.8;
 
 function falco(i: Istante): Attore {
   const a = arrivo(i);
-  const via = dice(i, "«Registrato,»") + 1.15;
+  const via = dice(i, "Registrato", 1) + 1.15;
   if (i.t >= via) {
     const u = i.t - via;
     const v = u * u * 520 + 60 * u;
@@ -23,7 +23,7 @@ function falco(i: Istante): Attore {
   }
   const scende = liscio(rampa(i.t, a - 1.7, a));
   const posato = rampa(i.t, a - 0.35, a + 0.2);
-  const conto = da(i, "«Il dovuto", -0.3, 0.5);
+  const conto = da(i, "Il dovuto della", -0.3, 0.5);
   const lei = da(i, "La Conca paga", -0.2, 0.6);
   return sta(i, "artiglio", 1, SU.x - 1100 * (1 - scende), SU.y - 620 * (1 - scende), {
     yaw: tra(1.2, -0.45, posato), testaYaw: tra(1.2, tra(-0.2, -0.75, conto), posato) + 0.35 * lei, testaPitch: 0.22 * conto, busto: 1 - posato, ali: tra(1, 0.3, rampa(i.t, a, a + 0.6)), raccolte: 1 - rampa(i.t, a - 0.5, a - 0.05), colpo: i.t < a - 0.7 ? 0.2 : battito((i.t - a) * 3) * (1 - rampa(i.t, a, a + 0.3)),
@@ -35,7 +35,7 @@ function attori(i: Istante): Attore[] {
   const vede = rampa(i.t, a - 1.3, a - 0.5);
   const parla = da(i, "La Conca paga", -0.4, 0.5);
   const no = da(i, "Non il dovuto", -0.2, 0.4);
-  const via = liscio(da(i, "«Registrato,»", 1.2, 0.8));
+  const via = liscio(rampa(i.t, dice(i, "Registrato", 1) + 1.2, dice(i, "Registrato", 1) + 2));
   const lei = sta(i, "leonessa", 1, PEDANA.x - 560, 1340, {
     yaw: tra(0.45, 0.6, parla), testaYaw: tra(tra(0.1, 0.75, vede), 1.05, via), testaPitch: tra(0, -0.34, vede) - 0.04 * no, gx: 0.35, gy: -0.45 * vede, collo: 0.8, inPiedi: vede, ampiezza: 0, rabbia: 0.2 * no, coda: 0.15 + 0.2 * no, sorriso: -0.15 * no,
   });
@@ -63,7 +63,7 @@ export const regia: Regia = recita(
       respiro(
         perTaglio(i, [
           { da: [2400, 880, 0.63], a: [2420, 870, 0.65] },
-          { da: [2500, 330, 1.25], a: [2490, 325, 1.35] },
+          { da: [2500, 440, 1.25], a: [2495, 425, 1.33] },
           { da: [2180, 960, 0.98], a: [2170, 950, 1.06] },
           { da: [2420, 870, 0.65], a: [2440, 870, 0.65] },
         ]),

@@ -16,21 +16,21 @@ function attori(i: Istante): Attore[] {
   // di spalle, e via: due passi e il peso si posa
   const u = i.t - dice(i, "Poi prese") + 0.6;
   const o = doppioPasso(Math.max(0, u));
-  const lontano = Math.min(1, o.strada / 2300);
-  const guarda = da(i, "«Quella", -0.5, 0.6);
+  const lontano = Math.min(1, o.strada / 1500);
+  const guarda = da(i, "Quella fascia", -0.5, 0.6);
   return [
-    sta(i, "orso", 1, 2450 + 190 * lontano, 1330 - 90 * lontano, { fascia: 1, ritta: 0, yaw: 2.75, testaYaw: 2.8, testaPitch: 0.1, passo: o.passo, ampiezza: 1 }, { scala: 1 - 0.45 * lontano, bocca: "" }),
-    zara(i, 1540, 1420, { yaw: 1.05, testaYaw: tra(1.15, 0.95, guarda), testaPitch: -0.06, gx: 0.5, gy: -0.1, coda: 0.1 }),
-    rocco(i, 3330, 1420, { yaw: -1.05, testaYaw: tra(-1.25, -1.05, guarda), testaPitch: 0.04, gx: -0.5, pena: 0.35 + 0.25 * guarda, sorriso: -0.05, orecchie: [0.12, 0.12] }),
+    sta(i, "orso", 1, 2420 - 110 * lontano, 1330 - 140 * lontano, { fascia: 1, ritta: 0, yaw: 3, testaYaw: 3, testaPitch: 0.1, passo: o.passo, ampiezza: 1 }, { scala: 1 - 0.55 * lontano, bocca: "" }),
+    zara(i, 1420, 1420, { yaw: 1.05, testaYaw: tra(1.15, 0.95, guarda), testaPitch: -0.06, gx: 0.5, gy: -0.1, coda: 0.1 }),
+    rocco(i, 3560, 1420, { yaw: -1.05, testaYaw: tra(-1.25, -1.05, guarda), testaPitch: 0.04, gx: -0.5, pena: 0.35 + 0.25 * guarda, sorriso: -0.05, orecchie: [0.12, 0.12] }),
   ];
 }
 export const regia: Regia = recita(
   {
     ...FILM("s01"),
-    luogo: "forterocca_porta",
+    luogo: "forterocca_dentro",
     mondoDa: 10,
     tagli: [{ fino: 9.35, primoPiano: true }, { fino: 99, primoPiano: false, sfuma: 0.8 }],
-    camera: (i) => respiro(perTaglio(i, [{ da: [2330, 1010, 1.75], a: [2320, 950, 1.35], morbida: true }, { da: [2420, 960, 0.7], a: [2420, 940, 0.66] }]), i.mondo),
+    camera: (i) => respiro(perTaglio(i, [{ da: [2330, 1200, 2.1], a: [2320, 1000, 1.25], morbida: true }, { da: [2420, 960, 0.7], a: [2420, 940, 0.66] }]), i.mondo),
     meteo: () => ({ vento: 0.2 }),
     attori,
   },

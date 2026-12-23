@@ -11,7 +11,7 @@ import { fila } from "./fila";
 function attori(i: Istante): Attore[] {
   if (i.taglio.n === 0) return fila(i, 1980 + 85 * i.t, 85, { scala: 0.62 });
   const x = TAPPE.sole.x - 500;
-  const conta = 1.5 + 6.5 * da(i, "e le corna", 0, 3.4);
+  const conta = 1.2 + 3.6 * da(i, "e le corna", 0, 3.6);
   const su = liscio(da(i, "Era uno stambecco", 0.4, 1));
   const guarda = liscio(da(i, "un inverno", 0.5, 1));
   return [sta(i, "montanaro", 1, x, salita.terra?.(x) ?? 1230, { yaw: 0.7, testaYaw: tra(0.75, 0.6, su), testaPitch: tra(0.02, 0.16, su) - 0.3 * guarda, gx: 0.3, gy: tra(0.1, -0.5, guarda), conta, zoccoloSu: su, sorriso: 0.08 }, { bocca: "" })];
@@ -22,7 +22,7 @@ export const regia: Regia = recita(
     luogo: "salita_pietre",
     mondoDa: 160,
     tagli: [{ fino: 6.95, primoPiano: false }, { fino: 99, primoPiano: true, sfuma: 0.8 }],
-    camera: (i) => respiro(perTaglio(i, [{ da: [1700, 860, 0.62], a: [1960, 850, 0.62] }, { da: [TAPPE.sole.x - 430, 930, 1.05], a: [TAPPE.sole.x - 420, 860, 1.4], morbida: true }]), i.mondo),
+    camera: (i) => respiro(perTaglio(i, [{ da: [1700, 876, 0.62], a: [1960, 876, 0.62] }, { da: [TAPPE.sole.x - 430, 930, 1.05], a: [TAPPE.sole.x - 420, 860, 1.4], morbida: true }]), i.mondo),
     meteo: () => ({ vento: 0.3 }),
     attori,
   },

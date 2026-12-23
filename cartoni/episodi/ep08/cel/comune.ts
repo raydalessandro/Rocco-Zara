@@ -38,5 +38,8 @@ export const uno = (i: Istante, chi: Gente, seme: number, x: number, y: number, 
   }, { bocca: "", ...altro });
 };
 
+/** Il posto del litigio, con la pietra vuota in mezzo ai due. */
+export const LITE = { zara: 1100, rocco: 2140, y: 1330 } as const;
+
 /** Il quadro della porta col solco: vuoto in s03, col doppio passo in s25. */
 export const PORTA = { da: [2300, 905, 0.68], a: [2300, 915, 0.71] } as const;

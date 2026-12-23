@@ -32,7 +32,7 @@ function cose(i: Istante): Cosa[] {
   const u = i.t - i.taglio.da;
   // la zampa segue il cerchio, da sola
   const a = -2.4 + (u / 4.4) * TAU * 0.62;
-  return [{ tipo: "zampa", piano: "davanti", dati: { chi: "zara", x: INCISA.x - 40 + 150 * Math.cos(a), y: INCISA.y + 40 + 105 * Math.sin(a), gira: -0.35 + 0.12 * Math.sin(a), scala: 1.5 } }];
+  return [{ tipo: "zampa", piano: "davanti", dati: { x: INCISA.x - 40 + 150 * Math.cos(a), y: INCISA.y + 40 + 105 * Math.sin(a), angolo: 0.5 - 0.1 * Math.sin(a), scala: 1.5 } }];
 }
 export const regia: Regia = recita(
   {
@@ -40,7 +40,7 @@ export const regia: Regia = recita(
     luogo: "forterocca_pozzo",
     mondoDa: 100,
     tagli: [{ fino: 7, primoPiano: false }, { fino: 12.35, primoPiano: true, sfuma: 0.6 }, { fino: 99, primoPiano: false }],
-    camera: (i) => respiro(perTaglio(i, [{ da: [1900, 930, 0.74], a: [2020, 920, 0.86], morbida: true }, { da: [INCISA.x, INCISA.y + 20, 1.7], a: [INCISA.x + 10, INCISA.y + 30, 1.85] }, { da: [2260, 1010, 1], a: [2120, 1040, 1.12], morbida: true }]), i.mondo),
+    camera: (i) => respiro(perTaglio(i, [{ da: [1900, 930, 0.74], a: [2020, 920, 0.86], morbida: true }, { da: [INCISA.x, INCISA.y + 20, 1.7], a: [INCISA.x + 10, INCISA.y + 30, 1.85] }, { da: [2260, 1010, 1], a: [2230, 1040, 1.12], morbida: true }]), i.mondo),
     meteo: () => ({ vento: 0.15 }),
     attori,
     cose,

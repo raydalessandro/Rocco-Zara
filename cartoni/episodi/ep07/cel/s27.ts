@@ -24,11 +24,11 @@ function attori(i: Istante): Attore[] {
 export const regia: Regia = recita(
   {
     ...FILM("s27"),
-    luogo: "argine_via",
+    luogo: "argine_via_chiuso",
     mondoDa: 530,
     tagli: [{ fino: 99, primoPiano: false }],
     camera: (i) => respiro(camTra([2320, 960, 0.72], [2340, 960, 0.72], i.t / i.durata), i.mondo),
-    meteo: () => ({ vento: 0.12, nebbia: 0.4, piena: 0 }),
+    meteo: () => ({ vento: 0.12, nebbia: 0.4 }),
     attori,
   },
   { gesti: [{ chi: "orso", gesto: "malinconia", su: "l'hanno spesa", dopo: 0.8 }] },

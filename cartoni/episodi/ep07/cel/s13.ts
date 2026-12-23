@@ -35,7 +35,7 @@ export const regia: Regia = recita({
   camera: (i) =>
     respiro(
       perTaglio(i, [
-        { da: [2350, 960, 0.64], a: [2500, 980, 0.66], morbida: true },
+        { da: [2350, 960, 0.64], a: [2500, 975, 0.66], morbida: true },
         { da: SPECCHIO.quadro, a: [SPECCHIO.quadro[0] - 20, SPECCHIO.quadro[1], SPECCHIO.quadro[2] * 0.96], morbida: true },
       ]),
       i.mondo,

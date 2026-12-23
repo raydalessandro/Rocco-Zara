@@ -1,7 +1,7 @@
 // s30 · Coda (p.17): l'inquadratura di s01, un'altra luce; e stavolta ci si allontana, finché l'argine c'è tutto.
 import type { Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { } from "./comune";
+import { FILM } from "./comune";
 
 export const regia: Regia = {
   ...FILM("s30"),

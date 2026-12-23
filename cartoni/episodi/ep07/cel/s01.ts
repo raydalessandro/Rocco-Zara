@@ -2,7 +2,7 @@
 // non si vede ancora.
 import type { Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { } from "./comune";
+import { FILM } from "./comune";
 
 export const regia: Regia = {
   ...FILM("s01"),
