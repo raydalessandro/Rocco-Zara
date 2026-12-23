@@ -10,7 +10,7 @@ import { tempi } from "./tempi";
 const T = tempi("ep11", "s20");
 const STRETTO = T.quando("Aspide incise") - 0.4;
 const L: Lista = { incide: T.quando("Aspide incise") - 0.3, finito: T.fine("un nome nuovo") + 0.3, posa: T.quando("La lista crebbe") - 0.2, prima: 1 };
-const NERO = T.fine("restò lì") + 1.2;
+const NERO = T.fine("restò lì") + 0.7;
 
 export const regia: Regia = recita(
   {
@@ -23,7 +23,7 @@ export const regia: Regia = recita(
     camera: (i) => respiro(perTaglio(i, [{ da: CAMPO, a: CAMPO }, { da: VICINO, a: VICINO }]), i.mondo),
     luce: (i) => luceFilm("ep11", "s20", i.t / i.durata),
     meteo: () => ({ vento: 0.05 }),
-    // il nero sale piano, e la scaglia è l'ultima a sparire: poi restano le righe del titolo
+    // il nero sale piano, e la scaglia è l'ultima a sparire: le righe del titolo arrivano in s21
     velo: (i) => ({ colore: "#0b0a12", forza: 0.94 * rampa(i.t, NERO, NERO + 2.2) }),
     attori: (i: Istante) => [lei(i, L)],
     cose: (i) => scaglie(i, L),

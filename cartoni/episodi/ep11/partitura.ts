@@ -29,7 +29,8 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   // l'ultimo inchino, e la strada sua
   { da: "s19", a: "s19", ritardo: 1.2, brano: { id: "acqua-e-notte", sezione: "largo", vol: 0.36, entra: 2, esce: 3.5 } },
   // la lista è cresciuta di uno
-  { da: "s20", a: "s20", bpm: 52, accordi: ["Dm", "Gm", "Dm"], bpa: 4, arpa: "rado", vel: 0.7, ritardo: 9 },
+  { da: "s20", a: "s20", bpm: 52, accordi: ["Dm", "Gm"], bpa: 4, arpa: "rado", vel: 0.7, ritardo: 8.6 },
+  { da: "s21", a: "s21", bpm: 52, accordi: ["Dm"], bpa: 6, arpa: "rado", vel: 0.6 },
 ];
 
 export default suona(SEZIONI);

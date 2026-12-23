@@ -340,20 +340,8 @@ const SCENE: Inquadratura[] = [
     id: "s20",
     titolo: "La lista",
     pagina: 17,
-    durata: 20.5,
+    durata: 14,
     entrata: { tipo: "dissolvenza", durata: 2 },
-    titoli: [
-      {
-        solo: "episodio",
-        da: 14,
-        a: 20,
-        righe: [
-          { testo: "Rocco & Zara", corpo: 104, y: 330, peso: 500 },
-          { testo: "ep11 — La corte della Serpe", corpo: 46, y: 410 },
-          { testo: "continua in ep12 — A viso aperto", corpo: 30, y: 490, corsivo: true },
-        ],
-      },
-    ],
     didascalie: [
       { da: 2.3, a: 7.2, pagina: 17, testo: "E ad Anguicorte, nell'ombra, Aspide incise su una scaglia di cera un nome nuovo." },
       { da: 7.5, a: 11.5, pagina: 17, testo: "La lista crebbe di uno, in silenzio, e restò lì — ferma." },
@@ -362,6 +350,27 @@ const SCENE: Inquadratura[] = [
       { t: 4.08, nome: "stringe", vol: 0.45, durata: 0.7 },
       { t: 5.58, nome: "stringe", vol: 0.4, durata: 0.6 },
       { t: 8.5, nome: "coperchio", vol: 0.6 },
+    ],
+    ambiente: { vento: 0.1 },
+  },
+  {
+    // L'ombra sotto la loggia vuota · nel nero
+    id: "s21",
+    titolo: "Coda",
+    pagina: 17,
+    durata: 6.6,
+    solo: "episodio",
+    titoli: [
+      {
+        solo: "episodio",
+        da: 0.1,
+        a: 6.2,
+        righe: [
+          { testo: "Rocco & Zara", corpo: 104, y: 330, peso: 500 },
+          { testo: "ep11 — La corte della Serpe", corpo: 46, y: 410 },
+          { testo: "continua in ep12 — A viso aperto", corpo: 30, y: 490, corsivo: true },
+        ],
+      },
     ],
     ambiente: { vento: 0.1 },
   },
