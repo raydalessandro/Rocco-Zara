@@ -41,7 +41,6 @@ function attori(i: Istante): Attore[] {
       sorriso: 0.1 + 0.7 * sorride,
       felice: 0.4 * sorride,
       sorpresa: 0.35 * detto * (1 - sorride),
-      coda: 0.3 * sorride,
     }),
   ];
 }
@@ -54,8 +53,8 @@ export const regia: Regia = {
   camera: (i) =>
     respiro(
       perTaglio(i, [
-        { da: [1250, 880, 1.62], a: [1250, 870, 1.75], morbida: true },
-        { da: [1860, 660, 1.2], a: [1840, 640, 1.42], morbida: true },
+        { da: [1380, 760, 1.08], a: [1380, 755, 1.15], morbida: true },
+        { da: [1760, 680, 1.16], a: [1750, 660, 1.3], morbida: true },
         { da: [1640, 850, 0.82], a: [1640, 850, 0.78], morbida: true },
       ]),
       i.mondo,

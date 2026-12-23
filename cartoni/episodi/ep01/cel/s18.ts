@@ -38,7 +38,7 @@ function lui(i: Istante): Attore {
   }
   // abbassa gli occhi: lei è lì
   const g = rampa(i.t, ombra.da + 0.4, ombra.da + 1.6);
-  return att("rocco", PIANTATO, CONCA, { ...P, testaPitch: 0.2 + 0.1 * g, gy: 0.35 + 0.4 * g, sorriso: 0.15 * g, chiuso: Math.max(0.2, ciglia(i, "rocco", [11.2, 14.9])), testaYaw: -1.0 + 0.35 * g, gx: -0.3 + 0.5 * g });
+  return att("rocco", PIANTATO, CONCA, { ...P, testaPitch: 0.2 + 0.1 * g, gy: 0.35 + 0.4 * g, sorriso: 0.15 * g, chiuso: Math.max(0.2, ciglia(i, "rocco", [11.2, 14.9])), gx: -0.3 - 0.1 * g });
 }
 
 function lei(i: Istante): Attore {
@@ -47,7 +47,7 @@ function lei(i: Istante): Attore {
   const n = i.taglio.n;
   if (n < 2) {
     const s = rampa(i.t, tuoni(i)[n] - 0.05, tuoni(i)[n] + 0.12) * (1 - rampa(i.t, tuoni(i)[n] + 0.7, tuoni(i)[n] + 1.6));
-    return att("zara", RIPARATA, CONCA + 24, { ...Z, schiaccia: 0.3 + 0.3 * s, orecchie: [0.55 + 0.35 * s, 0.55 + 0.35 * s], gonfia: 0.3 * s, testaYaw: -0.55, testaPitch: -0.12, gx: -0.35, gy: -0.4 }, { ombraAddosso: { x: -500, forza: 0.12 } });
+    return att("zara", RIPARATA, CONCA + 6, { ...Z, schiaccia: 0.3 + 0.3 * s, orecchie: [0.55 + 0.35 * s, 0.55 + 0.35 * s], gonfia: 0.3 * s, testaYaw: 0.55, testaPitch: -0.12, gx: 0.35, gy: -0.4 }, { ombraAddosso: { x: -500, forza: 0.12 } });
   }
   // conta i tuoni: a ogni tuono un orecchio; poi alza gli occhi verso il fiato di lui, e si lascia andare
   const s = rampa(i.t, c, c + 0.12) * (1 - rampa(i.t, c + 0.35, c + 0.8));
@@ -56,12 +56,12 @@ function lei(i: Istante): Attore {
   return att(
     "zara",
     RIPARATA,
-    CONCA + 24,
+    CONCA + 6,
     {
       ...Z,
-      testaYaw: lerp(-0.2, -0.6, su),
+      testaYaw: lerp(0.15, 0.6, su),
       testaPitch: lerp(0.02, -0.2, su) + 0.08 * quieta,
-      gx: lerp(0, -0.35, su),
+      gx: lerp(0, 0.35, su),
       gy: lerp(0.1, -0.6, su) + 0.3 * quieta,
       gonfia: 0.15 * s,
       sorriso: 0.25 * quieta,
@@ -83,13 +83,13 @@ export const regia: Regia = {
     if (i.taglio.n === 1) {
       // alle zampe, mentre si piantano; poi su, tutta la riva che è
       const su = rampa(i.t, quando(i.battute[1], "piantò") + 0.5, quando(i.battute[1], "riva"));
-      return respiro({ x: lerp(1590, 1660, su), y: lerp(1090, 790, su), z: lerp(1.45, 0.84, su) }, i.mondo * 1.6);
+      return respiro({ x: lerp(1830, 1420, su), y: lerp(1090, 830, su), z: lerp(1.5, 0.82, su) }, i.mondo * 1.6);
     }
     return respiro(
       perTaglio(i, [
-        { da: [1560, 850, 0.66], a: [1590, 850, 0.7] },
+        { da: [1430, 850, 0.68], a: [1400, 850, 0.74] },
         { da: [0, 0, 1], a: [0, 0, 1] },
-        { da: [1690, 850, 0.98], a: [1850, 935, 1.6], morbida: true },
+        { da: [1350, 830, 0.92], a: [1200, 860, 1.2], morbida: true },
       ]),
       i.mondo * 1.6,
     );

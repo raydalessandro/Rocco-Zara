@@ -27,9 +27,9 @@ export const nottePiu = (k: number): Luce => conLampo(NOTTE, k);
 
 // ---- nella conca, sotto l'acqua
 export const CONCA = 1190;
-/** Rocco di traverso al vento, che viene da destra; Zara contro il suo fianco, tra le zampe: la faccia di lui resta libera. */
-export const PIANTATO = 1800;
-export const RIPARATA = 1895;
+/** Rocco di traverso al vento, che viene da destra; Zara sottovento, sotto il bordo di roccia: lui chiude l'apertura. */
+export const PIANTATO = 1760;
+export const RIPARATA = 960;
 
 /** Rocco piantato: la testa bassa, le orecchie indietro, il fiato lento. */
 export const roccoRipara = (i: Istante, forza = 1): PosaRocco & { orecchie: [number, number]; chiuso: number } => {
@@ -56,18 +56,18 @@ export const roccoRipara = (i: Istante, forza = 1): PosaRocco & { orecchie: [num
 /** Zara al riparo: seduta stretta, le orecchie un po' basse. */
 export const zaraRiparata = (i: Istante, istanti: readonly number[] = []): PosaZara & { orecchie: [number, number]; chiuso: number } => ({
   ...zaraSta(i, istanti),
-  yaw: -0.5,
-  testaYaw: -0.4,
+  yaw: 0.35,
+  testaYaw: 0.4,
   testaPitch: 0,
   gx: -0.2,
   gy: 0,
-  bagnato: 0.7,
+  bagnato: 0.3,
   schiaccia: 0.15,
   pup: 0.62,
   orecchie: [0.45 + ondeggia(i.mondo, 3) * 0.07, 0.45 + ondeggia(i.mondo * 1.1, 9) * 0.07],
 });
 
-export const ombreRiparo = (): OmbraATerra[] => [...ombraSotto(PIANTATO, CONCA, -1.1), ...ombraZara(RIPARATA, CONCA + 24, 190)];
+export const ombreRiparo = (): OmbraATerra[] => [...ombraSotto(PIANTATO, CONCA, -1.1), ...ombraZara(RIPARATA, CONCA + 6, 190)];
 
 // ---- la mattina sulla riva, sotto il ramo della gazza
 export const RIVA_Y = 1262;

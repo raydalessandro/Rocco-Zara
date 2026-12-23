@@ -37,13 +37,13 @@ function gazza(i: Istante): Attore {
     const posa: PosaCecca = { yaw: 0.6, ...testa, resp: Math.sin(i.mondo * 3.1), chiuso: batti(t, [0.8, 3.2, p - 0.7]), busto: 0.06, coda: 0.12, bocca: 0.25 * (rampa(t, luce, luce + 0.1) - rampa(t, p - 1, p - 0.75)) };
     return { chi: "cecca", ...POSATOIO, posa };
   }
-  // via, bassa e dritta verso sud
+  // via verso sud, alta: passa sopra le loro teste, mai dietro
   const u = t - p;
   const a = clamp(u / 0.6);
   const v = volo(u);
   const s = Math.max(0, u - 0.25);
   const posa: PosaCecca = { yaw: 1.3, testaYaw: 1.3, testaPitch: 0.05, ...(a < 1 ? stacco(a) : v.posa) };
-  return { chi: "cecca", x: POSATOIO.x + 380 * s + 120 * s * s, y: POSATOIO.y - 70 * rampa(u, 0.25, 1.2) - (a < 1 ? 0 : v.dy), posa };
+  return { chi: "cecca", x: POSATOIO.x + 380 * s + 120 * s * s, y: POSATOIO.y - 430 * rampa(u, 0.3, 1.7) - (a < 1 ? 0 : v.dy), posa };
 }
 
 function iDue(i: Istante): Attore[] {
@@ -72,7 +72,7 @@ export const regia: Regia = {
     const mosse = [
       [[P.x - 80, P.y - 60, 2.1], [P.x - 70, P.y - 65, 2.25]],
       [[2830, 890, 0.7], [2850, 890, 0.73]],
-      [[Z_RIVA - 30, 980, 1.75], [Z_RIVA - 40, 1040, 2.15]],
+      [[Z_RIVA - 30, 965, 1.6], [Z_RIVA - 60, 945, 1.75]],
       [[1230, 930, 1.1], [1520, 870, 0.82]],
     ] as const;
     if (n < VIA) {
@@ -80,8 +80,8 @@ export const regia: Regia = {
       return respiro({ x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u), z: lerp(a[2], b[2], u) }, i.mondo);
     }
     // stretta su di lei che resiste; poi si allarga e la lascia andare
-    const k = rampa(i.t, parte(i) - 0.1, parte(i) + 1.5);
-    return respiro({ x: lerp(P.x - 90, 2880, k), y: lerp(P.y - 40, 880, k), z: lerp(2.0, 0.72, k) }, i.mondo);
+    const k = rampa(i.t, parte(i) - 0.1, parte(i) + 1.2);
+    return respiro({ x: lerp(P.x - 90, 2880, k), y: lerp(P.y - 40, 800, k), z: lerp(2.0, 0.7, k) }, i.mondo);
   },
   luce: (i) => mescolaLuce(LUCI.albaLavata, LUCI.giorno, i.taglio.n < LAGO ? 0.15 : 0.15 + 0.3 * rampa(i.t, i.battute[2].da, i.battute[2].da + 2.5)),
   meteo: (i) => ({ vento: 0.18, nebbia: 0.2, luccichii: i.taglio.n < LAGO ? 0.1 : 0.1 + 0.9 * rampa(i.t, i.battute[2].da, quando(i.battute[2], "mille")) }),
