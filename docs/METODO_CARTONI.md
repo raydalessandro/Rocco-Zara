@@ -62,8 +62,8 @@ girano con lui. Un oggetto in cui si sale si prova con qualcuno dentro. *In arri
 personaggio», con una scheda per ognuno e un test che ferma chi non è a posto.
 
 **Un personaggio sale sul set in tre dimensioni** quando ha passato anche il **banco**: sta fermo, la vista gli gira attorno mezzo grado per
-fotogramma, e uno script elenca i pezzi che scattano (`CINEPRESA`, «Un personaggio prima di salire sul set»). Lo script non dà un sì o un no: ogni
-scatto in elenco si guarda, e si corregge o si scrive perché resta. Chi non sale sul set non ne ha bisogno.
+fotogramma, e uno script elenca i pezzi che scattano (`CINEPRESA`, «Un personaggio prima di salire sul set»). Se lo scatto più
+forte supera la soglia lo script dà errore e il personaggio non sale. Sotto soglia l'elenco si guarda lo stesso: su un pelo molto scuro uno scatto conta meno. Chi non sale sul set non ne ha bisogno.
 
 **Una miglioria entra nel sistema** quando si è vista prima e dopo sulla stessa scena vera, con le voci. È spenta di base, dice quanto
 allunga il render, e vale per tutti o non si fa.
@@ -96,7 +96,7 @@ Due segnalazioni sullo stesso difetto vogliono dire che manca un controllo, non 
 | `test/cartoni.confine.test.ts` | un motore che conosce i personaggi |
 | `gira.ts --sonde` | figure che saltano, zampe che scivolano: si lancia a mano, prima di consegnare una scena |
 | `gira.ts --sonde --terreno` | zampe che scivolano, si staccano o reggono sul vuoto, su sassi, gradini e passerelle: a mano (nelle scene con `terreno: true` basta `--sonde`) |
-| `cartoni/cel/prove/giro/scatti.py`, dopo il banco | elenca i pezzi di un personaggio che scattano quando la camera gli gira attorno: a mano, prima del set |
+| `cartoni/cel/prove/giro/scatti.py`, dopo il banco | un personaggio che ha pezzi che scattano quando la camera gli gira attorno: a mano, uno per volta, prima del set |
 | `difettiMosse`, in un test per ogni scena sul set | camera che scavalca la linea, gira o si avvicina troppo in fretta, guarda troppo dall'alto, stacca senza cambiare |
 | `gira.ts --zampe` | di quanto scivola ogni zampa: a mano |
 
