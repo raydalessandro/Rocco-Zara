@@ -1,7 +1,6 @@
 // s12 · Fermo come un sasso (p.8): per Zara è un salto; per Rocco una trattativa. Poi sta, e non osa respirare.
 import { POSE, cammina, fermo, ombraSotto, saggia } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
-import type { PosaZara } from "../../../cel/cast/zara/posa";
 import { MOLO } from "../../../cel/luoghi/vespro_molo";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
@@ -49,12 +48,30 @@ const lui = (i: Istante): { x: number; posa: PosaRocco; scala: number } => {
 function lei(i: Istante): Attore {
   const da = quando(i, "fu un salto") - 0.45;
   const u = clamp((i.t - da) / 0.62);
-  const E = zaraSta(i, [2.9, 6.6, 11.4, 16.9, 20.6]);
+  const E = zaraSta(i, [3.3, 6.6, 11.4, 16.9, 20.6]);
   const posto = barca(i).posto(aBordo(i) ? POSTI.zara : 0.02, -30, 0);
   if (u >= 1) {
-    const atterra = 1 - rampa(i.t, da + 0.62, da + 1.2);
-    const guarda: PosaZara = aBordo(i) ? { yaw: -0.55, testaYaw: -0.7, testaPitch: -0.12, gx: -0.4, gy: -0.3 } : { yaw: 0.7, testaYaw: 0.75, testaPitch: -0.12, gx: 0.4, gy: -0.3 };
-    return att("zara", posto, { ...E, ...guarda, inPiedi: atterra, schiaccia: 0.3 * atterra, sorriso: 0.25 });
+    // atterra guardando la prua; poi si siede e si gira, passando di fronte
+    const giu = da + 0.62;
+    const siede = rampa(i.t, giu + 0.1, giu + 0.8);
+    const gira = rampa(i.t, giu + 0.15, giu + 0.95);
+    const colpo = rampa(i.t, giu, giu + 0.08) * (1 - rampa(i.t, giu + 0.12, giu + 0.6));
+    const verso = aBordo(i) ? { yaw: -0.55, testaYaw: -0.7, gx: -0.4 } : { yaw: 0.7, testaYaw: 0.75, gx: 0.4 };
+    return att("zara", posto, {
+      ...E,
+      yaw: lerp(-1.15, verso.yaw, gira),
+      testaYaw: lerp(-1.1, verso.testaYaw, rampa(i.t, giu + 0.05, giu + 0.8)),
+      testaPitch: lerp(0.06, -0.12, siede),
+      gx: verso.gx * gira,
+      gy: -0.3 * gira,
+      inPiedi: 1 - siede,
+      schiaccia: 0.3 * colpo,
+      corsa: 1 - rampa(i.t, giu, giu + 0.15),
+      passo: 2.4,
+      ampiezza: 1 - rampa(i.t, giu, giu + 0.3),
+      coda: lerp(0.6, E.coda ?? 0, siede),
+      sorriso: 0.25 * siede,
+    });
   }
   const x0 = 2110;
   const carica = rampa(i.t, da - 0.4, da);
