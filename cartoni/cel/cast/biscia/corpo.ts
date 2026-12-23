@@ -1,6 +1,6 @@
 // cartoni/cel/cast/biscia/corpo.ts — un serpente: la spira a terra, il collo che si alza, la testa.
 // Un corpo solo per bisce e vipere: cambiano colori e testa.
-import type { Penna, PosaBase, Posto } from "../../motore/contratti";
+import type { Appoggio, Penna, PosaBase, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, lerp, mix, palla, terna } from "../../motore/numeri";
 import { Tubo, pezzoNascente, sfera, vista, zona } from "../zara/pelle";
@@ -44,10 +44,9 @@ export interface Serpe {
   lucida?: boolean;
 }
 
-export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serpe): void {
-  const { c, w } = pn;
-  const { yaw = 0.5, testaYaw = yaw, testaPitch = 0, testaRoll = 0, chiuso = 0, gx = 0, gy = 0, bocca = 0, felice = 0, sorriso = 0.2, alzata = 0.6, striscia = 0, onda = 0, lingua = 0, sacca = 0, triste = 0, rabbia = 0, resp = Math.sin(t * 1.6) } = posa;
-  const V = vista(x, y, s, yaw);
+/** Il filo del corpo, dalla coda alla testa, col raggio. */
+function spina(posa: PosaSerpe, K: Serpe, t: number): number[][] {
+  const { alzata = 0.6, striscia = 0, onda = 0, resp = Math.sin(t * 1.6) } = posa;
   const g = K.grosso;
   const n = 46;
   const spira = 30;
@@ -78,6 +77,24 @@ export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serp
     const d = [Math.sin(u * 13 - onda) * 24 * (1 - clamp((u - 0.8) * 3)), -r - 58 * alzata * Math.pow(clamp((u - 0.76) / 0.24), 1.6), lerp(-L * 0.72, L * 0.28, u)];
     C.push([...q.map((v, j) => lerp(v, d[j], striscia)), r]);
   }
+  return C;
+}
+/** Dove tocca terra una serpe: il corpo, un pezzo ogni tanto. Per gli `appoggi.ts`. */
+export function appoggiSerpe({ x, y, s, t }: Posto, posa: PosaSerpe, K: Serpe): Appoggio[] {
+  const V = vista(x, y, s, posa.yaw ?? 0.5);
+  return spina(posa, K, t).filter((_, i) => i % 3 === 1).map(([a, b, c, r]) => {
+    const q = V.pro([a, 0, c]);
+    return { x: q[0], y: q[1], r: r * 1.5 * q[3], carico: 0.8 * clamp(1 - (-b - r - 2) / 12) };
+  }).filter((q) => q.carico > 0.05);
+}
+
+export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serpe): void {
+  const { c, w } = pn;
+  const { yaw = 0.5, testaYaw = yaw, testaPitch = 0, testaRoll = 0, chiuso = 0, gx = 0, gy = 0, bocca = 0, felice = 0, sorriso = 0.2, alzata = 0.6, striscia = 0, onda = 0, lingua = 0, sacca = 0, triste = 0, rabbia = 0, resp = Math.sin(t * 1.6) } = posa;
+  const V = vista(x, y, s, yaw);
+  const g = K.grosso;
+  const C = spina(posa, K, t);
+  const n = C.length - 1;
   const base: Pezzo = { base: K.pelle, w, ink: K.ink, ombra: "rgb(186,166,170)", luce: [4 * s, -5 * s] };
   const SU: P = [0, -1, 0];
   const tratti = 9;
