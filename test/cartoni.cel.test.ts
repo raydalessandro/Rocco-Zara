@@ -75,6 +75,16 @@ describe("cel · il motore", () => {
     expect(difetti({ ...con, tagli: [{ fino: 1, sfuma: 0.3 }, { fino: 99 }] }, S).join()).toMatch(/copione/);
   });
 
+  it("un taglio può stare in un altro luogo, e sfumarci: chi esce resta nel suo", () => {
+    const r: Regia = { ...BASE, fondale: "tramonto", tagli: [{ fino: 1 }, { fino: 99, luogo: "altura", fondale: "albaLavata", sfuma: 0.5 }] };
+    const dove = (f: { luogo: string; fondale: string } | undefined) => [f?.luogo, f?.fondale];
+    expect(dove(fotogrammaA(r, S, 0.5))).toEqual(["soglia", "tramonto"]);
+    const meta = fotogrammaA(r, S, 1.25);
+    expect(dove(meta)).toEqual(["altura", "albaLavata"]);
+    expect(dove(meta.uscente?.quadro)).toEqual(["soglia", "tramonto"]);
+    expect(difetti(r, S)).toEqual([]);
+  });
+
   it("la bocca si muove solo mentre si parla", () => {
     expect(boccaDi(S.voci, "zara", 0.3)).toBe(0);
     expect(boccaDi(S.voci, "zara", 0.7)).toBeGreaterThan(0.6);
@@ -88,6 +98,13 @@ describe("cel · il motore", () => {
     expect(difetti({ ...BASE, tagli: [{ fino: 3 }, { fino: 4 }] }, S).join()).toMatch(/dura 2\.0s/);
     expect(difetti({ ...BASE, camera: () => ({ x: NaN, y: 0, z: 1 }) }, S)).toHaveLength(1);
     expect(difetti({ ...BASE, camera: () => ({ x: 0, y: 0, z: 0 }) }, S).join()).toMatch(/zoom/);
+  });
+
+  it("il riflesso è solo dati, e un numero rotto si vede", () => {
+    const con = (sfuma: number): Regia => ({ ...BASE, attori: (i) => BASE.attori(i).map((a) => ({ ...a, riflesso: { y: 900, sfuma } })) });
+    expect(fotogrammaA(con(0.4), S, 0.7).attori[0].riflesso).toEqual({ y: 900, sfuma: 0.4 });
+    expect(difetti(con(0.4), S)).toEqual([]);
+    expect(difetti(con(NaN), S).join()).toMatch(/riflesso.sfuma non è un numero/);
   });
 
   it("il tempo che fa: brezza se la regia non dice niente, e basta dire quello che cambia", () => {
@@ -131,8 +148,8 @@ describe("cel · il motore", () => {
 });
 
 describe("cel · le luci", () => {
-  it("ci sono tutte e sei, con colori scritti per intero", () => {
-    expect(Object.keys(LUCI).sort()).toEqual(["albaFredda", "albaLavata", "giorno", "notteTempesta", "tardoPomeriggio", "tramonto"]);
+  it("ci sono tutte, con colori scritti per intero", () => {
+    expect(Object.keys(LUCI).sort()).toEqual(["albaFredda", "albaLavata", "giorno", "notteLuna", "notteTempesta", "tardoPomeriggio", "tramonto"]);
     const colori = (L: Luce) => [L.ombra, L.filo.colore, L.tinta.alto, L.tinta.mezzo, L.tinta.basso, L.alone.colore];
     for (const L of Object.values(LUCI)) for (const c of colori(L)) expect(c).toMatch(/^#[0-9a-f]{6}$/);
   });
@@ -206,7 +223,7 @@ describe.each(conRegie)("cel · le regie di %s", (id) => {
       for (const tipo of new Set(ff.flatMap((f) => f.cose.map((c) => c.tipo)))) {
         expect([`${tipo}.ts`, `${tipo}/index.ts`].some((p) => existsSync(join(CEL, "inserti", p))), tipo).toBe(true);
       }
-      expect(existsSync(join(CEL, "luoghi", regia.luogo, "index.ts")), regia.luogo).toBe(true);
+      for (const l of new Set(ff.map((f) => f.luogo))) expect(existsSync(join(CEL, "luoghi", l, "index.ts")), l).toBe(true);
     }
   });
 

@@ -11,7 +11,7 @@
 import { Defs } from "./svg";
 import { type Camera, type Fotogramma, type Livello, type Piano, componiPiano } from "./fotogramma";
 import { clamp, smooth } from "./tempo";
-import { strato, type Didascalia, type Titolo } from "./didascalie";
+import { strato, type Didascalia, type Titolo, type Versione } from "./didascalie";
 import { vitaCamera } from "./vita";
 
 /** Come si entra in un'inquadratura. */
@@ -98,8 +98,20 @@ export interface Inquadratura {
   ambiente?: Ambiente;
   /** Un brano che suona sotto l'inquadratura (una canzone: la ninna-nanna…). */
   brano?: UsoBrano;
-  /** Disegna al tempo locale t della storia (secondi dall'inizio dell'inquadratura). */
-  disegna(t: number, defs: Defs, scena: InScena): Disegno;
+  /** Una coda che c'è solo quando l'episodio si guarda da solo: nel film si salta. Sta in fondo. */
+  solo?: "episodio";
+  /**
+   * Disegna al tempo locale t della storia (secondi dall'inizio dell'inquadratura).
+   * Serve solo alla prima versione dei cartoni: col motore nuovo le immagini stanno in
+   * cartoni/episodi/<ep>/cel/, e qui non si mette.
+   */
+  disegna?(t: number, defs: Defs, scena: InScena): Disegno;
+}
+
+/** Il disegno di un'inquadratura della prima versione; chi non ce l'ha si gira con cartoni/cel/gira.ts. */
+function disegno(q: Inquadratura, t: number, defs: Defs): Disegno {
+  if (!q.disegna) throw new Error(`«${q.id}» non ha \`disegna\`: si gira col motore nuovo (cartoni/cel/gira.ts)`);
+  return q.disegna(t, defs, MUTA(t));
 }
 
 export interface Episodio {
@@ -116,6 +128,19 @@ export interface Posto {
   indice: number;
   inizio: number;
   fine: number;
+}
+
+/**
+ * L'episodio com'è da solo, o com'è nel film: titoli e code che valgono per l'altra versione
+ * si tolgono (docs/REGIA_FILM.md). I tempi di quello che resta non cambiano, per questo si
+ * possono togliere solo inquadrature in fondo.
+ */
+export function perVersione<E extends Episodio>(ep: E, v: Versione): E {
+  const tenute = ep.inquadrature.filter((q) => !q.solo || q.solo === v);
+  if (tenute.some((q, n) => q !== ep.inquadrature[n])) throw new Error(`${ep.id}: le inquadrature con «solo» stanno in fondo all'episodio`);
+  if (!tenute.length) throw new Error(`${ep.id}: nel ${v} non resta niente`);
+  const inquadrature = tenute.map((q) => (q.titoli?.some((x) => x.solo && x.solo !== v) ? { ...q, titoli: q.titoli.filter((x) => !x.solo || x.solo === v) } : q));
+  return { ...ep, inquadrature };
 }
 
 /** Dove cade ogni inquadratura sulla linea del tempo. */
@@ -144,7 +169,7 @@ export function postoA(sc: Posto[], t: number): Posto {
 
 function piano(p: Posto, tLoc: number, opacita: number): { piano: Piano; defs: string; velo?: Disegno["velo"] } {
   const defs = new Defs(`${p.q.id}-`);
-  const d = p.q.disegna(tLoc, defs, MUTA(tLoc));
+  const d = disegno(p.q, tLoc, defs);
   return { piano: componiPiano(p.q.id, d.livelli, cameraViva(p.q, d, tLoc), opacita), defs: defs.markup(), velo: d.velo };
 }
 
@@ -175,7 +200,7 @@ export function cameraViva(q: Inquadratura, d: Disegno, tLoc: number): Camera {
  */
 export function velocitaCamera(q: Inquadratura, cam: Camera, tLoc: number): number {
   const t2 = tLoc >= PASSO_CAMERA ? tLoc - PASSO_CAMERA : tLoc + PASSO_CAMERA;
-  const c2 = q.disegna(t2, new Defs("v-", true), MUTA(t2)).cam;
+  const c2 = disegno(q, t2, new Defs("v-", true)).cam;
   const dx = (cam.x - c2.x) * cam.zoom;
   const dy = (cam.y - c2.y) * cam.zoom;
   const dz = Math.abs(Math.log(cam.zoom / Math.max(1e-6, c2.zoom))) * 540;

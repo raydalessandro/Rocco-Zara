@@ -86,7 +86,6 @@ Ogni nota ha: scena e secondo, che cosa si vede, gravità (**blocca**, **da corr
 - **Brani sotto più scene**: oggi un brano sta in una sola inquadratura. Va permesso a una `Sezione` della partitura (da/a
   inquadratura) di suonare un taglio di un brano. Il motore non cambia: le sezioni seguono già i tempi veri; in
   `cartoni/render/suona.ts` si aggiunge solo la lettura di quei posti. → `cartoni-musica`, d'accordo con `cartoni-voci`
-- **Versione film**: `monta.ts --stagione` mette in fila gli episodi coi loro titoli e «continua in…». Serve segnare nel copione quali
-  titoli e quali code valgono solo per l'episodio da solo, e saltarli nel film (`docs/REGIA_FILM.md`). → `cartoni-motore`
-- **Copione**: ogni inquadratura deve ancora avere `disegna`, che serve solo alla prima versione. Va reso
-  facoltativo prima di ep05. → `cartoni-motore`
+- **Passaggi del film**: `monta.ts --film` unisce gli episodi sul nero, come sono. Le dissolvenze tra episodi e i suoni che
+  cominciano sul nero (`cartoni/film/ritmo.md`, «I passaggi») vanno ancora fatti. → `cartoni-motore`
+- **Titoli solo dell'episodio**: segnati in ep01; in ep02-ep04 li segna chi li gira (`solo`, `docs/CEL.md`). → `cartoni-montaggio`

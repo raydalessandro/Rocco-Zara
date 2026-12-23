@@ -24,4 +24,18 @@ export interface PosaRocco extends PosaBase {
   basso?: number;
   /** la salita sotto le zampe (radianti; positivo = sale davanti a lui) */
   salita?: number;
+  /** seduto come un cane, 0…1: il sedere a terra, le zampe davanti dritte */
+  siede?: number;
+  /** le zampe strette sotto di sé, 0…1: quando lo spazio è poco (la barca) */
+  raccolto?: number;
+  /** l'altezza su cui poggia la zampa davanti che si vede (px): il bordo di una barca, un gradino */
+  gradino?: number;
+  /** la nuvoletta del fiato, 0…1: 0 niente, poi esce, si allarga e a 1 è svanita */
+  fiato?: number;
+  /** l'acqua in cui sta: quanto è alta da dove poggia (px). Sotto non si vede: lì c'è l'acqua del luogo */
+  acqua?: number;
+  /** la corrente che gli sbatte addosso, −1…1 (positivo = sul suo fianco sinistro) */
+  corrente?: number;
+  /** coperto di fango, 0…1: sale dalle zampe alla schiena */
+  fango?: number;
 }

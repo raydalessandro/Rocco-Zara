@@ -62,6 +62,25 @@ export interface Attore<Posa extends PosaBase = PosaBase> {
    * nell'acqua). Il taglio è dritto: davanti ci va qualcosa che lo copre
    */
   finoA?: number;
+  /** la sua immagine nell'acqua, sotto a tutte le figure */
+  riflesso?: Riflesso;
+}
+
+/** Una figura riflessa nell'acqua. Tutto può cambiare nel tempo: una foglia lo rompe, poi si ricompone. */
+export interface Riflesso {
+  /**
+   * la quota y del pelo dell'acqua: la figura si capovolge lì sotto. Senza, l'acqua è vista
+   * dall'alto, con gli occhi di chi ci si specchia: la figura resta dritta e riempie dove la metti
+   */
+  y?: number;
+  /** quanto è incerto: 0 netto come uno specchio … 1 i bordi si perdono */
+  sfuma: number;
+  /** quanto si vede, 0…1 (0,75) */
+  forza?: number;
+  /** quanto trema, 0…1 (0,25) */
+  onda?: number;
+  /** solo il riflesso: la figura sta fuori quadro */
+  solo?: boolean;
 }
 
 /** Un oggetto o un effetto: ramo, schegge, stormo, pietra… */
@@ -90,7 +109,7 @@ export interface Camera {
 export type Fuoco = "tutto" | "terra" | "figure";
 
 // -------------------------------------------------------------------- luce --
-export type NomeLuce = "albaFredda" | "giorno" | "tardoPomeriggio" | "tramonto" | "notteTempesta" | "albaLavata";
+export type NomeLuce = "albaFredda" | "giorno" | "tardoPomeriggio" | "tramonto" | "notteTempesta" | "albaLavata" | "notteLuna";
 
 export interface Luce {
   /** tinta delle ombre nette sui personaggi (moltiplica quella del pezzo; bianco = giorno) */
@@ -127,6 +146,8 @@ export interface Meteo {
   nebbia: number;
   /** sole sull'acqua, 0…1 */
   luccichii: number;
+  /** la piena: 0 (o niente) è l'acqua di sempre, 1 il punto più alto. La sentono i luoghi d'acqua */
+  piena?: number;
 }
 
 // ------------------------------------------------------------------- luogo --
@@ -174,6 +195,9 @@ export interface Taglio {
    * finisce il taglio di prima, che intanto va avanti sotto: tempi e voci non cambiano
    */
   sfuma?: number;
+  /** un altro luogo solo per questo taglio (default: quello della regia), con la sua versione dipinta */
+  luogo?: string;
+  fondale?: NomeLuce;
 }
 
 /** Una battuta della scena, coi tempi veri della voce. */
