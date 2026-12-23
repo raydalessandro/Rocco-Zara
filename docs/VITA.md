@@ -51,6 +51,6 @@ I luoghi con uno strato solo (`anguicorte_cerchio`, `forterocca_pozzo`, `orlo_pi
    quella dello strato: la cosa si dipinge subito dopo. L'ordine è l'importanza.
 2. Una specie nuova è una riga in `vita/forme.ts`: arriva nei dati, e non fa rigirare gli altri. Una cosa nuova è un file suo, `cartoni/cel/inserti/vita_<nome>.ts`: così chi non la usa non si rigira.
 3. Colori con `lontano(f, aria)` di `vita/tinte.ts`; movimento da `tempoAria(f)` e `dado(seme)`; piccolo, lento, poco contrasto.
-4. `npx tsx cartoni/cel/gira.ts --prova cartoni/cel/vita/prova.ts --foglio 57` e poi `test/cartoni.vita.test.ts`.
+4. `npx tsx cartoni/cel/gira.ts --prova cartoni/cel/vita/prova.ts --foglio 56` e poi `test/cartoni.vita.test.ts`.
 
 **Il render**: 3 secondi di ep03 s01b a 1920, 22,2 s senza e 22,9 s con la vita (23/12/2026): circa il 3% in più.
