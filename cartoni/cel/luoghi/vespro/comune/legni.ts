@@ -38,7 +38,7 @@ export function palo(c: C, luce: NomeLuce, x: number, y0: number, y1: number, g:
   c.globalAlpha = 1;
 }
 /** Una trave tra due punti. */
-function trave(c: C, luce: NomeLuce, a: P, b: P, g: number, k: number, r: () => number): void {
+export function trave(c: C, luce: NomeLuce, a: P, b: P, g: number, k: number, r: () => number): void {
   const t = tono(luce);
   const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const n = Math.max(1, Math.round(L / (g * 6)));

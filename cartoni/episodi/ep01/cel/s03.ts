@@ -4,6 +4,7 @@ import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { VELOCE, ombra, vita, zara } from "./zara_sola";
 
@@ -55,7 +56,7 @@ function lei(i: Istante, t: number): { x: number; posa: PosaZara } {
   };
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s03", {
   luogo: "soglia",
   cielo: 2,
   tagli: [{ fino: 2.75 }, { fino: 5.6, fuoco: "terra", primoPiano: false }, { fino: 99 }],
@@ -81,4 +82,4 @@ export const regia: Regia = {
     const { x } = lei(i, i.q);
     return ombra(x, i.taglio.n === 2 ? 1235 : TERRA, i.taglio.n === 2 ? 205 : 250);
   },
-};
+});

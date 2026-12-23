@@ -20,7 +20,8 @@ più tempo lo prende, e la mappa si corregge. Le scelte che cambiano il film (du
 
 ## Come si stima una durata
 
-Si misura sull'episodio finito, non sulla prosa letta ad alta voce. Ep01, 403 secondi:
+Si misura sull'episodio finito, non sulla prosa letta ad alta voce. Ep01 al primo montaggio, 403 secondi (coi passaggi più lenti sono 422,
+e 2,0 parole al secondo):
 
 - 38 secondi di coda cantata, 365 di storia;
 - 778 parole dette sulle 1670 della prosa (47%), quindi **2,1 parole al secondo**, silenzi compresi;
@@ -60,8 +61,8 @@ Lo stesso girato serve a due montaggi. Che il film sia uno o siano due non cambi
 | Coda | corta | solo quella di ep01, perché ci sta la canzone |
 | Titoli di coda | no | in fondo a ogni film |
 
-Perché funzioni, i titoli stanno solo in testa o in coda, **mai sotto la narratrice o in una scena di storia**. Il motore
-oggi monta gli episodi così come sono: la versione film è un debito aperto in `docs/REPARTI_CARTONI.md`.
+Perché funzioni, i titoli stanno solo in testa o in coda, **mai sotto la narratrice o in una scena di storia**. Nel
+copione si segnano con `solo` (`docs/CEL.md`); poi `gira.ts --episodio epNN --monta --film` e `monta.ts --film 1`.
 
 ## I passaggi: quando si sfuma e quando si stacca
 
