@@ -68,6 +68,9 @@ export const regia: Regia = {
 
 - **Il tempo che fa** è `meteo: (i) => ({ pioggia: 0.6, vento: 0.8 })`: lo dice la regia, lo dipinge il luogo. Senza,
   c'è una brezza. `cielo` sceglie il disegno delle nuvole (senza, ogni scena ha il suo).
+- **Un passaggio sfumato dentro la scena** (cambia il giorno, l'ora, la luce) è `sfuma` sul taglio in cui si entra:
+  `{ fino: 17.7, sfuma: 1.2 }`. Il taglio di prima va avanti sotto per quei secondi, e tempi e voci non cambiano: per
+  questo il suo `i.taglio.u` arriva a 1 quando la dissolvenza finisce. Fra due scene c'è `entrata`, nel copione.
 - **Chi sta in una barca o nell'acqua** ha `finoA`: sotto quella quota y del mondo non si disegna. Il taglio è dritto,
   quindi davanti ci vuole qualcosa che lo copra (lo scafo, il pelo dell'acqua).
 - **I titoli di testa e di coda** sono nel copione (`titoli`) e li mette il motore, sopra a tutto. La regia non fa

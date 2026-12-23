@@ -171,6 +171,11 @@ export interface Taglio {
   fuoco?: Fuoco;
   /** i ciuffi sfocati davanti all'obiettivo (default: sì) */
   primoPiano?: boolean;
+  /**
+   * secondi di dissolvenza con cui si entra in questo taglio (senza: stacco netto). Comincia dove
+   * finisce il taglio di prima, che intanto va avanti sotto: tempi e voci non cambiano
+   */
+  sfuma?: number;
 }
 
 /** Una battuta della scena, coi tempi veri della voce. */
@@ -277,6 +282,8 @@ export interface Fotogramma {
   velo: Velo | null;
   /** solo dove ce ne sono: sopra a tutto */
   titoli?: TitoloInQuadro[];
+  /** solo durante una dissolvenza dentro la scena: il taglio che se ne va, e quanto si vede ancora (0..1) */
+  uscente?: { quadro: Fotogramma; forza: number };
 }
 
 // ----------------------------------------------------------------- disegno --

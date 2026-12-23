@@ -56,6 +56,25 @@ describe("cel · il motore", () => {
     expect(fotogrammaA({ ...BASE, tagli: [{ fino: 1 }, { fino: 99 }] }, S, 1.5).camera.z).toBeCloseTo(1.5);
   });
 
+  it("un taglio con sfuma: quello di prima va avanti sotto e se ne va piano; senza, stacco netto", () => {
+    const con: Regia = { ...BASE, tagli: [{ fino: 1, fuoco: "terra" }, { fino: 99, sfuma: 0.5 }] };
+    const senza: Regia = { ...con, tagli: [{ fino: 1, fuoco: "terra" }, { fino: 99 }] };
+    const meta = fotogrammaA(con, S, 1.25);
+    expect(meta.uscente?.forza).toBeCloseTo(0.5);
+    expect([meta.fuoco, meta.uscente?.quadro.fuoco]).toEqual(["tutto", "terra"]);
+    expect(meta.uscente?.quadro.t).toBe(1.25);
+    // chi esce non si ferma: il suo conto arriva a 1 alla fine della dissolvenza
+    expect(meta.uscente?.quadro.camera.z).toBeCloseTo(1 + 1.25 / 1.5);
+    // chi entra è uguale a prima, e fuori dalla dissolvenza non resta niente
+    const { uscente: _, ...entra } = meta;
+    expect(entra).toEqual(fotogrammaA(senza, S, 1.25));
+    expect(fotogrammaA(con, S, 1.5)).toEqual(fotogrammaA(senza, S, 1.5));
+    expect("uscente" in fotogrammaA(senza, S, 1.1)).toBe(false);
+    expect(difetti(con, S)).toEqual([]);
+    expect(difetti({ ...con, tagli: [{ fino: 1 }, { fino: 99, sfuma: 1.4 }] }, S).join()).toMatch(/sfuma per 1.4s, ma dura 1.0s/);
+    expect(difetti({ ...con, tagli: [{ fino: 1, sfuma: 0.3 }, { fino: 99 }] }, S).join()).toMatch(/copione/);
+  });
+
   it("la bocca si muove solo mentre si parla", () => {
     expect(boccaDi(S.voci, "zara", 0.3)).toBe(0);
     expect(boccaDi(S.voci, "zara", 0.7)).toBeGreaterThan(0.6);
