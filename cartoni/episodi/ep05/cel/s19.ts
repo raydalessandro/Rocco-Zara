@@ -6,6 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { LUCE_ALBA_ROSA } from "../../../cel/luoghi/forterocca/comune/fuochi";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { alla, muto, quadro, rocco, tasso, testa } from "./comune";
 
 const T = { x: 2660, y: 1370 };
@@ -27,7 +28,7 @@ function attori(i: Istante): Attore[] {
     tasso(i, T.x, T.y, { yaw: -0.45, testaYaw: -0.4, testaPitch: 0.05 * mano, mani: [GIUNTE[0], [9 - 6 * mano, -100 - 12 * mano, 58 - 8 * mano]], sorriso: 0.6, ...(Math.abs(o.gx) > 0.02 ? o : { gx: -0.35, gy: 0 }) }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "forterocca_porta",
     fondale: "tramonto",
@@ -50,4 +51,4 @@ export const regia: Regia = recita(
     attori,
   },
   {},
-);
+), { quanto: 0.2 });

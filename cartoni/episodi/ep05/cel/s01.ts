@@ -3,6 +3,7 @@ import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { alPasso, alla, rocco, roccoVa, va, zara } from "./comune";
 
@@ -22,7 +23,7 @@ function attori(i: Istante): Attore[] {
     zara(i, 3480 + m.d, 1390, { ...alPasso(m, 1.1), inPiedi: 1, testaYaw: lerp(1, 0.7, su), testaPitch: -0.12 * su, gx: 0.3 }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "soglia_conca",
     fondale: "giorno",
@@ -45,4 +46,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "rocco", gesto: "allerta", su: "nelle orecchie", dopo: 0.3 }, { chi: "zara", gesto: "annusa", su: "acqua che cade", dopo: 0.4 }] },
-);
+));
