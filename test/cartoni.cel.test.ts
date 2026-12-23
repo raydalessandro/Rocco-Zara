@@ -232,7 +232,8 @@ describe.each(conRegie)("cel · le regie di %s", (id) => {
       }
       for (const l of new Set(ff.map((f) => f.luogo))) expect(existsSync(join(CEL, "luoghi", l, "index.ts")), l).toBe(true);
     }
-  });
+    // calcola tutti i fotogrammi dell'episodio: coi volti che recitano, su una macchina occupata, passa i 5 secondi
+  }, 30_000);
 
   it("chi parla ha la bocca che si muove, e non batte le ciglia sull'attacco", async () => {
     const { pronte } = await carica();
