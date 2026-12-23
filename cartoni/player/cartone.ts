@@ -8,7 +8,7 @@
 
 import { VOCI } from "../cast/voci";
 import { inSvg } from "../motore/fotogramma";
-import { type Episodio, durata, fotogramma, scaletta } from "../motore/montaggio";
+import { type Episodio, durata, fotogramma, perVersione, scaletta } from "../motore/montaggio";
 import { type Battute, type EpisodioConVoce, type Narrazione, conVoce } from "../motore/voce";
 
 /**
@@ -30,7 +30,8 @@ export interface Cartone {
 }
 
 /** Prepara il cartone di un episodio (già con le voci, se le ha). */
-export function cartone(ep: Episodio): Cartone {
+export function cartone(intero: Episodio): Cartone {
+  const ep = perVersione(intero, "episodio");
   const sc = scaletta(ep);
   return {
     id: ep.id,
