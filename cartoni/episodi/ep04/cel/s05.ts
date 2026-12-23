@@ -34,7 +34,7 @@ export const regia: Regia = {
     const k = conta % 4;
     const testa = lerp(occhi[(k + 3) % 4], occhi[k], rampa(((t - 1) / 0.85) % 1, 0, 0.35));
     return [
-      corre(2330, 205, 2, -14),
+      corre(2580, 205, 2, -14),
       corre(3260, 205, 5, -14),
       { chi: "custode", x: XC, y: argine(XC) + 6, posa: { yaw: -0.35, testaYaw: testa, collo: 0.75, testaPitch: 0.16 + 0.05 * Math.sin(t * 7.4), chiuso: batti(t, [2.2, 6.1]) } },
       nuota(2850, 1, 62),
