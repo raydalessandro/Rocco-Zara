@@ -11,7 +11,7 @@
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
 | 1. Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i due file del peso), `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
-| 12. Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,terreno}.ts`, `cartoni/cel/prove/peso.ts`, `docs/PESO.md` (come le figure stanno per terra) |
+| 12. Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,pianta,terreno}.ts`, `cartoni/cel/prove/{peso,terreno}.ts`, `docs/PESO.md` (come le figure stanno per terra) |
 | 2. Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
 | | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |
