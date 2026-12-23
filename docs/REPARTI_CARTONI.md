@@ -1,16 +1,17 @@
 # I REPARTI DEI CARTONI — chi fa che cosa, per tutta la saga
 
 > Doc-compagno degli agenti `cartoni-*`. Confermati da Ray il 23/12/2026 (la musica l'ha chiesta lui
-> lo stesso giorno, e così la regia del film intero e le inquadrature): undici reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
+> lo stesso giorno, e così la regia del film intero, le inquadrature e il peso): dodici reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
 > lo stile è `docs/STILE_CARTONI.md`; la serie, il copione e le voci sono in `docs/ANIMATORE.md`.
 
-## Gli undici reparti
+## I dodici reparti
 
 **Costruiscono una volta per tutte** (quello che fanno serve a tutti gli episodi dopo):
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| 1. Motore | `cartoni-motore` | `cartoni/cel/motore/`, `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
+| 1. Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i due file del peso), `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
+| 12. Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,terreno}.ts`, `cartoni/cel/prove/peso.ts`, `docs/PESO.md` (come le figure stanno per terra) |
 | 2. Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
 | | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |
