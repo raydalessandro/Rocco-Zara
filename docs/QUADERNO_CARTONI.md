@@ -37,3 +37,5 @@
   tutti: ora servono anche agli altri episodi.
 - **La regia si può fare prima delle voci**, su tempi stimati dal copione, se i gesti sono agganciati alle battute. All'arrivo delle voci di ep03 si
   sono spostati soprattutto i tagli, che sono secondi fissi: 17 scene su 32 in un quarto d'ora.
+- **Gli oggetti si provano da tutte le direzioni, con la gente dentro.** La barca era stata guardata di spalle con la sola Brénta: con Rocco a bordo,
+  a prua lo scafo era bucato, e in ep02 l'ha visto Ray. Un foglio con 18 direzioni lo mostra in pochi secondi.

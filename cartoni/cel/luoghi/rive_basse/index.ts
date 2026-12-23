@@ -32,9 +32,9 @@ export const SALE = 270;
 /** Le tane: il centro della soglia. */
 export const TANE = [{ x: 3080, y: 1330 }, { x: 3640, y: 1300 }, { x: 4220, y: 1326 }] as const;
 
-/** La cima dell'argine: due spalle d'erba, e in mezzo il varco. */
+/** La cima dell'argine: due spalle d'erba, e in mezzo il varco. Chi ci sta sopra poggia una trentina di px più giù. */
 const spalla = (d: number) => liscio(clamp((d - VARCO.largo / 2) / 190));
-const cimaArgine = (x: number) => 1440 - spalla(Math.abs(x - VARCO.x)) * (290 + 90 * clamp((x - 2500) / 700) - 80 * clamp((x - 4500) / 700)) + Math.sin(x * 0.007) * 8;
+export const cimaArgine = (x: number) => 1440 - spalla(Math.abs(x - VARCO.x)) * (290 + 90 * clamp((x - 2500) / 700) - 80 * clamp((x - 4500) / 700)) + Math.sin(x * 0.007) * 8;
 const piede = (x: number) => 1420 + Math.sin(x * 0.005) * 8;
 const inTana = (x: number, y: number) => TANE.some((q) => ((x - q.x) / 190) ** 2 + ((y - q.y + 80) / 190) ** 2 < 1);
 const prato = prateria(W, VERDI_VESPRO, { da: 0, a: W, alto: (x) => cimaArgine(x), fondo: 1470, fitto: 10, h: [26, 56], seme: 1201, libero: (x, y) => inTana(x, y) || Math.abs(x - VARCO.x) < VARCO.largo / 2 + 60 || y > cimaArgine(x) + 130 });
