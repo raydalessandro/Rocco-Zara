@@ -16,7 +16,7 @@ export const regia: Regia = {
   luogo: "rivalba",
   cielo: 4,
   mondoDa: 42,
-  tagli: [{ fino: 5.9, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+  tagli: [{ fino: 5, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [3180, 900, 0.62], a: [3180, 840, 0.8], morbida: true }, { da: [3170, 640, 1.42], a: [3170, 620, 1.56], morbida: true }]), i.mondo),
   luce: () => MATTINO,
   meteo: () => ({ vento: 0.25, nebbia: 0.25, luccichii: 0.5 }),

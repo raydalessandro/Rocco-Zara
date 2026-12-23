@@ -9,7 +9,7 @@ import { POMERIGGIO, cervara, ombreDi, quando, zara } from "./comune";
 const TOCCHI = [[700, 1120], ...[0, 2, 4, 6].map((k) => [MASSI[k].x, MASSI[k].y]), [5700, 1000]];
 function attori(i: Istante): Attore[] {
   if (i.taglio.n === 0) {
-    const b = balzi(i.t, TOCCHI, 1.3, 0.68, 150);
+    const b = balzi(i.t, TOCCHI, 0.8, 0.62, 150);
     return b ? [{ chi: "camoscio", ...b }] : [];
   }
   // tutte e due verso i sassi; il soffio è già di là
@@ -25,7 +25,7 @@ export const regia: Regia = {
   fondale: "tardoPomeriggio",
   cielo: 3,
   mondoDa: 250,
-  tagli: [{ fino: 5.35, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+  tagli: [{ fino: 4.15, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [3100, 870, 0.72], a: [3200, 870, 0.74] }, { da: [5250, 850, 1.05], a: [5250, 840, 1.14], morbida: true }]), i.mondo),
   luce: () => POMERIGGIO,
   meteo: () => ({ vento: 0.15, nebbia: 0.12, luccichii: 0.7 }),

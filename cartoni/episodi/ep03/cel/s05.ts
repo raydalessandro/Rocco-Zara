@@ -32,7 +32,7 @@ export const regia: Regia = {
   luogo: "rivalba_molo",
   cielo: 2,
   mondoDa: 120,
-  tagli: [{ fino: 7.9, primoPiano: false }, { fino: 24.3, primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 6.5, primoPiano: false }, { fino: 20.3, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
     respiro(
       perTaglio(i, [

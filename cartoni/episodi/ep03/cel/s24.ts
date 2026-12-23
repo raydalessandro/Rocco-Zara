@@ -34,7 +34,7 @@ export const regia: Regia = {
   fondale: "albaFredda",
   cielo: 6,
   mondoDa: 800,
-  tagli: [{ fino: 5.4, primoPiano: false }, { fino: 11, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+  tagli: [{ fino: 4.7, primoPiano: false }, { fino: 9.7, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) =>
     respiro(
       perTaglio(i, [

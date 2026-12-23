@@ -27,7 +27,7 @@ export const regia: Regia = {
   luogo: "coppelle",
   fondale: "notteLuna",
   mondoDa: 672,
-  tagli: [{ fino: 9.6, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+  tagli: [{ fino: 7.6, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [FACCIA.zara - 10, 890, 1.55], a: [FACCIA.zara - 20, 850, 2.1], morbida: true }, { da: [2260, 900, 1.2], a: [2270, 890, 1.36], morbida: true }]), i.mondo),
   luce: () => LUCI.notteLuna,
   meteo: () => ({ vento: 0.08, nebbia: 0.22 }),

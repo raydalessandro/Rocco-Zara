@@ -22,7 +22,7 @@ function attori(i: Istante): Attore[] {
   const u = t - (FERMO + 2.4);
   const molla = u > 0 ? Math.exp(-3.5 * u) * Math.sin(u * 8) : 0;
   // girato di spalle, dopo un poco inclina la testa verso di lei
-  const verso = rampa(t, i.battute[0].a - 1.2, i.battute[0].a + 0.4);
+  const verso = rampa(t, i.battute[0].a - 0.2, i.battute[0].a + 1.4);
   const giu = 7 * siede + 5 * molla;
   const guarda = rampa(t, 1.6, 2.4) - rampa(t, FERMO + 1.6, FERMO + 2.6);
   return [

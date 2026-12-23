@@ -34,10 +34,10 @@ export const regia: Regia = {
   fondale: "tardoPomeriggio",
   cielo: 3,
   mondoDa: 210,
-  tagli: [{ fino: 9.4, primoPiano: false }, { fino: 13.6, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+  tagli: [{ fino: 7.5, primoPiano: false }, { fino: 11.7, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) => {
     if (i.taglio.n === 0) return respiro(camTra([1260, 930, 0.72], [1380, 940, 0.86], i.taglio.u, true), i.mondo);
-    if (i.taglio.n === 1) return { x: lerp(1330, 4980, rampa(i.t, i.battute[1].da - 0.2, i.battute[1].da + 3.9)) + 60, y: 960, z: 0.84 };
+    if (i.taglio.n === 1) return { x: lerp(1330, 4980, rampa(i.t, i.battute[1].da - 0.2, i.battute[1].da + 3.6)) + 60, y: 960, z: 0.84 };
     return respiro(camTra([5080, 790, 1.3], [5070, 760, 1.5], i.taglio.u, true), i.mondo);
   },
   luce: () => POMERIGGIO,

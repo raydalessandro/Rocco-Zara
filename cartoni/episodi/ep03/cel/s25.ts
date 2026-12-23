@@ -25,7 +25,7 @@ export const regia: Regia = {
   fondale: "albaFredda",
   cielo: 6,
   mondoDa: 816,
-  tagli: [{ fino: 7.2, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+  tagli: [{ fino: 5.9, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [2050, 890, 0.64], a: [2560, 900, 0.68] }, { da: [2170, 860, 1.06], a: [3000, 880, 1.16] }]), i.mondo),
   luce: () => LUCI.albaFredda,
   meteo: () => ({ vento: 0.12, nebbia: 0.35 }),

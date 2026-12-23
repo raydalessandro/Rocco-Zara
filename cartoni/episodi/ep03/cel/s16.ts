@@ -9,7 +9,8 @@ import { alPasso, ombreDi, quando, va, zara } from "./comune";
 
 /** Sotto il telo si lavora a scatti: tec, tec-tec. */
 const lavora = (t: number) => {
-  const u = ((t % 2.3) + 2.3) % 2.3;
+  if (t < 0) return 0;
+  const u = t % 2.3;
   return Math.max(Math.exp(-7 * u), u > 0.5 ? Math.exp(-7 * (u - 0.5)) : 0, u > 0.78 ? Math.exp(-7 * (u - 0.78)) : 0);
 };
 const nave = (i: Istante) => barca({ x: MOLO.barca, y: MOLO.acqua, t: i.mondo, telo: 1, muove: 0.15 + 0.6 * lavora(i.t - 2.4) });
@@ -34,7 +35,7 @@ export const regia: Regia = {
   luogo: "rivalba_molo",
   fondale: "notteLuna",
   mondoDa: 560,
-  tagli: [{ fino: 8.6, primoPiano: false }, { fino: 16.2, primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 8, primoPiano: false }, { fino: 14.6, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
     respiro(
       perTaglio(i, [

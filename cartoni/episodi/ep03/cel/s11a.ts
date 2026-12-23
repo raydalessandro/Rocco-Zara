@@ -19,7 +19,7 @@ export const regia: Regia = {
   fondale: "tramonto",
   cielo: 5,
   mondoDa: 300,
-  tagli: [{ fino: 7.2, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+  tagli: [{ fino: 6.1, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [2150, 860, 0.62], a: [2130, 900, 0.78], morbida: true }, { da: [2000, 880, 1.25], a: [2020, 860, 1.5], morbida: true }]), i.mondo),
   luce: () => LUCI.tramonto,
   meteo: () => ({ vento: 0.1, nebbia: 0.15, luccichii: 0.8 }),

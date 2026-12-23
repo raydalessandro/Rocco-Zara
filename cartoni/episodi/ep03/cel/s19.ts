@@ -16,7 +16,7 @@ function attori(i: Istante): Attore[] {
   }
   // da dietro, in punta di zampe; si gira, e si lascia andare giù
   const arriva = siede.da + 0.4;
-  const m = va(t, cade.da + 1.2, arriva - cade.da - 1.2, 620);
+  const m = va(t, cade.da + 0.2, arriva - cade.da - 0.2, 620);
   const g = rampa(t, arriva - 0.1, arriva + 0.9);
   const giu = rampa(t, arriva + 0.7, arriva + 1.7);
   const male = rampa(t, siede.a - 1.9, siede.a - 0.7);
@@ -30,7 +30,7 @@ export const regia: Regia = {
   luogo: "coppelle",
   fondale: "notteLuna",
   mondoDa: 632,
-  tagli: [{ fino: 9.6, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 9.7, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [2090, 890, 1.5], a: [2090, 880, 1.7], morbida: true }, { da: [2180, 1130, 0.9], a: [2190, 1130, 0.98], morbida: true }]), i.mondo),
   luce: () => LUCI.notteLuna,
   meteo: () => ({ vento: 0.08, nebbia: 0.2 }),

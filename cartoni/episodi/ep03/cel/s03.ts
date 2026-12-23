@@ -35,7 +35,7 @@ export const regia: Regia = {
   luogo: "rivalba_molo",
   cielo: 1,
   mondoDa: 60,
-  tagli: [{ fino: 7.9, primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: 4.5, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [{ da: [2180, 930, 0.68], a: [2230, 940, 0.76], morbida: true }, { da: [ZARA - 10, 920, 1.1], a: [ZARA - 10, 900, 1.3], morbida: true }]), i.mondo),
   luce: () => LUCI.giorno,
   meteo: () => ({ vento: 0.25, nebbia: 0.15, luccichii: 0.5 }),

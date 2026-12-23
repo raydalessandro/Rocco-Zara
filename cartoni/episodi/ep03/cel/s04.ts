@@ -47,7 +47,7 @@ export const regia: Regia = {
   luogo: "rivalba",
   cielo: 1,
   mondoDa: 70,
-  tagli: [{ fino: 7.45, primoPiano: false }, { fino: 13.2, primoPiano: false }, { fino: 22.4, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+  tagli: [{ fino: 7.8, primoPiano: false }, { fino: 13, primoPiano: false }, { fino: 21.9, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
   camera: (i) =>
     respiro(
       perTaglio(i, [
