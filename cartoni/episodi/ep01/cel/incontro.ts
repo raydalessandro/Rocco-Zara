@@ -1,65 +1,84 @@
-// Quello che s12, s13 e s14 hanno in comune: i due in cima alla Soglia, faccia a faccia.
+// Quello che le scene dell'incontro (s11–s14) hanno in comune: dove stanno i due in cima alla
+// Soglia, come stanno quando nessuno fa niente, e come ci si aggancia alle parole.
 //
-// Vengono dalla prova di 49 secondi, che contava i secondi tutti di fila: `prova`
-// riporta il tempo della scena a quel conto. Chi rifà la regia di queste scene
-// aggancia le azioni alle battute (i.battute) e può togliere questo file.
+// Nessun secondo scritto a mano nella recitazione: `quando(b, "le zampe")` dice a che punto
+// della battuta arriva una parola, così se una ripresa cambia i gesti la seguono. Di fissi ci
+// sono solo gli stacchi (`tagli`), messi nelle pause.
 
+import { fermo, ombraSotto } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import type { PosaZara } from "../../../cel/cast/zara/posa";
-import type { Attore, OmbraATerra } from "../../../cel/motore/contratti";
+import type { Attore, Battuta, Istante, OmbraATerra } from "../../../cel/motore/contratti";
 import { batti, lerp, ondeggia } from "../../../cel/motore/numeri";
 
-/** Il secondo della prova in cui comincia ogni scena. */
-export const DA = { s12: -0.3, s13: 19.796, s14: 28.123 } as const;
-
-/** Dove poggiano: Zara; Rocco prima e dopo il passo del CRACK. */
+/** Dove poggiano, in cima. */
 export const TERRA = 1190;
 export const X_ZARA = 1080;
-export const X_ROCCO = { prima: 1955, dopo: 1862 } as const;
-/** In certi stacchi uno dei due si sposta, per non restare tagliato dal bordo: si bara, come sul set. */
-export const SCOSTA = { zara: -230, rocco: 190 } as const;
+export const X_ROCCO = 1880;
+/** Il ramo secco sotto la zampa davanti di Rocco. */
+export const RAMO = { x: X_ROCCO - 50, y: 1258 } as const;
+/** Il sole è basso a destra, alle spalle di Rocco: il cielo è lo stesso per tutto l'incontro. */
+export const CIELO = 2;
+export const MONDO = 40;
 
-/** Rocco fermo che respira, un po' in pena. `t`: secondi della prova. */
-export const roccoFermo = (t: number, bocca: number): PosaRocco & { orecchie: [number, number]; chiuso: number } => ({
-  yaw: -0.85,
-  testaYaw: -0.72,
-  testaPitch: 0.16,
-  testaRoll: ondeggia(t * 0.6, 2) * 0.02,
+type Posa<P> = P & { orecchie: [number, number]; chiuso: number };
+
+/** A che secondo della scena arriva una parola: la voce va a passo quasi costante, basta contare le lettere. */
+export function quando(b: Battuta, parola: string): number {
+  const k = b.testo.indexOf(parola);
+  if (k < 0) throw new Error(`«${parola}» non c'è in «${b.testo}»`);
+  return lerp(b.da, b.a, k / b.testo.length);
+}
+
+/** Le ciglia, mai mentre `chi` attacca a parlare. */
+export const ciglia = (i: Istante, chi: string, istanti: readonly number[]): number =>
+  batti(i.t, istanti.filter((a) => !i.battute.some((b) => b.chi === chi && a > b.da - 0.45 && a < b.da + 0.3)));
+
+/** Rocco che aspetta: respira, un orecchio per volta, un po' in pena. */
+export const roccoSta = (i: Istante, istanti: readonly number[] = []): Posa<PosaRocco> => ({
+  ...fermo(i.mondo),
+  testaYaw: -0.72 + ondeggia(i.mondo * 0.35, 4) * 0.02,
+  testaPitch: 0.16 + Math.sin(i.mondo * 1.9 - 0.6) * 0.012,
   gx: -0.5,
   gy: 0.4,
   sorriso: 0.05,
-  pena: 0.45,
-  resp: Math.sin(t * 1.9),
-  orecchie: [ondeggia(t * 0.9, 1) * 0.08, ondeggia(t * 0.8, 5) * 0.08],
-  chiuso: Math.max(0.06, batti(t, [1.6, 4.9, 7.9, 12.6, 13.0, 16.4, 19.3, 24.6, 27.7, 31.0, 32.6, 37.2, 38.4, 40.9, 44.6, 47.2])),
-  bocca,
+  pena: 0.4,
+  pup: 0.52,
+  chiuso: Math.max(0.05, ciglia(i, "rocco", istanti)),
+  bocca: i.bocca("rocco"),
 });
 
 /** Zara seduta che guarda in su. */
-export const zaraFerma = (t: number, bocca: number): PosaZara & { orecchie: [number, number]; chiuso: number } => ({
+export const zaraSta = (i: Istante, istanti: readonly number[] = []): Posa<PosaZara> => ({
   yaw: 0.66,
   testaYaw: 0.62,
   testaPitch: -0.2,
-  testaRoll: ondeggia(t * 0.6, 7) * 0.02,
+  testaRoll: ondeggia(i.mondo * 0.6, 7) * 0.02,
   gx: 0.45,
   gy: -0.5,
   sorriso: 0,
+  pup: 0.46,
   coda: 0,
-  orecchie: [ondeggia(t, 3) * 0.07, ondeggia(t * 1.1, 9) * 0.07],
-  chiuso: Math.max(0.05, batti(t, [2.4, 11.9, 13.4, 21.3, 24.6, 28.0, 35.2, 42.75, 44.2, 47.6])),
-  bocca,
+  resp: Math.sin(i.mondo * 2.2),
+  orecchie: [ondeggia(i.mondo, 3) * 0.07, ondeggia(i.mondo * 1.1, 9) * 0.07],
+  chiuso: Math.max(0.04, ciglia(i, "zara", istanti)),
+  bocca: i.bocca("zara"),
 });
 
-export const rocco = (x: number, posa: PosaRocco): Attore<PosaRocco> => ({ chi: "rocco", x, y: TERRA, posa, bordo: 0.95 });
-export const zara = (x: number, posa: PosaZara): Attore<PosaZara> => ({ chi: "zara", x, y: TERRA, posa });
+export const rocco = (x: number, posa: PosaRocco, altro: Partial<Attore> = {}): Attore => ({ chi: "rocco", x, y: TERRA, posa, bordo: 0.95, ...altro });
+export const zara = (x: number, posa: PosaZara, altro: Partial<Attore> = {}): Attore => ({ chi: "zara", x, y: TERRA, posa, ...altro });
 
-/**
- * Le ombre a terra dei due. `avanza` 0…1: quanto quella di Rocco è arrivata su Zara;
- * `sera` 0…1: quanto si allungano col sole basso.
- */
-export const ombreATerra = (xr: number, xz: number, avanza = 0, sera = 0): OmbraATerra[] => [
-  { x: xr - lerp(120, 330, avanza) - sera * 120, y: 1212, a: lerp(430, 640, avanza) + sera * 160, b: 62, forza: 0.62 },
-  { x: xr + 30, y: 1200, a: 300, b: 34, forza: 0.5 },
-  { x: xz - 90 - sera * 130, y: 1206, a: 270 + sera * 140, b: 38, forza: 0.6 },
-  { x: xz + 10, y: 1196, a: 150, b: 20, forza: 0.5 },
+/** Dentro l'ombra di lui: niente filo di sole, e il fresco addosso. */
+export const NELL_OMBRA: Partial<Attore> = { bordo: 0.2, ombraAddosso: { x: -500, forza: 0.36 } };
+
+/** L'ombra sotto di lei. */
+export const ombraZara = (x: number, y = TERRA, lunga = 215): OmbraATerra[] => [
+  { x: x - 20, y: y + 10, a: lunga, b: 36, forza: 0.55 },
+  { x: x + 6, y: y + 6, a: lunga * 0.62, b: 20, forza: 0.45 },
+];
+/** Le ombre dei due; `avanza` 0…1: quanto quella di Rocco è arrivata fino a lei. */
+export const ombreDeiDue = (xr: number, xz: number, avanza = 0): OmbraATerra[] => [
+  ...ombraSotto(xr, TERRA, -0.85),
+  ...(avanza > 0 ? [{ x: lerp(xr - 60, (xr + xz) / 2 - 60, avanza), y: TERRA + 14, a: lerp(380, (xr - xz) / 2 + 330, avanza), b: 64, forza: 0.6 }] : []),
+  ...ombraZara(xz),
 ];
