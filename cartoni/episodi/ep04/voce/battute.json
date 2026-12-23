@@ -11,14 +11,14 @@
    "impronta": "d1dbd3fd"
   },
   "zara": {
-   "voce": "sara-ragazza",
-   "stato": "provino",
-   "impronta": "502042fd"
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
   },
   "rocco": {
-   "voce": "nicola-grande",
-   "stato": "provino",
-   "impronta": "4dc6fc0c"
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
   },
   "custode": {
    "voce": "george-custode",
@@ -96,46 +96,6 @@
    "file": "s34-0-2.ogg",
    "bocca": "258888107884036888777755765133688876543300"
   },
-  "s14/0/0": {
-   "chi": "zara",
-   "voce": "sara-ragazza",
-   "testo": "Il peso prima,",
-   "durata": 1.199,
-   "file": "s14-0-0.ogg",
-   "bocca": "078871058875882167788887765410"
-  },
-  "s14/0/2": {
-   "chi": "zara",
-   "voce": "sara-ragazza",
-   "testo": "Poi la zampa. E il masso non ti dice niente.",
-   "durata": 2.571,
-   "file": "s14-0-2.ogg",
-   "bocca": "17888788527888805870588878888533588787057458706567877777600343100"
-  },
-  "s20/1/0": {
-   "chi": "zara",
-   "voce": "sara-ragazza",
-   "testo": "E si farà?",
-   "durata": 0.92,
-   "file": "s20-1-0.ogg",
-   "bocca": "388852388307877777655300"
-  },
-  "s18/0/0": {
-   "chi": "rocco",
-   "voce": "nicola-grande",
-   "testo": "Reggo io,",
-   "durata": 0.919,
-   "file": "s18-0-0.ogg",
-   "bocca": "04668866688888887763000"
-  },
-  "s38/0/0": {
-   "chi": "rocco",
-   "voce": "nicola-grande",
-   "testo": "Ho freddo alle ginocchia,",
-   "durata": 1.833,
-   "file": "s38-0-0.ogg",
-   "bocca": "0785338788568888788656678888874001267655553100"
-  },
   "s20/0/0": {
    "chi": "custode",
    "voce": "george-custode",
@@ -167,6 +127,46 @@
    "durata": 2.516,
    "file": "s44-0-1.ogg",
    "bocca": "057887068878885466778888534765001287762365057642576676666543310"
+  },
+  "s14/0/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Il peso prima,",
+   "durata": 1.064,
+   "file": "s14-0-0.ogg",
+   "bocca": "388810788756860568778877520"
+  },
+  "s14/0/2": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Poi la zampa. E il masso non ti dice niente.",
+   "durata": 3.149,
+   "file": "s14-0-2.ogg",
+   "bocca": "0787777774447644410431000000000000000067778888742357888706748623788887554004420"
+  },
+  "s20/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "E si farà?",
+   "durata": 0.8,
+   "file": "s20-1-0.ogg",
+   "bocca": "08886447840788887620"
+  },
+  "s18/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Reggo io,",
+   "durata": 0.639,
+   "file": "s18-0-0.ogg",
+   "bocca": "0588757887654210"
+  },
+  "s38/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Ho freddo alle ginocchia,",
+   "durata": 1.222,
+   "file": "s38-0-0.ogg",
+   "bocca": "1652268875588767545677610214310"
   }
  }
 }

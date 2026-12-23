@@ -74,8 +74,13 @@ async function main(): Promise<void> {
     if (e.clip && !file.has(e.clip.file)) file.set(e.clip.file, leggiRipresa(join(cartella, "voce", e.clip.file)));
   }
   if (file.size) {
-    const saga = JSON.parse(readFileSync(join(RADICE, "cartoni/voce/voce.json"), "utf8")) as { calore?: Calore };
-    riprese(voci, epV.voci, file, { ...CALORE_BASE, ...saga.calore }, VOCI);
+    const saga = JSON.parse(readFileSync(join(RADICE, "cartoni/voce/voce.json"), "utf8")) as {
+      calore?: Calore;
+      candidate: Record<string, { calore?: Partial<Calore> }>;
+    };
+    // la voce che narra può volere il suo calore e il suo timbro
+    const suo = narr ? saga.candidate[narr.voce]?.calore : undefined;
+    riprese(voci, epV.voci, file, { ...CALORE_BASE, ...saga.calore, ...suo }, VOCI);
   }
   // i brani registrati che l'episodio usa: nelle inquadrature e nella partitura
   let braniBus: Bus | undefined;

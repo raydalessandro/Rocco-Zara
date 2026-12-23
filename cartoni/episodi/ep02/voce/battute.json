@@ -11,14 +11,14 @@
    "impronta": "2097429e"
   },
   "rocco": {
-   "voce": "nicola-grande",
-   "stato": "provino",
-   "impronta": "4dc6fc0c"
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
   },
   "zara": {
-   "voce": "sara-ragazza",
-   "stato": "provino",
-   "impronta": "502042fd"
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
   }
  },
  "clip": {
@@ -176,27 +176,27 @@
   },
   "s20/0/0": {
    "chi": "rocco",
-   "voce": "nicola-grande",
+   "voce": "qwen-rocco",
    "testo": "È lontano, il cuore?",
-   "durata": 1.757,
+   "durata": 1.718,
    "file": "s20-0-0.ogg",
-   "bocca": "03888887883388777777876331488777765655211000"
+   "bocca": "2788888817764433200000000000002640588654430"
   },
   "s32/0/0": {
    "chi": "rocco",
-   "voce": "nicola-grande",
+   "voce": "qwen-rocco",
    "testo": "Posso reggerti il molo,",
-   "durata": 1.839,
+   "durata": 1.282,
    "file": "s32-0-0.ogg",
-   "bocca": "3888555588767887555688650288777887666666653200"
+   "bocca": "586555478888756884027766777655400"
   },
   "s29/1/0": {
    "chi": "zara",
-   "voce": "sara-ragazza",
+   "voce": "qwen-zara",
    "testo": "Grazie,",
-   "durata": 0.827,
+   "durata": 0.663,
    "file": "s29-1-0.ogg",
-   "bocca": "588888870345888766600"
+   "bocca": "13688750033366520"
   }
  }
 }

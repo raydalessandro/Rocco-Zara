@@ -436,9 +436,9 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
   ogni ruolo è `da-scegliere` (con una `provvisoria` e i suoi `provini`) o `scelta` (con
   la `voce`, e chi e quando). Due ruoli non hanno mai la stessa voce. Il test vieta le
   riprese con una voce diversa da quella del ruolo, e marca `provino` tutto quello che è
-  registrato prima della scelta. Scelta del 26/9/2026: la narratrice è **Paola, da
-  bambina** (`paola-bambina`); i personaggi sono ancora provvisori: Rocco `nicola-grande`,
-  Zara `sara-ragazza`, Cècca `sara-gazza`, il fratello `riccardo-ricordo`, da ep02
+  registrato prima della scelta. Scelte di Ray del 23/12/2026: la narratrice è `sibilia`
+  (prima era `paola-bambina`), Rocco `qwen-rocco`, Zara `qwen-zara`, Cècca `qwen-cecca`, il
+  fratello `qwen-fratello`. Gli altri sono ancora provvisori: da ep02
   Brénta `dora-barcaiola` e il Custode `george-custode`, da ep03 Cervara
   `siwis-cervara` (Sara e Siwis; in prova anche `emma-cervara`, più bassa e composta),
   da ep04 la Gente delle Rive `coro-rive` (in prova anche `voce-rive`, una voce sola).
@@ -447,7 +447,24 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
   fa leggere la stessa pagina a tutte le candidate; `--provini personaggi` fa dire a
   ogni personaggio le sue battute con ognuna delle sue voci in prova. Scelta fatta:
   `stato: "scelta"`, `voce: "<id>"`, e si rifanno le riprese.
-- **Una candidata** è un modello con pochi numeri: `motore` (`piper` o `kokoro`),
+- **Le voci che improvvisano** (`sibilia` e `qwen`): fatte per suonare vive in italiano, ogni
+  volta dicono la frase in un altro modo. `leggi_voce.py` ne fa più riprese, le fa trascrivere
+  da Whisper e tiene la più capita. Una voce `qwen` nasce da una ripresa scelta da Ray
+  (`cartoni/voce/riferimenti/`, il nome dopo la `@` in `modello`): il modello la imita, e le
+  battute già dette lì dentro (`dette` in `riferimenti.json`) si usano così come sono. Il
+  dizionario `pronuncia` per questi due motori non vale. Senza scheda grafica un episodio
+  chiede circa mezz'ora, e i due modelli non vanno fatti girare insieme (15 GB non bastano).
+- **La narratrice la leggerà Ray** (23/12/2026: per ora resta `sibilia`). L'elenco dei pezzi è
+  `episodi/ep01/voce/da_leggere.md` (`narra.ts --episodio ep01 --elenco`); le registrazioni si
+  mettono con `--importa <cartella>` dopo aver messo `voce: "ray"` alla narratrice in
+  `voce.json`: le durate sono quelle vere, e i tempi delle scene le seguono. Fino ad allora
+  non si registra altra narrazione: gli episodi in `rimandati` tengono la voce di prima.
+- **Il timbro si corregge nel missaggio**, non nelle riprese: una candidata può avere il suo
+  `calore` con un `timbro` (taglia-bassi, campane, acuti). Si guarda lo spettro accanto a
+  quello di una voce naturale: `sibilia` aveva 10 dB in meno sopra i 1200 Hz («sembra al
+  telefono»). E sotto chi parla effetti e ambiente scendono di 9-10 dB (`colonna.ts`): vento
+  e passi forti sembrano un difetto della voce.
+- **Una candidata** è un modello con pochi numeri: `motore` (`piper`, `kokoro`, `sibilia` o `qwen`),
   `modello` (il modello Piper, o la voce Kokoro), `lentezza` (1 = il suo passo; di più =
   più lenta), per Piper `variazione` e `cadenza` (quanto variano suono e ritmo), e
   `tono` (semitoni). Il `tono` fa la voce più acuta *e più piccola* (o più grave e più
@@ -493,7 +510,7 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
 - **Registrare**: `npx tsx cartoni/render/narra.ts --episodio epNN` registra la
   narratrice (`narrazione.json`) e le battute di ogni personaggio (`battute.json`) in
   `episodi/epNN/voce/`; `--chi zara,rocco` solo alcune voci, `--solo s05,s06` solo
-  alcune inquadrature. Serve python3 con `piper-tts` e `kokoro-onnx`, e ffmpeg; i modelli
+  alcune inquadrature. Serve python3 con le librerie del motore usato (`piper-tts`, `kokoro-onnx`; `transformers`, `qwen-tts` e `faster-whisper` per le voci scelte), e ffmpeg; i modelli
   stanno fuori dal repo (`--modelli` o `PIPER_VOCI`, li scarica la prima volta). Le
   riprese (Opus, una per pezzo) **si tengono**: i tempi del cartone dipendono dalla loro
   durata (e Piper non ridice mai una frase identica; Kokoro sì, sulla stessa macchina).
@@ -505,11 +522,10 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
   `voce.json`: se una voce cambia, dice quali episodi riregistrare
   (`narra.ts --episodio epNN --chi <ruolo>`), e `--solo` non mescola riprese fatte con
   impostazioni diverse. Il missaggio (`calore`, volume, stereo, eco) è lo stesso per
-  tutti gli episodi. La voce della narratrice resta quella di ep01 (Ray, 26/9/2026:
-  le prove rifatte, anche con le stesse impostazioni ma fuori dal cartone, gli sono
-  suonate più metalliche).
+  tutti gli episodi.
 - **Licenze.** Ogni candidata dichiara la sua in `voce.json` e va rispettata prima di
-  pubblicare. Kokoro: Apache 2.0. Riccardo (Piper): BSD del dataset M-AILABS. Paola
+  pubblicare. Sibilia dichiara Apache 2.0 ma non dice da quali registrazioni ha imparato: da
+  chiarire prima di pubblicare. Qwen3-TTS: Apache 2.0. Kokoro: Apache 2.0. Riccardo (Piper): BSD del dataset M-AILABS. Paola
   (Piper): dataset CC0 ma modello derivato da una voce inglese addestrata su dati *solo
   per ricerca*: per uso commerciale **non è pulita**.
 

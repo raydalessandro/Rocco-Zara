@@ -2,51 +2,77 @@
   "_cosa": "Le voci della saga: UNA narratrice e UNA voce per ogni personaggio, scelte da Ray e poi sempre quelle (test/cartoni.motore.test.ts lo controlla). Finché una voce è da-scegliere si usa la sua provvisoria e le riprese sono provini. Le candidate sono il vivaio: ogni ruolo ne prende una, due ruoli mai la stessa.",
   "narratrice": {
     "stato": "scelta",
-    "voce": "paola-bambina",
+    "voce": "sibilia",
     "scelta": {
       "da": "Ray",
-      "il": "2026-09-26",
-      "come": "Paola, un poco più lenta e più acuta: la voce di una bambina"
-    }
+      "il": "2026-12-23",
+      "come": "Sibilia (cast E): una donna, senza accento straniero"
+    },
+    "prossima": "ray",
+    "rimandati": [
+      "ep03",
+      "ep04"
+    ],
+    "_rimandati": "Ray vuole leggere di persona la narrazione (23/12/2026). ep03 ed ep04 tengono la voce di prima, come provino, e si registrano una volta sola con la sua."
   },
   "personaggi": {
     "rocco": {
-      "stato": "da-scegliere",
-      "voce": null,
-      "provvisoria": "nicola-grande",
+      "stato": "scelta",
+      "voce": "qwen-rocco",
       "provini": [
         "nicola-grande",
-        "nicola-ragazzo"
+        "nicola-ragazzo",
+        "qwen-rocco"
       ],
-      "come": "maschio, grande e gentile, un po' lento; esita prima di parlare (saga/bible/rocco.md, «Voce»)"
+      "come": "maschio, grande e gentile, un po' lento; esita prima di parlare (saga/bible/rocco.md, «Voce»)",
+      "scelta": {
+        "da": "Ray",
+        "il": "2026-12-23",
+        "come": "cast F: il gigante buono, giovane e chiaro"
+      }
     },
     "zara": {
-      "stato": "da-scegliere",
-      "voce": null,
-      "provvisoria": "sara-ragazza",
+      "stato": "scelta",
+      "voce": "qwen-zara",
       "provini": [
         "sara-ragazza",
-        "sara-cucciola"
+        "sara-cucciola",
+        "qwen-zara"
       ],
-      "come": "femmina, giovane tigre, svelta e asciutta (saga/bible/zara.md, «Voce»)"
+      "come": "femmina, giovane tigre, svelta e asciutta (saga/bible/zara.md, «Voce»)",
+      "scelta": {
+        "da": "Ray",
+        "il": "2026-12-23",
+        "come": "cast F: bambina sicura di sé, più acuta"
+      }
     },
     "cecca": {
-      "stato": "da-scegliere",
-      "voce": null,
-      "provvisoria": "sara-gazza",
+      "stato": "scelta",
+      "voce": "qwen-cecca",
       "provini": [
-        "sara-gazza"
+        "sara-gazza",
+        "qwen-cecca"
       ],
-      "come": "la gazza: femmina, rapida, pettegola, si interrompe da sola (saga/bible/comprimari/cecca.md)"
+      "come": "la gazza: femmina, rapida, pettegola, si interrompe da sola (saga/bible/comprimari/cecca.md)",
+      "scelta": {
+        "da": "Ray",
+        "il": "2026-12-23",
+        "come": "provino C: acuta e squillante, la più lontana da Zara"
+      }
     },
     "fratello": {
-      "stato": "da-scegliere",
-      "voce": null,
-      "provvisoria": "riccardo-ricordo",
+      "stato": "scelta",
+      "voce": "qwen-fratello",
       "provini": [
-        "riccardo-ricordo"
+        "riccardo-ricordo",
+        "qwen-fratello"
       ],
-      "come": "il fratello di Zara, nel ricordo: più grande, poche parole, di chi ha già capito (saga/bible/toraki.md, «Voce»)"
+      "come": "il fratello di Zara, nel ricordo: più grande, poche parole, di chi ha già capito (saga/bible/toraki.md, «Voce»)",
+      "scelta": {
+        "da": "Ray",
+        "il": "2026-12-23",
+        "come": "provino C: profonda e ferma, la più diversa da Rocco"
+      }
     },
     "brenta": {
       "stato": "da-scegliere",
@@ -262,6 +288,81 @@
       "lentezza": 1.0,
       "tono": -1,
       "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "sibilia": {
+      "descrizione": "Sibilia-TTS: una donna, italiana, al passo naturale di chi racconta",
+      "motore": "sibilia",
+      "modello": "Sibilia-TTS",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 dichiarata (DeepMount00/Sibilia-TTS), ma non dice su quali registrazioni è addestrato: da chiarire solo se si pubblica (per ora no: Ray, 23/12/2026)",
+      "calore": {
+        "bassi": 0,
+        "alti": 0,
+        "timbro": [
+          {
+            "tipo": "taglia-bassi",
+            "f": 95
+          },
+          {
+            "tipo": "campana",
+            "f": 190,
+            "db": -4,
+            "q": 1.2
+          },
+          {
+            "tipo": "campana",
+            "f": 1600,
+            "db": 6,
+            "q": 0.9
+          },
+          {
+            "tipo": "campana",
+            "f": 2900,
+            "db": 7,
+            "q": 0.8
+          },
+          {
+            "tipo": "acuti",
+            "f": 8500,
+            "db": 8
+          }
+        ]
+      }
+    },
+    "qwen-rocco": {
+      "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/rocco.flac): un ragazzo grande e grosso, morbido e gentile, un po' timido",
+      "motore": "qwen",
+      "modello": "Qwen3-TTS-12Hz-1.7B-Base@rocco",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
+    },
+    "qwen-zara": {
+      "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/zara.flac): una bambina di dieci anni, chiara, asciutta e diretta",
+      "motore": "qwen",
+      "modello": "Qwen3-TTS-12Hz-1.7B-Base@zara",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
+    },
+    "qwen-cecca": {
+      "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/cecca.flac): una gazza adulta, acuta, squillante e pettegola",
+      "motore": "qwen",
+      "modello": "Qwen3-TTS-12Hz-1.7B-Base@cecca",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
+    },
+    "qwen-fratello": {
+      "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/fratello.flac): un uomo dalla voce profonda e ferma, che parla piano",
+      "motore": "qwen",
+      "modello": "Qwen3-TTS-12Hz-1.7B-Base@fratello",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
+    },
+    "ray": {
+      "descrizione": "Ray che legge di persona: le registrazioni si mettono con narra.ts --importa (episodi/<id>/voce/da_leggere.md)",
+      "motore": "persona",
+      "modello": "ray",
+      "lentezza": 1,
+      "licenza": "la voce è di Ray"
     }
   },
   "pronuncia": {
