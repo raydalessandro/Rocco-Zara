@@ -639,7 +639,7 @@ export class Palco {
     X.restore();
   }
 
-  private tinta({ tinta, alone }: Luce): void {
+  private tinta({ tinta, alone, satura = 1 }: Luce): void {
     const { X } = this;
     X.save();
     if (tinta.forza > 0) {
@@ -659,6 +659,12 @@ export class Palco {
       X.globalCompositeOperation = "screen";
       X.globalAlpha = clamp(alone.forza);
       X.fillStyle = h;
+      X.fillRect(0, 0, W, H);
+    }
+    if (satura < 1) {
+      X.globalCompositeOperation = "saturation";
+      X.globalAlpha = clamp(1 - satura);
+      X.fillStyle = "#808080";
       X.fillRect(0, 0, W, H);
     }
     X.restore();
