@@ -1,0 +1,209 @@
+{
+ "voci": {
+  "bue": {
+   "voce": "omega-bue",
+   "stato": "provino",
+   "impronta": "c96ae79f"
+  },
+  "mercante": {
+   "voce": "eric-mercante",
+   "stato": "provino",
+   "impronta": "829fc203"
+  },
+  "conducente": {
+   "voce": "adam-conducente",
+   "stato": "provino",
+   "impronta": "28b4381b"
+  },
+  "artiglio": {
+   "voce": "michael-artiglio",
+   "stato": "provino",
+   "impronta": "4e0af5fd"
+  },
+  "sodo": {
+   "voce": "fenrir-sodo",
+   "stato": "provino",
+   "impronta": "078f3859"
+  },
+  "rocco": {
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
+  },
+  "zara": {
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
+  }
+ },
+ "clip": {
+  "s02/1/0": {
+   "chi": "bue",
+   "voce": "omega-bue",
+   "testo": "Si tira avanti.",
+   "durata": 1.62,
+   "file": "s02-1-0.ogg",
+   "bocca": "01346862006788688778758777777740366542000"
+  },
+  "s03/2/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "È più—",
+   "durata": 0.897,
+   "file": "s03-2-0.ogg",
+   "bocca": "17772004788888777765200"
+  },
+  "s04/2/0": {
+   "chi": "mercante",
+   "voce": "eric-mercante",
+   "testo": "Due sagome così? Si dice in giro prima di sera. Con me viaggiano carichi, non sagome. Buon prezzo.",
+   "durata": 5.508,
+   "file": "s04-2-0.ogg",
+   "bocca": "368886578678885278667643547668606588866788784278877566557775554000000003888886788765888734787766227777755477764665543237777507775204423320"
+  },
+  "s05/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "E il silenzio?",
+   "durata": 0.89,
+   "file": "s05-0-0.ogg",
+   "bocca": "36767667788888876767620"
+  },
+  "s05/1/0": {
+   "chi": "mercante",
+   "voce": "eric-mercante",
+   "testo": "Non vendo silenzio. Lo affitto. Si paga a ogni alba — e all'alba che non pagate, scade.",
+   "durata": 4.901,
+   "file": "s05-1-0.ogg",
+   "bocca": "588887888787768888888756566403687521686002764000000036870788678888888877787677657877777887687038888557667760665633765544310"
+  },
+  "s07/0/0": {
+   "chi": "conducente",
+   "voce": "adam-conducente",
+   "testo": "Quello è partito.",
+   "durata": 1.269,
+   "file": "s07-0-0.ogg",
+   "bocca": "02788777888418754047774046655310"
+  },
+  "s12/0/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Sale: mezzo carico. Pelli: due. Corde—",
+   "durata": 2.888,
+   "file": "s12-0-0.ogg",
+   "bocca": "0577888887888875678324777776212652000004888767754888887603378775443553200"
+  },
+  "s12/1/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Da lavoro?",
+   "durata": 0.942,
+   "file": "s12-1-0.ogg",
+   "bocca": "148877787558888766643100"
+  },
+  "s12/2/0": {
+   "chi": "mercante",
+   "voce": "eric-mercante",
+   "testo": "Da lavoro,",
+   "durata": 0.788,
+   "file": "s12-2-0.ogg",
+   "bocca": "06787788668888666520"
+  },
+  "s12/3/0": {
+   "chi": "mercante",
+   "voce": "eric-mercante",
+   "testo": "Buon prezzo, se ne vuoi.",
+   "durata": 1.523,
+   "file": "s12-3-0.ogg",
+   "bocca": "367888862888723547765488886688877655300"
+  },
+  "s12/4/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Registrato.",
+   "durata": 1.242,
+   "file": "s12-4-0.ogg",
+   "bocca": "26688755677551077777760156643200"
+  },
+  "s13/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "La tua terra è come te,",
+   "durata": 1.474,
+   "file": "s13-2-0.ogg",
+   "bocca": "3777027874067776788870047888830166420"
+  },
+  "s13/3/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Grande. E parla piano.",
+   "durata": 2.136,
+   "file": "s13-3-0.ogg",
+   "bocca": "468876777665000000000000000000008800886777047766666530"
+  },
+  "s16/1/0": {
+   "chi": "sodo",
+   "voce": "fenrir-sodo",
+   "testo": "Tu sei partito,",
+   "durata": 1.504,
+   "file": "s16-1-0.ogg",
+   "bocca": "05875568888408886620068766204665543200"
+  },
+  "s16/3/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Siediti,",
+   "durata": 0.638,
+   "file": "s16-3-0.ogg",
+   "bocca": "0458874764034420"
+  },
+  "s17/0/0": {
+   "chi": "sodo",
+   "voce": "fenrir-sodo",
+   "testo": "Si tirava avanti. Il tributo saliva a ogni muta della Serpe — pelle nuova, conto nuovo.",
+   "durata": 6.919,
+   "file": "s17-0-0.ogg",
+   "bocca": "04668603886888488885488777766303343000000000586304788567833886766876788864887788888888878888603875776665567677776320027620068877778777777777634653022777504776777666664114410"
+  },
+  "s17/1/0": {
+   "chi": "sodo",
+   "voce": "fenrir-sodo",
+   "testo": "C'era il vecchio Brando. C'era la Sila. C'era suo figlio, quello svelto—",
+   "durata": 5.216,
+   "file": "s17-1-0.ogg",
+   "bocca": "04648886888865488600278866878877777667630365788687776566567776655430000000558886875547862102887655776215876677554467766640015544210"
+  },
+  "s17/3/0": {
+   "chi": "sodo",
+   "voce": "fenrir-sodo",
+   "testo": "Qualcuno doveva restare,",
+   "durata": 1.964,
+   "file": "s17-3-0.ogg",
+   "bocca": "01788740327878875786588757865766640576665444332100"
+  },
+  "s17/4/0": {
+   "chi": "sodo",
+   "voce": "fenrir-sodo",
+   "testo": "Si tira avanti.",
+   "durata": 1.477,
+   "file": "s17-4-0.ogg",
+   "bocca": "1456761168888887865877777760156654300"
+  },
+  "s19/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Sono partito,",
+   "durata": 0.812,
+   "file": "s19-0-0.ogg",
+   "bocca": "035888857863057513200"
+  },
+  "s19/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "E sto tornando con qualcosa.",
+   "durata": 1.532,
+   "file": "s19-1-0.ogg",
+   "bocca": "168651885288688877873787378605887443300"
+  }
+ }
+}

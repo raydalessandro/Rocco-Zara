@@ -10,6 +10,7 @@
 |---|---|---|---|---|---|---|
 | 01 | 28 | 6′43″, poi 7′02″ coi passaggi più lenti | solo voci, audio e montaggio della prima versione | motore, Rocco, Zara, Cècca, martin pescatore, marmotta, la Soglia in sei punti | circa 30′ (1080p, una scena per processo, 3 lavoratori) | circa 4 ore dal motore al primo montato intero, coi reparti in parallelo; 8 correzioni nel primo giro, 20 passaggi nel secondo |
 | 03 | 32 | 7′11″ | Rocco, Zara, le voci scelte, i rumori, la partitura della prima versione da riadattare | Cervara e le linci, il camoscio, la barca di Brénta, Rivalba e le Coppelle, il riflesso nell'acqua | circa 28′, più 6 di montaggio | circa 2 ore e mezza di regia e montaggio; 4 correzioni in un giro |
+| 05 | 27 | 6′29″ | la Leonessa, il tasso, l'orso, i caprioli, le voci, i brani di Suno a tagli, la grammatica delle inquadrature, i volti, il peso | Forterocca e la Conca, il molo che si siede e si rifà | circa 40′, più 5 di montaggio | circa un'ora di regia e montaggio; 1 giro di correzioni |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
 
@@ -37,3 +38,9 @@
   tutti: ora servono anche agli altri episodi.
 - **La regia si può fare prima delle voci**, su tempi stimati dal copione, se i gesti sono agganciati alle battute. All'arrivo delle voci di ep03 si
   sono spostati soprattutto i tagli, che sono secondi fissi: 17 scene su 32 in un quarto d'ora.
+- **Gli oggetti si provano da tutte le direzioni, con la gente dentro.** La barca era stata guardata di spalle con la sola Brénta: con Rocco a bordo,
+  a prua lo scafo era bucato, e in ep02 l'ha visto Ray. Un foglio con 18 direzioni lo mostra in pochi secondi.
+- **Chi sta attorno a Rocco va messo largo.** Il suo corpo prende circa 300 punti per parte e il corno 400 davanti: sotto gli 800 un altro
+  personaggio finisce nascosto. In ep05 si è spostata Zara in tre scene, dopo averle già scritte.
+- **I rumori si scrivono sulle parole, non sui secondi.** In ep05 e ep06 ogni rumore è agganciato a una parola («il molo sedette» più un secondo)
+  e i secondi del copione si ricavano da lì: quando arrivano le voci si rifanno tutti insieme.
