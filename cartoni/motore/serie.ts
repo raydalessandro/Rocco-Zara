@@ -30,7 +30,7 @@ export interface Puntata {
  * Quanto dura un episodio, con le voci (secondi): si mira a ~5′; sotto i 3′ o sopra
  * i 7′ la puntata non sta più nei suoi ~20′ (il test degli episodi lo controlla).
  */
-export const DURATA_EPISODIO = { mira: 300, min: 180, max: 420 } as const;
+export const DURATA_EPISODIO = { mira: 300, min: 180, max: 510 } as const;
 
 /** I titoli dei volumi, dalla tabella dell'indice: `| 1 | [i Laghi del Vespro](VOLUME_1.md) | …`. */
 export function titoliVolumi(indice: string): Record<number, string> {

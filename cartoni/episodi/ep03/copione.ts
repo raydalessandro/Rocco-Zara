@@ -34,7 +34,7 @@ import { insertoPietra } from "../../scene/inserti";
 import { palo, riflesso, tanaDiCanne } from "../../scene/lago";
 import { LUCI } from "../../scene/luci";
 import { palcoscenico } from "../../scene/palcoscenico";
-import { CICLO, camTra, diSassoInSasso, fase, faseGaloppo, inPunto, tocchi } from "../../scene/regia";
+import { CICLO, type Quadro, camTra, diSassoInSasso, fase, faseGaloppo, inPunto, quadri, tocchi } from "../../scene/regia";
 
 // ------------------------------------------------------------- attrezzi --
 const V = palcoscenico(RIVALBA);
@@ -97,27 +97,11 @@ const CAM_T0 = 3.95;
 const CAM_ARIA = 0.5;
 const CAM_SOSTA = 0.15;
 
-// ================================================================ copione ==
+// ================================================================ quadri ==
 
-/** 1 · Rivalba sull'acqua, da lontano, nella nebbia del mattino (p.1). */
-const s01: Inquadratura = {
-  id: "s01",
-  titolo: "Rivalba sull'acqua",
-  pagina: 1,
+/** Rivalba sull'acqua, da lontano, nella nebbia del mattino (p.1). */
+const q01: Quadro = {
   durata: 10.5,
-  titoli: [
-    {
-      da: 0.5,
-      a: 5.4,
-      righe: [
-        { testo: "Rocco & Zara", corpo: 136, y: 440, peso: 500 },
-        { testo: "le Terre Annodate", corpo: 40, y: 512, spaziatura: 6, corsivo: true },
-        { testo: "ep03 — Lo specchio", corpo: 54, y: 620 },
-      ],
-    },
-  ],
-  didascalie: [{ da: 5.7, a: 9.9, pagina: 1, testo: "Rivalba stava sull'acqua come una cosa posata bene:" }],
-  ambiente: { vento: 0.2, lago: 0.4 },
   disegna(t, defs, v) {
     const L = MATTINO;
     const cam = camTra({ x: -1100, y: 460, zoom: 0.3 }, { x: -420, y: 640, zoom: 0.44 }, ease.dentroFuori(rampa(t, 3.6, 10.5)));
@@ -125,15 +109,9 @@ const s01: Inquadratura = {
   },
 };
 
-/** 2 · I Massi del Consiglio, a pelo d'acqua (p.1). */
-const s02: Inquadratura = {
-  id: "s02",
-  titolo: "I Massi del Consiglio",
-  pagina: 1,
+/** I Massi del Consiglio, a pelo d'acqua (p.1). */
+const q02: Quadro = {
   durata: 9.3,
-  entrata: { tipo: "dissolvenza", durata: 1 },
-  didascalie: [{ da: 0.4, a: 8.9, pagina: 1, testo: "e in mezzo i Massi del Consiglio — pietre larghe e lisce, levigate da generazioni di zampe, dove il regno si mostra e si decide." }],
-  ambiente: { vento: 0.2, lago: 0.5 },
   disegna(t, defs, v) {
     const L = mescolaLuce(MATTINO, GIORNO, 0.5);
     const cam = camTra({ x: -1050, y: 800, zoom: 1.02 }, { x: 180, y: 780, zoom: 1.1 }, ease.seno(t / 9.3));
@@ -142,17 +120,9 @@ const s02: Inquadratura = {
   },
 };
 
-/** 3 · Sopra il masso più alto, una lince giovane. Non faceva niente. Stava (p.1). */
-const s03: Inquadratura = {
-  id: "s03",
-  titolo: "Una lince giovane",
-  pagina: 1,
+/** Sopra il masso più alto, una lince giovane. Non faceva niente. Stava (p.1). */
+const q03: Quadro = {
   durata: 9.1,
-  didascalie: [
-    { da: 0.6, a: 5.5, pagina: 1, testo: "Sopra il masso più alto, ferma nella luce, c'era una lince giovane." },
-    { da: 5.9, a: 8.5, pagina: 1, testo: "Non faceva niente. Stava." },
-  ],
-  ambiente: { vento: 0.15, lago: 0.45 },
   disegna(t, defs, v) {
     const L = GIORNO;
     const cima = sulMassoDelConsiglio(CUORE.alto);
@@ -163,16 +133,10 @@ const s03: Inquadratura = {
   },
 };
 
-/** 4 · Rocco trova da rendersi utile (un palo storto); Zara, su un masso, niente (p.2). */
-const s04: Inquadratura = {
-  id: "s04",
-  titolo: "A una piccola, niente",
-  pagina: 2,
+/** Rocco trova da rendersi utile (un palo storto); Zara, su un masso, niente (p.2). */
+const q04: Quadro = {
   durata: 8.8,
-  entrata: { tipo: "dissolvenza", durata: 0.9 },
-  didascalie: [{ da: 1.4, a: 7.7, pagina: 2, testo: "A uno grande, i posti d'acqua chiedono sempre qualcosa. A una piccola, per ora, niente." }],
   suoni: [{ t: 2.2, nome: "legno", vol: 0.5, durata: 1.2 }],
-  ambiente: { vento: 0.2, lago: 0.5 },
   disegna(t, defs, v) {
     const L = GIORNO;
     // Rocco va al palo storto (tra l'ultimo masso e la passerella) e lo raddrizza con la
@@ -211,18 +175,9 @@ const X_ZARA_OSPITE = 1250;
 const X_ROCCO_OSPITE = 1590;
 const X_CERVARA_OSPITE = 860;
 
-/** 5 · La lince scende dal masso a salutarli: «Qui si fa così» (p.3). */
-const s05: Inquadratura = {
-  id: "s05",
-  titolo: "Qui si fa così",
-  pagina: 3,
+/** La lince scende dal masso a salutarli: «Qui si fa così» (p.3). */
+const q05: Quadro = {
   durata: 13.4,
-  entrata: { tipo: "dissolvenza", durata: 0.9 },
-  didascalie: [
-    { da: 3.5, a: 8.0, pagina: 3, testo: "«Qui si fa così,» disse infatti — frase piana, di casa.", chi: "cervara" },
-    { da: 8.5, a: 13.2, pagina: 3, testo: "Si chiamava Cervara, ed era, glielo dissero in tre, il vanto delle rive." },
-  ],
-  ambiente: { vento: 0.2, lago: 0.5 },
   disegna(t, defs, v) {
     const L = GIORNO;
     // giù dal masso più alto, di masso in masso, senza un rumore, fino alla passerella
@@ -242,14 +197,9 @@ const s05: Inquadratura = {
   },
 };
 
-/** 6 · I ciuffi: il colpetto di zampa, e di nuovo perfetti (p.3). */
-const s06: Inquadratura = {
-  id: "s06",
-  titolo: "I ciuffi",
-  pagina: 3,
+/** I ciuffi: il colpetto di zampa, e di nuovo perfetti (p.3). */
+const q06: Quadro = {
   durata: 7.2,
-  didascalie: [{ da: 1.4, a: 6.4, pagina: 3, testo: "se li leccò — un colpetto di zampa, veloce, e di nuovo perfetti." }],
-  ambiente: { vento: 0.2, lago: 0.4 },
   disegna(t, defs, v) {
     const L = GIORNO;
     const colpo = impulso(t, 3.1, 4.1, 0.3, 0.35);
@@ -261,14 +211,9 @@ const s06: Inquadratura = {
   },
 };
 
-/** 7 · Zara lo vide (p.3). */
-const s07: Inquadratura = {
-  id: "s07",
-  titolo: "Zara lo vide",
-  pagina: 3,
+/** Zara lo vide (p.3). */
+const q07: Quadro = {
   durata: 4.9,
-  didascalie: [{ da: 0.4, a: 4.3, pagina: 3, testo: "Zara lo vide. Non seppe ancora cosa farsene." }],
-  ambiente: { vento: 0.2, lago: 0.4 },
   disegna(t, defs, v) {
     const L = GIORNO;
     const zp: PosaZara = { t, andatura: "fermo", involto: true, testa: 3, sguardo: 0.9, occhi: 0.28 * rampa(t, 1.2, 1.8), orecchie: 0.7 - 0.4 * rampa(t, 2.4, 3.2) };
@@ -278,19 +223,13 @@ const s07: Inquadratura = {
   },
 };
 
-/** 8 · Scendendo alla riva, dalla barca di Brénta sotto il telo: tec (p.4). */
-const s08: Inquadratura = {
-  id: "s08",
-  titolo: "Il carico sotto il telo",
-  pagina: 4,
+/** Scendendo alla riva, dalla barca di Brénta sotto il telo: tec (p.4). */
+const q08: Quadro = {
   durata: 12.4,
-  entrata: { tipo: "dissolvenza", durata: 0.9 },
-  didascalie: [{ da: 1.0, a: 9.9, pagina: 4, testo: "dalla barca di Brénta — ormeggiata al molo basso, col carico che si custodisce per i giorni che contano — venne un suono piccolo: tec." }],
   suoni: [
     { t: 0.2, nome: "passi", durata: 8.5, vol: 0.45 },
     { t: 10.45, nome: "tec", vol: 0.9 },
   ],
-  ambiente: { vento: 0.15, lago: 0.6 },
   disegna(t, defs, v) {
     const L = GIORNO;
     // i tre verso la riva lungo il molo, dietro la barca ormeggiata (Rocco avanti, Cervara in coda)
@@ -311,20 +250,14 @@ const s08: Inquadratura = {
   },
 };
 
-/** 9 · Cervara fa strada; ogni tanto guarda Zara (p.5). Le assi che cantano: sotto Zara, e sotto Rocco. */
-const s09: Inquadratura = {
-  id: "s09",
-  titolo: "Un'attenzione pulita",
-  pagina: 5,
+/** Cervara fa strada; ogni tanto guarda Zara (p.5). Le assi che cantano: sotto Zara, e sotto Rocco. */
+const q09: Quadro = {
   durata: 9.8,
-  entrata: { tipo: "dissolvenza", durata: 0.9 },
-  didascalie: [{ da: 1.6, a: 9.5, pagina: 5, testo: "E ogni tanto guardava Zara con un'attenzione pulita, senza cattiveria — che è peggio — come si guarda una che va da qualche parte." }],
   suoni: [
     { t: 0, nome: "passi", durata: 3.0, vol: 0.4 },
     { t: 2.6, nome: "asse", vol: 0.85 },
     { t: 8.9, nome: "legno", vol: 0.7, durata: 0.6 },
   ],
-  ambiente: { vento: 0.2, lago: 0.5 },
   disegna(t, defs, v) {
     const L = GIORNO;
     // vanno verso le case (a sinistra). Cervara ha già passato l'asse che canta: Zara ci
@@ -342,18 +275,10 @@ const s09: Inquadratura = {
   },
 };
 
-/** 10 · Zara mise in fila le cose che l'altra faceva meglio (p.5). */
-const s10: Inquadratura = {
-  id: "s10",
-  titolo: "In fila",
-  pagina: 5,
+/** Zara mise in fila le cose che l'altra faceva meglio (p.5). */
+const q10: Quadro = {
   durata: 9.2,
-  didascalie: [
-    { da: 0.4, a: 5.4, pagina: 5, testo: "Zara mise in fila le cose che l'altra faceva meglio. Erano parecchie." },
-    { da: 5.9, a: 8.6, pagina: 5, testo: "Smise di metterle in fila." },
-  ],
   suoni: [{ t: 0, nome: "passi", durata: 9, vol: 0.35 }],
-  ambiente: { vento: 0.2, lago: 0.5 },
   disegna(t, defs, v) {
     const L = GIORNO;
     const xz = -1700 - 52 * t;
@@ -372,15 +297,9 @@ const X_ROCCO_PROVA = 1500;
 /** Dove si ferma Zara dopo la corsa (s12–s15): due passi più in là, a far posto. */
 const X_ZARA_DOPO = 1160;
 
-/** 11 · Al pomeriggio, i Massi: da pietra a pietra senza suono (p.6). */
-const s11: Inquadratura = {
-  id: "s11",
-  titolo: "Da pietra a pietra",
-  pagina: 6,
+/** Al pomeriggio, i Massi: da pietra a pietra senza suono (p.6). */
+const q11: Quadro = {
   durata: 6.8,
-  entrata: { tipo: "dissolvenza", durata: 1 },
-  didascalie: [{ da: 1.2, a: 6.4, pagina: 6, testo: "da pietra a pietra senza suono, perché sui Massi si va leggeri o non si va." }],
-  ambiente: { vento: 0.15, lago: 0.5 },
   disegna(t, defs, v) {
     const L = POMERIGGIO;
     const att =
@@ -395,14 +314,9 @@ const s11: Inquadratura = {
 
 /** 12 · Zara scatta: veloce, e il suo passo suona (p.6). */
 const TOCCHI_ZARA = tocchi(SASSI.length, ZARA_T0, ZARA_ARIA, ZARA_SOSTA);
-const s12: Inquadratura = {
-  id: "s12",
-  titolo: "Il suo passo suonava",
-  pagina: 6,
+const q12: Quadro = {
   durata: 7.4,
-  didascalie: [{ da: 3.9, a: 7.2, pagina: 6, testo: "Ma il suo passo suonava. Poco: abbastanza." }],
   suoni: [...TOCCHI_ZARA.slice(0, -1).map((tt, i): Suono => ({ t: tt, nome: "sasso", vol: 0.75 + 0.1 * (i % 2) })), { t: TOCCHI_ZARA.at(-1)!, nome: "zampa", vol: 0.8 }],
-  ambiente: { vento: 0.15, lago: 0.5 },
   disegna(t, defs, v) {
     const L = POMERIGGIO;
     const s = diSassoInSasso(SASSI, t, ZARA_T0, ZARA_ARIA, ZARA_SOSTA, 56);
@@ -428,14 +342,9 @@ const s12: Inquadratura = {
   },
 };
 
-/** 13 · Cervara, dietro, passa sugli stessi sassi come passa la sera (p.6). */
-const s13: Inquadratura = {
-  id: "s13",
-  titolo: "Come passa la sera",
-  pagina: 6,
+/** Cervara, dietro, passa sugli stessi sassi come passa la sera (p.6). */
+const q13: Quadro = {
   durata: 7.6,
-  didascalie: [{ da: 0.8, a: 6.8, pagina: 6, testo: "Cervara, dietro, passò sugli stessi sassi come passa la sera: e non si sentì niente." }],
-  ambiente: { vento: 0.1, lago: 0.45 },
   disegna(t, defs, v) {
     const L = POMERIGGIO;
     const t0 = 0.5;
@@ -451,18 +360,10 @@ const s13: Inquadratura = {
   },
 };
 
-/** 14 · Un camoscio attraversa i Massi: quattro tocchi, un soffio, dall'altra parte (p.7). */
-const s14: Inquadratura = {
-  id: "s14",
-  titolo: "Un camoscio",
-  pagina: 7,
+/** Un camoscio attraversa i Massi: quattro tocchi, un soffio, dall'altra parte (p.7). */
+const q14: Quadro = {
   durata: 9.0,
-  didascalie: [
-    { da: 0.6, a: 4.2, pagina: 7, testo: "Fu allora che un camoscio attraversò i Massi." },
-    { da: 4.6, a: 8.2, pagina: 7, testo: "quattro tocchi, un soffio, dall'altra parte." },
-  ],
   suoni: [{ t: 5.4, nome: "soffio", vol: 0.7, durata: 0.8 }],
-  ambiente: { vento: 0.15, lago: 0.45 },
   disegna(t, defs, v) {
     const L = POMERIGGIO;
     // arriva dal molo, a balzi, dietro ai tre; poi i Massi: quattro tocchi, e via tra le case
@@ -496,17 +397,9 @@ const s14: Inquadratura = {
   },
 };
 
-/** 15 · «Lui è l'acqua. Voi due siete ancora pioggia.» Cervara se lo tiene (p.7). */
-const s15: Inquadratura = {
-  id: "s15",
-  titolo: "Ancora pioggia",
-  pagina: 7,
+/** «Lui è l'acqua. Voi due siete ancora pioggia.» Cervara se lo tiene (p.7). */
+const q15: Quadro = {
   durata: 11,
-  didascalie: [
-    { da: 0.5, a: 7.1, pagina: 7, testo: "«Ecco,» disse Rocco piano. «Lui è l'acqua. Voi due siete ancora pioggia.»", chi: "rocco" },
-    { da: 7.6, a: 10.6, pagina: 7, testo: "Non disse niente. Se lo tenne." },
-  ],
-  ambiente: { vento: 0.12, lago: 0.4 },
   disegna(t, defs, v) {
     const L = POMERIGGIO;
     // Cervara guardava ancora dove è andato il camoscio; alla fine si volta verso Rocco, e se lo tiene
@@ -525,16 +418,10 @@ const s15: Inquadratura = {
 /** In fondo alla passerella lunga: la sera (p.8) e «il solito punto» (p.17). */
 const X_FONDO = CUORE.fondoPasserella - 30;
 
-/** 16 · La sera, in fondo a una passerella: piena di cose fatte quasi bene (p.8). */
-const s16: Inquadratura = {
-  id: "s16",
-  titolo: "Piena",
-  pagina: 8,
+/** La sera, in fondo a una passerella: piena di cose fatte quasi bene (p.8). */
+const q16: Quadro = {
   durata: 9.2,
-  entrata: { tipo: "dissolvenza", durata: 1.2 },
-  didascalie: [{ da: 2.8, a: 8.9, pagina: 8, testo: "Non era stanca. Era piena — di cose fatte quasi bene, che è una stanchezza più lunga." }],
   suoni: [{ t: 0.3, nome: "passi", durata: 2.4, vol: 0.35 }],
-  ambiente: { vento: 0.1, lago: 0.35 },
   disegna(t, defs, v) {
     const L = SERA;
     const xz = X_FONDO + 210 * (1 - ease.fuori(rampa(t, 0.3, 2.9)));
@@ -551,14 +438,9 @@ function zaraSulBordo(t: number, L: Luce, defs: Defs, testa: number): string {
   return Zp([X_FONDO, PASS], { t, andatura: "seduta", involto: true, testa }, -1, L, defs);
 }
 
-/** 17 · Il riflesso, un po' meno sfumato di ieri, e non abbastanza (p.8). */
-const s17: Inquadratura = {
-  id: "s17",
-  titolo: "Un po' meno sfumato",
-  pagina: 8,
+/** Il riflesso, un po' meno sfumato di ieri, e non abbastanza (p.8). */
+const q17: Quadro = {
   durata: 7.6,
-  didascalie: [{ da: 0.8, a: 6.5, pagina: 8, testo: "Dall'acqua ferma il suo riflesso la guardava un po' meno sfumato di ieri, e non abbastanza." }],
-  ambiente: { vento: 0.05, lago: 0.3 },
   disegna(t, defs, v) {
     const L = SERA;
     const zd = zaraSulBordo(t, L, defs, 8 + 26 * ease.dentroFuori(rampa(t, 0.4, 2.6)));
@@ -568,21 +450,15 @@ const s17: Inquadratura = {
   },
 };
 
-/** 18 · Rocco viene a sedersi vicino, con rito; le mette accanto il silenzio (p.8). */
-const s18: Inquadratura = {
-  id: "s18",
-  titolo: "Con rito",
-  pagina: 8,
+/** Rocco viene a sedersi vicino, con rito; le mette accanto il silenzio (p.8). */
+const q18: Quadro = {
   durata: 9.6,
-  entrata: { tipo: "dissolvenza", durata: 0.8 },
-  didascalie: [{ da: 4.4, a: 8.9, pagina: 8, testo: "Le mise accanto il silenzio, che era la cosa sua che pesava meglio." }],
   suoni: [
     { t: 0.9, nome: "asse", vol: 0.55 },
     { t: 1.9, nome: "asse", vol: 0.5 },
     { t: 2.9, nome: "asse", vol: 0.55 },
     { t: 3.9, nome: "legno", vol: 0.8, durata: 1.5 },
   ],
-  ambiente: { vento: 0.08, lago: 0.3 },
   disegna(t, defs, v) {
     const L = SERA;
     const xr = X_FONDO + 330 + 260 * (1 - ease.fuori(rampa(t, 0.2, 3.7)));
@@ -603,18 +479,9 @@ function alMasso(t: number, mondo: number, L: Luce, defs: Defs, c: Partial<PosaC
 const SU_ZARA: Camera = { x: ACCANTO[0] + 40, y: ACCANTO[1] - 115, zoom: 2.6 };
 const SU_CERVARA: Camera = { x: CIMA[0] - 30, y: CIMA[1] - 120, zoom: 2.6 };
 
-/** 19 · Il giorno dopo, sul masso del Consiglio: «Il mio posto è qui» (p.9). */
-const s19: Inquadratura = {
-  id: "s19",
-  titolo: "Il mio posto è qui",
-  pagina: 9,
+/** Il giorno dopo, sul masso del Consiglio: «Il mio posto è qui» (p.9). */
+const q19: Quadro = {
   durata: 9.4,
-  entrata: { tipo: "nero", durata: 1 },
-  didascalie: [
-    { da: 1.2, a: 4.7, pagina: 9, testo: "«Il mio posto è qui,» disse, piana.", chi: "cervara" },
-    { da: 5.2, a: 8.3, pagina: 9, testo: "«Qui si nasce con l'acqua in—»", chi: "cervara" },
-  ],
-  ambiente: { vento: 0.15, lago: 0.45 },
   disegna(t, defs, v) {
     const L = MATTINO;
     const att = genteDiRivalba(v.t, L, defs) + alMasso(t, v.t, L, defs, { bocca: v.bocca("cervara"), sguardo: 0.2 }, {});
@@ -623,19 +490,9 @@ const s19: Inquadratura = {
   },
 };
 
-/** 20 · «E com'è?» — «Com'è cosa.» — «Nascere col posto già pronto.» (p.9). */
-const s20: Inquadratura = {
-  id: "s20",
-  titolo: "E com'è?",
-  pagina: 9,
+/** «E com'è?» — «Com'è cosa.» — «Nascere col posto già pronto.» (p.9). */
+const q20: Quadro = {
   durata: 14,
-  didascalie: [
-    { da: 0.4, a: 3.0, pagina: 9, testo: "«E com'è?» chiese Zara.", chi: "zara" },
-    { da: 3.5, a: 5.5, pagina: 9, testo: "«Com'è cosa.»", chi: "cervara" },
-    { da: 6.0, a: 9.1, pagina: 9, testo: "«Nascere col posto già pronto.»", chi: "zara" },
-    { da: 9.6, a: 12.9, pagina: 9, testo: "Per la prima volta, non rispose subito." },
-  ],
-  ambiente: { vento: 0.15, lago: 0.45 },
   disegna(t, defs, v) {
     const L = MATTINO;
     const ferma = rampa(t, 9.6, 11);
@@ -648,17 +505,9 @@ const s20: Inquadratura = {
   },
 };
 
-/** 21 · «È come i ciuffi.» — si tocca un orecchio senza pensarci (p.10). */
-const s21: Inquadratura = {
-  id: "s21",
-  titolo: "È come i ciuffi",
-  pagina: 10,
+/** «È come i ciuffi.» — si tocca un orecchio senza pensarci (p.10). */
+const q21: Quadro = {
   durata: 13,
-  didascalie: [
-    { da: 0.4, a: 6.0, pagina: 10, testo: "«È come i ciuffi,» disse infine, e si toccò un orecchio senza pensarci.", chi: "cervara" },
-    { da: 6.5, a: 12.7, pagina: 10, testo: "«Belli. Fermi. Di casa.» Una pausa piana. «Si fa così, e io lo so fare.»", chi: "cervara" },
-  ],
-  ambiente: { vento: 0.15, lago: 0.45 },
   disegna(t, defs, v) {
     const L = MATTINO;
     const tocca = impulso(t, 2.0, 3.8, 0.5, 0.6) * 0.75;
@@ -668,15 +517,10 @@ const s21: Inquadratura = {
   },
 };
 
-/** 22 · Zara, che di cose dette bene al posto delle risposte se ne intendeva, la riconobbe (p.10). */
-const s22: Inquadratura = {
-  id: "s22",
-  titolo: "La riconobbe al volo",
-  pagina: 10,
+/** Zara, che di cose dette bene al posto delle risposte se ne intendeva, la riconobbe (p.10). */
+const q22: Quadro = {
   durata: 7.2,
-  didascalie: [{ da: 0.6, a: 6.6, pagina: 10, testo: "e Zara, che di cose dette bene al posto delle risposte se ne intendeva, la riconobbe al volo." }],
   suoni: [{ t: 2.0, nome: "gonfia", vol: 0.5 }],
-  ambiente: { vento: 0.15, lago: 0.45 },
   disegna(t, defs, v) {
     const L = MATTINO;
     // il suo gesto, quello di sempre (si gonfia un poco), e subito lo lascia andare: l'ha riconosciuto
@@ -692,18 +536,9 @@ const s22: Inquadratura = {
 const X_ROCCO_NOTTE = CUORE.tana + 560;
 const LUNA_ALTA = { a: [0.14, 0.2] as const, r: 22 };
 
-/** 23 · Quella notte Zara non dormì (p.11). */
-const s23: Inquadratura = {
-  id: "s23",
-  titolo: "Non dormì",
-  pagina: 11,
+/** Quella notte Zara non dormì (p.11). */
+const q23: Quadro = {
   durata: 9.0,
-  entrata: { tipo: "nero", durata: 1.2 },
-  didascalie: [
-    { da: 1.0, a: 3.7, pagina: 11, testo: "Quella notte Zara non dormì." },
-    { da: 4.2, a: 8.2, pagina: 11, testo: "era tutto a posto, e proprio quello non la faceva dormire." },
-  ],
-  ambiente: { vento: 0.05, lago: 0.15, notte: 1, grilli: 0.7 },
   disegna(t, defs, v) {
     const L = NOTTE;
     const tana = tanaDiCanne(L, defs);
@@ -718,14 +553,9 @@ const s23: Inquadratura = {
   },
 };
 
-/** 24 · La luna stava bassa sull'acqua, vera due volte (p.11). */
-const s24: Inquadratura = {
-  id: "s24",
-  titolo: "Vera due volte",
-  pagina: 11,
+/** La luna stava bassa sull'acqua, vera due volte (p.11). */
+const q24: Quadro = {
   durata: 7.6,
-  didascalie: [{ da: 2.4, a: 6.1, pagina: 11, testo: "La luna stava bassa sull'acqua, vera due volte." }],
-  ambiente: { vento: 0.05, lago: 0.2, notte: 1, grilli: 0.6 },
   disegna(t, defs, v) {
     const L = NOTTE;
     // esce piano dalla tana, fino all'orlo; la camera va dove guarda lei
@@ -740,23 +570,14 @@ const s24: Inquadratura = {
   },
 };
 
-/** 25 · Passando sopra il molo: tec, tec — e a bordo qualcuno russa di gusto (p.12). */
-const s25: Inquadratura = {
-  id: "s25",
-  titolo: "Tec, tec",
-  pagina: 12,
+/** Passando sopra il molo: tec, tec — e a bordo qualcuno russa di gusto (p.12). */
+const q25: Quadro = {
   durata: 10.4,
-  entrata: { tipo: "dissolvenza", durata: 0.9 },
-  didascalie: [
-    { da: 1.6, a: 5.0, pagina: 12, testo: "Passando sopra il molo lo risentì: tec." },
-    { da: 5.5, a: 8.6, pagina: 12, testo: "qualcuno, a bordo, russava di gusto." },
-  ],
   suoni: [
     { t: 1.1, nome: "tec", vol: 0.8 },
     { t: 4.2, nome: "tec", vol: 0.7, durata: 0.9 },
     { t: 5.4, nome: "russare", vol: 0.9, durata: 6 },
   ],
-  ambiente: { vento: 0.05, lago: 0.2, notte: 1, grilli: 0.5 },
   disegna(t, defs, v) {
     const L = NOTTE;
     // sale per il sentiero sopra il molo; al primo «tec» le orecchie si voltano, poi va
@@ -778,15 +599,9 @@ const X_ZARA_COPPELLE = 480;
 const LUNA_COPPELLE = { a: [0.74, 0.22] as const, r: 26 };
 const suColle = (x: number): P => [x, COPPELLE.quota(x)];
 
-/** 26 · Le Coppelle nella notte (p.13). */
-const s26: Inquadratura = {
-  id: "s26",
-  titolo: "Le Coppelle",
-  pagina: 13,
+/** Le Coppelle nella notte (p.13). */
+const q26: Quadro = {
   durata: 6.6,
-  entrata: { tipo: "dissolvenza", durata: 1.2 },
-  didascalie: [{ da: 1.2, a: 4.9, pagina: 13, testo: "Le Coppelle stavano nella notte come stanno da sempre:" }],
-  ambiente: { vento: 0.08, lago: 0, notte: 1, grilli: 0.9 },
   disegna(t, defs, v) {
     const L = NOTTE;
     const xz = 1480 - 46 * t;
@@ -796,29 +611,17 @@ const s26: Inquadratura = {
   },
 };
 
-/** 27 · Le conche tonde a cerchi, piene di luna (p.13). */
-const s27: Inquadratura = {
-  id: "s27",
-  titolo: "Piene di luna",
-  pagina: 13,
+/** Le conche tonde a cerchi, piene di luna (p.13). */
+const q27: Quadro = {
   durata: 5.2,
-  entrata: { tipo: "dissolvenza", durata: 0.8 },
-  didascalie: [{ da: 0.6, a: 4.9, pagina: 13, testo: "pietre larghe, e sopra le conche tonde a cerchi, piene di luna." }],
-  ambiente: { vento: 0.05, lago: 0, notte: 1, grilli: 0.9 },
   disegna(t, defs) {
     return { cam: { x: 0, y: 0, zoom: 1 }, livelli: insertoPietra({ t, luce: NOTTE, defs, piene: true, zampa: 0, brina: 0, vapore: 0, cielo: "#27324a", spinta: t / 5.2, conche: "cerchi", luna: true }) };
   },
 };
 
-/** 28 · Cervara. Sola, seduta male, i ciuffi piegati di lato (p.13). */
-const s28: Inquadratura = {
-  id: "s28",
-  titolo: "Seduta male",
-  pagina: 13,
+/** Cervara. Sola, seduta male, i ciuffi piegati di lato (p.13). */
+const q28: Quadro = {
   durata: 8.8,
-  entrata: { tipo: "dissolvenza", durata: 0.8 },
-  didascalie: [{ da: 0.6, a: 8.4, pagina: 13, testo: "Cervara. Sola, seduta male — lei, seduta male — davanti ai segni, i ciuffi d'un orecchio piegati di lato." }],
-  ambiente: { vento: 0.06, lago: 0, notte: 1, grilli: 0.8 },
   disegna(t, defs, v) {
     const L = NOTTE;
     const att = Cp(suColle(X_CERVARA_COPPELLE), { t: v.t, andatura: "seduta", male: 1, ciuffi: 1, testa: 8, sguardo: -0.2, orecchie: 0.1 }, -1, L, defs);
@@ -827,18 +630,10 @@ const s28: Inquadratura = {
   },
 };
 
-/** 29 · «Il vanto delle rive… e nessuno—» La frase cadde nel cerchio, a metà (p.13). */
-const s29: Inquadratura = {
-  id: "s29",
-  titolo: "La frase cadde nel cerchio",
-  pagina: 13,
+/** «Il vanto delle rive… e nessuno—» La frase cadde nel cerchio, a metà (p.13). */
+const q29: Quadro = {
   durata: 13.2,
-  didascalie: [
-    { da: 0.8, a: 9.0, pagina: 13, testo: "«Il vanto delle rive,» disse, piana, guardando le conche. «Di un posto dove tutto si fa così, e nessuno—»", chi: "cervara" },
-    { da: 9.5, a: 12.7, pagina: 13, testo: "La frase cadde nel cerchio, a metà." },
-  ],
   suoni: [{ t: 0, nome: "passi", durata: 2.6, vol: 0.25 }],
-  ambiente: { vento: 0.06, lago: 0, notte: 1, grilli: 0.8 },
   disegna(t, defs, v) {
     const L = NOTTE;
     // Zara arriva piano, e si ferma accanto; Cervara non scatta: la riconosce e basta (le orecchie, appena)
@@ -857,14 +652,9 @@ function dueSedute(t: number, mondo: number, L: Luce, defs: Defs, c: Partial<Pos
   return Cp(suColle(X_CERVARA_COPPELLE), { t: mondo, andatura: "seduta", male: 1, ciuffi: 1, testa: 8, ...c }, -1, L, defs) + K.Z(X_ZARA_COPPELLE, { t, andatura: "seduta", male: 1, involto: true, testa: 10, ...z }, -1, L, defs);
 }
 
-/** 30 · Zara si siede accanto. Male anche lei, per compagnia (p.13). */
-const s30: Inquadratura = {
-  id: "s30",
-  titolo: "Per compagnia",
-  pagina: 13,
+/** Zara si siede accanto. Male anche lei, per compagnia (p.13). */
+const q30: Quadro = {
   durata: 6.2,
-  didascalie: [{ da: 1.2, a: 5.8, pagina: 13, testo: "Zara si sedette accanto. Male anche lei, per compagnia." }],
-  ambiente: { vento: 0.06, lago: 0, notte: 1, grilli: 0.8 },
   disegna(t, defs, v) {
     const L = NOTTE;
     const siede = ease.dentroFuori(rampa(t, 0.8, 2.2));
@@ -876,15 +666,9 @@ const s30: Inquadratura = {
   },
 };
 
-/** 31 · «Tu almeno vai da qualche parte.» Piana come sempre. Ferma come mai (p.14). */
-const s31: Inquadratura = {
-  id: "s31",
-  titolo: "Tu almeno vai da qualche parte",
-  pagina: 14,
+/** «Tu almeno vai da qualche parte.» Piana come sempre. Ferma come mai (p.14). */
+const q31: Quadro = {
   durata: 8.6,
-  entrata: { tipo: "dissolvenza", durata: 0.8 },
-  didascalie: [{ da: 0.8, a: 7.8, pagina: 14, testo: "«Tu almeno vai da qualche parte,» disse Cervara. Piana come sempre. Ferma come mai.", chi: "cervara" }],
-  ambiente: { vento: 0.05, lago: 0, notte: 1, grilli: 0.6 },
   disegna(t, defs, v) {
     const L = NOTTE;
     const att = dueSedute(t, v.t, L, defs, { bocca: v.bocca("cervara"), sguardo: -0.4, occhi: 0.3 }, {});
@@ -894,17 +678,9 @@ const s31: Inquadratura = {
   },
 };
 
-/** 32 · E la fila si rovescia tutta insieme (p.14). */
-const s32: Inquadratura = {
-  id: "s32",
-  titolo: "La fila si rovescia",
-  pagina: 14,
+/** E la fila si rovescia tutta insieme (p.14). */
+const q32: Quadro = {
   durata: 16.8,
-  didascalie: [
-    { da: 0.5, a: 7.6, pagina: 14, testo: "E Zara, che aveva passato giorni a metterle in fila i primati, sentì la fila rovesciarsi tutta insieme —" },
-    { da: 8.1, a: 16.4, pagina: 14, testo: "perché il vanto del regno aveva appena detto, alla straniera senza riflesso, la cosa che la straniera avrebbe dato una stagione per sentirsi dire." },
-  ],
-  ambiente: { vento: 0.05, lago: 0, notte: 1, grilli: 0.6 },
   disegna(t, defs, v) {
     const L = NOTTE;
     // il muso di Zara: le orecchie che salgono piano, gli occhi che si aprono; poi, larghe, le due
@@ -916,14 +692,9 @@ const s32: Inquadratura = {
   },
 };
 
-/** 33 · «Il passo sui massi: non è nelle zampe, è nel peso. Prima tu. Poi la zampa.» (p.15). */
-const s33: Inquadratura = {
-  id: "s33",
-  titolo: "Prima tu. Poi la zampa.",
-  pagina: 15,
+/** «Il passo sui massi: non è nelle zampe, è nel peso. Prima tu. Poi la zampa.» (p.15). */
+const q33: Quadro = {
   durata: 9.4,
-  didascalie: [{ da: 0.5, a: 9.0, pagina: 15, testo: "«Il passo sui massi,» disse poi Cervara, alzandosi. «Non è nelle zampe. È nel peso. Prima tu. Poi la zampa.»", chi: "cervara" }],
-  ambiente: { vento: 0.05, lago: 0, notte: 1, grilli: 0.6 },
   disegna(t, defs, v) {
     const L = NOTTE;
     // si alza (seduta → in piedi), e si volta verso Zara, da pari a pari
@@ -939,14 +710,9 @@ const s33: Inquadratura = {
   },
 };
 
-/** 34 · Lo mostra una volta, lenta, da pari a pari (p.15). */
-const s34: Inquadratura = {
-  id: "s34",
-  titolo: "Da pari a pari",
-  pagina: 15,
+/** Lo mostra una volta, lenta, da pari a pari (p.15). */
+const q34: Quadro = {
   durata: 6.2,
-  didascalie: [{ da: 0.6, a: 5.4, pagina: 15, testo: "Lo mostrò una volta, lenta, da pari a pari — non da vanto a ospite." }],
-  ambiente: { vento: 0.05, lago: 0, notte: 1, grilli: 0.6 },
   disegna(t, defs, v) {
     const L = NOTTE;
     // sulla pietra grande, piano: prima il peso (il corpo va avanti), poi la zampa
@@ -962,33 +728,18 @@ const s34: Inquadratura = {
   },
 };
 
-/** 35 · Zara provò. La pietra, sotto, non disse niente. Riprovò. Niente (p.15). */
-const s35: Inquadratura = {
-  id: "s35",
-  titolo: "La pietra non disse niente",
-  pagina: 15,
+/** Zara provò. La pietra, sotto, non disse niente. Riprovò. Niente (p.15). */
+const q35: Quadro = {
   durata: 7.8,
-  entrata: { tipo: "dissolvenza", durata: 0.7 },
-  didascalie: [
-    { da: 0.6, a: 4.4, pagina: 15, testo: "Zara provò. La pietra, sotto, non disse niente." },
-    { da: 4.9, a: 7.2, pagina: 15, testo: "Riprovò. Niente." },
-  ],
-  ambiente: { vento: 0.04, lago: 0, notte: 1, grilli: 0.7 },
   disegna(t, defs) {
     const zampa = traccia([[0, 0], [0.6, 0], [3.2, 1, ease.morbido], [4.6, 1], [5.2, 0.55, ease.dentroFuori], [6.8, 1, ease.morbido]])(t);
     return { cam: { x: 0, y: 0, zoom: 1 }, livelli: insertoPietra({ t, luce: NOTTE, defs, piene: true, zampa, brina: 0, vapore: 0, cielo: "#27324a", spinta: 0.4 + t / 20, conche: "cerchi", luna: true }) };
   },
 };
 
-/** 36 · Sui Massi del Consiglio, una tigre passò come passa la sera (p.15). */
-const s36: Inquadratura = {
-  id: "s36",
-  titolo: "Una tigre, come la sera",
-  pagina: 15,
+/** Sui Massi del Consiglio, una tigre passò come passa la sera (p.15). */
+const q36: Quadro = {
   durata: 8.4,
-  entrata: { tipo: "dissolvenza", durata: 1.2 },
-  didascalie: [{ da: 1.4, a: 7.4, pagina: 15, testo: "Sui Massi del Consiglio, per la prima volta, una tigre passò come passa la sera." }],
-  ambiente: { vento: 0.04, lago: 0.2, notte: 1, grilli: 0.4 },
   disegna(t, defs, v) {
     const L = NOTTE;
     const t0 = 1.0;
@@ -1004,18 +755,9 @@ const s36: Inquadratura = {
 /** Sulla discesa, all'alba (s37, s38). */
 const X_DISCESA = 4150;
 
-/** 37 · Sulla discesa, il colpetto ai ciuffi: e stavolta Zara la vede per intero (p.16). */
-const s37: Inquadratura = {
-  id: "s37",
-  titolo: "La cosa sotto il gesto",
-  pagina: 16,
+/** Sulla discesa, il colpetto ai ciuffi: e stavolta Zara la vede per intero (p.16). */
+const q37: Quadro = {
   durata: 11.8,
-  entrata: { tipo: "nero", durata: 1.2 },
-  didascalie: [
-    { da: 1.2, a: 5.5, pagina: 16, testo: "Sulla discesa Cervara si fermò a sistemarsi i ciuffi —" },
-    { da: 6.0, a: 11.3, pagina: 16, testo: "e stavolta Zara la vide per intero: il gesto, e la cosa sotto il gesto." },
-  ],
-  ambiente: { vento: 0.12, lago: 0.1 },
   disegna(t, defs, v) {
     const L = ALBA;
     const xc = X_DISCESA - 60 + 260 * (1 - ease.fuori(rampa(t, 0, 2.4)));
@@ -1034,19 +776,10 @@ const s37: Inquadratura = {
   },
 };
 
-/** 38 · Certi specchi funzionano così (p.16): scendono insieme, il lago che prende la luce. */
-const s38: Inquadratura = {
-  id: "s38",
-  titolo: "Certi specchi",
-  pagina: 16,
+/** Certi specchi funzionano così (p.16): scendono insieme, il lago che prende la luce. */
+const q38: Quadro = {
   durata: 13.2,
-  entrata: { tipo: "dissolvenza", durata: 1 },
-  didascalie: [
-    { da: 0.6, a: 6.0, pagina: 16, testo: "Certi specchi funzionano così: basta guardarci dentro insieme, una volta." },
-    { da: 6.5, a: 12.5, pagina: 16, testo: "Non era l'unica, a tenersi in ordine il davanti mentre il dietro tremava — e non lo era mai stata." },
-  ],
   suoni: [{ t: 0, nome: "passi", durata: 14, vol: 0.3 }],
-  ambiente: { vento: 0.12, lago: 0.2 },
   disegna(t, defs, v) {
     const L = mescolaLuce(ALBA, MATTINO, rampa(t, 0, 14));
     const xc = 3860 - 42 * t;
@@ -1065,15 +798,9 @@ function zaraSiSporge(t: number, L: Luce, defs: Defs): string {
 }
 const RIF_ZARA = (defs: Defs, t: number, zd: string, r: number) => riflesso(defs, "rif-zara", zd, Q, { t, opacita: 0.62, onde: 0.05, sfuma: { c: [X_FONDO - 120, PASS - 70], r } });
 
-/** 39 · Dal solito punto: il riflesso c'era, più fermo ai bordi (p.17). */
-const s39: Inquadratura = {
-  id: "s39",
-  titolo: "Il solito punto",
-  pagina: 17,
+/** Dal solito punto: il riflesso c'era, più fermo ai bordi (p.17). */
+const q39: Quadro = {
   durata: 9.2,
-  entrata: { tipo: "dissolvenza", durata: 1.2 },
-  didascalie: [{ da: 1.4, a: 8.4, pagina: 17, testo: "Zara si sporse dal solito punto: il riflesso c'era, più fermo ai bordi — quasi vero due volte, ormai." }],
-  ambiente: { vento: 0.05, lago: 0.3 },
   disegna(t, defs, v) {
     const L = MATTINO;
     const sporge = ease.dentroFuori(rampa(t, 0.4, 2.2));
@@ -1091,17 +818,9 @@ function cervaraDietro(t: number, mondo: number, L: Luce, defs: Defs): { d: stri
   return { d: Cp([x, PASS], { t: mondo, andatura: va ? "passo" : "fermo", fase: fase(x, CICLO.cervaraPasso, SC_C), ampiezza: 1 - rampa(t, 5.8, 6.4), testa: -2 }, -1, L, defs, "cervara"), x };
 }
 
-/** 40 · Dietro il suo, sull'acqua, passò quello di Cervara, dritto e perfetto (p.17). */
-const s40: Inquadratura = {
-  id: "s40",
-  titolo: "Dritto e perfetto",
-  pagina: 17,
+/** Dietro il suo, sull'acqua, passò quello di Cervara, dritto e perfetto (p.17). */
+const q40: Quadro = {
   durata: 12.2,
-  didascalie: [
-    { da: 0.6, a: 7.1, pagina: 17, testo: "Dietro il suo, sull'acqua, passò quello di Cervara, dritto e perfetto come il primo giorno." },
-    { da: 7.6, a: 11.8, pagina: 17, testo: "Solo che adesso Zara sapeva cosa costava, quel dritto." },
-  ],
-  ambiente: { vento: 0.05, lago: 0.3 },
   disegna(t, defs, v) {
     const L = MATTINO;
     const zd = zaraSiSporge(t, L, defs);
@@ -1113,17 +832,9 @@ const s40: Inquadratura = {
   },
 };
 
-/** 41 · I due riflessi che l'acqua teneva insieme: chi delle due, veramente, era lo specchio? (p.17). */
-const s41: Inquadratura = {
-  id: "s41",
-  titolo: "Lo specchio",
-  pagina: 17,
+/** I due riflessi che l'acqua teneva insieme: chi delle due, veramente, era lo specchio? (p.17). */
+const q41: Quadro = {
   durata: 11.2,
-  didascalie: [
-    { da: 1.0, a: 4.6, pagina: 17, testo: "e la domanda le salì da sola, e lì rimase:" },
-    { da: 5.1, a: 8.6, pagina: 17, testo: "chi delle due, veramente, era lo specchio?" },
-  ],
-  ambiente: { vento: 0.04, lago: 0.25 },
   disegna(t, defs, v) {
     const L = MATTINO;
     const zd = zaraSiSporge(t, L, defs);
@@ -1134,26 +845,9 @@ const s41: Inquadratura = {
   },
 };
 
-/** 42 · Coda. */
-const s42: Inquadratura = {
-  id: "s42",
-  titolo: "Coda",
-  pagina: 17,
+/** Coda. */
+const q42: Quadro = {
   durata: 6.4,
-  entrata: { tipo: "dissolvenza", durata: 1 },
-  titoli: [
-    {
-      da: 0.4,
-      a: 6.3,
-      righe: [
-        { testo: "Rocco & Zara", corpo: 104, y: 420, peso: 500 },
-        { testo: "ep03 — Lo specchio", corpo: 46, y: 500 },
-        { testo: "continua in ep04 — Il primo nodo", corpo: 34, y: 610, corsivo: true },
-        { testo: "animatica · disegnata e animata in codice", corpo: 26, y: 690, spaziatura: 2, colore: "#e9dcc0" },
-      ],
-    },
-  ],
-  ambiente: { vento: 0.2, lago: 0.4 },
   disegna(t, defs, v) {
     const L = MATTINO;
     const cam: Camera = { x: -600 + t * 14, y: 600, zoom: 0.36 - t * 0.004 };
@@ -1161,12 +855,438 @@ const s42: Inquadratura = {
   },
 };
 
+// ================================================================ copione ==
+// Le scene sono quelle di adattamento.md (stessi id, stesse parole: una riga, una didascalia).
+// I disegni sono i quadri qui sopra, messi sulle parole nuove da `quadri`: [quadro, [[secondo della
+// scena, secondo del quadro], …]]. Fanno da anteprima finché la scena non è girata in cel/.
+const SCENE: Inquadratura[] = [
+  {
+    id: "s01a",
+    titolo: "Rivalba",
+    pagina: 1,
+    durata: 11.3,
+    titoli: [
+      {
+        da: 0.5,
+        a: 5.4,
+        righe: [
+          { testo: "Rocco & Zara", corpo: 136, y: 440, peso: 500 },
+          { testo: "le Terre Annodate", corpo: 40, y: 512, spaziatura: 6, corsivo: true },
+          { testo: "ep03 — Lo specchio", corpo: 54, y: 620 },
+        ],
+      },
+    ],
+    didascalie: [
+      { da: 5.7, a: 10.3, pagina: 1, testo: "Rivalba stava sull'acqua come una cosa posata bene" },
+    ],
+    ambiente: { vento: 0.2, lago: 0.4 },
+    ...quadri([q01, [[0, 0], [6, 5.8], [11.3, 10.5]]]),
+  },
+  {
+    id: "s01b",
+    titolo: "I Massi del Consiglio",
+    pagina: 1,
+    durata: 10.5,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 9.5, pagina: 1, testo: "In mezzo c'erano i Massi del Consiglio: pietre larghe e lisce, dove il regno si mostra e si decide." },
+    ],
+    ambiente: { vento: 0.2, lago: 0.5 },
+    ...quadri([q02, [[0, 0], [10.5, 9.3]]]),
+  },
+  {
+    id: "s02",
+    titolo: "Una lince giovane",
+    pagina: 1,
+    durata: 10.4,
+    didascalie: [
+      { da: 0.4, a: 6.2, pagina: 1, testo: "Sopra il masso più alto, ferma nella luce, c'era una lince giovane." },
+      { da: 6.5, a: 9.4, pagina: 1, testo: "Non faceva niente. Stava." },
+    ],
+    ambiente: { vento: 0.15, lago: 0.45 },
+    ...quadri([q03, [[0, 0], [6.8, 6.1], [10.4, 9.1]]]),
+  },
+  {
+    id: "s03",
+    titolo: "A una piccola, niente",
+    pagina: 2,
+    durata: 13.5,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 5.1, pagina: 2, testo: "Rocco trovò subito da rendersi utile" },
+      { da: 5.4, a: 12.5, pagina: 2, testo: "A uno grande, i posti d'acqua chiedono sempre qualcosa. A una piccola, per ora, niente." },
+    ],
+    ambiente: { vento: 0.2, lago: 0.5 },
+    ...quadri([q04, [[0, 0], [5.7, 4.4], [13.5, 8.8]]]),
+  },
+  {
+    id: "s04",
+    titolo: "Il vanto delle rive",
+    pagina: 3,
+    durata: 30.9,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 5.3, pagina: 3, testo: "La lince scese dal masso per salutarli" },
+      { da: 6.3, a: 8.4, pagina: 3, testo: "«Qui si fa così,»", chi: "cervara" },
+      { da: 8.7, a: 14.5, pagina: 3, testo: "Si chiamava Cervara. Era il vanto delle rive: glielo dissero in tre." },
+      { da: 15.3, a: 19.1, pagina: 3, testo: "Aveva i ciuffi delle orecchie perfetti" },
+      { da: 19.4, a: 24.9, pagina: 3, testo: "Se li leccò: un colpetto di zampa, veloce, e di nuovo perfetti." },
+      { da: 25.7, a: 29.9, pagina: 3, testo: "Zara lo vide. Non seppe ancora cosa farsene." },
+    ],
+    ambiente: { vento: 0.2, lago: 0.5 },
+    ...quadri([q05, [[0, 0], [6.6, 3.7], [9, 8.8], [15.4, 13.4]]], [q06, [[15.4, 0], [20.5, 3.1], [25.8, 7.2]]], [q07, [[25.8, 0], [30.9, 4.9]]]),
+  },
+  {
+    id: "s05",
+    titolo: "Tec",
+    pagina: 4,
+    durata: 30.5,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 7.8, pagina: 4, testo: "I Custodi decisero che i Forestieri, per capire il regno, andassero con lei" },
+      { da: 8.1, a: 16.2, pagina: 4, testo: "Dalla barca di Brénta, col carico che si custodisce per i giorni che contano, venne un suono piccolo." },
+      { da: 19.4, a: 24.2, pagina: 4, testo: "Un colpetto secco, di becco su legno. Poi più niente." },
+      { da: 24.5, a: 29.3, pagina: 4, testo: "Nessuno si voltò. Era il molo: il legno parla sempre." },
+    ],
+    ambiente: { vento: 0.15, lago: 0.6 },
+    ...quadri([q08, [[0, 0], [15.6, 9.6], [16.8, 10.45], [30.5, 12.4]]]),
+  },
+  {
+    id: "s06",
+    titolo: "In fila",
+    pagina: 5,
+    durata: 25.4,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 6.6, pagina: 5, testo: "Cervara faceva strada, e fare strada le veniva come bere." },
+      { da: 6.9, a: 14, pagina: 5, testo: "Ogni tanto guardava Zara, senza cattiveria, come si guarda una che va da qualche parte." },
+      { da: 14.8, a: 20.7, pagina: 5, testo: "Zara mise in fila le cose che l'altra faceva meglio. Erano parecchie." },
+      { da: 21.5, a: 24.4, pagina: 5, testo: "Smise di metterle in fila." },
+    ],
+    ambiente: { vento: 0.2, lago: 0.5 },
+    ...quadri([q09, [[0, 0], [7.2, 3.8], [13.4, 7.6], [14.9, 9.8]]], [q10, [[14.9, 0], [21.8, 6], [25.4, 9.2]]]),
+  },
+  {
+    id: "s07",
+    titolo: "Il suo passo suonava",
+    pagina: 6,
+    durata: 18.3,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 8.7, pagina: 6, testo: "Al pomeriggio provarono il passo del Consiglio: da pietra a pietra, senza suono." },
+      { da: 9.5, a: 17.1, pagina: 6, testo: "Zara scattò. Era veloce, più veloce di chiunque lì. Ma il suo passo suonava. Poco: abbastanza." },
+    ],
+    ambiente: { vento: 0.15, lago: 0.5 },
+    ...quadri([q11, [[0, 0], [9.3, 6.8]]], [q12, [[9.3, 0]]]),
+  },
+  {
+    id: "s08",
+    titolo: "Come passa la sera",
+    pagina: 6,
+    durata: 8.9,
+    didascalie: [
+      { da: 0.4, a: 7.3, pagina: 6, testo: "Cervara, dietro, passò sugli stessi sassi come passa la sera: e non si sentì niente." },
+    ],
+    ambiente: { vento: 0.1, lago: 0.45 },
+    ...quadri([q13, [[0, 0]]]),
+  },
+  {
+    id: "s09",
+    titolo: "Un camoscio",
+    pagina: 7,
+    durata: 10.5,
+    didascalie: [
+      { da: 0.4, a: 4.7, pagina: 7, testo: "Fu allora che un camoscio attraversò i Massi." },
+      { da: 5.3, a: 9.5, pagina: 7, testo: "Quattro tocchi, un soffio, dall'altra parte." },
+    ],
+    ambiente: { vento: 0.15, lago: 0.45 },
+    ...quadri([q14, [[0, 0], [5.6, 4.1]]]),
+  },
+  {
+    id: "s10",
+    titolo: "Ancora pioggia",
+    pagina: 7,
+    durata: 13.8,
+    didascalie: [
+      { da: 0.4, a: 1.7, pagina: 7, testo: "«Ecco,»", chi: "rocco" },
+      { da: 2, a: 6.5, pagina: 7, testo: "«Lui è l'acqua. Voi due siete ancora pioggia.»", chi: "rocco" },
+      { da: 7.5, a: 12.8, pagina: 7, testo: "Cervara si voltò a guardarlo. Non disse niente. Se lo tenne." },
+    ],
+    ambiente: { vento: 0.12, lago: 0.4 },
+    ...quadri([q15, [[0, 0], [7.8, 7.6], [13.8, 11]]]),
+  },
+  {
+    id: "s11",
+    titolo: "Cose fatte quasi bene",
+    pagina: 8,
+    durata: 22.8,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 6.6, pagina: 8, testo: "La sera, Zara si sedette in fondo a una passerella" },
+      { da: 7.4, a: 14.3, pagina: 8, testo: "Non era stanca. Era piena di cose fatte quasi bene, che è una stanchezza più lunga." },
+      { da: 15.1, a: 21.8, pagina: 8, testo: "Nell'acqua ferma il suo riflesso era un po' meno sfumato di ieri. Non abbastanza." },
+    ],
+    ambiente: { vento: 0.1, lago: 0.35 },
+    ...quadri([q16, [[0, 0], [7.7, 3], [15.2, 9.2]]], [q17, [[15.2, 0], [22.8, 7.6]]]),
+  },
+  {
+    id: "s12",
+    titolo: "Il silenzio di Rocco",
+    pagina: 8,
+    durata: 12.1,
+    didascalie: [
+      { da: 0.4, a: 9.1, pagina: 8, testo: "Rocco venne a sedersi vicino. Non chiese. Le mise accanto il silenzio, che era la cosa sua che pesava meglio." },
+    ],
+    ambiente: { vento: 0.08, lago: 0.3 },
+    ...quadri([q18, [[0, 0], [8.4, 8.6], [12.1, 9.6]]]),
+  },
+  {
+    id: "s13",
+    titolo: "Il posto già pronto",
+    pagina: 9,
+    durata: 22.8,
+    entrata: { tipo: "nero", durata: 2.6 },
+    didascalie: [
+      { da: 1.3, a: 3.6, pagina: 9, testo: "«Il mio posto è qui,»", chi: "cervara" },
+      { da: 3.9, a: 6.6, pagina: 9, testo: "«Qui si nasce con l'acqua in—»", chi: "cervara" },
+      { da: 7.3, a: 8.8, pagina: 9, testo: "«E com'è?»", chi: "zara" },
+      { da: 9.1, a: 11.1, pagina: 9, testo: "«Com'è cosa.»", chi: "cervara" },
+      { da: 11.4, a: 14.3, pagina: 9, testo: "«Nascere col posto già pronto.»", chi: "zara" },
+      { da: 15.3, a: 20.4, pagina: 9, testo: "Cervara la guardò. Per la prima volta, non rispose subito." },
+    ],
+    ambiente: { vento: 0.15, lago: 0.45 },
+    ...quadri([q19, [[0, 0], [4.2, 5.4], [7.4, 9.4]]], [q20, [[7.4, 0], [9.4, 3.7], [11.7, 6.2], [15.6, 9.8], [22.8, 14]]]),
+  },
+  {
+    id: "s14",
+    titolo: "Come i ciuffi",
+    pagina: 10,
+    durata: 17.5,
+    didascalie: [
+      { da: 0.4, a: 2.6, pagina: 10, testo: "«È come i ciuffi,»", chi: "cervara" },
+      { da: 3.8, a: 6.3, pagina: 10, testo: "«Belli. Fermi. Di casa.»", chi: "cervara" },
+      { da: 6.6, a: 9.5, pagina: 10, testo: "«Si fa così, e io lo so fare.»", chi: "cervara" },
+      { da: 10.5, a: 16.5, pagina: 10, testo: "Non era una risposta. Era una cosa detta bene al posto di una risposta" },
+    ],
+    ambiente: { vento: 0.15, lago: 0.45 },
+    ...quadri([q21, [[0, 0], [4.1, 6.7], [10.6, 13]]], [q22, [[10.6, 0], [17.5, 7.2]]]),
+  },
+  {
+    id: "s15a",
+    titolo: "Non dormì",
+    pagina: 11,
+    durata: 5.4,
+    entrata: { tipo: "nero", durata: 2.6 },
+    didascalie: [
+      { da: 1.3, a: 4.4, pagina: 11, testo: "Quella notte Zara non dormì." },
+    ],
+    ambiente: { vento: 0.05, lago: 0.15, notte: 1, grilli: 0.7 },
+    ...quadri([q23, [[0, 0], [5.4, 9]]]),
+  },
+  {
+    id: "s15b",
+    titolo: "Vera due volte",
+    pagina: 11,
+    durata: 8.7,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 6.7, pagina: 11, testo: "Uscì piano. La luna stava bassa sull'acqua, vera due volte." },
+    ],
+    ambiente: { vento: 0.05, lago: 0.2, notte: 1, grilli: 0.6 },
+    ...quadri([q24, [[0, 0], [8.7, 7.6]]]),
+  },
+  {
+    id: "s16",
+    titolo: "Tec, tec, tec",
+    pagina: 12,
+    durata: 22.3,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 8.3, pagina: 12, testo: "Passando sopra il molo lo risentì: piccolo, fitto, dal buio della barca di Brénta." },
+      { da: 9.9, a: 16.2, pagina: 12, testo: "E sotto, un altro suono, lungo e pari: qualcuno, a bordo, russava di gusto." },
+      { da: 16.5, a: 20.3, pagina: 12, testo: "Zara aveva altro per la testa, e passò." },
+    ],
+    ambiente: { vento: 0.05, lago: 0.2, notte: 1, grilli: 0.5 },
+    ...quadri([q25, [[0, 0], [1.8, 1.8], [8.1, 4.2], [9.4, 5.4], [22.3, 10.4]]]),
+  },
+  {
+    id: "s17",
+    titolo: "Le Coppelle",
+    pagina: 13,
+    durata: 18.3,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 11.3, pagina: 13, testo: "Le Coppelle stavano nella notte come stanno da sempre: pietre larghe, e sopra le conche tonde a cerchi, piene di luna." },
+      { da: 12.3, a: 16.3, pagina: 13, testo: "E in mezzo alle pietre c'era già qualcuno." },
+    ],
+    ambiente: { vento: 0.08, lago: 0, notte: 1, grilli: 0.9 },
+    ...quadri([q26, [[0, 0], [6.5, 6.6]]], [q27, [[6.5, 0], [18.3, 5.2]]]),
+  },
+  {
+    id: "s18",
+    titolo: "Seduta male",
+    pagina: 13,
+    durata: 10.3,
+    didascalie: [
+      { da: 1.2, a: 8.3, pagina: 13, testo: "Cervara. Sola, seduta male. Lei, seduta male, coi ciuffi d'un orecchio piegati di lato." },
+    ],
+    ambiente: { vento: 0.06, lago: 0, notte: 1, grilli: 0.8 },
+    ...quadri([q28, [[0, 0], [10.3, 8.8]]]),
+  },
+  {
+    id: "s19",
+    titolo: "Per compagnia",
+    pagina: 13,
+    durata: 20.7,
+    didascalie: [
+      { da: 1, a: 3.4, pagina: 13, testo: "«Il vanto delle rive,»", chi: "cervara" },
+      { da: 3.7, a: 7.4, pagina: 13, testo: "«Di un posto dove tutto si fa così, e nessuno—»", chi: "cervara" },
+      { da: 8.4, a: 12, pagina: 13, testo: "La frase cadde nel cerchio, a metà." },
+      { da: 12.8, a: 17.7, pagina: 13, testo: "Zara si sedette accanto. Male anche lei, per compagnia." },
+    ],
+    ambiente: { vento: 0.06, lago: 0, notte: 1, grilli: 0.8 },
+    ...quadri([q29, [[0, 0], [4, 4.6], [8.7, 9.7], [12.9, 13.2]]], [q30, [[12.9, 0], [20.7, 6.2]]]),
+  },
+  {
+    id: "s20",
+    titolo: "Tu almeno",
+    pagina: 14,
+    durata: 12.8,
+    didascalie: [
+      { da: 0.4, a: 4.7, pagina: 14, testo: "Stettero un poco così, due schiene nella notte" },
+      { da: 7.4, a: 10.3, pagina: 14, testo: "«Tu almeno vai da qualche parte,»", chi: "cervara" },
+    ],
+    ambiente: { vento: 0.05, lago: 0, notte: 1, grilli: 0.6 },
+    ...quadri([q31, [[0, 0], [12.8, 8.6]]]),
+  },
+  {
+    id: "s21",
+    titolo: "La fila si rovescia",
+    pagina: 14,
+    durata: 20.3,
+    didascalie: [
+      { da: 0.8, a: 8.9, pagina: 14, testo: "Zara, che aveva passato giorni a metterle in fila i primati, sentì la fila rovesciarsi tutta insieme." },
+      { da: 9.7, a: 17.8, pagina: 14, testo: "Il vanto del regno le aveva appena detto la cosa che lei avrebbe dato una stagione per sentirsi dire." },
+    ],
+    ambiente: { vento: 0.05, lago: 0, notte: 1, grilli: 0.6 },
+    ...quadri([q32, [[0, 0], [10, 8.3], [20.3, 16.8]]]),
+  },
+  {
+    id: "s22",
+    titolo: "Prima tu, poi la zampa",
+    pagina: 15,
+    durata: 14.5,
+    didascalie: [
+      { da: 0.8, a: 3.3, pagina: 15, testo: "«Il passo sui massi,»", chi: "cervara" },
+      { da: 3.6, a: 7.9, pagina: 15, testo: "«Non è nelle zampe. È nel peso. Prima tu. Poi la zampa.»", chi: "cervara" },
+      { da: 8.7, a: 12.7, pagina: 15, testo: "Lo mostrò una volta, lenta, da pari a pari" },
+    ],
+    ambiente: { vento: 0.05, lago: 0, notte: 1, grilli: 0.6 },
+    ...quadri([q33, [[0, 0], [3.9, 4], [8.8, 9.4]]], [q34, [[8.8, 0], [14.5, 6.2]]]),
+  },
+  {
+    id: "s23a",
+    titolo: "La pietra non disse niente",
+    pagina: 15,
+    durata: 6.4,
+    didascalie: [
+      { da: 0.4, a: 4.8, pagina: 15, testo: "Zara provò. La pietra, sotto, non disse niente." },
+    ],
+    ambiente: { vento: 0.04, lago: 0, notte: 1, grilli: 0.7 },
+    ...quadri([q35, [[0, 0], [6.4, 7.8]]]),
+  },
+  {
+    id: "s23b",
+    titolo: "Una tigre, come la sera",
+    pagina: 15,
+    durata: 11.7,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 8.7, pagina: 15, testo: "Sui Massi del Consiglio, per la prima volta, una tigre passò come passa la sera." },
+    ],
+    ambiente: { vento: 0.04, lago: 0.2, notte: 1, grilli: 0.4 },
+    ...quadri([q36, [[0, 0]]]),
+  },
+  {
+    id: "s24",
+    titolo: "La cosa sotto il gesto",
+    pagina: 16,
+    durata: 14.9,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 6.7, pagina: 16, testo: "Sulla discesa Cervara si fermò a sistemarsi i ciuffi" },
+      { da: 7.3, a: 13.3, pagina: 16, testo: "E stavolta Zara la vide per intero: il gesto, e la cosa sotto il gesto." },
+    ],
+    ambiente: { vento: 0.12, lago: 0.1 },
+    ...quadri([q37, [[0, 0], [7.6, 6.2], [14.9, 11.8]]]),
+  },
+  {
+    id: "s25",
+    titolo: "Certi specchi",
+    pagina: 16,
+    durata: 16.4,
+    didascalie: [
+      { da: 0.4, a: 6.6, pagina: 16, testo: "Certi specchi funzionano così: basta guardarci dentro insieme, una volta." },
+      { da: 7.4, a: 15.4, pagina: 16, testo: "Zara non era l'unica, a tenersi in ordine il davanti mentre il dietro tremava. Non lo era mai stata." },
+    ],
+    ambiente: { vento: 0.12, lago: 0.2 },
+    ...quadri([q38, [[0, 0], [7.7, 6.7], [16.4, 13.2]]]),
+  },
+  {
+    id: "s26",
+    titolo: "Due riflessi",
+    pagina: 17,
+    durata: 25.6,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 10.8, pagina: 17, testo: "Al mattino Zara si sporse dal solito punto. Il riflesso c'era, più fermo ai bordi: quasi vero due volte, ormai." },
+      { da: 11.6, a: 18.1, pagina: 17, testo: "Dietro il suo passò quello di Cervara, dritto e perfetto come il primo giorno." },
+      { da: 18.9, a: 23.8, pagina: 17, testo: "Solo che adesso Zara sapeva cosa costava, quel dritto." },
+    ],
+    ambiente: { vento: 0.05, lago: 0.3 },
+    ...quadri([q39, [[0, 0], [11.7, 9.2]]], [q40, [[11.7, 0], [19.2, 7.8], [25.6, 12.2]]]),
+  },
+  {
+    id: "s27",
+    titolo: "Lo specchio",
+    pagina: 17,
+    durata: 15,
+    didascalie: [
+      { da: 0.4, a: 5.8, pagina: 17, testo: "Restò a guardare i due riflessi, e la domanda le salì da sola:" },
+      { da: 6.6, a: 10.6, pagina: 17, testo: "chi delle due, veramente, era lo specchio?" },
+    ],
+    ambiente: { vento: 0.04, lago: 0.25 },
+    ...quadri([q41, [[0, 0], [6.9, 5.3], [15, 11.2]]]),
+  },
+  {
+    id: "s28",
+    titolo: "Coda",
+    pagina: 17,
+    durata: 7,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    titoli: [
+      {
+        da: 0.4,
+        a: 6.3,
+        righe: [
+          { testo: "Rocco & Zara", corpo: 104, y: 420, peso: 500 },
+          { testo: "ep03 — Lo specchio", corpo: 46, y: 500 },
+          { testo: "continua in ep04 — Il primo nodo", corpo: 34, y: 610, corsivo: true },
+          { testo: "animatica · disegnata e animata in codice", corpo: 26, y: 690, spaziatura: 2, colore: "#e9dcc0" },
+        ],
+      },
+    ],
+    ambiente: { vento: 0.2, lago: 0.4 },
+    ...quadri([q42, [[0, 0], [7, 6.4]]]),
+  },
+];
+
 export const EP03: Episodio = {
   id: "ep03",
   titolo: "Lo specchio",
   prosa: "saga/prosa/ep03.md",
   sfondo: "#1d1b17",
-  inquadrature: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42],
+  inquadrature: SCENE,
 };
 
 export default EP03;

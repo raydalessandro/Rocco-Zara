@@ -14,6 +14,8 @@
 // Le riprese (Opus 48 kHz, una per pezzo) si TENGONO come una registrazione: i
 // tempi del cartone dipendono dalla loro durata. `--chi` registra solo alcune
 // voci, `--solo` solo alcune inquadrature (il resto delle riprese resta).
+// `--riaccorda` rimette le riprese già fatte sugli id nuovi del copione (stesse parole, altre scene),
+// senza rileggere, e dice che cosa manca; con --da <cartella> le prende da un'altra voce/.
 //
 // --provini: per scegliere a orecchio. `narratrice`: la stessa pagina letta
 // da tutte le candidate; `personaggi`: le battute di ogni personaggio dette da
@@ -312,6 +314,55 @@ async function provini(saga: VociSaga, quali: string): Promise<void> {
   }
 }
 
+/**
+ * Rimette le riprese già fatte sulle chiavi del copione di adesso, senza rileggere niente: serve quando
+ * cambiano gli id delle scene o l'ordine delle didascalie ma non le parole. Una ripresa vale per lo stesso
+ * testo detto dalla stessa voce. `da` è la cartella da cui prenderle (se manca, quella dell'episodio).
+ * Restituisce i pezzi rimasti senza ripresa.
+ */
+function riaccorda(ep: Episodio, cartella: string, da: string): string[] {
+  const mancano: string[] = [];
+  const nuovi = new Map<string, Buffer>();
+  const vecchi = new Set<string>();
+  const sposta = <C extends Ripresa>(clip: Record<string, C>, pezzi: { chiave: string; testo: string; chi?: string }[], chiDi: (c: C) => string | undefined): Record<string, C> => {
+    const libere = Object.values(clip);
+    const messe: Record<string, C> = {};
+    for (const p of pezzi) {
+      const uguale = (c: C) => c.testo === p.testo && chiDi(c) === p.chi;
+      const i = libere.findIndex(uguale);
+      // la stessa frase detta due volte può usare la stessa ripresa
+      const c = i >= 0 ? libere.splice(i, 1)[0] : Object.values(clip).find(uguale);
+      if (!c) {
+        mancano.push(`${p.chiave} (${p.chi ?? "narratrice"}): «${p.testo}»`);
+        continue;
+      }
+      const file = nomeFile(p.chiave) + ".ogg";
+      nuovi.set(file, readFileSync(join(da, c.file)));
+      messe[p.chiave] = { ...c, file };
+    }
+    return messe;
+  };
+  const leggiRegistro = <T>(cart: string, nome: string): T | null => (existsSync(join(cart, nome)) ? JSON.parse(readFileSync(join(cart, nome), "utf8")) : null);
+  for (const nome of ["narrazione.json", "battute.json"]) {
+    const r = leggiRegistro<{ clip: Record<string, Ripresa> }>(cartella, nome);
+    for (const c of Object.values(r?.clip ?? {})) vecchi.add(c.file);
+  }
+  const n = leggiRegistro<Narrazione>(da, "narrazione.json");
+  const b = leggiRegistro<Battute>(da, "battute.json");
+  if (n) n.clip = sposta(n.clip, daNarrare(ep, VOCI).map(({ chiave, testo }) => ({ chiave, testo })), () => undefined);
+  if (b) b.clip = sposta(b.clip, daRecitare(ep, VOCI).map(({ chiave, testo, chi }) => ({ chiave, testo, chi })), (c) => c.chi);
+  // prima si tolgono le vecchie, poi si scrivono le nuove: i nomi si possono incrociare
+  for (const f of vecchi) rmSync(join(cartella, f), { force: true });
+  for (const [f, dati] of nuovi) writeFileSync(join(cartella, f), dati);
+  for (const [nome, r] of [["narrazione.json", n], ["battute.json", b]] as const) {
+    if (r) writeFileSync(join(cartella, nome), JSON.stringify(r, null, 1) + "\n");
+    else rmSync(join(cartella, nome), { force: true });
+  }
+  console.log(`→ ${cartella}: ${nuovi.size} riprese al loro posto, ${mancano.length} da registrare`);
+  for (const m of mancano) console.log(`  manca ${m}`);
+  return mancano;
+}
+
 async function main(): Promise<void> {
   const saga = JSON.parse(readFileSync(join(RADICE, "cartoni/voce/voce.json"), "utf8")) as VociSaga;
   PRONUNCIA = saga.pronuncia ?? {};
@@ -326,6 +377,10 @@ async function main(): Promise<void> {
   mkdirSync(cartella, { recursive: true });
   if (flag("elenco")) {
     elenco(ep, cartella);
+    return;
+  }
+  if (flag("riaccorda")) {
+    riaccorda(ep, cartella, arg("da") ?? cartella);
     return;
   }
   const solo = arg("solo")?.split(",");
