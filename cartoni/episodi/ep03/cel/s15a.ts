@@ -9,7 +9,7 @@ import { ombreDi, zara } from "./comune";
 function attori(i: Istante): Attore[] {
   const v = rampa(i.t, 2.2, 3.3);
   return [
-    { chi: "rocco", x: 1560, y: 1260, posa: { ...dorme(i.mondo, 0.95), fiato: 0 }, bordo: 0.95 },
+    { chi: "rocco", x: 1560, y: 1260, posa: Object.assign(dorme(i.mondo, 0.95), { fiato: 0 }), bordo: 0.95 },
     zara(i, 2660, 1250, { acquattata: 1, yaw: -0.6, testaYaw: lerp(-0.3, -0.7, v), testaPitch: 0.04 - 0.1 * v, gx: -0.35 * v, gy: -0.25 * v, pup: 0.66, chiuso: Math.max(0.02, batti(i.t, [1.7, 4.4])), orecchie: [0.05, 0.05] }),
   ];
 }

@@ -867,12 +867,14 @@ const SCENE: Inquadratura[] = [
     durata: 10.4,
     titoli: [
       {
+        // nel film il titolo è uno solo, in ep01
+        solo: "episodio",
         da: 0.5,
         a: 5.4,
         righe: [
           { testo: "Rocco & Zara", corpo: 136, y: 440, peso: 500 },
           { testo: "le Terre Annodate", corpo: 40, y: 512, spaziatura: 6, corsivo: true },
-          { testo: "ep03 — Lo specchio", corpo: 54, y: 620 },
+          { testo: "ep03 — Lo specchio", corpo: 54, y: 700 },
         ],
       },
     ],
@@ -1345,16 +1347,17 @@ const SCENE: Inquadratura[] = [
     titolo: "Coda",
     pagina: 17,
     durata: 7,
+    // la coda col «continua» è del solo episodio
+    solo: "episodio",
     entrata: { tipo: "dissolvenza", durata: 2 },
     titoli: [
       {
-        da: 0.4,
-        a: 6.3,
+        da: 1.6,
+        a: 6.6,
         righe: [
           { testo: "Rocco & Zara", corpo: 104, y: 420, peso: 500 },
           { testo: "ep03 — Lo specchio", corpo: 46, y: 500 },
           { testo: "continua in ep04 — Il primo nodo", corpo: 34, y: 610, corsivo: true },
-          { testo: "animatica · disegnata e animata in codice", corpo: 26, y: 690, spaziatura: 2, colore: "#e9dcc0" },
         ],
       },
     ],
