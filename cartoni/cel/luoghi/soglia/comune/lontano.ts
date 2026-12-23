@@ -2,7 +2,7 @@
 
 import type { Fotogramma, NomeLuce, Penna } from "../../../motore/contratti";
 import { contesto, pennino, tela } from "../../../motore/inchiostro";
-import { type P, TAU, clamp, curva, dado, lerp, mix, rgba } from "../../../motore/numeri";
+import { type P, TAU, clamp, curva, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
 import { TAVOLOZZE, tono } from "./tavolozza";
 import { type Specchio, acquaViva, bordo, nebbia } from "./lago";
 import { acqua, bosco, cresta, foschia, pianura } from "./natura";
@@ -47,7 +47,7 @@ export function mandrie({ c }: Penna, f: Fotogramma, o: { x: number; largo: numb
   c.restore();
 }
 
-/** Ombre di nuvole che camminano sulla pianura. */
+/** Ombre di nuvole che camminano sulla pianura: `da` è la sponda, e svaniscono prima di toccarla. */
 export function ombreDiNuvole({ c }: Penna, f: Fotogramma, o: { da: number; a: number; or: number; fondo: number }): void {
   const luce = f.fondale;
   if (luce !== "giorno" && luce !== "tardoPomeriggio") return;
@@ -55,15 +55,16 @@ export function ombreDiNuvole({ c }: Penna, f: Fotogramma, o: { da: number; a: n
   const t = tempoAria(f);
   c.save();
   c.globalCompositeOperation = "multiply";
-  c.beginPath();
-  c.rect(o.da, o.or + 3, o.a - o.da, o.fondo - o.or);
-  c.clip();
   for (let i = 0; i < 6; i++) {
     const v = 0.05 + 0.75 * Math.pow(r(), 1.4);
-    const L = o.a - o.da + 900;
-    const x = o.da - 450 + ((((r() * L + t * (3 + 14 * v) * f.meteo.verso) % L) + L) % L);
+    // il giro finisce ben fuori quadro a destra, dove l'ombra può ricominciare senza che si veda
+    const L = o.a - o.da + 750;
+    const x = o.da + ((((r() * L + t * (3 + 14 * v) * f.meteo.verso) % L) + L) % L);
     const W = 150 + 420 * v * (0.6 + r());
+    const forza = liscio((x - W - o.da) / 260);
+    if (forza <= 0) continue;
     c.save();
+    c.globalAlpha = forza;
     c.translate(x, o.or + v * (o.fondo - o.or));
     c.scale(W, 7 + 46 * v);
     const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
@@ -172,7 +173,7 @@ export function lontanoVivo(V: Vista): (pn: Penna, f: Fotogramma) => void {
       nebbia(pn, f, { da: -200, a: Math.min(V.w, V.riva + 60), y: V.or + 10, h: 46, seme: 9, forza: 0.8 });
     }
     if (V.riva < V.w) {
-      ombreDiNuvole(pn, f, { da: V.riva - 100, a: V.w, or: V.or, fondo: V.or + 300 });
+      ombreDiNuvole(pn, f, { da: V.riva > 0 ? V.riva : -1000, a: V.w, or: V.or, fondo: V.or + 300 });
       if (f.fondale !== "notteTempesta") mandrie(pn, f, { x: lerp(V.riva, V.w, 0.25), largo: (V.w - V.riva) * 0.55, or: V.or, quante: 18 });
     }
   };
