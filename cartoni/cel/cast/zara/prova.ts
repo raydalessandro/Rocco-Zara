@@ -191,6 +191,91 @@ const PEZZI: Pezzo[] = [
       };
     },
   },
+  // il passo che non suona: il peso prima, poi la zampa
+  {
+    dura: 5,
+    camera: (_, __, x) => ({ x: x + 40, y: 940, z: 1.3 }),
+    fa(t) {
+      const s = 82 * t;
+      return {
+        x: 1000 + s * Math.sin(1.25),
+        posa: { inPiedi: 1, leggero: 1, passo: passoZara(s, 0, 1) + 0.001, yaw: 1.25, testaYaw: 1.05, testaPitch: 0.12, gy: 0.3, gx: 0.2, chiuso: batti(t, [2.6]), orecchie: [0.15, 0.15] },
+      };
+    },
+  },
+  // si sporge oltre il bordo, guarda giù, si ritrae
+  {
+    dura: 4.8,
+    camera: () => ({ x: 1260, y: 960, z: 1.25 }),
+    fa(t) {
+      const giu = rampa(t, 0.4, 1.5) - rampa(t, 3.7, 4.5);
+      return {
+        x: 1200,
+        posa: {
+          inPiedi: 1 - giu,
+          sporge: giu,
+          yaw: 1,
+          testaYaw: lerp(0.8, 0.95, giu),
+          testaPitch: 0.5 * giu,
+          testaRoll: 0.12 * (rampa(t, 2.1, 2.5) - rampa(t, 3.1, 3.5)),
+          gy: 0.6 * giu,
+          gx: 0.2,
+          orecchie: [0, 0.4 * (rampa(t, 2.4, 2.6) - rampa(t, 3, 3.3))],
+          chiuso: batti(t, [1.9, 3.6]),
+          resp: Math.sin(t * 2.2),
+        },
+      };
+    },
+  },
+  // si siede male
+  {
+    dura: 4.4,
+    camera: () => ({ x: 1200, y: 960, z: 1.35 }),
+    fa(t) {
+      const giu = rampa(t, 0.4, 1.3);
+      const molla = rampa(t, 1.9, 2.7);
+      return {
+        x: 1200,
+        posa: {
+          inPiedi: 1 - giu,
+          storta: giu,
+          yaw: 0.62,
+          testaYaw: lerp(0.5, 0.25, molla),
+          testaPitch: 0.22 * molla,
+          testaRoll: 0.14 * molla,
+          gy: 0.4 * molla,
+          orecchie: [0.4 * molla, 0.4 * molla],
+          chiuso: Math.max(batti(t, [1.1, 3.4]), 0.2 * molla),
+          sorriso: lerp(0.1, -0.15, molla),
+          resp: Math.sin(t * 2) * (1 + molla),
+        },
+      };
+    },
+  },
+  // annoda: una zampa tiene, l'altra gira; poi guarda
+  {
+    dura: 5.2,
+    camera: (t, d) => piano({ x: 1230, y: 940, z: 1.4 }, { x: 1235, y: 935, z: 1.55 }, t / d),
+    fa(t) {
+      const mette = rampa(t, 0.3, 1);
+      const su = rampa(t, 4, 4.5);
+      return {
+        x: 1200,
+        posa: {
+          annoda: mette,
+          giro: Math.PI * 4 * rampa(t, 1.1, 3.6),
+          yaw: 0.62,
+          testaYaw: lerp(0.55, 0.4, su),
+          testaPitch: 0.42 * mette * (1 - su),
+          gy: 0.6 * mette * (1 - su),
+          gx: 0.25,
+          sorriso: lerp(0, 0.45, su),
+          chiuso: batti(t, [0.4, 2.3, 4.1]),
+          resp: Math.sin(t * 2),
+        },
+      };
+    },
+  },
 ];
 
 const inizi = PEZZI.map((_, i) => PEZZI.slice(0, i).reduce((s, p) => s + p.dura, 0));
