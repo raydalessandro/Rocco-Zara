@@ -4,7 +4,7 @@ import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { luogo } from "../../../cel/luoghi/soglia_aperto";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
+import { LUCI } from "../../../cel/motore/luci";
 import { lerp, liscio, rampa } from "../../../cel/motore/numeri";
 import { ciglia, quando } from "./incontro";
 import { VEDETTA, VENTO, inCammino } from "./lontano";
@@ -60,8 +60,8 @@ export const regia: Regia = {
     if (n === 1) return respiro(camTra([X - 330, y - 380, 0.74], [X - 220, y - 410, 0.86], u, true), i.mondo);
     return respiro(camTra([X - 170, y - 560, 1.5], [X - 220, y - 560, 1.6], u, true), i.mondo);
   },
-  // resta a guardarlo finché la luce scende
-  luce: (i) => (i.taglio.n === 3 ? mescolaLuce(LUCI.tardoPomeriggio, LUCI.tramonto, lerp(0.3, 0.7, i.taglio.u)) : LUCI.giorno),
+  // la stessa ora su lui e su lei: si stanno guardando adesso
+  luce: () => LUCI.giorno,
   meteo: () => VENTO,
   attori(i) {
     if (i.taglio.n < 3) return [lui(i, i.t)];
