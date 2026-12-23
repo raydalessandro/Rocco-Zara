@@ -548,13 +548,14 @@ export function conVoce(ep: Episodio, o: OpzVoce): EpisodioConVoce {
       return { ...s, t: t0, durata: dur, ritmo: s.ritmo !== undefined ? (s.ritmo * s.durata) / dur : undefined };
     });
     const titoli = q.titoli?.map((ti): Titolo => ({ ...ti, da: vero(ti.da), a: vero(ti.a) }));
+    const { disegna } = q;
     const nuova: Inquadratura = {
       ...q,
       durata: T.durata,
       suoni,
       titoli,
       brano: q.brano ? { ...q.brano, da: vero(q.brano.da) } : undefined,
-      disegna: (t, defs) => q.disegna(storia(t), defs, { t, bocca: (chi) => bocca(chi, t) } satisfies InScena),
+      disegna: disegna && ((t, defs) => disegna(storia(t), defs, { t, bocca: (chi) => bocca(chi, t) } satisfies InScena)),
     };
     return nuova;
   });
