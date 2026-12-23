@@ -62,6 +62,25 @@ export interface Attore<Posa extends PosaBase = PosaBase> {
    * nell'acqua). Il taglio è dritto: davanti ci va qualcosa che lo copre
    */
   finoA?: number;
+  /** la sua immagine nell'acqua, sotto a tutte le figure */
+  riflesso?: Riflesso;
+}
+
+/** Una figura riflessa nell'acqua. Tutto può cambiare nel tempo: una foglia lo rompe, poi si ricompone. */
+export interface Riflesso {
+  /**
+   * la quota y del pelo dell'acqua: la figura si capovolge lì sotto. Senza, l'acqua è vista
+   * dall'alto, con gli occhi di chi ci si specchia: la figura resta dritta e riempie dove la metti
+   */
+  y?: number;
+  /** quanto è incerto: 0 netto come uno specchio … 1 i bordi si perdono */
+  sfuma: number;
+  /** quanto si vede, 0…1 (0,75) */
+  forza?: number;
+  /** quanto trema, 0…1 (0,25) */
+  onda?: number;
+  /** solo il riflesso: la figura sta fuori quadro */
+  solo?: boolean;
 }
 
 /** Un oggetto o un effetto: ramo, schegge, stormo, pietra… */
