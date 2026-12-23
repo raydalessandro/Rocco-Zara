@@ -9,6 +9,7 @@ import { ciuffi } from "../soglia/comune/ciuffi";
 import { type Specchio, acquaViva, nebbia } from "../soglia/comune/lago";
 import { alPiede, stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { conRiflesso } from "../vespro/comune/acqua";
@@ -49,6 +50,7 @@ export const luogo: Luogo = {
   id: "vespro_tana",
   misura: MISURA,
   terra: (x) => Math.max(TERRA, riva(x) + 40),
+  suolo: erbaTranne(libero),
   strati: [
     ...fondoDelLago({ misura: MISURA, w: W, h: H, or: OR, seme: 2, nubi: 4, luna: { x: 1750, y: 330, r: 46 } }),
     {

@@ -8,6 +8,7 @@ import { pennellata } from "../../motore/pittura";
 import { nebbia } from "../soglia/comune/lago";
 import { alPiede, profilo, stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { tempoAria } from "../soglia/comune/vento";
@@ -23,12 +24,15 @@ export const TAPPE = { inizio: { x: 1100, y: 1330 }, sole: { x: 2900, y: 1200 },
 const cammino = profilo([[-40, 1350], [1100, 1330], [2000, 1270], [2900, 1200], [3800, 1140], [4600, 1100], [5500, 1050], [6000, 1040], [7000, 1040], [W + 40, 1000]]);
 const alto = (x: number) => cammino(x) - 90 + Math.sin(x * 0.007) * 10;
 const ERBA = 5200;
-const prato = prateria(W, VERDI_CONCA, { da: 0, a: ERBA - 300, alto, fondo: 1790, fitto: 12, h: [20, 64], seme: 4601, libero: (x, y) => Math.abs(y - cammino(x)) < 46, fiori: { quanti: 0.05, colori: ["#fff6e0", "#e9b64c", "#c98bb0"] } });
+/** Dove l'erba non cresce. */
+const nuda = (x: number, y: number) => Math.abs(y - cammino(x)) < 46;
+const prato = prateria(W, VERDI_CONCA, { da: 0, a: ERBA - 300, alto, fondo: 1790, fitto: 12, h: [20, 64], seme: 4601, libero: nuda, fiori: { quanti: 0.05, colori: ["#fff6e0", "#e9b64c", "#c98bb0"] } });
 
 export const luogo: Luogo = {
   id: "salita_pietre",
   misura: { w: W, h: H, cx: 2600, cy: 860, z0: 0.66, zMin: 0.61 },
   terra: cammino,
+  suolo: erbaTranne((x, y) => x > ERBA - 300 || nuda(x, y)),
   strati: [
     ...fondoDeiMonti({ w: W, h: H, or: 700, alti: 520, seme: 29, neve: 0.16, nubi: 2 }),
     {

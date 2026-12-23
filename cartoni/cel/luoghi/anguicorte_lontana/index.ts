@@ -7,6 +7,7 @@ import { dado, mix } from "../../motore/numeri";
 import { nebbia } from "../soglia/comune/lago";
 import { stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { TAVOLOZZE } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { carico } from "../aperto/comune/carichi";
@@ -19,12 +20,15 @@ export const TERRA = 1400;
 /** Il posto di blocco, nel piano "lontano": terra a `y`; una figura lì sta a scala `s`. */
 export const BLOCCO = { x: 2480, y: 1120, p: 0.6, s: 0.3 } as const;
 const poggio = (x: number) => 1236 + 26 * Math.sin(x * 0.0011 + 1);
-const erba = prateria(W, INVERNO, { da: 0, a: W, alto: poggio, fondo: 1790, fitto: 12, h: [20, 58], seme: 7301, libero: (_x, y) => y > 1290 && y < 1610 });
+/** Dove l'erba non cresce. */
+const nuda = (_x: number, y: number) => y > 1290 && y < 1610;
+const erba = prateria(W, INVERNO, { da: 0, a: W, alto: poggio, fondo: 1790, fitto: 12, h: [20, 58], seme: 7301, libero: nuda });
 
 export const luogo: Luogo = {
   id: "anguicorte_lontana",
   misura: { w: W, h: H, cx: 2700, cy: 960, z0: 0.68, zMin: 0.61 },
   terra: () => TERRA,
+  suolo: erbaTranne(nuda),
   strati: [
     ...distesa({ w: W, h: H, or: 760, seme: 31, nubi: 1, verdi: INVERNO, neve: 0.35 }),
     {

@@ -12,6 +12,7 @@ import { type Specchio, acquaViva, nebbia } from "../soglia/comune/lago";
 import { dipingiLontano, lontanoVivo } from "../soglia/comune/lontano";
 import { alPiede, stendiErba, legno, masso } from "../soglia/comune/natura";
 import { type Verdi, colorePrato, prateria } from "../soglia/comune/prateria";
+import { ERBA } from "../soglia/comune/suolo";
 import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
 import { aria, cieloVivo } from "../soglia/comune/tempesta";
 
@@ -49,6 +50,7 @@ export const luogo: Luogo = {
   id: "soglia_riva",
   misura: { w: W, h: H, cx: 2100, cy: 900, z0: 0.66, zMin: 0.61 },
   terra: (x) => Math.max(TERRA, riva(x) + 40),
+  suolo: ERBA,
   strati: [
     { id: "cielo", p: 0.1, dipingi: (l) => dipingiCielo(l, { w: W, h: H, or: OR }) },
     { id: "nuvole", p: 0.16, deriva: 3.2, dipingi: (l, n) => dipingiNuvole(l, n + 2, { w: W, h: H, or: OR }), vivo: (pn, f) => cieloVivo(pn, f, { w: W, or: OR }) },

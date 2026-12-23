@@ -84,3 +84,15 @@ In questi luoghi `piena` muove la cosa che cambia nella scena. Si anima piano, c
 * `valico_alto`: il cerchio da sopra, con l'inserto `orme`.
 * `piana`: la discesa, da sinistra a destra: la neve finisce a `FINE_NEVE`, la piana vuota comincia a `PIANA`.
 * `gran_fiume`: il canneto si apre tra `APERTURA.da` e `APERTURA.a`. L'ultima inquadratura del film è la ripresa `fine` della prova: fondale `notteLuna`, camera quasi ferma.
+
+## Il terreno (`suolo`), per le scene con `peso: true`
+
+Ogni luogo dice già di che cosa è fatto, punto per punto; chi non dice niente è pietra, legno o ghiaia, cioè duro.
+
+* **Erba**: i luoghi della Soglia, il Vespro, l'Altura, le Coppelle, i prati attorno alle strade. Strade, sentieri e pietre
+  larghe sono duri anche in mezzo all'erba.
+* **Neve**: l'argine, le torri, il valico (nel cerchio è battuta e cede poco), l'inizio della `piana`. Ai lati di `argine_via`
+  c'è neve, sulla strada no.
+* **Acqua bassa**: il `gran_guado` tra le due rive, il `guado_piccolo`, il varco di `rive_basse`.
+* I luoghi visti dall'alto non dicono niente: lì le ombre sotto le zampe non hanno senso.
+* Chi sta in barca o su un masso: `appoggia` sull'attore, come dice `docs/PESO.md`.

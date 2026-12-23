@@ -7,6 +7,7 @@ import { clamp, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
 import { pennellata, sfuma } from "../../../motore/pittura";
 import { nebbia } from "../../soglia/comune/lago";
 import { profilo } from "../../soglia/comune/natura";
+import { NEVE } from "../../soglia/comune/suolo";
 import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
 import { aria } from "../../soglia/comune/tempesta";
 import { tempoAria } from "../../soglia/comune/vento";
@@ -260,6 +261,7 @@ export function creaArgine(o: { id: string } & Diga): Luogo {
     id: o.id,
     misura: { w: DW, h: DH, cx: 2900, cy: 900, z0: 0.66, zMin: 0.61 },
     terra: () => TERRA,
+    suolo: NEVE,
     strati: [
       ...fondoDeiMonti({ w: DW, h: DH, or: 700, alti: 640, seme: 21, neve: 0.95, gelo: 1, luna: { x: DW * 0.72, y: 150, r: 44 }, nudo: true }),
       {

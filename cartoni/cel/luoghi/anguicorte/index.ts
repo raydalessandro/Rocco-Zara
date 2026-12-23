@@ -7,6 +7,7 @@ import { mix, rgba } from "../../motore/numeri";
 import { nebbia } from "../soglia/comune/lago";
 import { stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { TAVOLOZZE } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { INVERNO, distesa, verde, via } from "../aperto/comune/distesa";
@@ -17,7 +18,9 @@ const H = 1800;
 export const TERRA = 1360;
 /** L'ultima pietra: a sinistra di qui è selciato, a destra la terra. Qui la zampa saluta (ep10 s21). */
 export const ULTIMA = { x: 1780, y: 1360 } as const;
-const erba = prateria(W, INVERNO, { da: 0, a: W, alto: () => 1120, fondo: 1790, fitto: 11, h: [16, 44], seme: 6001, libero: (_x, y) => y > 1190 && y < 1550 });
+/** Dove l'erba non cresce. */
+const nuda = (_x: number, y: number) => y > 1190 && y < 1550;
+const erba = prateria(W, INVERNO, { da: 0, a: W, alto: () => 1120, fondo: 1790, fitto: 11, h: [16, 44], seme: 6001, libero: nuda });
 
 /** La nebbia che copre: due veli larghi, uno davanti alla città e uno sulla Via. */
 function velo({ c }: Penna, f: Fotogramma, y0: number, y1: number, k: number): void {
@@ -35,6 +38,7 @@ export const luogo: Luogo = {
   id: "anguicorte",
   misura: { w: W, h: H, cx: 2700, cy: 900, z0: 0.66, zMin: 0.61 },
   terra: () => TERRA,
+  suolo: erbaTranne(nuda),
   strati: [
     ...distesa({ w: W, h: H, or: 800, seme: 13, nubi: 2, verdi: INVERNO, neve: 0.35 }),
     {
