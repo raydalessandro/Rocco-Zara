@@ -867,6 +867,7 @@ const SCENE: Inquadratura[] = [
     durata: 10.4,
     titoli: [
       {
+        solo: "episodio",
         da: 0.5,
         a: 5.4,
         righe: [
@@ -1273,6 +1274,7 @@ const SCENE: Inquadratura[] = [
     titolo: "Coda",
     pagina: 17,
     durata: 7,
+    solo: "episodio",
     entrata: { tipo: "dissolvenza", durata: 2 },
     titoli: [
       {

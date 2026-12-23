@@ -22,11 +22,11 @@ Episodi fatti (prima versione):
   prosa (`saga/prosa/ep01.md`), 6′17″ con le voci (v2, 26/10/2026: la voce segue il
   bambino che ascolta — il copione cita anche l'adattamento approvato da Ray,
   `episodi/ep01/adattamento.md`, e dice di più della prosa).
-- **ep02 — Il regno senza riflesso** (`episodi/ep02/`): 35 inquadrature dalle 16 pagine
-  (`saga/prosa/ep02.md`), 6′48″ con le voci — il Lago del Vespro, Brénta la barcaiola,
+- **ep02 — Il regno senza riflesso** (`episodi/ep02/`): 28 scene sul testo adattato
+  (`episodi/ep02/adattamento.md`), 7′00″ con le voci — il Lago del Vespro, Brénta la barcaiola,
   le linci, il Custode, e la ninna-nanna della Prima Tigre cantata.
-- **ep03 — Lo specchio** (`episodi/ep03/`): 42 inquadrature dalle 17 pagine
-  (`saga/prosa/ep03.md`), 6′35″ con le voci — Rivalba sull'acqua coi Massi del
+- **ep03 — Lo specchio** (`episodi/ep03/`): 32 scene sul testo adattato
+  (`episodi/ep03/adattamento.md`), 7′11″ con le voci — Rivalba sull'acqua coi Massi del
   Consiglio, Cervara la lince giovane (lo specchio di Zara), il camoscio dell'Altura,
   la notte alle Coppelle, i due riflessi.
 - **ep04 — Il primo nodo** (`episodi/ep04/`): 52 inquadrature dalle 19 pagine

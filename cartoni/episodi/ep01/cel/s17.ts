@@ -6,6 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { respiro } from "../../../cel/motore/camera";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { dopoAttesa } from "../attese";
 import { ombraZara } from "./incontro";
 import { NOTTE, att, roccoSta, zaraSta } from "./tempesta";
 
@@ -94,7 +95,7 @@ function inCammino(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = {
+export const regia: Regia = dopoAttesa("s17", {
   luogo: "soglia_aperto",
   fondale: "notteTempesta",
   cielo: 1,
@@ -115,4 +116,4 @@ export const regia: Regia = {
     const z = i.taglio.n < 2 ? XZ : x - AVANTI;
     return [...ombraSotto(x, terra(x), YAW), ...ombraZara(z, terra(z))];
   },
-};
+});
