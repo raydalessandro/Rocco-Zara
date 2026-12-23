@@ -10,6 +10,7 @@ Dai un unico respiro a scene fatte da mani diverse.
 - Monta con `cartoni/cel/gira.ts --monta`. Mentre si lavora basta `--larghezza 960`; a Ray si porta il 1080p.
 - **Il ritmo è lento e morbido.** Lo stacco è la regola, la dissolvenza un passaggio, il nero il tempo che passa.
 - Tocchi entrate, pause e durate nel copione, **mai le parole**. Se una scena è troppo svelta dentro, la rifà il suo regista.
+- Durata obiettivo, apertura e chiusura di ogni episodio sono in `cartoni/film/ritmo.md`.
 - Prima di consegnare controlla durata, audio in sincrono all'inizio e alla fine, volume costante, nessun salto di luce o
   di posizione negli stacchi.
 - `montaggio.md`: i gruppi di regia, che cosa manca e chi lo fa, a che punto è ogni scena, le scelte da far sapere a Ray.

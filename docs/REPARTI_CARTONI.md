@@ -1,10 +1,10 @@
 # I REPARTI DEI CARTONI — chi fa che cosa, per tutta la saga
 
 > Doc-compagno degli agenti `cartoni-*`. Confermati da Ray il 23/12/2026 (la musica l'ha chiesta lui
-> lo stesso giorno): nove reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
+> lo stesso giorno, e così la regia del film intero): dieci reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
 > lo stile è `docs/STILE_CARTONI.md`; la serie, il copione e le voci sono in `docs/ANIMATORE.md`.
 
-## I nove reparti
+## I dieci reparti
 
 **Costruiscono una volta per tutte** (quello che fanno serve a tutti gli episodi dopo):
 
@@ -17,6 +17,12 @@
 | 3. Luoghi | `cartoni-luoghi` | `cartoni/cel/luoghi/`, `cartoni/cel/inserti/` (paesaggi, meteo, oggetti, macro) |
 | 4. Voci e suono | `cartoni-voci` | `cartoni/voce/`, `cartoni/audio/` (tranne i tre file della musica), `cartoni/cast/voci.ts`, `cartoni/render/{narra.ts,suona.ts,ascolta.py,leggi_voce.py}`, e di ogni episodio `voce/` |
 | 5. Musica | `cartoni-musica` | `cartoni/brani/`, `cartoni/audio/{temi.ts,brani.ts,partitura.ts}`, e di ogni episodio `partitura.ts` |
+
+**Tiene insieme tutto il film:**
+
+| Reparto | Agente | Scrive solo in |
+|---|---|---|
+| 10. Regia di film | `cartoni-film` | `cartoni/film/`, `docs/REGIA_FILM.md` (durate obiettivo, ritmo, passaggi tra episodi: note, mai testi né scene) |
 
 **Girano ogni episodio:**
 
@@ -33,7 +39,8 @@ prima versione (`cartoni/{cast,luoghi,scene}/`, gli episodi già girati): il lav
 
 ## Come nasce un episodio
 
-1. **Adattamento** prepara il testo dalla prosa. → **Ray approva.**
+0. **Regia di film** dà le note: durata, parole, punto alto, apertura e chiusura (`cartoni/film/ritmo.md`).
+1. **Adattamento** prepara il testo dalla prosa, con quelle note. → **Ray approva.**
 2. **Voci e suono** registra le battute: da qui i tempi sono veri. Una voce nuova la conferma Ray, ascoltandola.
 3. **Elenco del nuovo**: chi avvia l'episodio scrive in `montaggio.md` i personaggi, i luoghi e gli oggetti che
    mancano, e chi li fa; e divide le scene in gruppi, uno per regista.
@@ -44,7 +51,7 @@ prima versione (`cartoni/{cast,luoghi,scene}/`, gli episodi già girati): il lav
 6. **Montaggio** cuce; **Musica** scrive la partitura sulle scene coi tempi veri; **Critico** guarda e
    scrive; ognuno corregge i suoi file; si rimonta. Due giri di solito
    bastano: quello che resta aperto dopo tre si porta a Ray.
-7. → **Ray guarda e ascolta l'episodio intero.**
+7. → **Ray guarda e ascolta l'episodio intero.** La durata vera va in `cartoni/film/ritmo.md`.
 
 Ep01 collauda anche la squadra. Da ep02 si aggiunge solo quello che manca. Dopo ep04 si possono portare
 avanti più episodi insieme: i reparti che costruiscono sono comuni, le squadre di regia no.
@@ -79,5 +86,7 @@ Ogni nota ha: scena e secondo, che cosa si vede, gravità (**blocca**, **da corr
 - **Brani sotto più scene**: oggi un brano sta in una sola inquadratura. Va permesso a una `Sezione` della partitura (da/a
   inquadratura) di suonare un taglio di un brano. Il motore non cambia: le sezioni seguono già i tempi veri; in
   `cartoni/render/suona.ts` si aggiunge solo la lettura di quei posti. → `cartoni-musica`, d'accordo con `cartoni-voci`
+- **Versione film**: `monta.ts --stagione` mette in fila gli episodi coi loro titoli e «continua in…». Serve segnare nel copione quali
+  titoli e quali code valgono solo per l'episodio da solo, e saltarli nel film (`docs/REGIA_FILM.md`). → `cartoni-motore`
 - **Copione**: ogni inquadratura deve ancora avere `disegna`, che serve solo alla prima versione. Va reso
   facoltativo prima di ep05. → `cartoni-motore`
