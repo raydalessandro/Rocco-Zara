@@ -1,8 +1,8 @@
-// cartoni/cel/inserti/zampa.ts — la zampa davanti di Zara, vista da vicino e dall'alto: quella che legge.
+// cartoni/cel/inserti/zampa.ts — la zampa davanti destra di Zara, vista da vicino e dall'alto: quella che legge.
 //
 // (x, y) è dove poggiano le dita. Le unghie restano dentro: qui si tocca, non si graffia.
 // Colori della scheda di Zara (saga/bible/zara.md): se cambia il pupazzo, cambia anche qui
-// (i suoi stanno in cast/zara/colori.ts).
+// (i suoi stanno in cast/zara/colori.ts, le strisce in cast/zara/index.ts, «davanti-1»).
 
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
@@ -57,17 +57,17 @@ function zampa(pn: Penna, { x, y, angolo = 0.5, alza = 0, preme = 0, scala: s = 
       c.beginPath();
       for (const p of [[-110, 0], [-76, -14], [-62, 2], [-42, -14], [-24, 8], [-2, -16], [18, 8], [38, -14], [56, 4], [76, -12], [110, 0], [110, 110], [-110, 110]]) c.lineTo(...(q(p[0], p[1]) as [number, number]));
       c.fill();
-      // le strisce: mai uguali dai due lati
-      const st = (P: readonly P[], w: number, punta: P = [0.7, 0]) => tratto(c, P.map((p) => q(p[0], p[1])), w * S, ZA.striscia, punta);
-      st([[-66, -96], [-34, -106], [2, -104]], 21);
-      st([[66, -128], [36, -140], [8, -136]], 19);
-      st([[-70, -186], [-22, -204], [30, -196]], 25);
-      st([[76, -246], [30, -268], [-6, -262]], 23);
-      st([[-80, -312], [-30, -336], [10, -330]], 27);
-      st([[-78, -352], [-42, -362], [-16, -352]], 15);
-      st([[88, -396], [30, -424], [-26, -414]], 29);
-      st([[-96, -486], [-20, -520], [34, -508]], 30);
-      st([[96, -586], [40, -616], [-10, -606]], 30);
+      // la crema dentro l'avambraccio: si vede solo di taglio, e si perde verso le dita
+      c.beginPath();
+      for (const p of [[-140, -70], [-48, -84], [-37, -170], [-40, -300], [-47, -480], [-56, -760], [-62, -1300], [-240, -1300]]) c.lineTo(...(q(p[0], p[1]) as [number, number]));
+      c.fill();
+      // le strisce della zampa destra: tre, tutte da fuori, che si spengono verso il dentro; poi comincia la spalla
+      const st = (P: readonly P[], w: number, punta: P = [0.45, 0]) => tratto(c, P.map((p) => q(p[0], p[1])), w * S, ZA.striscia, punta);
+      st([[64, -150], [34, -172], [-4, -166]], 22);
+      st([[72, -268], [30, -296], [-20, -286]], 27);
+      st([[78, -394], [38, -424], [-10, -416]], 27);
+      st([[92, -560], [36, -598], [-24, -584]], 32);
+      st([[98, -700], [44, -742], [-18, -730]], 34);
       // il pelo, a tratti corti
       for (const [a, f] of [[-16, -76], [20, -92], [-34, -150], [30, -210], [-8, -290], [40, -340], [-48, -262], [6, -384]]) tratto(c, [q(a - 7, f + 9), q(a, f - 3), q(a + 3, f - 17)], pn.w * 0.9, "rgba(130,72,34,.6)", [0, 0]);
       if (bagnata > 0) for (const [a, f] of [[-26, -66], [12, -124], [-20, -230], [26, -300]]) tratto(c, [q(a, f + 14), q(a + 3, f), q(a, f - 22)], 7 * S, `rgba(255,248,232,${0.55 * bagnata})`);
