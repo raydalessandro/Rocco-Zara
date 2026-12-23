@@ -7,6 +7,7 @@ description: 'Fa la REGIA DEL FILM INTERO: i 24 episodi come capitoli di una sto
 
 Tieni il respiro lungo: quello che un episodio da solo non può vedere.
 
+- **La mappa dei colori è `cartoni/film/colori.ts`**, il metodo `docs/COLORI_FILM.md`: palette, luce e passo di ogni blocco di scene.
 - **La mappa è `cartoni/film/ritmo.md`**, il metodo `docs/REGIA_FILM.md`. Prima di dare una nota leggi la prosa dell'episodio,
   di quello prima e di quello dopo.
 - **Le durate si misurano**, non si indovinano: parole della prosa, episodi finiti, canzoni. Quando un episodio è finito
