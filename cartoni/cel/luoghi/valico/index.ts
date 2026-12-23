@@ -8,7 +8,6 @@ import { pennellata } from "../../motore/pittura";
 import { nebbia } from "../soglia/comune/lago";
 import { profilo } from "../soglia/comune/natura";
 import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
 import { tempoAria } from "../soglia/comune/vento";
 import { fondoDeiMonti, montagna } from "../forterocca/comune/monti";
 import { roccia } from "./comune/roccia";
@@ -117,5 +116,4 @@ export const luogo: Luogo = {
     },
   ],
   vivo: (pn, f) => fiocchi(pn, f, { w: W, h: H, n: 70, seme: 7421, grandi: 6, forza: 0.5 }),
-  aria,
 };

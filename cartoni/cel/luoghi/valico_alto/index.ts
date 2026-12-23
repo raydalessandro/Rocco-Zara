@@ -6,7 +6,6 @@ import { contesto, tela } from "../../motore/inchiostro";
 import { type P, clamp, curva, dado, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
 import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
 import { roccia } from "../valico/comune/roccia";
 import { fiocchi, neve } from "../neve_antica/comune/neve";
 
@@ -57,5 +56,4 @@ export const luogo: Luogo = {
       vivo: (pn, f) => fiocchi(pn, f, { w: W, h: H, n: 60, seme: 7509, grandi: 6, forza: 0.4 }),
     },
   ],
-  aria,
 };
