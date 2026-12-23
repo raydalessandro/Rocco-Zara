@@ -166,40 +166,53 @@ export function sotto(c: C, q: Appoggio, s: Suolo, suolo: string, luce: Luce, t:
   }
 }
 
-/** Quello che copre la zampa davanti: l'orlo che si alza dove il peso affonda. */
-export function sopra(c: C, q: Appoggio, s: Suolo, suolo: string, luce: Luce): void {
+/**
+ * Dove passa l'orlo del terreno davanti alla zampa: da sinistra a destra, irregolare, e muore ai lati. Vicino a una zampa
+ * più avanti scende piano fino a lei: chi sta davanti copre, e non si taglia.
+ */
+function labbro(q: Appoggio, s: Suolo, tutti: readonly Appoggio[]): { x: number; y: number }[] | null {
   const { tipo, cede } = comeCede(s);
-  if (cede <= 0 || !(conforma(tipo) || tipo === "acqua")) return;
   const k = cede * clamp(q.carico);
-  if (k <= 0.03) return;
-  const a = q.r * 1.12;
+  if (k <= 0.03 || !(conforma(tipo) || tipo === "acqua")) return null;
+  const a = q.r * 1.25;
   const su = Math.min(q.r * 0.42, 34) * k; // quanto della zampa sparisce; una pancia larga non affonda di più
-  const y = q.y + q.r * 0.1;
-  const giu = a * 0.26;
-  const chiaro = mix(suolo, "#ffffff", tipo === "fango" ? 0.12 : tipo === "acqua" ? 0.3 : 0.45);
-  // davanti si perde nel terreno: si vede solo l'orlo, non una toppa
-  const g = c.createLinearGradient(0, y - su, 0, y + giu);
-  g.addColorStop(0, chiaro);
-  g.addColorStop(0.4, suolo);
-  g.addColorStop(1, rgba(suolo, 0));
-  c.save();
-  c.globalAlpha = tipo === "acqua" ? 0.72 : 1;
-  c.fillStyle = g;
-  // un labbro irregolare, che muore ai lati
-  c.beginPath();
-  c.moveTo(q.x - a, y);
-  const n = 22;
-  for (let i = 1; i < n; i++) {
-    const u = i / n;
-    const v = Math.sin(Math.PI * u);
-    const grumi = Math.sin(u * 17 + q.r) * 0.16 + Math.sin(u * 37 + q.r * 2) * 0.1;
-    c.lineTo(q.x - a + 2 * a * u, y - su * Math.pow(v, 0.8) * (0.76 + grumi));
+  const mosso = tipo === "acqua" ? 0.25 : 1;
+  const n = 26;
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const x = q.x - a + (2 * a * i) / n;
+    // i grumi stanno nel terreno, non nella zampa: due appoggi vicini hanno lo stesso orlo
+    const grumi = (Math.sin(x * 0.045) * 0.13 + Math.sin(x * 0.103 + 1) * 0.07) * mosso;
+    let y = q.y + q.r * 0.1 - su * Math.pow(Math.max(0, Math.sin((Math.PI * i) / n)), 0.6) * (0.8 + grumi);
+    for (const v of tutti) {
+      const avanti = v.y - q.y;
+      if (avanti > 0) y += liscio(clamp(1 - (Math.abs(x - v.x) / v.r - 1.05) / 0.5)) * avanti;
+    }
+    return { x, y };
+  });
+}
+
+/**
+ * La zampa che affonda: dalla figura, sola sulla sua tela, si toglie quello che sta sotto l'orlo. Così davanti si vede
+ * il terreno vero, con la sua conca e la sua ombra. Nell'acqua resta un velo di quello che è sotto.
+ */
+export function affonda(c: C, tutti: readonly Appoggio[], suolo: (q: Appoggio) => Suolo): void {
+  for (const q of tutti) {
+    const s = suolo(q);
+    const L = labbro(q, s, tutti);
+    if (!L) continue;
+    c.save();
+    c.globalCompositeOperation = "destination-out";
+    c.globalAlpha = s.tipo === "acqua" ? 0.72 : 1;
+    c.fillStyle = "#000000";
+    c.beginPath();
+    for (const v of L) c.lineTo(v.x, v.y);
+    const fondo = Math.max(...L.map((v) => v.y)) + q.r;
+    c.lineTo(q.x + q.r * 1.25, fondo);
+    c.lineTo(q.x - q.r * 1.25, fondo);
+    c.closePath();
+    c.fill();
+    c.restore();
   }
-  c.lineTo(q.x + a, y);
-  c.ellipse(q.x, y, a, giu, 0, 0, Math.PI);
-  c.closePath();
-  c.fill();
-  c.restore();
 }
 
 // ------------------------------------------------- il luogo addosso a lui --

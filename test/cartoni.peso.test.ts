@@ -7,6 +7,7 @@ import type { Appoggi, Attore, Regia } from "../cartoni/cel/motore/contratti";
 import { LUCI } from "../cartoni/cel/motore/luci";
 import { type Terreno, conPeso, scivolate } from "../cartoni/cel/motore/peso";
 import { DISEGNI, fotogrammaA } from "../cartoni/cel/motore/ripresa";
+import { affonda } from "../cartoni/cel/motore/terreno";
 
 /** Due zampe che si alternano: a passo giusto, mezzo giro porta avanti di 100. */
 const bipede: Appoggi = ({ x, y, s }, posa) =>
@@ -76,5 +77,20 @@ describe("cartoni — il peso", () => {
       expect(Math.abs(q.y - 1000)).toBeLessThan(150);
       expect(q.carico).toBeGreaterThan(0.5);
     }
+  });
+
+  it("la zampa affonda in neve, fango e acqua, non sul duro; e il taglio è fatto di numeri veri", () => {
+    const zampe = rocco({ x: 0, y: 0, s: 1.65, t: 0 }, { yaw: 1.1 } as never);
+    const tagli = (tipo: "neve" | "fango" | "acqua" | "duro" | "erba") => {
+      const punti: number[][] = [];
+      const tela = new Proxy({}, { get: (_, k) => (...v: number[]) => void (k === "lineTo" && punti.push(v)), set: () => true });
+      affonda(tela as CanvasRenderingContext2D, zampe, () => ({ tipo }));
+      return punti;
+    };
+    for (const tipo of ["neve", "fango", "acqua"] as const) {
+      expect(tagli(tipo).length, tipo).toBeGreaterThan(20);
+      expect(tagli(tipo).flat().every(Number.isFinite), tipo).toBe(true);
+    }
+    expect([...tagli("duro"), ...tagli("erba")]).toEqual([]);
   });
 });

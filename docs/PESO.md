@@ -18,7 +18,8 @@
 
 `motore/peso.ts` è puro: aggiunge al fotogramma appoggi, pendenza, impronte e passo corretto. `motore/terreno.ts` e il palco disegnano:
 ombra sotto ogni zampa, penombra sotto il corpo, ombra portata secondo la luce (`Luce.portata`), colore del luogo addosso,
-terreno che cede davanti alla zampa.
+terreno che cede. In neve, fango, sabbia e acqua la parte affondata della zampa si toglie dalla figura (`affonda`): davanti si vede il
+terreno vero, con la sua ombra, e non una toppa dipinta.
 
 Il passo si corregge solo in `posa.passo`: la strada resta della regia, e se la correzione scivola di più si tiene l'originale.
 
@@ -38,4 +39,4 @@ Costo, a 1080p, una misura per scena: s25 da 40 a 50 secondi, s12 da 27 a 31.
 - `dx` di `cammina` (Rocco) tiene conto della prospettiva: se la scena non applica anche la scala che dà, le zampe scivolano.
 - La pendenza è una sola per figura, non zampa per zampa. L'ombra non si piega sulle rocce.
 - Niente salti, atterraggi o urti. L'erba si rialza subito dopo il passo.
-- Fango e acqua sono visti solo in un fotogramma di prova.
+- Fango e acqua sono visti solo da fermi. Un luogo che dipinge da sé l'acqua davanti alle zampe (`luogo.vivo`) la mette due volte.
