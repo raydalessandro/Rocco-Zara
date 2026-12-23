@@ -9,7 +9,7 @@ import { type PosaZoccoli, passoDi } from "../../../cel/cast/montanaro/posa";
 import { FALCATA_MULO, type PosaMulo } from "../../../cel/cast/mulo";
 import type { PosaArtiglio } from "../../../cel/cast/artiglio";
 import type { PosaBiscia } from "../../../cel/cast/biscia";
-import type { PosaSerpe } from "../../../cel/cast/serpe/posa";
+import type { PosaSerpe } from "../../../cel/cast/biscia/corpo";
 import { LUCE_GELO } from "../../../cel/luoghi/forterocca/comune/fuochi";
 import type { Attore, Cosa, Istante, Luce } from "../../../cel/motore/contratti";
 import { luceFilm } from "../../../film/colori";
