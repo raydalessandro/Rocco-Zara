@@ -15,13 +15,13 @@ const barca = (i: Istante) => {
   const u = rampa(i.t, -1.5, frase(i, "acqua e basta").a + 0.6);
   return inBarca(i, { x: lerp(1420, 1240, u), y: lerp(ACQUA - 150, 1020, u), scala: 0.42 * Math.pow(0.12, u), yaw: -2.3, carico: 0.12, onda: 0.5, fase: i.mondo / VOGATA });
 };
-/** I due, di spalle, si allontanano: in mezzo a loro, in fondo, le case da cui vengono le voci. */
+/** I due, di spalle, vanno via avvicinandosi un poco: in mezzo a loro, in fondo, le case da cui vengono le voci. */
 const YAW = 2.55;
 const dove = (t: number) => {
   const T = cammina(t, { da: DIETRO - 1.2, durata: 9, passi: 9, yaw: YAW });
   const x = 1840 + T.dx;
   const y = terra(2100) + T.dy;
-  return { T, s: T.scala, x, y, xz: x + 820 * T.scala, yz: y + 26 * T.scala };
+  return { T, s: T.scala, x, y, xz: 2860 - T.dx, yz: y + 26 * T.scala };
 };
 
 export const regia: Regia = recita(
@@ -43,7 +43,7 @@ export const regia: Regia = recita(
       const { T, s, x, y, xz, yz } = dove(i.t);
       return [
         att("rocco", { x, y }, { ...roccoA(i, YAW), ...T.posa, testaYaw: 2.45 }, { scala: s }),
-        att("zara", { x: xz, y: yz }, { ...zaraSta(i), inPiedi: 1, passo: passoZara(Math.hypot(T.dx, T.dy) / s) + 0.001, ampiezza: 0.85, yaw: -YAW, testaYaw: -2.5, coda: 0.6 }, { scala: s }),
+        att("zara", { x: xz, y: yz }, { ...zaraSta(i), inPiedi: 1, passo: passoZara(Math.hypot(T.dx, T.dy) / s) + 0.001, ampiezza: 1, yaw: -YAW, testaYaw: -2.5, coda: 0.6 }, { scala: s }),
       ];
     },
     ombre(i) {
