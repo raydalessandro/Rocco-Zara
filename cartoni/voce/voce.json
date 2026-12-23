@@ -9,9 +9,7 @@
       "come": "Sibilia (cast E): una donna, senza accento straniero"
     },
     "prossima": "ray",
-    "rimandati": [
-      "ep04"
-    ],
+    "rimandati": [],
     "_rimandati": "Ray leggerà di persona la narrazione più avanti (23/12/2026); intanto gli episodi si producono con la voce di `voce`, e le sue registrazioni la sostituiscono dopo (narra.ts --elenco e --importa). Qui si mette un episodio solo se la narrazione resta quella di prima, come provino."
   },
   "personaggi": {
