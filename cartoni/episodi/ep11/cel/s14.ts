@@ -30,7 +30,7 @@ function attori(i: Istante): Attore[] {
   if (n === 2) return [mulo(i, 1560, 1310, { yaw: 0.6, testaYaw: 0.45, testaPitch: 0.34, gy: 0.65, triste: 0.6, orecchie: [0.15, 0.15] })];
   return [
     rocco(i, 3560, TERRA + 20, { yaw: -0.95, testaYaw: -0.8, testaPitch: 0.1, gx: -0.4, pup: 0.6, pena: 0.6, sorriso: 0, orecchie: [0.05, 0.05] }),
-    zara(i, 3010, TERRA + 60, { yaw: -0.5, testaYaw: lerp(-0.7, 0.75, rampa(t, LORO + 0.6, LORO + 1.2)), testaPitch: -0.12, gy: -0.3, orecchie: [0, 0], sorriso: -0.05 }),
+    zara(i, 3010, TERRA + 60, { yaw: -0.5, testaYaw: lerp(-0.7, 0.75, rampa(t, LORO + 0.6, LORO + 1.2)), testaPitch: -0.12, gy: -0.3, orecchie: [0, 0], sorriso: 0.12 }),
   ];
 }
 function cose(i: Istante): Cosa[] {
@@ -71,5 +71,5 @@ export const regia: Regia = recita(
     attori,
     cose,
   },
-  { gesti: [{ chi: "zara", gesto: "sollievo", su: "Lo fece", dopo: 0.8, forza: 0.7 }], vita: { mulo: 0.4 } },
+  { gesti: [{ chi: "zara", gesto: "sollievo", su: "Lo fece", dopo: 0.8, forza: 0.35 }], vita: { mulo: 0.4 } },
 );
