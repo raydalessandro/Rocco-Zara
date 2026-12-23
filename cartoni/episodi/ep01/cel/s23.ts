@@ -1,10 +1,10 @@
 // s23 · Si somigliano (p.18): la corda di Toraki accanto ai segni. Poi lui guarda lei: «Dove va, il resto?»
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { CONCA, R_PIETRA, Z_PIETRA, att, ombre, roccoSta, zaraSta } from "./tempesta";
+import { luceDi, rigira } from "./rigiro";
 
 const TAVOLA = { x: 1600, y: 850 } as const;
 
@@ -21,7 +21,7 @@ function attori(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = dopoAttesa("s23", {
+export const regia: Regia = rigira(dopoAttesa("s23", {
   luogo: "soglia_conca",
   cielo: 2,
   mondoDa: 350,
@@ -31,7 +31,7 @@ export const regia: Regia = dopoAttesa("s23", {
     if (!i.taglio.n) return camTra([TAVOLA.x - 330, TAVOLA.y + 90, 1.4], [TAVOLA.x - 40, TAVOLA.y - 10, 1.4], rampa(i.t, 0.5, 2.8), true);
     return respiro(camTra([1700, 800, 1.06], [1710, 795, 1.16], i.taglio.u, true), i.mondo);
   },
-  luce: () => LUCI.giorno,
+  luce: luceDi("s23"),
   attori,
   cose: (i) =>
     i.taglio.n
@@ -41,4 +41,6 @@ export const regia: Regia = dopoAttesa("s23", {
           { tipo: "corda", dati: { x: TAVOLA.x, y: TAVOLA.y + 130 } },
         ],
   ombre: (i) => (i.taglio.n ? ombre(R_PIETRA, CONCA, Z_PIETRA) : []),
-});
+}), [
+  { chi: "zara", gesto: "allerta", su: "il resto", dopo: 0.3, forza: 0.6 },
+]);

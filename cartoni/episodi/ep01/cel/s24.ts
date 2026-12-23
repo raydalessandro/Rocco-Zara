@@ -1,10 +1,10 @@
 // s24 · Vengo anch'io (p.18): lei dice dove va il resto. Lui sta zitto, il più a lungo di tutti. Poi lo dice.
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { quando } from "./incontro";
 import { CONCA, R_PIETRA, Z_PIETRA, att, ombre, roccoSta, zaraSta } from "./tempesta";
+import { luceDi, rigira } from "./rigiro";
 
 function attori(i: Istante): Attore[] {
   const { t } = i;
@@ -45,7 +45,7 @@ function attori(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia_conca",
   cielo: 2,
   mondoDa: 357.3,
@@ -59,7 +59,10 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => LUCI.giorno,
+  luce: luceDi("s24"),
   attori,
   ombre: () => ombre(R_PIETRA, CONCA, Z_PIETRA),
-};
+}, [
+  { chi: "rocco", gesto: "esita", su: "il più lungo", dopo: -0.5 },
+  { chi: "zara", gesto: "capisce", su: "Vengo", dopo: 0.5 },
+]);

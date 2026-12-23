@@ -2,19 +2,19 @@
 import { POSE, ombraSotto } from "../../../cel/cast/rocco/moto";
 import type { Attore, Istante, Luce, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { CIELO, MONDO, RAMO, TERRA, X_ROCCO, X_ZARA, ciglia, ombraZara, quando, rocco, roccoSta, zara, zaraSta } from "./incontro";
+import { luceDi, rigira } from "./rigiro";
 
 /** Il sole dietro la sua testa: controluce, il bordo acceso e lui un po' più scuro. */
 const CONTROLUCE: Luce = {
-  ...LUCI.giorno,
+  ...luceDi("s13")({ t: 0, durata: 1 }),
   ombra: "#e6dcf0",
   filo: { colore: "#fff0bc", forza: 1 },
   alone: { x: 1420, y: 230, raggio: 760, colore: "#fff0bf", forza: 0.5 },
   raggi: 1.6,
 };
-const xRocco = (t: number) => X_ROCCO - 42 * rampa(t, 0.35, 1.6);
+const xRocco = (t: number) => X_ROCCO - 24 * rampa(t, 0.35, 1.6);
 /** Dal basso, da dietro la spalla di lei: lui riempie il cielo. */
 const GRANDE = 1.06;
 const DI_SPALLE = { x: 1130, y: 1300 } as const;
@@ -56,7 +56,7 @@ function lei(i: Istante) {
   };
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia",
   cielo: CIELO,
   mondoDa: MONDO + 20,
@@ -72,7 +72,7 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: (i) => (i.taglio.n ? LUCI.giorno : CONTROLUCE),
+  luce: (i) => (i.taglio.n ? luceDi("s13")(i) : CONTROLUCE),
   attori(i): Attore[] {
     if (!i.taglio.n) {
       const r = rocco(xRocco(i.t), lui(i));
@@ -88,4 +88,6 @@ export const regia: Regia = {
       : // di lui qui si vede solo l'ombra, che arriva da destra e la prende tutta
         [...ombraZara(X_ZARA), { x: lerp(2500, 1330, rampa(i.q, cade(i) - 0.1, cade(i) + 0.6)), y: TERRA + 22, a: 720, b: 96, forza: 0.5 }],
   cose: (i) => (i.taglio.n ? [] : [{ tipo: "ramo", dati: { u: 10, ...RAMO } }]),
-};
+}, [
+  { chi: "zara", gesto: "sollievo", su: "era fresca", forza: 0.7 },
+]);

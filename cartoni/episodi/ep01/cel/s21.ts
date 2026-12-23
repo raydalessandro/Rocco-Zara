@@ -9,6 +9,7 @@ import { batti, clamp, lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { RIVA_Y, R_RIVA, Z_RIVA, att, ombre, roccoSta, zaraSta } from "./tempesta";
+import { GIORNO, rigira } from "./rigiro";
 
 const INVOLTO = 2;
 const LAGO = 3;
@@ -61,7 +62,7 @@ function iDue(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = dopoAttesa("s21", {
+export const regia: Regia = rigira(dopoAttesa("s21", {
   luogo: "soglia_riva",
   fondale: "albaLavata",
   cielo: 1,
@@ -84,8 +85,10 @@ export const regia: Regia = dopoAttesa("s21", {
     const k = rampa(i.t, parte(i) - 0.1, parte(i) + 1.2);
     return respiro({ x: lerp(P.x - 90, 2880, k), y: lerp(P.y - 40, 800, k), z: lerp(2.0, 0.7, k) }, i.mondo);
   },
-  luce: (i) => mescolaLuce(LUCI.albaLavata, LUCI.giorno, i.taglio.n < LAGO ? 0.15 : 0.15 + 0.3 * rampa(i.t, i.battute[2].da, i.battute[2].da + 2.5)),
+  luce: (i) => mescolaLuce(LUCI.albaLavata, GIORNO, i.taglio.n < LAGO ? 0.15 : 0.15 + 0.3 * rampa(i.t, i.battute[2].da, i.battute[2].da + 2.5)),
   meteo: (i) => ({ vento: 0.18, nebbia: 0.2, luccichii: i.taglio.n < LAGO ? 0.1 : 0.1 + 0.9 * rampa(i.t, i.battute[2].da, quando(i.battute[2], "mille")) }),
   attori: (i) => [gazza(i), ...iDue(i)],
   ombre: () => ombre(R_RIVA, RIVA_Y, Z_RIVA),
-});
+}), [
+  { chi: "zara", gesto: "allerta", su: "poi l'involto" },
+]);
