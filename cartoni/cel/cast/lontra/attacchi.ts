@@ -161,7 +161,7 @@ export function oltreIlDorso(pn: Penna, testa: Forma | null, tronco: (pn: Penna)
 
 /**
  * Quanto si chiude l'occhio di chi volta la testa oltre il profilo, prima di sparire dietro la guancia: niente fessure
- * sul bordo, e niente musi ciechi. `a` è l'angolo dell'occhio dal naso, `d` il suo lato.
+ * sul bordo, e niente musi ciechi. `a` è l'angolo dell'occhio dal naso, `d` il suo lato, `da` quando comincia: prima per gli occhi grandi.
  */
-export const voltaOcchio = (vede: (n: P) => number, d: number, a: number): number =>
-  vede([0, 0, 1]) > 0 ? 0 : clamp((0.3 - vede([d * Math.sin(a), 0, Math.cos(a)])) / 0.18);
+export const voltaOcchio = (vede: (n: P) => number, d: number, a: number, da = 0.3): number =>
+  vede([0, 0, 1]) > 0 ? 0 : clamp((da - vede([d * Math.sin(a), 0, Math.cos(a)])) / 0.18);

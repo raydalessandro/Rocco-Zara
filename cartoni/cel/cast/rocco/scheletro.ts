@@ -255,7 +255,9 @@ export function scheletro({ x, y, s: intera, t = 0 }: Pick<Posto, "x" | "y" | "s
     const dy = caviglia[1] - spalla[1];
     const dz = caviglia[2] - spalla[2];
     const d = Math.hypot(dy, dz);
-    const h = Math.sqrt(Math.max(0, FEMORE * FEMORE - (d * d) / 4)) * (davanti ? 0.85 : -0.35);
+    // la zampa portata avanti all'altezza della spalla ha il gomito che pende, non che sale
+    const tesaAvanti = davanti ? clamp((dz / d - 0.6) / 0.25) : 0;
+    const h = Math.sqrt(Math.max(0, FEMORE * FEMORE - (d * d) / 4)) * (davanti ? lerp(0.85, -0.6, tesaAvanti) : -0.35) - 16 * tesaAvanti;
     const piegato: Tre = [
       lerp(spalla[0], caviglia[0], 0.55) + lato * 3 + brivido(lato * 2 + (davanti ? 0 : 3)) * 4.5,
       (spalla[1] + caviglia[1]) / 2 - (dz / d) * h,

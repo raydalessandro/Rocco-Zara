@@ -34,7 +34,7 @@ const uccello = (alto: number, lungo: number): Scheda => ({
 const serpe = (alto: number, lungo: number): Scheda => ({ alto, lungo, pose: { fermo: {}, striscia: { striscia: 1, onda: 2 } } });
 
 export const SCHEDE: Readonly<Record<string, Scheda>> = {
-  rocco: { alto: 720, lungo: 760, pose: { fermo: {}, ...passo(), seduto: { siede: 1 }, "in ginocchio": { ginocchio: 1 }, sdraiato: { sdraiato: 1 } } },
+  rocco: { alto: 720, lungo: 760, pose: { fermo: {}, ...passo(), seduto: { siede: 1 }, "in ginocchio": { ginocchio: 1 }, sdraiato: { sdraiato: 1 }, "zampa sul muro": { zampaAlta: 2.7, avanti: 130, nocca: 1 }, "zampa sul gradino": { gradino: 150, avanti: 110 }, "zampa tesa": { tesa: 1 }, "sulla nocca": { nocca: 1, avanti: 40, zampaAlta: 0.62 } } },
   zara: felino(440, 480),
   lince: con(felino(480, 460), { "con la cesta": { inPiedi: 1, porta: "cesta", passo: 0.8 }, piccola: { piccola: 1, inPiedi: 1 } }),
   cervara: con(felino(480, 460), { "zampa al ciuffo": { zampaAlCiuffo: 1 }, "sta male": { male: 1 } }),

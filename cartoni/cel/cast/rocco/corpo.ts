@@ -34,6 +34,10 @@ export function zampa(pn: Penna, S: Scheletro, o: Osso, C: Colori, modo: Modo): 
   }
   const s = T.s;
   const su = o.davanti ? 0 : S.siede;
+  // la zampa nasce dalla spalla nel verso in cui va: in giù quando poggia, in avanti quando è alzata
+  const g0 = b(o.ginocchio, 1);
+  const lunga = Math.hypot(g0[0] - cima[0], g0[1] - cima[1]) || 1;
+  const alzata = o.davanti ? clamp((Math.abs(g0[0] - cima[0]) / lunga - 0.6) / 0.25) * clamp(lunga / (30 * s)) : 0;
   pezzo(pn, F, {
     base: modo === "lontana" ? C.lontana : C.base,
     ombra: OMBRA,
@@ -41,7 +45,9 @@ export function zampa(pn: Penna, S: Scheletro, o: Osso, C: Colori, modo: Modo): 
     ink: INK,
     w,
     // da seduto la coscia si legge: il contorno le gira anche sopra
-    sfuma: [cima[0], cima[1] - (6 + (modo === "lontana" ? 170 : 52) * su) * s, cima[0], cima[1] + (66 - (modo === "lontana" ? 140 : 66) * su) * s],
+    sfuma: alzata > 0
+      ? [cima[0], cima[1] - 6 * (1 - alzata) * s, lerp(cima[0], g0[0], alzata), lerp(cima[1] + 66 * s, g0[1], alzata)]
+      : [cima[0], cima[1] - (6 + (modo === "lontana" ? 170 : 52) * su) * s, cima[0], cima[1] + (66 - (modo === "lontana" ? 140 : 66) * su) * s],
     deco: (c) => {
       // l'unghia sta sulla punta del dito e gira con lui
       for (const { dx, p } of [...dita].sort((a, d) => T.pro(o.piede(a.p))[2] - T.pro(o.piede(d.p))[2])) {

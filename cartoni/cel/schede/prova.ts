@@ -9,7 +9,7 @@ const FPS = 24;
 const [X, Y] = [1200, 1190];
 /** lo spazio di un personaggio accanto all'altro, e il foglio tutto in quadro */
 /** chi è più alto del quadro si guarda rimpicciolito: la camera non può uscire dal luogo */
-const riduce = (chi: string) => Math.min(1, 620 / SCHEDE[chi].alto);
+const riduce = (chi: string) => Math.min(1, 540 / SCHEDE[chi].alto);
 const passo = (chi: string) => Math.max(SCHEDE[chi].lungo, SCHEDE[chi].alto * 0.7) * riduce(chi);
 export const prova: Prova = {
   durata: FOGLI.length / FPS,

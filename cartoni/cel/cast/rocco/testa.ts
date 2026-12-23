@@ -6,6 +6,7 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, curva3, lerp, mix, ondeggia, palla } from "../../motore/numeri";
+import { voltaOcchio } from "../lontra/attacchi";
 import { ANCORE, type Colori, FANGO, INK, OMBRA, PIEGA } from "./colori";
 import { cigliaGelate, pietra } from "./inverno";
 import type { PosaRocco } from "./posa";
@@ -206,7 +207,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
         linea([[-30, -62, 78], [0, -57, 88], [30, -62, 78]], 0.8, PIEGA);
         linea([[-22, -76, 68], [0, -72, 76], [22, -76, 68]], 0.6, PIEGA);
         // il corno di dietro: appena un bozzo sotto la pelle
-        linea([[-15, -18, 98], [-9, -31, 100], [3, -35, 100], [14, -28, 100], [17, -17, 99]], 1.1, PIEGA);
+        linea([[-15, -25, 98], [-6, -33, 100], [4, -34, 100], [15, -26, 99]], 1, PIEGA);
         // la pelle che fa l'orlo al corno
         linea([[-31, 26, 140], [-19, 9, 141], [2, 2, 142], [23, 10, 141], [32, 26, 140]], 1, PIEGA);
       }
@@ -317,9 +318,11 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
   const chiusoDi = (d: number) => Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.02));
   for (const d of lati) {
     const fai = () => {
-      const a = 0.72;
+      // di tre quarti l'occhio lontano resta un po' voltato verso di noi: di taglio sarebbe una scheggia
+      const via = H.gira([d, 0, 0])[2];
+      const a = lerp(0.72, 0.36, viso > 0 ? clamp((-via - 0.25) / 0.35) : 0);
       occhio(pn, H, [d * 67, -8, 74], [Math.cos(a) * 25, 0, -d * Math.sin(a) * 25], [0, 28, 4], {
-        chiuso: chiusoDi(d),
+        chiuso: Math.max(chiusoDi(d), voltaOcchio((q) => H.gira(q)[2], d, a, 0.52)),
         gx,
         gy,
         iride: "#80664a",
@@ -337,7 +340,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
         linea([[d * 42, -52 - pena * 16 - su(d) * 0.8, 88], [d * 64, lerp(-61, -57, pena) - su(d), 73], [d * 88, -46 + pena * 8 - su(d) * 0.7, 46]], 2, INK, [0.2, 0]);
     };
     const n = H.gira([d * 0.66, 0, 0.75])[2];
-    if (n < 0.28) continue;
+    if (n < (viso > 0 ? 0.12 : 0.2)) continue;
     if (H.gira([d, 0, 0])[2] < 0 || n < 0.5) dentro(fai);
     else fai();
   }
