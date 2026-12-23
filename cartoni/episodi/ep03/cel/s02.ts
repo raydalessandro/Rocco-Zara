@@ -2,10 +2,11 @@
 import { ALTO, MASSI } from "../../../cel/luoghi/rivalba";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
+import { batti } from "../../../cel/motore/numeri";
 import { MATTINO, cervara, diSasso, inBalzo, lince, ombreDi } from "./comune";
 
 function attori(i: Istante): Attore[] {
-  const lei = cervara(i, ALTO.x, ALTO.y, { yaw: -0.35, testaYaw: -0.3, testaPitch: -0.1, gx: -0.1, gy: -0.1, orecchie: [0, 0] });
+  const lei = cervara(i, ALTO.x, ALTO.y, { yaw: -0.35, testaYaw: -0.3, testaPitch: -0.1, gx: -0.1, gy: -0.1, orecchie: [0, 0], chiuso: batti(i.t, [2.4, 8.3]) });
   if (i.taglio.n) return [lei];
   // una passa dietro di lei, di sasso in sasso: lei no
   const s = diSasso(i.t, [MASSI[6], MASSI[5], MASSI[4]], 0.6, 0.7, 0.5, 70);

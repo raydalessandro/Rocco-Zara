@@ -4,11 +4,13 @@ import { MOLO } from "../../../cel/luoghi/rivalba_molo";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI } from "../../../cel/motore/luci";
+import { nellAcqua } from "../../../cel/cast/rocco/moto";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { alPasso, lince, ombra, quando, rocco, va, zara } from "./comune";
 
 const Y = MOLO.y;
-const ZARA = 2960;
+const ZARA = 3120;
+const IN_ACQUA = { yaw: 1.1, testaYaw: 1, acqua: 215, gx: 0.4, gy: 0.1, sorriso: 0.45 };
 function attori(i: Istante): Attore[] {
   const { t } = i;
   const [, uno] = i.battute;
@@ -16,16 +18,16 @@ function attori(i: Istante): Attore[] {
   if (i.taglio.n === 0) {
     const spinge = 0.5 + 0.5 * Math.sin(t * 1.3);
     return [
-      lince(i, 5, 2330, Y, { yaw: -0.8, testaYaw: -0.7, testaPitch: 0.25, gy: 0.5 }),
-      lince(i, 2, 2640, Y, { yaw: -0.9, testaYaw: -0.9, testaPitch: 0.05 }),
+      lince(i, 5, 2400, Y, { yaw: -1.1, testaYaw: -0.95, testaPitch: 0.3, gy: 0.6, inPiedi: 1, acquattata: 0.25 }),
+      lince(i, 2, 2760, Y, { yaw: -0.5, testaYaw: -0.95, testaPitch: 0.05 }),
       zara(i, ZARA, Y, { yaw: -0.65, testaYaw: -0.75, gx: -0.4, sorriso: 0.2 }),
-      rocco(i, 1560, 1690, { yaw: 1.1, testaYaw: 1.0, testaPitch: 0.02 - 0.03 * spinge, gx: 0.4, gy: 0.1, sorriso: 0.45, chiuso: 0.12 + 0.12 * spinge }, { finoA: MOLO.acqua + 6 }),
+      rocco(i, 1560, nellAcqua(MOLO.acqua + 6, IN_ACQUA), { ...IN_ACQUA, testaPitch: 0.02 - 0.03 * spinge, spinta: 0.15 * spinge, chiuso: 0.12 + 0.12 * spinge }),
     ];
   }
   const m = va(t, piccola - 1.6, 5.2, -1500);
   const giu = rampa(t, uno.a - 1.6, uno.a - 0.6);
   return [
-    lince(i, 11, 3750 + m.d, Y - 34, { ...alPasso(m, -1.15), sorriso: 0.1 }),
+    lince(i, 11, 3910 + m.d, Y - 34, { ...alPasso(m, -1.15), sorriso: 0.1 }),
     zara(i, ZARA, Y, { yaw: -0.3, testaYaw: lerp(-0.5 + 1.0 * rampa(t, piccola - 1.2, piccola - 0.2) - 1.2 * rampa(t, piccola + 0.2, piccola + 1.2), -0.15, giu), testaPitch: 0.14 * giu, gx: 0, gy: 0.3 * giu, sorriso: 0.1 - 0.25 * giu, orecchie: [0.35 * giu, 0.35 * giu] }),
   ];
 }

@@ -6,7 +6,7 @@ import { MATTINO, alPasso, lince, ombreDi, va } from "./comune";
 
 function attori(i: Istante): Attore[] {
   const m = va(i.t, -1, 9, 900);
-  return [lince(i, 2, 1040, PIANO, { yaw: 0.9, testaYaw: 0.6 }), lince(i, 5, 300 + m.d, PIANO, alPasso(m, 1.1)), lince(i, 11, MASSI[1].x + 30, MASSI[1].y, { yaw: 0.7, testaYaw: 0.9 })];
+  return [lince(i, 8, MASSI[0].x + 10, MASSI[0].y, { yaw: -0.6, testaYaw: -0.75, piccola: 1 }, { scala: 0.62 }), lince(i, 5, 300 + m.d, PIANO, alPasso(m, 1.1)), lince(i, 11, MASSI[1].x + 30, MASSI[1].y, { yaw: 0.7, testaYaw: 0.9 })];
 }
 export const regia: Regia = {
   luogo: "rivalba",
