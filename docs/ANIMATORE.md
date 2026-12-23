@@ -43,7 +43,8 @@
   (c'è la ninna-nanna intera, un minuto), ep03 6′35″ (la prosa è quasi tutta dialogo:
   le didascalie sono scelte, e il resto lo dicono le immagini), ep04 6′34″ (19 pagine
   fitte: anche qui le didascalie sono scelte). Con ep04 la puntata 1 ha i suoi quattro
-  episodi.
+  episodi. Per la versione nuova le durate obiettivo, episodio per episodio, sono in
+  `cartoni/film/ritmo.md`.
 
 ## La ricetta di un episodio (sempre la stessa)
 
