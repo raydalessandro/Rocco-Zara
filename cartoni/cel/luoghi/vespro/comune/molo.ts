@@ -13,7 +13,7 @@ import { aria } from "../../soglia/comune/tempesta";
 import { conRiflesso, rompi, sciaDiLuna } from "./acqua";
 import { VERDI_VESPRO, acquaVicina } from "./base";
 import { palo, passerella } from "./legni";
-import { type MassoTondo, bagnasciuga, ghiaia, massoTondo } from "./sassi";
+import { type MassoTondo, bagnasciuga, ghiaia, massoTondo, riquadro } from "./sassi";
 
 export const MW = 5000;
 export const MH = 1800;
@@ -22,7 +22,7 @@ export const MOLO_MISURA: Luogo["misura"] = { w: MW, h: MH, cx: 2300, cy: 900, z
 export const MOLO = { da: 1960, a: 4080, y: 1200, acqua: 1330, barca: 1020 } as const;
 const riva = (x: number) => 1160 + 560 * Math.pow(clamp((4300 - x) / 620), 1.2) + Math.sin(x * 0.006) * 9;
 const erba = (x: number) => 1176 + 640 * Math.pow(clamp((4720 - x) / 560), 1.3) + Math.sin(x * 0.008) * 8;
-const VICINA: Specchio = { or: 1050, fondo: 1790, da: () => 0, a: (y) => (y < 1160 ? MW : 4300 - 620 * Math.pow(clamp((y - 1160) / 560), 1 / 1.2)), seme: 701, n: 520, scala: 1.1, mille: 5 };
+const VICINA: Specchio = { or: 1050, fondo: 1790, da: () => 0, a: (y) => (y < 1160 ? MW : 4300 - 620 * Math.pow(clamp((y - 1160) / 560), 1 / 1.2)), seme: 701, n: 520, scala: 1.1, mille: 5, davanti: [riquadro(MOLO.da, MOLO.a, MOLO.y - 100, MOLO.y + 72)] };
 const CANNE: Canneto = { da: 4380, a: 5000, y: [1120, 1180], h: [380, 620], n: 230, seme: 703, fitto: (x) => clamp((x - 4380) / 240) };
 const prato = prateria(MW, VERDI_VESPRO, { da: 4100, a: MW, alto: erba, fondo: 1790, fitto: 12, h: [28, 90], seme: 705, libero: (x, y) => y < erba(x) + 6 });
 const MASSI: MassoTondo[] = [

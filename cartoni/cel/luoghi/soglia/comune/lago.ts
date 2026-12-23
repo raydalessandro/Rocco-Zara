@@ -18,6 +18,8 @@ export interface Specchio {
   scala?: number;
   /** «mille luccichii insieme»: oltre 0,8 di `luccichii` si accendono altrettante scaglie in più, questo tanto per ogni increspatura */
   mille?: number;
+  /** quello che sta davanti all'acqua (massi, assi, case): qui sopra le increspature non passano */
+  davanti?: readonly (readonly P[])[];
 }
 const visto = new Map<number, number[][]>();
 function punti(S: Specchio): number[][] {
@@ -36,6 +38,13 @@ export function acquaViva({ c }: Penna, f: Fotogramma, S: Specchio): void {
   const { vento, verso, pioggia, luccichii } = f.meteo;
   const s = S.scala ?? 1;
   c.save();
+  for (const D of S.davanti ?? []) {
+    const buco = new Path2D();
+    buco.rect(-2000, -2000, 12000, 6000);
+    D.forEach((p, i) => (i ? buco.lineTo(p[0], p[1]) : buco.moveTo(p[0], p[1])));
+    buco.closePath();
+    c.clip(buco, "evenodd");
+  }
   c.lineCap = "round";
   for (const [u, v, fase, k, m] of punti(S)) {
     const y = lerp(S.or + 4, S.fondo, v);
