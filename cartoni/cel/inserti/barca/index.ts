@@ -13,7 +13,18 @@ const LEGNO = { fuori: "#94683f", chiaro: "#c79a64", dentro: "#5d4130", fondo: "
 const N = 30;
 const U = Array.from({ length: N + 1 }, (_, i) => -1 + (2 * i) / N);
 
+/** Da lontano si rimpicciolisce tutto attorno a (x, y); l'inchiostro cala meno, così la barca non svanisce. */
 function barca(pn: Penna, d: DatiBarca): void {
+  const { c } = pn;
+  c.save();
+  c.translate(d.x, d.y);
+  c.scale(d.scala, d.scala);
+  c.translate(-d.x, -d.y);
+  scafo({ ...pn, w: pn.w / Math.sqrt(d.scala) }, d);
+  c.restore();
+}
+
+function scafo(pn: Penna, d: DatiBarca): void {
   const { c } = pn;
   const w = pn.w;
   const B = sullaBarca(d);
