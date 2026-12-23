@@ -74,25 +74,6 @@ export const IMBRUNIRE: Luce = mescolaLuce(LUCI.tramonto, LUCI.notteLuna, 0.4);
 export const pelo = (piena: number): number => ACQUA - SALE * piena + 26;
 export const argine = (x: number): number => cimaArgine(x) + 34;
 
-/** La strada sui massi, da sinistra a destra: si cammina sul piano e si salta il vuoto. */
-const TRATTI = [
-  { da: -1e4, a: PASSERELLE[0].a - 20 },
-  ...MASSI.map((m) => ({ da: m.x - m.largo * 0.44, a: m.x + m.largo * 0.44 })),
-  { da: PASSERELLE[1].da + 20, a: 1e5 },
-];
-/** `piega`: quanto si raccoglie prima di staccarsi e quanto assorbe quando tocca, 0…1. */
-export function sullaFila(x: number): { y: number; volo: number; piega: number } {
-  for (let k = 0; k < TRATTI.length; k++) {
-    const q = TRATTI[k];
-    if (x >= q.da && x <= q.a) return { y: rivalba.terra(x), volo: 0, piega: Math.sin(Math.PI * clamp(Math.min(x - q.da, q.a - x) / 100)) };
-    const dopo = TRATTI[k + 1];
-    if (dopo && x > q.a && x < dopo.da) {
-      const u = (x - q.a) / (dopo.da - q.a);
-      return { y: lerp(rivalba.terra(q.a), rivalba.terra(dopo.da), u) - Math.sin(Math.PI * u) * 58, volo: Math.sin(Math.PI * u), piega: 0 };
-    }
-  }
-  return { y: PIANO, volo: 0, piega: 0 };
-}
 export { MASSI, PIANO };
 
 // --------------------------------------------------------- come si sta --
@@ -136,23 +117,19 @@ export const linceFerma = (i: Istante, verso: 1 | -1, seme: number, istanti: rea
   orecchie: [ondeggia(i.mondo * 0.9, seme) * 0.08, ondeggia(i.mondo, seme + 4) * 0.08],
   chiuso: batti(i.t, istanti),
 });
-/** Una portatrice a `x` della fila: cammina, e dove manca la pietra salta. */
+/** Una portatrice a `x` della fila: qui si dice solo la strada, le zampe tra un masso e l'altro le posa il motore. */
 export function portatrice(i: Istante, x: number, x0: number, posa: PosaLince, verso: 1 | -1 = 1): Attore {
-  const { y, volo, piega } = sullaFila(x);
   const seme = posa.seme ?? 1;
   return {
     chi: "lince",
     x,
-    y,
-    appoggia: volo === 0,
+    y: rivalba.terra(x),
     posa: {
       ...linceFerma(i, verso, seme, [((seme * 1.7) % 3) + 1, ((seme * 1.7) % 3) + 5]),
       yaw: 1.15 * verso,
       testaYaw: 1 * verso,
       passo: passoLince(Math.abs(x - x0) / Math.sin(1.15), 0.25) + 0.01 + seme,
       corsa: 0.25,
-      testaPitch: -0.08 * volo,
-      schiaccia: 0.22 * piega,
       ...posa,
     },
   };
@@ -161,12 +138,8 @@ export function portatrice(i: Istante, x: number, x0: number, posa: PosaLince, v
 export const va = (t: number, da: number, a: number, x0: number, x1: number): number => lerp(x0, x1, liscio(clamp((t - da) / (a - da))));
 
 // ---------------------------------------------------------- come si gira --
-/**
- * Dove poggia: sui massi di rivalba si sta dritti (il terreno lì è a gradini, non è una salita), e chi è
- * sulla cima dell'argine è a terra, chi è nell'acqua no.
- */
+/** Chi è sulla cima dell'argine è a terra, chi è nell'acqua no. */
 function sta(a: Chiunque, luogo: string): Chiunque {
-  if (luogo === "rivalba") return { ...a, posa: { salita: 0, ...a.posa } as Chiunque["posa"] };
   if (luogo === "rive_basse" && a.finoA === undefined && Math.abs(a.y - argine(a.x)) < 60) return { appoggia: true, ...a };
   // chi è nell'acqua del varco non cerca il fondo con le zampe: lo regge la scena
   if (luogo === "rive_basse" && a.finoA === undefined) return { appoggia: false, ...a };
@@ -178,7 +151,7 @@ interface Giro extends Recitazione {
 }
 /**
  * Le regole di tutto l'episodio in un posto solo: fondale e luce dalla mappa del film, volti che ascoltano,
- * peso a terra, coda che resta indietro. La scena dice solo quello che è suo.
+ * peso a terra, coda che resta indietro; a Rivalba le zampe cercano i massi e le passerelle. La scena dice solo quello che è suo.
  */
 export function gira(id: string, regia: Omit<Regia, "luce">, { luce, ...recitazione }: Giro = {}): Regia {
   const fondale = fondaleFilm("ep04", id);
@@ -187,5 +160,6 @@ export function gira(id: string, regia: Omit<Regia, "luce">, { luce, ...recitazi
     const f = luceFilm("ep04", id, i.t / i.durata);
     return fondale === "notteTempesta" ? mescolaLuce(f, LUCI.notteLuna, 0.3) : f;
   };
-  return recita({ fondale, peso: true, inerzia: true, ...regia, attori: (i) => regia.attori(i).map((a) => sta(a, regia.tagli[i.taglio.n].luogo ?? regia.luogo)), luce: luce ? (i) => luce(film(i), i) : film }, recitazione);
+  const terreno = [regia.luogo, ...regia.tagli.map((q) => q.luogo)].includes("rivalba");
+  return recita({ fondale, peso: true, inerzia: true, terreno, ...regia, attori: (i) => regia.attori(i).map((a) => sta(a, regia.tagli[i.taglio.n].luogo ?? regia.luogo)), luce: luce ? (i) => luce(film(i), i) : film }, recitazione);
 }

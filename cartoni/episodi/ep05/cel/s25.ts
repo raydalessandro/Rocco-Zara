@@ -5,6 +5,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { alla, rocco } from "./comune";
 
@@ -28,7 +29,7 @@ function cose(i: Istante): Cosa[] {
   const u = i.t - LANCIO(i);
   return [{ tipo: "sassetto", piano: "davanti", dati: { x0: S0.x, y0: S0.y, punti: SALTI, u: Math.max(0, u) } }];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "conca_ferma",
     fondale: "tramonto",
@@ -43,4 +44,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "rocco", gesto: "fierezza", su: "buon inizio", dopo: 0, forza: 0.7 }] },
-);
+));

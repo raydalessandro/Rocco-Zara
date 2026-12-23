@@ -4,7 +4,9 @@ import { PIANO } from "../../../cel/luoghi/rivalba";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { POMERIGGIO, cervara, ombreDi, quando, rocco } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { cervara, quando, rocco } from "./comune";
 
 function attori(i: Istante): Attore[] {
   const { t } = i;
@@ -18,15 +20,19 @@ function attori(i: Istante): Attore[] {
   const tiene = rampa(t, quando(si, "Se lo tenne") - 0.2, quando(si, "Se lo tenne") + 0.9);
   return [cervara(i, 5240, PIANO, { yaw: 0.3, testaYaw: lerp(lerp(-0.6, 0.65, v), 0.3, tiene), testaPitch: lerp(-0.1 * v, 0.1, tiene), gx: lerp(lerp(-0.4, 0.5, v), 0, tiene), gy: lerp(-0.4 * v, 0.55, tiene), sorriso: lerp(0.05, -0.05, tiene), orecchie: [0.15 * tiene, 0.15 * tiene] })];
 }
-export const regia: Regia = {
-  luogo: "rivalba",
-  fondale: "tardoPomeriggio",
-  cielo: 3,
-  mondoDa: 262,
-  tagli: [{ fino: 7.1, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
-  camera: (i) => respiro(perTaglio(i, [{ da: [5440, 600, 1.0], a: [5430, 570, 1.12], morbida: true }, { da: [5250, PIANO - 390, 1.5], a: [5250, PIANO - 410, 1.75], morbida: true }]), i.mondo),
-  luce: () => POMERIGGIO,
-  meteo: () => ({ vento: 0.15, nebbia: 0.1, luccichii: 0.6 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "rivalba",
+    fondale: fondaleFilm("ep03", "s10"),
+    cielo: 3,
+    mondoDa: 262,
+    tagli: [{ fino: 7.1, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+    camera: (i) => respiro(perTaglio(i, [{ da: [5440, 600, 1.0], a: [5430, 570, 1.12], morbida: true }, { da: [5250, PIANO - 390, 1.5], a: [5250, PIANO - 410, 1.75], morbida: true }]), i.mondo),
+    luce: (i) => luceFilm("ep03", "s10", i.t / i.durata),
+    peso: true,
+    terreno: true,
+    meteo: () => ({ vento: 0.15, nebbia: 0.1, luccichii: 0.6 }),
+    attori,
+  },
+  { gesti: [{ chi: "rocco", gesto: "tenerezza", su: "Voi due", dopo: 0.2, forza: 0.7 }, { chi: "cervara", gesto: "malinconia", su: "Se lo tenne", dopo: 0.2, forza: 0.7 }] },
+);

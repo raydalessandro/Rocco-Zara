@@ -7,6 +7,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { aPasso, alla, cecca, detta, muto, riccio, sorcio, va } from "./comune";
 
@@ -42,7 +43,7 @@ function cose(i: Istante): Cosa[] {
     ...(l > 0 ? [{ tipo: "scaglia", piano: "davanti", dati: { x: C.x + 44, y: C.y - 172, scala: 0.13, lampo: l, foglie: 0 } } as Cosa] : []),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "forterocca_mercato",
     fondale: "giorno",
@@ -67,4 +68,4 @@ export const regia: Regia = recita(
     cose,
   },
   { vita: { sorcio: 0.3, cecca: 0.3 } },
-);
+));
