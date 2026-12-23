@@ -11,7 +11,7 @@ function attori(i: Istante): Attore[] {
   const legge = da(i, "lo leggeva", 0, 2.5);
   const su = liscio(da(i, "Serve storta", -0.7, 1.1));
   const cosi = da(i, "Storta così", -0.1, 0.8);
-  const lui = liscio(da(i, "Indicò lui", -1, 1.3));
+  const lui = liscio(da(i, "E non indicò", 0.1, 1.5));
   const sente = da(i, "Indicò lui", 0.5, 0.9);
   return [
     rocco(i, 3560, 1440, {
@@ -19,7 +19,7 @@ function attori(i: Istante): Attore[] {
       orecchie: [0.15 - 0.1 * sente, 0.15 - 0.1 * sente], pup: 0.5 + 0.08 * sente,
     }),
     zara(i, tra(2560, 2600, su), 1430, {
-      acquattata: 1 - su, yaw: tra(-0.45, 0.75, lui), testaYaw: tra(tra(-0.6, -0.35, su), 0.85, lui), testaPitch: tra(-0.32, -0.26, lui) - 0.05 * legge, testaRoll: tra(0.1 + 0.16 * legge, 0, lui) * (1 - 0.3 * cosi),
+      acquattata: 1 - su, yaw: tra(-0.75, 1.05, lui), testaYaw: tra(tra(-0.75, -0.6, su), 0.95, lui), testaPitch: tra(-0.32, -0.26, lui) - 0.05 * legge, testaRoll: tra(0.1 + 0.16 * legge, 0, lui) * (1 - 0.3 * cosi),
       gx: tra(-0.5, 0.6, lui), gy: -0.5, alza: 0.9 * su * (0.75 + 0.25 * lui), coda: 0.15 + 0.2 * su, pup: 0.55, sorriso: 0.15 * lui,
     }),
   ];

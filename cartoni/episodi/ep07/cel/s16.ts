@@ -11,11 +11,11 @@ import { SPECCHIO, alloSpecchio } from "./specchio";
 function attori(i: Istante): Attore[] {
   // la testa comincia a girarsi, come sempre. E torna
   const tenta = liscio(da(i, "E stavolta", -0.9, 0.9)) * (1 - liscio(da(i, "non girò", -0.1, 1.2)));
-  const guarda = liscio(da(i, "non girò", 0.4, 1.8));
+  const guarda = liscio(da(i, "Guardò il suo corno", -0.9, 2.4));
   const capisce = da(i, "esattamente", 0.2, 1.2);
   return [
     alloSpecchio(i, SPECCHIO.x, {
-      ...fermo(i.mondo, -1.15), testaYaw: tra(-1.02, -0.35, tenta), testaPitch: tra(0.2, 0.44, guarda) - 0.12 * capisce, collo: 24 + 30 * guarda - 22 * capisce,
+      ...fermo(i.mondo, -1.15), testaYaw: tra(-1.02, -0.35, tenta), testaPitch: tra(0.2, 0.42, guarda) - 0.1 * capisce, collo: 24 - 24 * guarda, abbassa: 0.96 * guarda,
       gx: tra(-0.2, 0.35, tenta) - 0.25 * guarda, gy: 0.3 + 0.55 * guarda - 0.15 * capisce, pena: 0.7 - 0.45 * capisce, sorriso: tra(-0.25, 0.05, capisce), orecchie: [0.5 - 0.45 * capisce, 0.5 - 0.45 * capisce], pup: 0.48 + 0.12 * capisce,
     }, SPECCHIO.scala, 0.86),
   ];
@@ -29,8 +29,8 @@ export const regia: Regia = recita(
     camera: (i) =>
       respiro(
         perTaglio(i, [
-          { da: SPECCHIO.quadro, a: [2590, 1290, 1.1], morbida: true },
-          { da: [2590, 1290, 1.1], a: [2740, 1290, 1.75], morbida: true },
+          { da: SPECCHIO.quadro, a: [2620, 1270, 1.05], morbida: true },
+          { da: [2620, 1270, 1.05], a: [2745, 1300, 2.3], morbida: true },
         ]),
         i.mondo,
       ),

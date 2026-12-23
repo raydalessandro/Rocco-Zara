@@ -6,7 +6,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { NOTTE, da, dice, funi, rocco, sta, tira, zara } from "./comune";
+import { NOTTE, da, dice, funi, rocco, sta, tira, tra, zara } from "./comune";
 
 /** La corda grossa si spezza dopo «La chiave non c'era». */
 const strappo = (i: Istante) => dice(i, "La chiave non c'era") + 1.5;
@@ -31,7 +31,7 @@ function attori(i: Istante): Attore[] {
     lui,
     sta(i, "stambecco", 3, 1960 - d, 1300, { yaw: -1, testaYaw: 0.4, testaPitch: 0.1, seme: 2, spinge: 1 - 0.5 * rotta, sorpresa: rotta }),
     zara(i, 2400 - d, 1330, { inPiedi: 1, yaw: -1.1, testaYaw: 0.5, frena: 1 - 0.7 * rotta, testaPitch: 0.05, orecchie: [0.8, 0.8], coda: 0.8, rabbia: 0.25 * (1 - rotta), sorpresa: rotta, gonfia: 0.4 }),
-    sta(i, "capocava", 1, 2170 - d, 1370, { yaw: 0.5, testaYaw: 0.8, mani: [[-6, -110, 60], [14, -104, 62]], china: -0.2, sorpresa: rotta }),
+    sta(i, "capocava", 1, 2090 - d, 1400, { yaw: 0.5, testaYaw: 0.8, mani: [[-6, -110, 60], [14, -104, 62]], china: -0.2, sorpresa: rotta }),
   ];
 }
 function cose(i: Istante): Cosa[] {
@@ -39,7 +39,7 @@ function cose(i: Istante): Cosa[] {
   const d = tiro(i, 0);
   const u = Math.max(0, i.t - strappo(i));
   // da loro al palo dall'altra parte dell'acqua; poi il capo rotto vola via
-  const capo: [number, number] = u ? [3500 - 900 * u, 1010 - 420 * u + 900 * u * u] : [3720, 1010];
+  const capo: [number, number] = u ? [tra(3500, 2760, 1 - Math.exp(-2.4 * u)), Math.min(1330, 1010 - 420 * u + 900 * u * u)] : [3720, 1010];
   return [funi([[1990 - d, 1090, 2410 - d, 1180], [2410 - d, 1180, ...capo]], u ? 0 : 1)];
 }
 export const regia: Regia = recita({

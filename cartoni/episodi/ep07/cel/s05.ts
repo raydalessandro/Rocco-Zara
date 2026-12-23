@@ -19,7 +19,7 @@ function attori(i: Istante): Attore[] {
     // scorre piano lungo il segno, da una parte all'altra
     const u = liscio(i.taglio.u);
     const posa: PosaRocco = { ...fermo(i.mondo, 1.2), ...TOCCA, testaYaw: 0.42, testaPitch: 0.2, collo: -10, gx: 0.8, gy: 0.35, sorriso: 0.1, pena: 0.3, orecchie: [0.15, 0.2] };
-    const p = colPunto({ x: segno.x + tra(-215, -120, u), y: segno.y + 60 - 70 * u }, { ...fermo(0, 1.2), ...TOCCA, resp: 0 }, "zampa", S);
+    const p = colPunto({ x: segno.x + tra(-330, -190, u), y: segno.y + 60 - 70 * u }, { ...fermo(0, 1.2), ...TOCCA, resp: 0 }, "zampa", S);
     return [rocco(i, p.x, p.y, posa, { scala: S, appoggia: false })];
   }
   // si ferma tra i due segni; ed è lì che ci pensa
@@ -42,8 +42,8 @@ export const regia: Regia = recita(
     camera: (i) =>
       respiro(
         perTaglio(i, [
-          { da: [MORSO.x - 190, 730, 0.95], a: [MORSO.x - 90, 730, 0.95], morbida: true },
-          { da: [UNGHIATA.x - 190, 700, 0.95], a: [UNGHIATA.x - 90, 700, 0.95], morbida: true },
+          { da: [MORSO.x - 150, 730, 0.95], a: [MORSO.x - 30, 730, 0.95], morbida: true },
+          { da: [UNGHIATA.x - 150, 700, 0.95], a: [UNGHIATA.x - 30, 700, 0.95], morbida: true },
           { da: [2180, 860, 0.72], a: [2160, 850, 0.86], morbida: true },
         ]),
         i.mondo,
