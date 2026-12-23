@@ -79,4 +79,5 @@ suono e immagine insieme in otto scene, scarto zero. Non ascoltato.
 - **s05 e s08**: l'ombra di Zara cadeva sulla roccia che le sta davanti; tolta (`appoggia: false`).
 - **Scatti che restano, voluti o piccoli**: s03 (la frenata), s11 e s14 (Zara che si siede), s12 (il CRACK),
   s15b (Zara che si gira), s18 (Rocco che si pianta).
+- Montato: 7′02″ (421,7 s), −18,0 LUFS, picco −1,2 dBFS; guardato un fotogramma ogni 2,4 secondi. Non ascoltato.
 - **Nessun salto aggiunto**: in ep01 Zara non salta mai, e inventarlo cambiava la storia.
