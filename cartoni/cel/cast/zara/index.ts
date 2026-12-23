@@ -97,7 +97,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   const nuca = V.pro(O.nuca);
   const T = capo(nuca, posa, O.cenno);
   const dorme = posa.dorme ?? 0;
-  const siede = 1 - clamp((posa.inPiedi ?? 0) + (posa.acquattata ?? 0));
+  const siede = 1 - clamp((posa.inPiedi ?? 0) + (posa.acquattata ?? 0) + (posa.sporge ?? 0));
   const base: Pezzo = { base: K.manto, w: ow, ink: K.ink };
 
   // ------------------------------------------------------------------ la coda
@@ -321,7 +321,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
 
   // ------------------------------------------------------------ in che ordine
   // di spalle, se la testa è bassa, il corpo le sta davanti: si disegna prima
-  const bassa = (posa.dorme ?? 0) > 0.5 || (posa.collo ?? 0) < -0.4;
+  const bassa = (posa.dorme ?? 0) > 0.5 || (posa.sporge ?? 0) > 0.5 || (posa.collo ?? 0) < -0.4;
   const testaDietro = bassa && nuca[2] - V.pro(O.tronco[2])[2] < -52 * s;
   if (testaDietro) testa(pn, T, posa, K, t);
   coda(0, nC, false);
