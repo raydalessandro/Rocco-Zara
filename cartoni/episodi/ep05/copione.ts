@@ -1,0 +1,398 @@
+// cartoni/episodi/ep05/copione.ts — «Il regno dei giuramenti», il copione del cartone.
+//
+// Le scene e le parole sono quelle di adattamento.md (approvato da Ray): una riga detta, una didascalia, stessi id.
+// Le immagini stanno in cel/<scena>.ts (docs/CEL.md). I tempi seguono le riprese in voce/; entrate, pause, ambiente
+// e suoni di partenza vengono dalle tabelle dell'adattamento e li rifinisce chi gira l'episodio, mai le parole.
+
+import type { Episodio, Inquadratura } from "../../motore/montaggio";
+
+const SCENE: Inquadratura[] = [
+  {
+    // La valle della Conca · mattino, foschia
+    id: "s01",
+    titolo: "Il ruggito",
+    pagina: 1,
+    durata: 18,
+    titoli: [
+      {
+        solo: "episodio",
+        da: 0.5,
+        a: 5.4,
+        righe: [
+          { testo: "Rocco & Zara", corpo: 136, y: 440, peso: 500 },
+          { testo: "le Terre Annodate", corpo: 40, y: 512, spaziatura: 6, corsivo: true },
+          { testo: "ep05 — Il regno dei giuramenti", corpo: 54, y: 620 },
+        ],
+      },
+    ],
+    didascalie: [
+      { da: 5.7, a: 9.9, pagina: 1, testo: "Il ruggito arrivò mezza giornata prima della città." },
+      { da: 10.2, a: 17, pagina: 1, testo: "Rocco lo sentì nelle zampe prima che nelle orecchie, e pensò: acqua che cade. Tanta. Da tanto." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Forterocca, le conche · giorno
+    id: "s02",
+    titolo: "Forterocca",
+    pagina: 1,
+    durata: 18.8,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 10.7, pagina: 1, testo: "Poi la valle si aprì e Forterocca fu lì: case di pietra strette intorno alle conche, dove il fiume saltava di vasca in vasca." },
+      { da: 11, a: 17.8, pagina: 1, testo: "Con quel rumore addosso le frasi lunghe non arrivano a riva: la gente parlava forte, e corto." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // La porta della Conca · giorno
+    id: "s03",
+    titolo: "Una voce nella fila",
+    pagina: 2,
+    durata: 16.9,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 7.3, pagina: 2, testo: "Alla porta c'era fila, e nella fila una voce. Una voce pulita, senza spigoli." },
+      { da: 7.6, a: 10.3, pagina: 2, testo: "«per il bene della Conca»", chi: "tasso" },
+      { da: 10.6, a: 15.9, pagina: 2, testo: "Era un tasso impeccabile, che ascoltava tutti e non guardava nessuno." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // La porta della Conca · giorno
+    id: "s04",
+    titolo: "Questa la porto io",
+    pagina: 2,
+    durata: 7.2,
+    didascalie: [
+      { da: 0.4, a: 2.8, pagina: 2, testo: "«Questa la porto io,»", chi: "rocco" },
+      { da: 3.1, a: 6.2, pagina: 2, testo: "Zara lo guardò. Non disse di no." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Forterocca, la piazza · giorno
+    id: "s05",
+    titolo: "I nodi addosso",
+    pagina: 3,
+    durata: 13.3,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 8.5, pagina: 3, testo: "Dentro, Forterocca portava i suoi nodi addosso: ai polsi, alle porte, sul palo alto della piazza." },
+      { da: 8.8, a: 12.3, pagina: 3, testo: "Ogni nodo una parola data, e si vedeva." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // La porta della Conca, da dentro · giorno
+    id: "s06",
+    titolo: "L'orso alla porta",
+    pagina: 3,
+    durata: 11.6,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 3.4, pagina: 3, testo: "«Forestieri,»", chi: "giurato" },
+      { da: 3.7, a: 8.2, pagina: 3, testo: "«Qui non si giura con chi passa. Chi vuole restare, dà.»", chi: "giurato" },
+      { da: 8.5, a: 10.6, pagina: 3, testo: "«Chi dà, vale.»", chi: "giurato" },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il mercato delle conche · giorno
+    id: "s07",
+    titolo: "Un professionista",
+    pagina: 4,
+    durata: 19.4,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 9.3, pagina: 4, testo: "Al mercato, Rocco vide due che non davano niente. Una gazza, su un tetto. Un ratto, sotto, che parlava fitto." },
+      { da: 9.6, a: 12.4, pagina: 4, testo: "«un professionista come me—»", chi: "sorcio" },
+      { da: 12.7, a: 18.4, pagina: 4, testo: "Si guardava intorno di continuo, che è il modo più sicuro per farsi notare." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il mercato delle conche · giorno
+    id: "s08",
+    titolo: "Gente che passa",
+    pagina: 4,
+    durata: 6.8,
+    didascalie: [
+      { da: 0.4, a: 5.7, pagina: 4, testo: "E poco più in là, fermo senza motivo, il tasso impeccabile ascoltava." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · giorno
+    id: "s09",
+    titolo: "Voleva dare",
+    pagina: 5,
+    durata: 10,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 4.8, pagina: 5, testo: "C'era da dare, e Rocco voleva dare." },
+      { da: 5.1, a: 9, pagina: 5, testo: "Piano, si disse. Mezzo di me. Un quarto di me." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · giorno
+    id: "s10",
+    titolo: "La nocca",
+    pagina: 5,
+    durata: 13.2,
+    didascalie: [
+      { da: 0.4, a: 7.9, pagina: 5, testo: "Fu lì che gli venne il gesto: prima di spingere, appoggiare una nocca sola. Sentire quanto regge la cosa." },
+      { da: 8.2, a: 12.2, pagina: 5, testo: "Con la nocca davanti, il mondo si rompeva meno." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · giorno
+    id: "s11",
+    titolo: "Grande",
+    pagina: 6,
+    durata: 17.1,
+    didascalie: [
+      { da: 0.4, a: 8.3, pagina: 6, testo: "La Leonessa civica passò in rassegna il molo, col passo di chi il comune se lo porta sulle spalle e non lo dice." },
+      { da: 8.6, a: 10.3, pagina: 6, testo: "«Grande,»", chi: "leonessa" },
+      { da: 10.6, a: 16.1, pagina: 6, testo: "«Noi della Conca non abbiamo muri da spingere. Abbiamo pesi da capire.»", chi: "leonessa" },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · giorno
+    id: "s12",
+    titolo: "La nocca dimenticata",
+    pagina: 7,
+    durata: 12.8,
+    didascalie: [
+      { da: 0.4, a: 5.9, pagina: 7, testo: "Il guaio successe al cambio dell'acqua. Un palo dell'impalcatura cedeva." },
+      { da: 6.2, a: 11.8, pagina: 7, testo: "Rocco vide il palo, vide la fatica. E la nocca, la nocca se la dimenticò." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · giorno
+    id: "s13",
+    titolo: "Il molo si siede",
+    pagina: 7,
+    durata: 12.8,
+    didascalie: [
+      { da: 0.4, a: 5.2, pagina: 7, testo: "L'impalcatura fece un verso lungo, di legno che cambia idea." },
+      { da: 5.5, a: 11.6, pagina: 7, testo: "Poi il molo delle conche sedette in acqua, con calma, come chi ha finito il turno." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // L'acqua bassa delle conche · giorno
+    id: "s14",
+    titolo: "Volevo",
+    pagina: 8,
+    durata: 10.5,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 3.1, pagina: 8, testo: "«Scusa,»", chi: "rocco" },
+      { da: 3.4, a: 5.1, pagina: 8, testo: "«Volevo—»", chi: "rocco" },
+      { da: 5.4, a: 9.5, pagina: 8, testo: "Voleva aiutare. Aveva aiutato il molo a sedersi." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo rotto, in disparte · pomeriggio
+    id: "s15",
+    titolo: "Contare i danni",
+    pagina: 9,
+    durata: 15.3,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 7.5, pagina: 9, testo: "Lo fecero uscire dall'acqua senza dirgli niente, che è il modo peggiore." },
+      { da: 7.8, a: 14.3, pagina: 9, testo: "Zara il suo regno l'ha attraversato a nodi, pensò. Io ci ho fatto sedere un molo dentro." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il muretto del molo · pomeriggio
+    id: "s16",
+    titolo: "Alla distanza giusta",
+    pagina: 10,
+    durata: 23.2,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 7.4, pagina: 10, testo: "Zara gli si mise accanto, sul muretto. Non subito vicina: alla distanza giusta." },
+      { da: 7.7, a: 10.7, pagina: 10, testo: "«Rompere è dare al contrario,»", chi: "zara" },
+      { da: 11, a: 15.4, pagina: 10, testo: "«Qui contano quello che dai. Conteranno anche questo.»", chi: "zara" },
+      { da: 15.7, a: 22.2, pagina: 10, testo: "Non era consolazione. Era un conto. E a Rocco i conti facevano meno paura delle carezze." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo rotto · tramonto
+    id: "s17",
+    titolo: "Ripara",
+    pagina: 11,
+    durata: 14.6,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 5.6, pagina: 11, testo: "«Noi della Conca non buttiamo la forza,»", chi: "leonessa" },
+      { da: 5.9, a: 9.4, pagina: 11, testo: "«La mettiamo alla prova al contrario.»", chi: "leonessa" },
+      { da: 9.7, a: 11.4, pagina: 11, testo: "«Ripara.»", chi: "leonessa" },
+      { da: 11.7, a: 13.6, pagina: 11, testo: "«Io? Ma io—»", chi: "rocco" },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo rotto · tramonto
+    id: "s18",
+    titolo: "Solo fermo",
+    pagina: 11,
+    durata: 15.9,
+    didascalie: [
+      { da: 0.4, a: 4.5, pagina: 11, testo: "«Non serve la tua spinta. Serve la tua pazienza.»", chi: "leonessa" },
+      { da: 4.8, a: 11, pagina: 11, testo: "«Il palo maestro va tenuto fermo mezza giornata, mentre si lega. Fermo. Solo fermo.»", chi: "leonessa" },
+      { da: 11.3, a: 14.9, pagina: 11, testo: "«Vediamo se il grande sa fare il minimo.»", chi: "leonessa" },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // La porta della Conca, poi il molo · alba
+    id: "s19",
+    titolo: "La voce pulita",
+    pagina: 12,
+    durata: 16.5,
+    entrata: { tipo: "nero", durata: 2.6 },
+    didascalie: [
+      { da: 1.3, a: 4, pagina: 12, testo: "«Per il bene della Conca,»", chi: "tasso" },
+      { da: 4.3, a: 10.7, pagina: 12, testo: "«Qualcuno dovrebbe pur tenere d'occhio i forestieri. Mi offro. Volontario, s'intende.»", chi: "tasso" },
+      { da: 11, a: 15.5, pagina: 12, testo: "Rocco la sentì, e non seppe dire perché gli mise freddo." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · dall'alba al sole alto
+    id: "s20",
+    titolo: "Fermo il grosso",
+    pagina: 13,
+    durata: 16.9,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 5.7, pagina: 13, testo: "Rocco ci mise la spalla, poi la fronte, poi tutto." },
+      { da: 6, a: 9.1, pagina: 13, testo: "«Fermo il grosso! Leghiamo noi!»", chi: "riccio" },
+      { da: 9.4, a: 15.9, pagina: 13, testo: "E Rocco stette. Contava le legature come si contano i respiri, e non si mosse d'un pelo." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · sole alto
+    id: "s21",
+    titolo: "Vediamo per cosa",
+    pagina: 13,
+    durata: 15.5,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 4.2, pagina: 13, testo: "«Grande e basta,»", chi: "leonessa" },
+      { da: 4.5, a: 9.9, pagina: 13, testo: "Rocco, per la prima volta da che aveva un corno, non abbassò la testa." },
+      { da: 10.2, a: 11.9, pagina: 13, testo: "«Grande,»", chi: "rocco" },
+      { da: 12.2, a: 14.5, pagina: 13, testo: "«Vediamo per cosa.»", chi: "rocco" },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · pomeriggio
+    id: "s22",
+    titolo: "Prova",
+    pagina: 14,
+    durata: 12,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 3.6, pagina: 14, testo: "«Prova!»", chi: "riccio" },
+      { da: 3.9, a: 8.7, pagina: 14, testo: "E Rocco non spinse. Appoggiò una nocca sola sul palo maestro." },
+      { da: 9, a: 11, pagina: 14, testo: "Il molo tenne." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · pomeriggio
+    id: "s23",
+    titolo: "Il danno è reso",
+    pagina: 14,
+    durata: 7.7,
+    didascalie: [
+      { da: 0.4, a: 3.9, pagina: 14, testo: "«Il comune registra: il danno è reso,»", chi: "leonessa" },
+      { da: 4.2, a: 6.6, pagina: 14, testo: "«Reso non è giurato.»", chi: "leonessa" },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25 },
+  },
+  {
+    // Il molo delle conche · sera
+    id: "s24",
+    titolo: "Per oggi poteva bastare",
+    pagina: 15,
+    durata: 19.2,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 9.8, pagina: 15, testo: "La sera il molo lavorava già, e nessuno ci pensava più: il complimento più grande che si possa fare a un molo." },
+      { da: 10.1, a: 14.4, pagina: 15, testo: "Non mi hanno preso, pensò. Però mi hanno usato bene." },
+      { da: 14.7, a: 18.2, pagina: 15, testo: "E scoprì che, per oggi, poteva bastare." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25, notte: 0.5 },
+  },
+  {
+    // La riva della conca · sera
+    id: "s25",
+    titolo: "Due",
+    pagina: 15,
+    durata: 14.5,
+    entrata: { tipo: "dissolvenza", durata: 1.5 },
+    didascalie: [
+      { da: 1.5, a: 7.7, pagina: 15, testo: "Poi, siccome nessuno guardava, spinse un sassolino piatto sull'acqua, con la nocca." },
+      { da: 8, a: 13, pagina: 15, testo: "Due, decise Rocco, era un buon inizio, per uno della sua stazza." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25, notte: 0.5 },
+  },
+  {
+    // Il molo delle conche · notte, luna
+    id: "s26",
+    titolo: "La fronte sul palo",
+    pagina: 16,
+    durata: 17.9,
+    entrata: { tipo: "dissolvenza", durata: 2 },
+    didascalie: [
+      { da: 2, a: 7, pagina: 16, testo: "La luna salì sopra il ruggito, che di notte sembrava più largo." },
+      { da: 7.3, a: 11.2, pagina: 16, testo: "Rocco passò dal molo un'ultima volta, da solo." },
+      { da: 11.5, a: 16.9, pagina: 16, testo: "Poi raggiunse Zara, e non disse niente della fronte, e lei non chiese." },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25, notte: 1 },
+  },
+  {
+    // Il molo delle conche · notte, luna
+    id: "s27",
+    titolo: "Coda",
+    pagina: 16,
+    durata: 7,
+    solo: "episodio",
+    titoli: [
+      {
+        solo: "episodio",
+        da: 0.4,
+        a: 6.9,
+        righe: [
+          { testo: "Rocco & Zara", corpo: 104, y: 330, peso: 500 },
+          { testo: "ep05 — Il regno dei giuramenti", corpo: 46, y: 410 },
+          { testo: "continua in ep06 — L'equivoco che rotola", corpo: 30, y: 490, corsivo: true },
+        ],
+      },
+    ],
+    ambiente: { vento: 0.25, corrente: 0.25, notte: 1 },
+  },
+];
+
+export const EP05: Episodio = {
+  id: "ep05",
+  titolo: "Il regno dei giuramenti",
+  prosa: "saga/prosa/ep05.md",
+  sfondo: "#1d1b17",
+  inquadrature: SCENE,
+};
+
+export default EP05;
