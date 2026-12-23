@@ -1,8 +1,7 @@
 // s19 · Un passo di lato (p.15): Cervara si volta e cerca Zara. Una zampa, poi l'altra: il primo masso è libero.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { TAU, batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { type Attore, MASSI, NOTTE_FONDA, PIANO, linceFerma, ombra, portatrice, quando, scena, zaraFerma } from "./comune";
+import { gira, type Attore, MASSI, PIANO, linceFerma, portatrice, quando, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s19");
 const [f] = b;
@@ -14,9 +13,8 @@ const PASSO = quando(f, "un passo") - 0.15;
 const DA = P.x + 26;
 const A = P.x + 128;
 
-export const regia: Regia = {
+export const regia = gira("s19", {
   luogo: "rivalba",
-  fondale: "notteTempesta",
   cielo: 5,
   tagli: [{ fino: E, primoPiano: false }, { fino: PASSO - 0.5, fuoco: "terra", primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
@@ -28,7 +26,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => NOTTE_FONDA,
   meteo: () => ({ vento: 0.08, piena: 0.98 }),
   attori(i): Attore[] {
     const { t } = i;
@@ -62,5 +59,4 @@ export const regia: Regia = {
     const zara: Attore = { chi: "zara", x: 1140, y: PIANO + 10, posa: { ...Z, orecchie: [-0.2, -0.2], sorpresa: 0.35 * rampa(t, PASSO + 0.6, PASSO + 1.2), pup: 0.56, coda: 0.25 } };
     return [...linci, cervara, zara];
   },
-  ombre: (i) => [ombra(lerp(DA, A, rampa(i.q, PASSO, PASSO + 1.7)), P.y, 170), ombra(1140, PIANO + 8, 190)],
-};
+}, { gesti: [{ chi: "zara", gesto: "capisce", su: "un passo di lato", dopo: 0.8 }] });

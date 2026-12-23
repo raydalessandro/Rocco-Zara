@@ -1,8 +1,7 @@
 // s10 · Serve una diga (p.7): le lontre guardano il varco. Rocco guarda il varco. Poi si guarda i fianchi.
 import { camTra, perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { type Attore, NOTTE, argine, ombra, pausa, pelo, quando, roccoFermo, scena } from "./comune";
+import { gira, type Attore, argine, pausa, pelo, quando, roccoFermo, scena } from "./comune";
 
 const { b } = scena("s10");
 const [serve, no, rocco] = b;
@@ -11,9 +10,8 @@ const SE = quando(rocco, "Poi");
 const PIENA = 0.68;
 const XR = 3210;
 
-export const regia: Regia = {
+export const regia = gira("s10", {
   luogo: "rive_basse",
-  fondale: "notteTempesta",
   cielo: 9,
   tagli: [{ fino: LUI, primoPiano: false }, { fino: SE - 0.15, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
@@ -23,7 +21,6 @@ export const regia: Regia = {
         : perTaglio(i, [{ da: [2560, 1010, 1.0], a: [2600, 1020, 1.14], morbida: true }, { da: [0, 0, 1], a: [0, 0, 1] }, { da: [3080, 850, 0.8], a: [3090, 830, 0.88], morbida: true }]),
       i.mondo,
     ),
-  luce: () => NOTTE,
   meteo: () => ({ vento: 0.45, piena: PIENA }),
   attori(i): Attore[] {
     const { t } = i;
@@ -48,5 +45,4 @@ export const regia: Regia = {
       { chi: "rocco", x: XR, y: argine(XR) + 4, posa: { ...R, testaYaw: testa, testaPitch: 0.16 + 0.12 * uno - 0.1 * torna, gx: lerp(lerp(-0.5, 0.6, uno), -0.5, Math.max(altro, torna)), gy: 0.35 * uno * (1 - torna), pena: 0.4 - 0.3 * torna } },
     ];
   },
-  ombre: (i) => [ombra(2610, argine(2610), 90), ombra(2800, argine(2800) + 8, 90), ...(i.taglio.n ? [ombra(XR, argine(XR) + 4, 420)] : [])],
-};
+}, { gesti: [{ chi: "rocco", gesto: "dubbio", su: "guardò il varco", dopo: 0.4 }, { chi: "rocco", gesto: "capisce", su: "più grande", dopo: 0.3 }] });
