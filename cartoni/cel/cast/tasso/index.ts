@@ -10,6 +10,6 @@ import { tozzo } from "../orso/corpo";
 import { razzaTasso } from "./razza";
 
 export type PosaTasso = PosaTozzo;
-const LUI = razzaTasso({ pelo: "#77716c", schiena: "#5d5854", nero: "#1f1d1b", bianco: "#f1ede4", impeccabile: true, unghie: "#cfc6b4" });
+export const LUI = razzaTasso({ pelo: "#77716c", schiena: "#5d5854", nero: "#1f1d1b", bianco: "#f1ede4", impeccabile: true, unghie: "#cfc6b4" });
 
 export const pupazzo: Pupazzo<PosaTasso> = { id: "tasso", scala: 1.42, disegna: (pn: Penna, posto: Posto, posa: PosaTasso) => tozzo(pn, posto, { sorriso: 0.55, testaRoll: 0.09, ...posa }, LUI) };

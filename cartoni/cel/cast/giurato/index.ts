@@ -17,7 +17,7 @@ export interface PosaGiurato extends PosaZoccoli {
 const INK = "#35231a";
 const CORDE = ["#c9b48a", "#a5553a", "#7d8a5c", "#d8c9a4", "#8a6a42"];
 
-function razza(posa: PosaGiurato): RazzaZoccoli {
+export function razza(posa: PosaGiurato): RazzaZoccoli {
   const seme = posa.seme ?? 1;
   const r = dado(seme * 97 + 3);
   const pelo = mix("#a9764c", "#8f6a4c", r());

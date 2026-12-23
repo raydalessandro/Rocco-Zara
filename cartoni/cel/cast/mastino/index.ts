@@ -49,7 +49,7 @@ function collare({ pn, V, CORPO, w }: Banco, spalle: boolean): void {
   tratto(c, [[q[0] - 5 * s, q[1] + 1 * s], [q[0] - 1 * s, q[1] - 1 * s], [q[0] + 4 * s, q[1] + 1 * s]], 2 * s, "rgba(255,255,255,.7)", [0.2, 0.2]);
 }
 
-function razza(seme: number): Razza {
+export function razza(seme: number): Razza {
   const r = dado(seme * 61 + 13);
   const lui = seme === 0;
   const pelo = lui ? "#8b8781" : mix(mix("#a97e4f", "#6e6a66", r()), "#5c5048", r() * 0.5);
