@@ -188,14 +188,22 @@ export function incide(t: number, { da, durata = 4, alto = 0, raggio = 34, yaw =
     const roll = -Math.asin(clamp((r * Math.cos(a)) / (169 * 1.06), -1, 1));
     return { ...china, testaRoll: roll, collo: collo(-alto + r * 0.5 * Math.sin(a) * k, roll) };
   };
-  const segno = Array.from({ length: 33 }, (_, i) => dove(al(i / 32), "corno", scala));
   const u = t - da;
   const giu = liscio(clamp(u)) - liscio(clamp((u - 1 - durata) / 1.1));
   const fatto = clamp((u - 1) / durata);
   const giusta = al(fatto);
   // prima di toccare e dopo aver finito il muso sta un poco sopra
   const posa: PosaRocco = { ...giusta, collo: (giusta.collo ?? 0) - 90 * (1 - giu), testaPitch: lerp(0.35, 1.12, giu), abbassa: lerp(0.35, 1, giu) };
-  return { posa, punta: dove(posa, "corno", scala), fatto, segno };
+  // il segno intero costa trentatré bisezioni: si calcola solo se qualcuno lo legge, e una volta sola
+  let fattoIntero: Incisione["segno"] | undefined;
+  return {
+    posa,
+    punta: dove(posa, "corno", scala),
+    fatto,
+    get segno() {
+      return (fattoIntero ??= Array.from({ length: 33 }, (_, i) => dove(al(i / 32), "corno", scala)));
+    },
+  };
 }
 
 /** Il sì col capo: giù una volta e su. `fino` è quanto resta giù alla fine (0.5 = un saluto rimasto a metà). `testaPitch` e `collo` sono da SOMMARE. */

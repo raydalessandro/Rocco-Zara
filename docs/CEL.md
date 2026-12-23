@@ -77,7 +77,15 @@ export const regia: Regia = {
   `{ fino: 99, luogo: "rivalba", sfuma: 1.3 }`. Senza, valgono quelli della regia. Chi esce in dissolvenza resta nel suo.
 - **Chi sta in una barca o nell'acqua** ha `finoA`: sotto quella quota y del mondo non si disegna. Il taglio è dritto,
   quindi davanti ci vuole qualcosa che lo copra (lo scafo, il pelo dell'acqua).
+- **Un oggetto in cui si sta dentro** si divide in «dietro» e «davanti» pezzo per pezzo, non lato per lato: di scorcio un
+  fianco gira, e da un certo punto se ne vede il dentro. Davanti va solo quello che mostra il fuori, a riquadri dello
+  stesso verso (un contorno che si ripiega resta bucato). Esempio: `scafoDi` in `inserti/barca/bordo.ts`; la prova da
+  tutte le direzioni è `inserti/barca/giro.ts`, il controllo `test/cartoni.barca.test.ts`.
 - **Il peso** è `peso: true` sulla regia, da ep05 in tutte: ombre vere, zampe che non scivolano, terreno che cede. Si usa come dice `docs/PESO.md`.
+- **Un salto** si fa con `salta(t, { stacco, da, a, alto })` (`motore/salto.ts`): dà posto, volo, carica e atterraggio che assorbe, a ogni
+  secondo. Per Zara la posa la dà `posaSalto` (`cast/zara/salto.ts`). In volo e sulle pietre `appoggia: false`. Esempio: `prove/salto.ts`.
+- **La coda che resta indietro** è `inerzia: true` sulla regia: negli strappi, nelle frenate e negli atterraggi la coda arriva dopo il
+  corpo e si riassesta; andando dritti non cambia niente. Vale per chi ha `cast/<id>/molle.ts` (oggi Zara). Con `--inerzia` si prova senza scriverlo.
 - **I passi di Rocco** (`passi` nei `suoni` del copione) suonano quando le sue zampe toccano terra, entro la durata scritta: `gira.ts` lo
   legge dalla regia. Dove non lo si vede camminare resta il `ritmo` del copione. Se cammina anche dopo, si allunga la durata.
 - **Un riflesso nell'acqua** è `riflesso` sull'attore: `{ y: 870, sfuma: 0.4 }` lo capovolge sotto quella quota; senza `y`
@@ -90,6 +98,21 @@ export const regia: Regia = {
   righe si aggiungono gesti sulle parole: `docs/RECITAZIONE.md`.
 - **I titoli di testa e di coda** sono nel copione (`titoli`) e li mette il motore, sopra a tutto. La regia non fa
   niente: lascia solo un cielo libero dove cadono le righe. Per cambiarne le parole o i tempi si cambia il copione.
+
+## Come nasce un arto
+
+Vale per ogni corpo, anche i prossimi. Il difetto da non rifare: un braccio disegnato tutto intero sopra il petto. La spalla
+lontana sta dietro il corpo; disegnata davanti diventa un salsicciotto col capo tondo, appoggiato lì.
+
+1. **La spalla è del tronco**: una massa nella sua sagoma, col colore del pelo. La macchia chiara del petto le gira attorno,
+   così sotto l'attacco c'è lo stesso colore dell'arto.
+2. **L'arto si disegna due volte**: intero sotto il tronco, e sopra solo da dove esce dal corpo.
+3. **Dove la spalla è dalla nostra parte** l'arto affiora dalla pelle senza contorno. Una sfumatura tra due colori diversi
+   è una sbavatura: prima si sistema il colore sotto.
+
+Lo fanno `attacca` ed `esce` in `cartoni/cel/cast/lontra/attacchi.ts` (esempi: la lontra, la marmotta); chi ha il petto di un
+altro colore e niente spalle nella sagoma usa `spallaInVista` (esempio: `cast/orso/corpo.ts`). Un corpo nuovo si aggiunge a
+`cast/brenta/prova_attacchi.ts`, che mostra ognuno da quattro lati, e si guarda da vicino prima di consegnarlo.
 
 ## Chi dipinge un luogo
 

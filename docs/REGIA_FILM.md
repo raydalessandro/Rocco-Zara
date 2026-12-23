@@ -62,7 +62,10 @@ Lo stesso girato serve a due montaggi. Che il film sia uno o siano due non cambi
 | Titoli di coda | no | in fondo a ogni film |
 
 Perché funzioni, i titoli stanno solo in testa o in coda, **mai sotto la narratrice o in una scena di storia**. Nel
-copione si segnano con `solo` (`docs/CEL.md`); poi `gira.ts --episodio epNN --monta --film` e `monta.ts --film 1`.
+copione si segnano con `solo` (`docs/CEL.md`); poi `gira.ts --episodio epNN --monta --film`.
+
+Il film intero lo fa `cartoni/film/unisci.ts`: prende le versioni film degli episodi, mette i passaggi qui sotto, porta tutto allo stesso
+volume e aggiunge i titoli di coda (`cartoni/film/coda.ts`). `monta.ts --film 1` accosta gli stessi file senza passaggi, per una prova svelta.
 
 ## I passaggi: quando si sfuma e quando si stacca
 

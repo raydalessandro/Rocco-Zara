@@ -34,7 +34,7 @@ function giogo(b: Banco): void {
   } });
 }
 
-function razza(posa: PosaBue): RazzaZoccoli {
+export function razza(posa: PosaBue): RazzaZoccoli {
   const seme = posa.seme ?? 1;
   const r = dado(seme * 37 + 5);
   const pelo = mix(mix("#c9bba4", "#a8927a", r()), "#8f8577", r() * 0.6);

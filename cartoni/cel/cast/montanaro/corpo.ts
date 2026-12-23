@@ -3,7 +3,7 @@
 // Il passo è vero: ogni zoccolo sta a terra per sei decimi del ciclo e va all'indietro alla velocità
 // della strada, quindi non scivola (la falcata è `falcata(R)`). Ordine del passo: dietro, davanti,
 // dietro, davanti. Lo usano montanaro, stambecco, mulo e giurato.
-import type { Penna, Posto } from "../../motore/contratti";
+import type { Appoggio, Penna, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, type Terna, clamp, lerp, liscio, mix, palla, terna } from "../../motore/numeri";
 import { dueOssa } from "../lince/cranio";
@@ -94,12 +94,54 @@ export function giroCollo({ V, CORPO }: Pick<Banco, "V" | "CORPO">, u: number, f
 /** Pixel di strada per un ciclo del passo, di profilo. */
 export const falcata = (R: RazzaZoccoli): number => ((2 * APRE * R.gamba) / TERRA) * R.scala;
 
+/** Le quattro zampe, nell'ordine in cui si disegnano: davanti? e da che lato (1 la sua sinistra). */
+const ZAMPE = [[true, -1], [true, 1], [false, -1], [false, 1]] as const;
+/** Dove posa ogni zampa (il centro dello zoccolo, nel corpo; la terra è y = 0), senza il gesto di `zoccoloA`. */
+function dovePosa(posa: PosaZoccoli, K: RazzaZoccoli): number[][] {
+  const { yaw = 0.7, passo = 0, ampiezza = 1, accucciato = 0, spinge = 0, inchino = 0 } = posa;
+  const [G, L, g] = [K.gamba, K.lungo, K.grosso];
+  const cammina = passo ? ampiezza * (1 - accucciato) : 0;
+  const vicina = yaw > 0 ? -1 : 1;
+  return ZAMPE.map(([dav, d]) => {
+    const f0 = passo / TAU + (dav ? 0.25 : 0) + (d > 0 ? 0 : 0.5);
+    const f = f0 - Math.floor(f0);
+    const passoZ = f < TERRA ? lerp(APRE, -APRE, f / TERRA) : lerp(-APRE, APRE, liscio((f - TERRA) / (1 - TERRA)));
+    const alza = f < TERRA ? 0 : Math.sin(((f - TERRA) / (1 - TERRA)) * Math.PI);
+    const riposo = dav ? [d * 18 * g, -8, 0.78 * L] : [d * 20 * g, -8, -1.14 * L];
+    let F = [riposo[0] * lerp(1, 0.8, cammina), riposo[1] - cammina * alza * (dav ? 0.2 : 0.15) * G, riposo[2] + cammina * passoZ * G - spinge * (dav ? 0.42 : 0.3) * G * (dav ? -1 : -0.6)];
+    if (dav && inchino > 0) F = F.map((v, j) => lerp(v, (d === vicina ? [d * 17 * g, -8, 1.5 * L] : [d * 19 * g, -8, 0.42 * L])[j], inchino));
+    return F.map((v, j) => lerp(v, (dav ? [d * 26 * g, -9, 1.05 * L] : [d * 34 * g, -9, -0.55 * L])[j], accucciato));
+  });
+}
+/** Dove tocca terra uno con gli zoccoli: le quattro suole, e il ventre quando sta giù. Per gli `appoggi.ts`. */
+export function appoggiZoccoli({ x, y, s }: Posto, posa: PosaZoccoli, K: RazzaZoccoli): Appoggio[] {
+  const V = vista(x, y, s, posa.yaw ?? 0.7);
+  const r = 8.4 * K.zampa;
+  // la suola, come è disegnata: chi ha la zampa grossa la preme sotto lo zero
+  const suola = K.unghioni ? r - 8 : 3 * K.zampa + r * (K.spaccato ? 0.78 : 1.05) - 8;
+  const vicina = (posa.yaw ?? 0.7) > 0 ? -1 : 1;
+  const out: Appoggio[] = dovePosa(posa, K).map((F, n) => {
+    const [dav, d] = ZAMPE[n];
+    const gesto = dav && d === vicina ? clamp(posa.zoccoloSu ?? (posa.zoccoloA ? 1 : 0)) : 0;
+    const G = posa.zoccoloA && gesto > 0 ? F.map((v, j) => lerp(v, posa.zoccoloA![j], gesto)) : F;
+    // senza un punto suo, il gesto porta lo zoccolo al muso
+    const alta = Math.max(0, -9 - G[1]) + (posa.zoccoloA ? 0 : gesto * 40);
+    const q = V.pro([G[0], suola, G[2]]);
+    return { zampa: `${dav ? "a" : "d"}${d > 0 ? "s" : "d"}`, x: q[0], y: q[1], r: r * 1.45 * q[3], carico: clamp(1 - alta / 14) };
+  });
+  const giu = clamp(posa.accucciato ?? 0);
+  if (giu > 0.05) for (const z of [0.45, -0.25, -0.95]) {
+    const q = V.pro([0, 0, z * K.lungo]);
+    out.push({ x: q[0], y: q[1], r: 36 * K.grosso * q[3], carico: 0.7 * giu * giu });
+  }
+  return out;
+}
+
 export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: RazzaZoccoli): void {
   const { c, w } = pn;
   const { yaw = 0.7, testaYaw = yaw * 0.9, testaPitch = 0, testaRoll = 0, chiuso = 0, gx = 0, gy = 0, orecchie = [0, 0], passo = 0, ampiezza = 1, collo = 0, accucciato = 0, spinge = 0, bocca = 0, triste = 0, rabbia = 0, sorpresa = 0, felice = 0, sorriso = 0, bagnato = 0, inchino = 0, resp = Math.sin(t * 2) } = posa;
   const china = (posa.china ?? 0) - 0.16 * spinge + 0.24 * inchino;
   const cammina = passo ? ampiezza * (1 - accucciato) : 0;
-  const giro = passo / TAU;
   const bagna = (k: string) => mix(k, "#3f352c", 0.3 * bagnato);
   const pelo = bagna(K.pelo);
   const calze = bagna(K.calze);
@@ -142,17 +184,10 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
   // ---- le zampe
   const vicina = yaw > 0 ? -1 : 1;
   const fine = K.zampa;
-  for (const dav of [true, false])
-    for (const d of [-1, 1] as const) {
-      const f0 = giro + (dav ? 0.25 : 0) + (d > 0 ? 0 : 0.5);
-      const f = f0 - Math.floor(f0);
-      const passoZ = f < TERRA ? lerp(APRE, -APRE, f / TERRA) : lerp(-APRE, APRE, liscio((f - TERRA) / (1 - TERRA)));
-      const alza = f < TERRA ? 0 : Math.sin(((f - TERRA) / (1 - TERRA)) * Math.PI);
+  const posate = dovePosa(posa, K);
+  for (const [n, [dav, d]] of ZAMPE.entries()) {
       const A = R(dav ? [d * 19 * g, Y + 16 * g, 0.72 * L] : [d * 21 * g, Y + 10 * g, -1.0 * L]);
-      const riposo = dav ? [d * 18 * g, -8, 0.78 * L] : [d * 20 * g, -8, -1.14 * L];
-      let F = [riposo[0] * lerp(1, 0.8, cammina), riposo[1] - cammina * alza * (dav ? 0.2 : 0.15) * G, riposo[2] + cammina * passoZ * G - spinge * (dav ? 0.42 : 0.3) * G * (dav ? -1 : -0.6)];
-      if (dav && inchino > 0) F = F.map((v, j) => lerp(v, (d === vicina ? [d * 17 * g, -8, 1.5 * L] : [d * 19 * g, -8, 0.42 * L])[j], inchino));
-      F = F.map((v, j) => lerp(v, (dav ? [d * 26 * g, -9, 1.05 * L] : [d * 34 * g, -9, -0.55 * L])[j], accucciato));
+      let F = posate[n];
       const alto = dav && d === vicina ? clamp(posa.zoccoloSu ?? (posa.zoccoloA ? 1 : 0)) : 0;
       let meta: P | undefined = posa.zoccoloA;
       const suTesta = K.segnoTesta?.(posa, vicina);
@@ -216,7 +251,11 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
 
   // ---- la coda
   const dond = Math.sin(t * 1.3) * 5 + cammina * Math.sin(passo) * 5;
-  const co = K.coda === "corta" ? [[0, Y - 8, -1.6 * L, 9], [0, Y + 6, -1.76 * L, 7], [0, Y + 20, -1.8 * L, 3]] : K.coda === "ciuffo" ? [[0, Y - 6, -1.62 * L, 10], [0, Y + 6, -1.74 * L, 11], [0, Y + 16, -1.74 * L, 5]] : [[0, Y - 8 * g, -1.62 * L, 9 * g], [dond * 0.4, Y + 22 * g, -1.86 * L, 8 * g], [dond, Y + 60 * g, -1.9 * L, 13 * g], [dond * 1.3, Y + 92 * g, -1.88 * L, 4 * g]];
+  const ritta = K.coda === "corta" ? [[0, Y - 8, -1.6 * L, 9], [0, Y + 6, -1.76 * L, 7], [0, Y + 20, -1.8 * L, 3]] : K.coda === "ciuffo" ? [[0, Y - 6, -1.62 * L, 10], [0, Y + 6, -1.74 * L, 11], [0, Y + 16, -1.74 * L, 5]] : [[0, Y - 8 * g, -1.62 * L, 9 * g], [dond * 0.4, Y + 22 * g, -1.86 * L, 8 * g], [dond, Y + 60 * g, -1.9 * L, 13 * g], [dond * 1.3, Y + 92 * g, -1.88 * L, 4 * g]];
+  // da seduto la lunga si posa: a terra, distesa dal lato che si vede; e comunque mai sotto terra
+  const seduta = K.coda === "lunga" ? liscio(accucciato) : 0;
+  const stesa = [ritta[0], [vicina * 9 * g, -giu - 24 * g, -1.98 * L, 8 * g], [vicina * 30 * g, -giu - 9 * g, -2.08 * L, 10 * g], [vicina * (58 * g + dond * 0.3), -giu - 5 * g, -1.9 * L, 4 * g]];
+  const co = ritta.map((q, n) => q.map((v, k) => (K.coda === "lunga" ? lerp(v, stesa[n][k], seduta) : v))).map((q) => [q[0], Math.min(q[1], -giu - q[3] * 0.8), q[2], q[3]]);
   pezzi.push({ z: cosY > 0 ? -60 : 66, fai: () => pezzo(pn, new Forma().arto(co.map((p) => sfera(V, R(p)))), { ...col, base: K.coda === "ciuffo" ? K.ventre : calze, forza: 0.5, luce: [3 * s, -3 * s] }) });
 
   // ---- il tronco

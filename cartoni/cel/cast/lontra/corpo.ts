@@ -7,6 +7,7 @@
 import type { Penna, Posto } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
+import { attacca, esce } from "./attacchi";
 import { Cranio, dueOssa } from "../lince/cranio";
 import { Tubo, ciuffo, sfera, vista, zona } from "../zara/pelle";
 import { piede } from "../zara/scheletro";
@@ -97,6 +98,9 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
   const CORPO = new Tubo(ossa, [0, -0.5, -1]);
   const nuca = V.pro(ossa[6]);
   const petto = ossa[4];
+  // le spalle sono del tronco: stanno nella sua sagoma, col suo pelo
+  const spalle = ([-1, 1] as const).map((d) => [petto[0] + d * lerp(21, 20, k), petto[1] + lerp(2, 13, k), petto[2] + lerp(2, -4, k), lerp(23, 20, k)]);
+  const massa = [...CORPO.C, ...spalle];
   const pezzi: { z: number; fai: () => void }[] = [];
   const fondo = (p: P) => V.pro(p)[2] / s;
 
@@ -149,7 +153,7 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
   pezzi.push({
     z: 0,
     fai: () => {
-      const F = CORPO.sagoma(V);
+      const F = CORPO.sagoma(V).gusci([sfera(V, spalle[0])]).gusci([sfera(V, spalle[1])]);
       // il pelo bagnato si raccoglie in ciuffetti: pochi, bassi
       for (const [u, a, l] of [[0.12, 0.7, 9], [0.12, -0.7, 9], [0.3, 1.5, 7], [0.34, -1.5, 8], [0.52, 1.3, 7], [0.56, -1.3, 7], [0.74, 1.6, 6], [0.72, -1.6, 7]])
         F.poli(ciuffo(V.pro, CORPO.pelle(u, a, 0.92), CORPO.fuori(u, a), CORPO.lungo(u).map((v) => -v), 9, l));
@@ -157,7 +161,8 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
         ...o0,
         luce: [11 * s, -11 * s],
         deco: (c) => {
-          const largo = (u: number) => Math.PI - lerp(0.35, u > 0.78 ? 0.8 + (u - 0.78) * 1.8 : 0.8, clamp((u - 0.22) / 0.4));
+          // la crema gira attorno alle spalle: lì sotto l'arto deve trovare il pelo
+          const largo = (u: number) => Math.PI - lerp(0.35, u > 0.78 ? 0.8 + (u - 0.78) * 1.8 : 0.8, clamp((u - 0.22) / 0.4)) + 0.26 * Math.exp(-(((u - 0.66) / 0.1) ** 2));
           zona(V, CORPO, 0.2, 1, largo, (u) => TAU - largo(u), 30, 12).colora(c, M.gola);
           // ciuffetti di crema sul petto
           for (const [u, a] of [[0.72, 2.9], [0.62, 3.45], [0.5, 2.95], [0.4, 3.35]])
@@ -192,42 +197,41 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
     pezzo(pn, new Forma().gusci([[a[0], a[1], r * s], [b[0], b[1], r * s]]), { base: LEGNO, w: w * 0.85, ink: "#3b2a1c", luce: [2 * s, -2.5 * s] });
   };
   ([-1, 1] as const).forEach((d, i) => {
-    const spalla = [petto[0] + d * lerp(24, 27, k), petto[1] + lerp(4, 12, k), petto[2] + lerp(4, -2, k)];
+    const spalla = spalle[i];
     const mano = dove[i];
     const gomito = dueOssa(spalla, mano, 34, 34, [d * 0.8, lerp(-0.1, 0.9, k), lerp(-1, -0.25, k)]);
-    pezzi.push({
-      z: Math.max(fondo(mano), fondo(gomito)) + (fondo(mano) > 0 ? 40 : -20),
-      fai: () => {
-        const remo = remi?.[i];
-        if (remo) legno(remo[0], remo[1], 5.5);
-        const S = [...spalla, 17];
-        const vicino = clamp(fondo(spalla) / 24 + 0.6);
-        const F = new Forma().arto([sfera(V, S), sfera(V, [...gomito, 13.5]), sfera(V, [...mano, 10.5])]);
-        const v = [0, 1, 2].map((j) => mano[j] - gomito[j]);
-        const l = Math.hypot(...v) || 1;
-        const n = v.map((q) => q / l);
-        if (k < 0.5) n.splice(0, 3, 0, 0.1, 1);
-        const punta = (o: number, a: number) => [mano[0] + n[0] * a + o * (1 - Math.abs(n[0]) * 0.6), mano[1] + n[1] * a + o * n[0] * 0.8, mano[2] + n[2] * a];
-        F.gusci([sfera(V, [...mano, 12.5]), sfera(V, [...punta(-8, 13), 5.5]), sfera(V, [...punta(0, 17), 5.5]), sfera(V, [...punta(8, 13), 5.5])]);
-        const o = {
-          ...o0,
-          base: mix(lontano, pelo, vicino),
-          luce: [4.5 * s, -5 * s],
-          deco: (c: CanvasRenderingContext2D) => {
-            for (const a of [-4, 4]) tratto(c, [V.pro(punta(a * 0.8, 3)), V.pro(punta(a, 11)), V.pro(punta(a * 1.3, 20))], w * 0.8, INK, [0.2, 0.7]);
-            const a = V.pro(gomito);
-            const b = V.pro(mano);
-            tratto(c, [[lerp(a[0], b[0], 0.1) + 3 * s, lerp(a[1], b[1], 0.1) - 6 * s], [lerp(a[0], b[0], 0.6) + 2 * s, lerp(a[1], b[1], 0.6) - 6 * s]], w * 1.4, lucido, [0.1, 0.1]);
-            // le righe chiare che la corda ha lasciato sulle palmature
-            if (M.brenta) for (const q of [5, 9.5]) tratto(c, [V.pro(punta(-10, q)), V.pro(punta(0, q + 2.5)), V.pro(punta(10, q))], w * 0.95, mix(M.gola, pelo, 0.15), [0.3, 0.3]);
-          },
-        };
-        // il colore copre subito, il contorno nasce più giù: pelo scuro su pelo scuro, niente cucitura
-        const a = V.pro(spalla);
-        const g = V.pro(gomito);
-        pezzo(pn, F, { ...o, sfuma: [a[0], a[1] - 6 * s, lerp(a[0], g[0], 0.55), lerp(a[1], g[1], 0.55)] });
+    const B = new Tubo([[...spalla.slice(0, 3), lerp(20, 18, k)], [...gomito, 14.5], [...mano, 11]], [0, 0, 1], 9);
+    const A = attacca(V, massa, B.C);
+    const v = [0, 1, 2].map((j) => mano[j] - gomito[j]);
+    const l = Math.hypot(...v) || 1;
+    const n = v.map((q) => q / l);
+    if (k < 0.5) n.splice(0, 3, 0, 0.1, 1);
+    const punta = (o: number, a: number) => [mano[0] + n[0] * a + o * (1 - Math.abs(n[0]) * 0.6), mano[1] + n[1] * a + o * n[0] * 0.8, mano[2] + n[2] * a];
+    for (const F of [A.sotto, A.sopra]) F?.gusci([sfera(V, [...mano, 12.5]), sfera(V, [...punta(-8, 13), 5.5]), sfera(V, [...punta(0, 17), 5.5]), sfera(V, [...punta(8, 13), 5.5])]);
+    const o = {
+      ...o0,
+      base: mix(lontano, pelo, clamp(fondo(spalla) / 24 + 0.6)),
+      luce: [4.5 * s, -5 * s],
+      deco: (c: CanvasRenderingContext2D) => {
+        for (const a of [-4, 4]) tratto(c, [V.pro(punta(a * 0.8, 3)), V.pro(punta(a, 11)), V.pro(punta(a * 1.3, 20))], w * 0.8, INK, [0.2, 0.7]);
+        const a = V.pro(gomito);
+        const b = V.pro(mano);
+        tratto(c, [[lerp(a[0], b[0], 0.1) + 3 * s, lerp(a[1], b[1], 0.1) - 6 * s], [lerp(a[0], b[0], 0.6) + 2 * s, lerp(a[1], b[1], 0.6) - 6 * s]], w * 1.4, lucido, [0.1, 0.1]);
+        // le righe chiare che la corda ha lasciato sulle palmature
+        if (M.brenta) for (const q of [5, 9.5]) tratto(c, [V.pro(punta(-10, q)), V.pro(punta(0, q + 2.5)), V.pro(punta(10, q))], w * 0.95, mix(M.gola, pelo, 0.15), [0.3, 0.3]);
       },
-    });
+    };
+    // sotto il tronco l'arto intero; sopra, solo da dove esce dal corpo
+    if (!A.nasce) pezzi.push({ z: -30, fai: () => pezzo(pn, A.sotto, o) });
+    const remo = remi?.[i];
+    if (A.sopra || remo)
+      pezzi.push({
+        z: Math.max(fondo(mano), fondo(gomito)) + (fondo(mano) > 0 ? 40 : -20),
+        fai: () => {
+          if (remo) legno(remo[0], remo[1], 5.5);
+          esce(pn, A, o);
+        },
+      });
   });
   // la rete: appesa tra le due zampe, sotto le dita
   if (rete > 0.02)
