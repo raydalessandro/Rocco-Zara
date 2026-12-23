@@ -40,7 +40,7 @@
 - **La durata** è un cancello leggero: con le voci un episodio sta tra 3′ e 8′30″ (test),
   mirando a 5′ (`DURATA_EPISODIO` in `motore/serie.ts`). Fatti: ep01 6′17″ (v2 con
   l'adattamento: la prima versione, che diceva il 40% della prosa, stava in 4′10″), ep02 7′00″
-  (c'è la ninna-nanna intera, un minuto) ed ep03 7′11″, anche loro sul testo adattato, ep04 6′34″ (19 pagine
+  (c'è la ninna-nanna intera, un minuto) ed ep03 7′11″, anche loro sul testo adattato, ep04 6′50″ (19 pagine
   fitte: anche qui le didascalie sono scelte). Con ep04 la puntata 1 ha i suoi quattro
   episodi. Per la versione nuova le durate obiettivo, episodio per episodio, sono in
   `cartoni/film/ritmo.md`.

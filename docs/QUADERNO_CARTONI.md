@@ -9,6 +9,7 @@
 | Ep | Scene | Dura | Riusato | Inventato | Render | Lavoro |
 |---|---|---|---|---|---|---|
 | 01 | 28 | 6′43″, poi 7′02″ coi passaggi più lenti | solo voci, audio e montaggio della prima versione | motore, Rocco, Zara, Cècca, martin pescatore, marmotta, la Soglia in sei punti | circa 30′ (1080p, una scena per processo, 3 lavoratori) | circa 4 ore dal motore al primo montato intero, coi reparti in parallelo; 8 correzioni nel primo giro, 20 passaggi nel secondo |
+| 03 | 32 | 7′11″ | Rocco, Zara, le voci scelte, i rumori, la partitura della prima versione da riadattare | Cervara e le linci, il camoscio, la barca di Brénta, Rivalba e le Coppelle, il riflesso nell'acqua | circa 28′, più 6 di montaggio | circa 2 ore e mezza di regia e montaggio; 4 correzioni in un giro |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
 
@@ -34,3 +35,5 @@
   scene di prova il picco è sceso da 7,9 a 4,3 GB.
 - **Chiedere un campo, non un'eccezione.** Riflesso, dissolvenza e taglio in un altro luogo sono nati per una scena sola, ma scritti per
   tutti: ora servono anche agli altri episodi.
+- **La regia si può fare prima delle voci**, su tempi stimati dal copione, se i gesti sono agganciati alle battute. All'arrivo delle voci di ep03 si
+  sono spostati soprattutto i tagli, che sono secondi fissi: 17 scene su 32 in un quarto d'ora.
