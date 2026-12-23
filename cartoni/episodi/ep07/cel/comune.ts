@@ -1,0 +1,83 @@
+// Quello che le scene di ep07 (e di ep08) hanno in comune: le luci del gelo e delle torce, come sta ognuno quando non fa
+// niente, l'acqua nella breccia attorno a Rocco agganciato, la gente dell'argine al lavoro.
+//
+// I gesti si agganciano alle parole (`dice`): quando una voce cambia, la recitazione la segue. Di fissi ci sono solo gli
+// stacchi (`tagli`). Le ciglia le batte `recita`.
+
+import { passoDi as passoZoccoli } from "../../../cel/cast/montanaro/posa";
+import { FALCATA_MULO } from "../../../cel/cast/mulo/index";
+import { POSE, colPunto, fermo } from "../../../cel/cast/rocco/moto";
+import type { PosaRocco } from "../../../cel/cast/rocco/posa";
+import type { PosaZara } from "../../../cel/cast/zara/posa";
+import { BRECCIA, INCASTRO } from "../../../cel/luoghi/argine";
+import { LUCE_GELO, LUCE_TORCE } from "../../../cel/luoghi/forterocca/comune/fuochi";
+import type { Attore, Istante, Luce, PosaBase, Regia } from "../../../cel/motore/contratti";
+import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
+import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
+import { quando } from "../../../cel/recitazione/index";
+import { alPasso, va } from "../../ep03/cel/comune";
+
+export { alPasso, va };
+
+// ------------------------------------------------------------------- luci --
+/** Il giorno di gelo, e la notte delle torce: la regia ci mette sopra il resto. */
+export const GELO = { fondale: "albaLavata", luce: () => LUCE_GELO, cielo: 4, peso: true } satisfies Partial<Regia>;
+export const NOTTE = { fondale: "notteLuna", luce: () => LUCE_TORCE, cielo: 2, peso: true } satisfies Partial<Regia>;
+/** Verso sera, col cielo che si spegne. */
+export const CALA: Luce = mescolaLuce(LUCE_GELO, LUCI.tardoPomeriggio, 0.45);
+
+// --------------------------------------------------------------- le parole --
+/** A che secondo della scena arriva una parola. */
+export const dice = (i: Istante, parola: string, volta = 0): number => quando(i.battute, parola, volta);
+/** Da 0 a 1 in `dura` secondi, da quella parola (`dopo` sposta). */
+export const da = (i: Istante, parola: string, dopo = 0, dura = 1): number => {
+  const a = dice(i, parola) + dopo;
+  return rampa(i.t, a, a + dura);
+};
+
+// --------------------------------------------------------------- chi c'è --
+/** Uno qualunque: respira e muove le orecchie a tempo suo. `bocca`: chi parla nel copione (se non è `chi`). */
+export const sta = (i: Istante, chi: string, seme: number, x: number, y: number, posa: object = {}, altro: Partial<Attore> & { bocca?: string } = {}): Attore => {
+  const { bocca = chi, ...resto } = altro;
+  return {
+    chi, x, y,
+    posa: {
+      resp: Math.sin(i.mondo * 1.9 + seme * 1.7),
+      testaRoll: ondeggia(i.mondo * 0.5, seme) * 0.02,
+      orecchie: [ondeggia(i.mondo * 0.9, seme) * 0.08, ondeggia(i.mondo, seme + 5) * 0.08],
+      ...(bocca ? { bocca: i.bocca(bocca) } : {}),
+      ...posa,
+    } as PosaBase,
+    ...resto,
+  };
+};
+export const zara = (i: Istante, x: number, y: number, posa: PosaZara, altro: Partial<Attore> = {}): Attore =>
+  sta(i, "zara", 7, x, y, { yaw: 0.6, testaYaw: 0.55, pup: 0.5, sorriso: 0, ...posa }, altro);
+export const rocco = (i: Istante, x: number, y: number, posa: PosaRocco, altro: Partial<Attore> = {}): Attore => ({
+  chi: "rocco", x, y, posa: { ...fermo(i.mondo), bocca: i.bocca("rocco"), sorriso: 0.1, pup: 0.52, ...posa }, bordo: 0.95, ...altro,
+});
+
+/** Un mulo che va: `d` pixel di strada, verso destra o verso sinistra. */
+export const mulo = (i: Istante, seme: number, x: number, y: number, d: number, vivo: number, posa: object = {}, altro: Partial<Attore> & { bocca?: string } = {}): Attore =>
+  sta(i, "mulo", seme + 11, x, y, { yaw: 1.3, basto: 3, seme, passo: passoZoccoli(d, FALCATA_MULO), ampiezza: vivo, ...posa }, { bocca: seme ? "" : "mulo", ...altro });
+
+// ------------------------------------------------------------ nella breccia --
+/** Dove sta la base del corno agganciato (tutto dentro l'incastro). */
+export const PRESA = { x: INCASTRO.x - 22, y: INCASTRO.y + 12 } as const;
+/** Le zampe nel fondo: l'acqua gli arriva dove passa la soglia della breccia. */
+export const ACQUA = (colPunto(INCASTRO, POSE.aggancia, "base").y - BRECCIA.soglia) / 1.65 + 14;
+/** Rocco agganciato, che regge. `via` 0…1: il corno che slitta d'un dito. */
+export const agganciato = (i: Istante, posa: PosaRocco = {}, via = 0, altro: Partial<Attore> = {}): Attore => {
+  const p: PosaRocco = {
+    ...POSE.aggancia, bocca: i.bocca("rocco"), resp: Math.sin(i.mondo * 2.6), trema: 0.35,
+    acqua: ACQUA + 4 * ondeggia(i.mondo * 1.2, 4), corrente: 0.8 + 0.2 * ondeggia(i.mondo * 1.5, 2), ...posa,
+  };
+  return { chi: "rocco", ...colPunto({ x: PRESA.x + 24 * via, y: PRESA.y + 6 * via }, { ...p, trema: 0, resp: 0 }, "base"), posa: p, bordo: 0.95, appoggia: false, ...altro };
+};
+
+/** Le corde: tesa da ognuno fino a lui. */
+export const funi = (tratti: readonly (readonly [number, number, number, number])[], tesa = 1, piano: "dietro" | "davanti" = "davanti") => ({ tipo: "funi", piano, dati: { tratti, tesa } }) as const;
+
+/** Uno che tira una corda all'indietro: il corpo va e viene. */
+export const tira = (t: number, seme: number, passo = 1.1): number => 0.5 + 0.5 * Math.sin(t * passo * 2 + seme * 0.9);
+export const tra = (a: number, b: number, u: number) => lerp(a, b, u);
