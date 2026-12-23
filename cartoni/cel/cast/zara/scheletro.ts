@@ -130,6 +130,63 @@ const DORME: Postura = {
     [-44, -14, 122],
   ],
 };
+/** Sul bordo, a guardare giù: le zampe davanti ferme, il petto scende in mezzo, il collo va oltre. */
+const SPORGE: Postura = {
+  tronco: [
+    [0, -146, -84, 35],
+    [0, -147, -58, 42],
+    [0, -134, -14, 38],
+    [0, -119, 32, 44],
+    [0, -112, 72, 43],
+    [0, -112, 112, 34],
+    [0, -100, 146, 31],
+  ],
+  spalla: [26, -106, 68],
+  anca: [24, -141, -56],
+  davanti: [22, -17, 86],
+  dietro: [28, -17, -80],
+  tallone: [0, -31, -23],
+  coda: [
+    [0, -158, -106],
+    [0, -166, -150],
+    [0, -166, -196],
+    [0, -170, -240],
+    [0, -186, -278],
+    [0, -212, -302],
+  ],
+};
+/** Seduta male: tutta su un'anca, la schiena fa una curva e la coda resta dove è caduta. */
+const STORTA: Postura = {
+  tronco: [
+    [20, -40, -60, 38],
+    [20, -53, -42, 48],
+    [10, -84, -24, 45],
+    [-6, -116, -2, 44],
+    [-16, -142, 18, 42],
+    [-14, -174, 32, 34],
+    [-4, -204, 42, 31],
+  ],
+  spalla: [25, -130, 24],
+  anca: [35, -53, -32],
+  davanti: [24, -17, 44],
+  dietro: [50, -16, 30],
+  tallone: [-4, 2, -48],
+  coda: [
+    [-22, -22, -96],
+    [-62, -16, -122],
+    [-106, -15, -128],
+    [-146, -15, -110],
+    [-172, -15, -74],
+    [-178, -15, -34],
+  ],
+};
+/** Dove finiscono le zampe quando si siede male, in più: [dietro destra, davanti destra, dietro sinistra, davanti sinistra]. */
+const STORTE: V[] = [
+  [36, 0, 20],
+  [-8, 0, 8],
+  [24, 0, 12],
+  [8, 0, -10],
+];
 /** La coda che corre: distesa dietro, a fare da timone. */
 const CODA_CORSA: V[] = [
   [0, -160, -114],
@@ -194,34 +251,50 @@ export function piede(fase: number, appoggio: number, lunga: number, alta: numbe
   return { z: lunga * (liscio(u) - 0.5), y: -alta * Math.sin(Math.PI * u), aria: Math.sin(Math.PI * u) };
 }
 
-/** Le due andature. `sfasi`: dietro destra, davanti destra, dietro sinistra, davanti sinistra. */
+/** Il piede che non suona: si alza, arriva, aspetta che il peso sia pronto, e solo allora scende. */
+function piedeLeggero(fase: number, { appoggio, lunga, alta }: { appoggio: number; lunga: number; alta: number }): { z: number; y: number; aria: number } {
+  const f = ((fase % 1) + 1) % 1;
+  if (f < appoggio) return { z: lunga * (0.5 - f / appoggio), y: 0, aria: 0 };
+  const u = (f - appoggio) / (1 - appoggio);
+  const su = liscio(clamp(u / 0.35)) * (1 - liscio(clamp((u - 0.62) / 0.38)));
+  return { z: lunga * (liscio(clamp(u / 0.7)) - 0.5), y: -alta * su, aria: su };
+}
+
+/** Le andature. `sfasi`: dietro destra, davanti destra, dietro sinistra, davanti sinistra. */
 const CAMMINO = { appoggio: 0.62, lunga: 85, alta: 24, sfasi: [0, 0.25, 0.5, 0.75] };
+const LEGGERO = { appoggio: 0.78, lunga: 62.4, alta: 27, sfasi: [0, 0.25, 0.5, 0.75] };
 const CORSA = { appoggio: 0.34, lunga: 150, alta: 42, sfasi: [0, 0.46, 0.1, 0.58] };
 
 export function scheletro(posa: PosaZara, t: number): Scheletro {
-  const { inPiedi = 0, acquattata = 0, dorme = 0, corsa = 0, passo = 0, ampiezza = 1, frena = 0 } = posa;
-  const { gonfia: g = 0, schiaccia = 0, alza = 0, collo = 0, coda = 0, resp = 0, yaw = 0.62 } = posa;
+  const { inPiedi = 0, acquattata = 0, dorme = 0, sporge = 0, storta = 0, corsa = 0, leggero = 0, passo = 0, ampiezza = 1, frena = 0 } = posa;
+  const { gonfia: g = 0, schiaccia = 0, alza = 0, annoda = 0, giro = 0, collo = 0, coda = 0, resp = 0, yaw = 0.62 } = posa;
   // le posture, a pesi: quello che avanza è seduta
-  const chieste = [clamp(inPiedi), clamp(acquattata), clamp(dorme)];
-  const tot = Math.max(1, chieste[0] + chieste[1] + chieste[2]);
-  const [kp, ka, kd] = chieste.map((k) => k / tot);
-  const ks = 1 - kp - ka - kd;
-  const M = (f: (p: Postura) => V) => mescola([[f(IN_PIEDI), kp], [f(ACQUATTATA), ka], [f(DORME), kd], [f(SEDUTA), ks]]);
+  const chieste = [clamp(inPiedi), clamp(acquattata), clamp(dorme), clamp(sporge), clamp(storta)];
+  const tot = Math.max(1, chieste.reduce((s, k) => s + k, 0));
+  const [kp, ka, kd, ko, kt] = chieste.map((k) => k / tot);
+  const kb = 1 - kp - ka - kd - ko - kt; // seduta bene
+  const ks = kb + kt; // seduta, comunque
+  const M = (f: (p: Postura) => V) => mescola([[f(IN_PIEDI), kp], [f(ACQUATTATA), ka], [f(DORME), kd], [f(SPORGE), ko], [f(STORTA), kt], [f(SEDUTA), kb]]);
   const va = passo === 0 ? 0 : clamp(ampiezza) * clamp(kp + ka);
   const fase = passo / TAU;
   const kc = clamp(corsa);
+  const kl = clamp(leggero) * (1 - kc);
+  const kn = clamp(annoda) * ks;
 
   // ---- la schiena
   const T = IN_PIEDI.tronco.map((_, i) => M((p) => p.tronco[i]));
   // il cammino: dondola appena, due volte per ciclo; la corsa: si raccoglie e si distende
-  const su = Math.cos(2 * TAU * (fase - 0.06)) * 3.2 * va * (1 - kc);
-  const ondeggia = Math.sin(TAU * (fase - 0.1)) * 4 * va * (1 - kc);
+  const su = Math.cos(2 * TAU * (fase - 0.06)) * 3.2 * va * (1 - kc) * (1 - kl);
+  const ondeggia = Math.sin(TAU * (fase - 0.1)) * lerp(4, 7, kl) * va * (1 - kc);
+  // il passo leggero: bassa, e a ogni zampa il corpo arriva un attimo prima
+  const prima = Math.sin(4 * TAU * (fase - 0.04)) * 5 * va * kl;
   const tende = Math.cos(TAU * (fase - 0.4)) * va * kc; // 1 distesa, −1 raccolta
   const becca = Math.sin(TAU * (fase - 0.42)) * va * kc; // le spalle vanno giù quando toccano davanti
   T.forEach((q, i) => {
     const u = i / 6;
     q[0] += ondeggia * Math.cos(u * 4.2);
-    q[1] += su;
+    q[1] += su + 14 * va * kl;
+    q[2] += prima * lerp(0.6, 1, u);
     q[1] -= va * kc * (6 + 9 * Math.abs(tende));
     q[1] += becca * lerp(-9, 11, clamp(u * 1.4));
     q[2] += tende * lerp(-22, 17, clamp(u * 1.5));
@@ -238,7 +311,7 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
     q[3] *= 1 + g * [0.05, 0.05, 0.04, 0.07, 0.13, 0.24, 0.24][i];
   });
   // il collo gira attorno al petto: giù ad annusare, o bene alto
-  const cl = clamp(collo - 0.4 * va * kc, -1, 1); // chi corre allunga il collo in avanti
+  const cl = clamp(collo - 0.4 * va * kc - 0.22 * va * kl - 0.42 * kn, -1, 1); // chi corre allunga il collo in avanti
   if (cl) {
     const a = cl < 0 ? -cl * lerp(1.5, 0.85, ks) : -cl * 0.32;
     const [, py, pz] = T[4];
@@ -270,7 +343,10 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
     let piede0 = piu(largo(M((p) => (davanti ? p.davanti : p.dietro))), centro);
     // chi dorme tiene le zampe raccolte dentro la ciambella
     if (kd > 0) piede0 = piu(piede0, davanti ? [26 * kd, 0, 0] : [-26 * kd, 0, 0]);
-    const w = piede(fase - CAMMINO.sfasi[n], CAMMINO.appoggio, CAMMINO.lunga, CAMMINO.alta);
+    if (kt > 0) piede0 = piu(piede0, STORTE[n], kt);
+    const pc = piede(fase - CAMMINO.sfasi[n], CAMMINO.appoggio, CAMMINO.lunga, CAMMINO.alta);
+    const pl = piedeLeggero(fase - LEGGERO.sfasi[n], LEGGERO);
+    const w = { z: lerp(pc.z, pl.z, kl), y: lerp(pc.y, pl.y, kl), aria: lerp(pc.aria, pl.aria, kl) };
     const r = piede(fase - CORSA.sfasi[n], CORSA.appoggio, CORSA.lunga, CORSA.alta);
     const dz = lerp(w.z, r.z + (davanti ? 16 : -4), kc) * va;
     const dy = lerp(w.y, r.y, kc) * va;
@@ -284,6 +360,13 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
       F = piu(F, [-d * 4 * su, -62 * su, 34 * su]);
       giu += 0.75 * su;
     }
+    // annoda: quella lontana tiene ferma la corda, quella dal nostro lato le gira attorno
+    if (davanti && kn > 0) {
+      const lavora = d === vicina;
+      const Q: V = lavora ? [d * (9 + 9 * Math.cos(giro)), -31 - 11 * Math.sin(giro), 88 + 5 * Math.cos(giro)] : [d * 9, -19, 82];
+      F = F.map((v, j) => lerp(v, Q[j] + (j === 0 ? centro[0] * 0.5 : 0), kn));
+      giu += (lavora ? 0.55 + 0.3 * Math.cos(giro) : 0.2) * kn;
+    }
     const av: V = [0, Math.sin(giu), Math.cos(giu)];
     if (davanti) {
       const polso = piu(F, [0, lerp(-24, -20, aria), lerp(-5, -13, clamp(aria + su))]);
@@ -294,7 +377,7 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
         giunti: [[...A, 31], [...gomito, 21], [...polso, 15.5], [...F, 17]],
         punta: [...piu(F, av, 15), 16.5],
         avanti: av,
-        poggia: aria < 0.02 && su < 0.02,
+        poggia: aria < 0.02 && su < 0.02 && kn < 0.02,
       };
     }
     const tl = M((p) => p.tallone);
@@ -321,13 +404,16 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
   const G = T[0];
   const alta = clamp(coda, 0, 1.25);
   const salto = meno(G, M((p) => p.tronco[0]));
+  const avvolta = kb * (1 - kn); // chi annoda toglie la coda di mezzo
   const sei = (C: V[]) => (C.length === 7 ? C.slice(1) : C);
   const C = CODA_ALTA.map((q, i) => {
     let r = mescola([
       [IN_PIEDI.coda[i].map((v, j) => lerp(v, CODA_CORSA[i][j], va * kc)), kp],
       [ACQUATTATA.coda[i], ka],
       [DORME.coda[i], kd],
-      [sei(SEDUTA.coda)[i], ks],
+      [SPORGE.coda[i], ko],
+      [STORTA.coda[i], kt + kb * kn],
+      [sei(SEDUTA.coda)[i], avvolta],
     ]);
     // la groppa la porta con sé: tutta all'attacco, meno verso la punta
     r = r.map((v, j) => v + salto[j] * lerp(1, 0.45, i / 5));
@@ -342,7 +428,7 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
     r[1] = Math.min(r[1], -13.5);
     return r;
   });
-  const seduta0 = mescola([[G.slice(0, 3), 1 - ks * (1 - alta)], [SEDUTA.coda[0], ks * (1 - alta)]]);
+  const seduta0 = mescola([[G.slice(0, 3), 1 - avvolta * (1 - alta)], [SEDUTA.coda[0], avvolta * (1 - alta)]]);
   const r = (u: number) => lerp(15.5, 12.5, u) * (1 + g * 0.4);
   const codaOssa = [[...seduta0, 16], ...C.map((q, i) => [...q, r(i / 5)])];
 
