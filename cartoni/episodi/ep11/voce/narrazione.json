@@ -1,0 +1,197 @@
+{
+ "voce": "sibilia",
+ "stato": "definitiva",
+ "impronta": "e1bf9f8a",
+ "clip": {
+  "s01/1/0": {
+   "testo": "Ci hanno trovati, pensò. Una cosa per pensiero, quella mattina. Non ce n'era spazio per due.",
+   "durata": 4.96,
+   "file": "s01-1-0.ogg"
+  },
+  "s02/0/0": {
+   "testo": "Il piano si vedeva dalla forma delle ombre: un imbuto, largo all'ingresso, stretto al mercato grande.",
+   "durata": 5.36,
+   "file": "s02-0-0.ogg"
+  },
+  "s03/0/0": {
+   "testo": "Il posto di blocco era già in vista, e il turno era del mulo grigio.",
+   "durata": 3.52,
+   "file": "s03-0-0.ogg"
+  },
+  "s03/1/0": {
+   "testo": "Il mulo s'inchinò al graduato: un inchino da servizio, di quelli che il Ducato insegna prima ancora del nome.",
+   "durata": 5.6,
+   "file": "s03-1-0.ogg"
+  },
+  "s04/0/0": {
+   "testo": "Sulla loggia alta, le bisce prendevano il sole d'inverno, ferme come cose preziose esposte.",
+   "durata": 5.84,
+   "file": "s04-0-0.ogg"
+  },
+  "s04/1/0": {
+   "testo": "Tutte tranne una: Bissa, la giovane, misurava il mercato avanti e indietro.",
+   "durata": 4,
+   "file": "s04-1-0.ogg"
+  },
+  "s04/2/0": {
+   "testo": "La corte assisteva. Era il suo lavoro.",
+   "durata": 2.32,
+   "file": "s04-2-0.ogg"
+  },
+  "s05/0/0": {
+   "testo": "Ogni esattore firmava i carichi passati col proprio segno: un becco, tre punte, una spira.",
+   "durata": 5.28,
+   "file": "s05-0-0.ogg"
+  },
+  "s05/1/0": {
+   "testo": "Il segno del mulo erano due tratti piani, paralleli: un basto, visto di lato.",
+   "durata": 4.72,
+   "file": "s05-1-0.ogg"
+  },
+  "s05/2/0": {
+   "testo": "Tacca, lo chiamavano i carichi: contava giusto anche quando il conto era ingiusto.",
+   "durata": 4.8,
+   "file": "s05-2-0.ogg"
+  },
+  "s05/3/0": {
+   "testo": "Firma quello che porta, pensò Rocco.",
+   "durata": 1.991,
+   "file": "s05-3-0.ogg"
+  },
+  "s06/0/0": {
+   "testo": "Nell'ombra della loggia, una vipera sottile incise un nome su una scaglia di cera, tratto dopo tratto.",
+   "durata": 5.68,
+   "file": "s06-0-0.ogg"
+  },
+  "s06/1/0": {
+   "testo": "Nessuno guardò. Era il punto.",
+   "durata": 1.92,
+   "file": "s06-1-0.ogg"
+  },
+  "s07/2/0": {
+   "testo": "La Serpe sapeva. A metà. E quella metà, oggi, era tutta la differenza.",
+   "durata": 5.2,
+   "file": "s07-2-0.ogg"
+  },
+  "s08/2/0": {
+   "testo": "Il mastino non lo disse a nessuno, che era il modo più saggio di eseguire.",
+   "durata": 3.44,
+   "file": "s08-2-0.ogg"
+  },
+  "s09/0/0": {
+   "testo": "Se ci conta, ci consegna, pensò Rocco. Se non ci conta, paga lui.",
+   "durata": 3.503,
+   "file": "s09-0-0.ogg"
+  },
+  "s09/1/0": {
+   "testo": "Due frasi. Non c'era una terza.",
+   "durata": 1.76,
+   "file": "s09-1-0.ogg"
+  },
+  "s10/0/0": {
+   "testo": "Il Mercante, quella mattina, non guardava in faccia nessuno.",
+   "durata": 2.88,
+   "file": "s10-0-0.ogg"
+  },
+  "s10/2/0": {
+   "testo": "Rocco lo guardò a lungo. Non chiese.",
+   "durata": 2.4,
+   "file": "s10-2-0.ogg"
+  },
+  "s11/0/0": {
+   "testo": "Il mulo alzò gli occhi dal registro, e li riconobbe.",
+   "durata": 2.88,
+   "file": "s11-0-0.ogg"
+  },
+  "s12/0/0": {
+   "testo": "Lo stilo d'osso del mulo restò a mezz'aria.",
+   "durata": 2.24,
+   "file": "s12-0-0.ogg"
+  },
+  "s12/1/0": {
+   "testo": "Il carico davanti. Il falco dietro. Il basto addosso, e dentro il basto una notte di pietre portate senza chiedere.",
+   "durata": 5.92,
+   "file": "s12-1-0.ogg"
+  },
+  "s14/0/0": {
+   "testo": "E nel varco aperto dal litigio, lo stilo del mulo scese.",
+   "durata": 3.12,
+   "file": "s14-0-0.ogg"
+  },
+  "s14/2/0": {
+   "testo": "Era falso. Lo sapeva. Lo fece.",
+   "durata": 2.16,
+   "file": "s14-2-0.ogg"
+  },
+  "s15/0/0": {
+   "testo": "Passarono dentro il rumore.",
+   "durata": 1.6,
+   "file": "s15-0-0.ogg"
+  },
+  "s15/2/0": {
+   "testo": "Il mulo contava già il carico dopo.",
+   "durata": 2,
+   "file": "s15-2-0.ogg"
+  },
+  "s15/3/0": {
+   "testo": "E i due carichi presero la Via sud col passo di chi è già stato contato.",
+   "durata": 4.24,
+   "file": "s15-3-0.ogg"
+  },
+  "s16/1/0": {
+   "testo": "Non sembrava avere senso. Ce l'aveva tutto.",
+   "durata": 2.4,
+   "file": "s16-1-0.ogg"
+  },
+  "s17/0/0": {
+   "testo": "Il falso durò un'ora, come sanno durare i falsi onesti.",
+   "durata": 3.04,
+   "file": "s17-0-0.ogg"
+  },
+  "s17/1/0": {
+   "testo": "Lo videro dall'alto della Via: la colonna ferma, e il basto che gli veniva tolto davanti a tutti.",
+   "durata": 5.153,
+   "file": "s17-1-0.ogg"
+  },
+  "s17/2/0": {
+   "testo": "Il mulo restò dritto.",
+   "durata": 1.52,
+   "file": "s17-2-0.ogg"
+  },
+  "s17/3/0": {
+   "testo": "I bufali della fila abbassarono la testa, uno dopo l'altro. Il saluto del Popolo. Quello vero.",
+   "durata": 5.68,
+   "file": "s17-3-0.ogg"
+  },
+  "s18/2/0": {
+   "testo": "E la strada, pagata, li aveva portati fin lì.",
+   "durata": 2.8,
+   "file": "s18-2-0.ogg"
+  },
+  "s19/0/0": {
+   "testo": "L'ultima cosa che videro del mulo fu il saluto.",
+   "durata": 2.56,
+   "file": "s19-0-0.ogg"
+  },
+  "s19/1/0": {
+   "testo": "L'inchino da servizio: perfetto, intero, l'ultimo.",
+   "durata": 2.64,
+   "file": "s19-1-0.ogg"
+  },
+  "s19/2/0": {
+   "testo": "Poi si voltò verso casa, dritto, e il tramonto d'inverno gli fece l'ombra lunga davanti, come una strada sua.",
+   "durata": 6.56,
+   "file": "s19-2-0.ogg"
+  },
+  "s20/0/0": {
+   "testo": "E ad Anguicorte, nell'ombra, Aspide incise su una scaglia di cera un nome nuovo.",
+   "durata": 4,
+   "file": "s20-0-0.ogg"
+  },
+  "s20/1/0": {
+   "testo": "La lista crebbe di uno, in silenzio, e restò lì — ferma.",
+   "durata": 3.059,
+   "file": "s20-1-0.ogg"
+  }
+ }
+}
