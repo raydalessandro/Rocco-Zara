@@ -1,6 +1,7 @@
 // cartoni/cel/set/mosse.ts — i movimenti di camera del cinema, come specifiche. Puro. Il perché sta in docs/CINEPRESA.md.
 //
-//   const M = [campo("diffidenza", [Z, R]), spalla("tenerezza", R, Z), giroLento(campo("intesa", [Z, R]), 40)];
+//   const L = linea(Z, R);
+//   const M = [L.campo("diffidenza"), L.spalla("tenerezza", 1), giroLento(L.campo("intesa"), 40)];
 //   obiettivo: (i) => M[i.taglio.n].a(i.taglio.u)
 //
 // Chi dirige dice un'emozione, chi c'è e che mossa vuole. Quanto è grande la testa, dove sta nel quadro e quanto ci si
@@ -24,9 +25,9 @@ export interface Soggetto {
 }
 const TESTE = { rocco: { su: 615, testa: 430, avanti: 215 }, zara: { su: 426, testa: 230, avanti: 20 } } as const;
 /** La testa di chi poggia in [x, z], alto `quota`, col corpo girato di `corpo` e il muso verso `yaw`. */
-export function soggetto(chi: keyof typeof TESTE, [x, z]: P, { quota = 0, corpo = 0, yaw = corpo, giu = 0 } = {}): Soggetto {
+export function soggetto(chi: keyof typeof TESTE, [x, z]: P, { quota = 0, corpo = 0, yaw, giu = 0 }: { quota?: number; corpo?: number; yaw?: number; giu?: number } = {}): Soggetto {
   const t = TESTE[chi];
-  return { x: x + Math.sin(corpo) * t.avanti, z: z + Math.cos(corpo) * t.avanti, su: quota + t.su - giu, testa: t.testa, yaw };
+  return { x: x + Math.sin(corpo) * t.avanti, z: z + Math.cos(corpo) * t.avanti, su: quota + t.su - giu, testa: t.testa, yaw: yaw ?? corpo };
 }
 
 export interface Mossa {
@@ -37,7 +38,7 @@ export interface Mossa {
   a(u: number): Obiettivo;
 }
 export interface Scelte {
-  /** da che parte della linea fra i due sta la camera: 1 o −1. Dentro una scena non si cambia (180 gradi) */
+  /** 1: chi c'è guarda verso la destra del quadro; −1: verso la sinistra. In due lo decide `linea`, una volta per scena */
   lato?: 1 | -1;
   /** di quanti gradi la camera sta fuori dal muso (da soli), dalla perpendicolare (in due) o dalla linea (controcampo, spalla) */
   fuori?: number;
@@ -94,29 +95,36 @@ export function campo(e: Emozione, su: readonly [Soggetto] | readonly [Soggetto,
   return stringi("campo a due", e, su, (k) => metti(giro, d * k, lente, mezzo, s.posto ?? 0.5, alto, mezzo.su + sopra), stringe);
 }
 
-/** Il controcampo: `chi` in faccia, visto dalla parte di `altro` ma senza `altro` in quadro. Due di fila, con lo stesso `lato`, fanno campo e controcampo. */
-export function controcampo(e: Emozione, chi: Soggetto, altro: Soggetto, s: Scelte = {}): Mossa {
+/** Uno in faccia, visto dalla parte dell'altro: con la sua spalla in quadro, o senza. */
+function difaccia(nome: string, e: Emozione, chi: Soggetto, altro: Soggetto, lato: 1 | -1, conSpalla: boolean, s: Scelte): Mossa {
   const F = EMOZIONI[e];
-  const { lato = 1, lente = 2400, sopra = 0, testa = F.testa, alto = F.su, stringe = F.stringe, fuori = 32 } = s;
-  const giro = verso([chi.x, chi.z], [altro.x, altro.z]) + lato * fuori * G;
-  // guarda verso l'altro: il vuoto sta lì
-  const px = s.posto ?? (lato > 0 ? 1 - F.davanti : F.davanti);
-  const d = (chi.testa * lente) / (testa * 1080);
-  return stringi("controcampo", e, [chi, altro], (k) => metti(giro, d * k, lente, chi, 1 - px, alto, chi.su + sopra), stringe);
+  const { testa = conSpalla ? Math.min(0.34, F.testa) : F.testa, sopra = conSpalla ? 60 : 0, alto = conSpalla ? 0.42 : F.su, stringe = conSpalla ? 1.04 : F.stringe, fuori = conSpalla ? 20 : 32 } = s;
+  // per tenere la spalla la camera sta dietro a chi è voltato, e la grandezza la fa la lente
+  const dietro = Math.hypot(chi.x - altro.x, chi.z - altro.z) + altro.testa * 3.4;
+  const lente = s.lente ?? (conSpalla ? Math.min(3200, Math.max(1500, (testa * 1080 * dietro) / chi.testa)) : 2400);
+  const d = conSpalla ? dietro : (chi.testa * lente) / (testa * 1080);
+  const giro = verso([chi.x, chi.z], [altro.x, altro.z]) - lato * fuori * G;
+  // guarda verso l'altro: il vuoto, o la spalla, sta lì
+  const px = s.posto ?? (conSpalla ? 0.5 - 0.13 * lato : lato > 0 ? 1 - F.davanti : F.davanti);
+  return stringi(nome, e, [chi, altro], (k) => metti(giro, d * k, lente, chi, px, alto, (conSpalla ? Math.max(chi.su, altro.su) : chi.su) + sopra), stringe);
 }
 
-/** Sopra la spalla: `chi` in faccia, e un pezzo di `altro`, di spalle, a chiudere il bordo. */
-export function spalla(e: Emozione, chi: Soggetto, altro: Soggetto, s: Scelte = {}): Mossa {
-  const F = EMOZIONI[e];
-  const { lato = 1, testa = Math.min(0.34, F.testa), sopra = 60, alto = 0.42, stringe = 1.04, fuori = 20 } = s;
-  const fra = Math.hypot(chi.x - altro.x, chi.z - altro.z);
-  // la camera sta dietro a chi è di spalle, quanto basta perché non riempia il quadro
-  const d = fra + altro.testa * 3.4;
-  const lente = s.lente ?? Math.min(3200, Math.max(1500, (testa * 1080 * d) / chi.testa));
-  const giro = verso([chi.x, chi.z], [altro.x, altro.z]) + lato * fuori * G;
-  const px = s.posto ?? (lato > 0 ? 0.62 : 0.38);
-  return stringi("sopra la spalla", e, [chi, altro], (k) => metti(giro, d * k, lente, chi, px, alto, Math.max(chi.su, altro.su) + sopra), stringe);
-}
+/**
+ * La linea fra due che si parlano, e la parte da cui li si guarda: con 1 il primo sta a sinistra. Tutto quello che esce
+ * da qui resta da quella parte, quindi la regola dei 180 gradi vale senza pensarci. `chi`: 0 il primo, 1 il secondo.
+ */
+export const linea = (a: Soggetto, b: Soggetto, lato: 1 | -1 = 1) => {
+  const di = (chi: 0 | 1) => [[a, b, lato] as const, [b, a, lato > 0 ? -1 : 1] as const][chi];
+  return {
+    due: [a, b] as const,
+    /** tutti e due, dalla perpendicolare */
+    campo: (e: Emozione, s: Scelte = {}) => campo(e, [a, b], { ...s, lato }),
+    /** uno in faccia, l'altro fuori quadro. Due di fila sono campo e controcampo */
+    controcampo: (e: Emozione, chi: 0 | 1, s: Scelte = {}) => difaccia("controcampo", e, ...di(chi), false, s),
+    /** uno in faccia, e un pezzo dell'altro, di spalle, a chiudere il bordo */
+    spalla: (e: Emozione, chi: 0 | 1, s: Scelte = {}) => difaccia("sopra la spalla", e, ...di(chi), true, s),
+  };
+};
 
 /** Da una mossa a un'altra mossa: la camera viaggia. */
 const da = (nome: string, m: Mossa, a: (o: Obiettivo, u: number) => Obiettivo): Mossa => ({ ...m, nome, a: (u) => a(m.a(0.5), piano(u)) });
