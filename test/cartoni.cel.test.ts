@@ -38,11 +38,14 @@ describe("cel · il motore", () => {
     expect(JSON.parse(JSON.stringify(f))).toEqual(f);
   });
 
-  it("la camera va a 24 al secondo, i personaggi a 12 disegni", () => {
-    const x = (k: number) => fotogrammaA(BASE, S, k / FPS);
-    expect(x(2).camera.x).not.toBe(x(3).camera.x);
-    expect(x(2).attori[0].x).toBe(x(3).attori[0].x);
-    expect(x(4).attori[0].x - x(2).attori[0].x).toBeCloseTo(1 / DISEGNI);
+  it("i personaggi si muovono a ogni fotogramma, come la camera: niente scatti", () => {
+    expect(DISEGNI).toBe(FPS);
+    const ff = Array.from({ length: 20 }, (_, k) => fotogrammaA(BASE, S, k / FPS));
+    for (let k = 1; k < ff.length; k++) {
+      expect(ff[k].camera.x).toBeGreaterThan(ff[k - 1].camera.x);
+      expect(ff[k].attori[0].x - ff[k - 1].attori[0].x).toBeCloseTo(1 / FPS);
+      expect(ff[k].q).toBeCloseTo(ff[k].t);
+    }
   });
 
   it("i tagli: ognuno col suo fuoco e il suo conto da 0 a 1, l'ultimo fino in fondo alla scena", () => {
