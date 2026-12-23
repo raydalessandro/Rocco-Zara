@@ -28,7 +28,7 @@ export const NODI: readonly number[] = [0.045, 0.104, 0.168, 0.226, 0.291, 0.35,
 /** Un punto della corda, 0…1, rispetto al suo mezzo. */
 export const puntoCorda = (u: number): [number, number] => [lerp(-MEZZA, MEZZA, u), Math.sin(u * 5.6 + 0.5) * 34 + Math.sin(u * 11 + 1) * 9 + (u - 0.5) * -26];
 
-function treccia(pn: Penna, Q: readonly P[], r: number, forza = 1): void {
+export function treccia(pn: Penna, Q: readonly P[], r: number, forza = 1): void {
   pezzo(pn, new Forma().catena(Q.map((q) => [q[0], q[1], r])), {
     base: CO.fibra,
     ink: CO.ink,
