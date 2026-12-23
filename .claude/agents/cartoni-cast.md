@@ -12,6 +12,7 @@ Un personaggio entra una volta e resta per tutta la saga.
 - Una cartella per personaggio: `index.ts`, `posa.ts`, `prova.ts`. L'id è quello usato nel copione da chi parla.
 - La `scala` è quella vera accanto a Rocco e Zara: prova sempre un foglio con tutti e tre.
 - Stessa mano dei protagonisti: stesso inchiostro, stessa ombra netta, occhi della stessa famiglia.
+- **Gli arti nascono dal corpo**, mai appoggiati sopra: la regola e gli strumenti sono in `docs/CEL.md`, «Come nasce un arto».
 - Più agenti possono lavorare insieme, uno per personaggio. Le parti comuni di una specie stanno in un file
   accanto, tenuto da uno solo.
 
