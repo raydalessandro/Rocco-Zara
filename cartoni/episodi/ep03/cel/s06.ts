@@ -14,7 +14,7 @@ function attori(i: Istante): Attore[] {
   const u = t - i.taglio.da;
   if (i.taglio.n < 2) {
     const m = va(u, -2, 14, i.taglio.n ? -900 : -1250);
-    const x = i.taglio.n ? 5640 : 5820;
+    const x = i.taglio.n ? 5570 : 5700;
     // si volta a guardarla, e continua a camminare
     const v = i.taglio.n ? rampa(t, guarda.da + 0.9, guarda.da + 1.7) - rampa(t, quando(guarda, "una che va") + 0.6, guarda.a + 0.4) : 0;
     const giu = 0.5 + 0.5 * Math.sin(u * 1.2);
