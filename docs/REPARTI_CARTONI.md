@@ -88,5 +88,3 @@ Ogni nota ha: scena e secondo, che cosa si vede, gravità (**blocca**, **da corr
   `cartoni/render/suona.ts` si aggiunge solo la lettura di quei posti. → `cartoni-musica`, d'accordo con `cartoni-voci`
 - **Versione film**: `monta.ts --stagione` mette in fila gli episodi coi loro titoli e «continua in…». Serve segnare nel copione quali
   titoli e quali code valgono solo per l'episodio da solo, e saltarli nel film (`docs/REGIA_FILM.md`). → `cartoni-motore`
-- **Copione**: ogni inquadratura deve ancora avere `disegna`, che serve solo alla prima versione. Va reso
-  facoltativo prima di ep05. → `cartoni-motore`
