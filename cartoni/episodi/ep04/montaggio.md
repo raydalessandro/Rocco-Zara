@@ -50,3 +50,18 @@ Dentro le scene che stanno in due posti (s06, s17, s29) sfuma il taglio (`Taglio
 Tagli e gesti seguono le parole (`scena()` in `cel/comune.ts`). I `suoni` del copione invece sono secondi scritti: vanno
 rimessi sui momenti che le scene esportano (`FISCHI` s03, `PRESA` s06, `CROLLA` s07, `POSA` s09, `COLPO` s13, `CICLO` s16,
 `SU` s25, `MORSO` e `POGGIA` s27, `CHIUDE` s28, `FIATI` s31).
+
+## Per la rigenerazione unica (23/12/2026)
+
+La versione vista da Ray è la prima. Le regie qui hanno già le migliorie e aspettano il giro finale di tutto il film. Stesse voci, stessi tagli, stessi 441,7 secondi. Le regole nuove stanno in un posto solo, `gira(...)` in `cel/comune.ts`:
+
+- **colori** dalla mappa del film, con un 30% di luna in più di notte perché i musi si leggano; s03, s21 e s22 passano da un'ora all'altra;
+- **volti** con `recita`, e un gesto per scena agganciato a una parola; in s17, s18, s23 e s30 la vita del volto è abbassata, lì si sta fermi;
+- **peso** a terra; sui massi di rivalba si sta dritti (`salita: 0`), sull'argine delle rive basse `appoggia: true`;
+- **passi sui massi**: Zara e le linci si raccolgono prima di staccarsi e assorbono quando toccano.
+  **Non basta**: Ray vede Zara volare tra un sasso e l'altro (4:40, s21) e i passi sulle passerelle poco naturali. Manca il contatto col suolo del
+  motore: quando c'è, vale per s08, s09, s15-s21 e s31.
+
+Inquadrature: restano quelle di prima; la grammatica di `docs/INQUADRATURE.md` le conferma dove le ho confrontate (s07, s18, s20, s23).
+
+`--sonde` segnala zampe che scivolano nei giri sul posto (s03, s12) e nelle scene dove le zampe sono sott'acqua (s11, s13, s23): guardate, non si vedono.
