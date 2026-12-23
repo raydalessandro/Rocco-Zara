@@ -182,6 +182,14 @@ export interface Occhio {
   ciglia?: number;
 }
 
+/** Un contorno chiuso, dai suoi punti. */
+function chiudi(L: readonly (readonly number[])[]): Path2D {
+  const f = new Path2D();
+  L.forEach((q, i) => (i ? f.lineTo(q[0], q[1]) : f.moveTo(q[0], q[1])));
+  f.closePath();
+  return f;
+}
+
 /** Un occhio sulla pelle: centro p, assi u e v nello spazio della testa. */
 export function occhio(pn: Penna, T: Terna, p: P, u: P, v: P, o: Occhio): void {
   const { c } = pn;
@@ -273,22 +281,26 @@ export function occhio(pn: Penna, T: Terna, p: P, u: P, v: P, o: Occhio): void {
   }
   const up = [Q(1.4, -1.7), Q(-1.4, -1.7)];
   c.fillStyle = pelle;
-  c.beginPath();
-  curva(L)
-    .concat(up)
-    .forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])));
-  c.fill();
+  const palpebre = [chiudi(curva(L).concat(up))];
   if (sotto > 0) {
     const S: number[][] = [];
     for (let i = 0; i <= 8; i++) {
       const x = -1.2 + (i / 8) * 2.4;
       S.push(Q(x, lerp(1.1, 0.35, sotto) - 0.25 * (1 - x * x) * sotto + 0.1));
     }
-    c.beginPath();
-    S.concat([Q(1.4, 1.8), Q(-1.4, 1.8)]).forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])));
-    c.fill();
+    palpebre.push(chiudi(S.concat([Q(1.4, 1.8), Q(-1.4, 1.8)])));
   }
+  for (const f of palpebre) c.fill(f);
   c.restore();
+  // sul bordo del ritaglio il bianco filtra sotto la palpebra: lì si ripassa con la pelle
+  for (const f of palpebre) {
+    c.save();
+    c.clip(f);
+    c.strokeStyle = pelle;
+    c.lineWidth = w;
+    c.stroke(E);
+    c.restore();
+  }
   // la riga delle ciglia, spessa sopra
   const lid: number[][] = [];
   for (let i = 0; i <= 14; i++) {

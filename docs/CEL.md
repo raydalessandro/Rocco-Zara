@@ -88,8 +88,9 @@ export const regia: Regia = {
 
 - Niente `Math.random`, `Date` o `performance.now`: il caso è `dado(seme)`.
 - Un fotogramma è fatto di soli dati: niente funzioni o tele dentro `posa` e `dati`.
-- Dentro `attori` il tempo `i.t` va già a 12 al secondo; in tutto il resto a 24. Per una cosa o
-  un'ombra legata a un personaggio si usa `i.q`, così si muovono insieme.
+- Il passo dei disegni è **uno per tutta la saga**: `DISEGNI` in `cartoni/cel/motore/ripresa.ts`, oggi 24 come la
+  camera. Nessun pupazzo e nessuna scena ha il suo: niente tempi arrotondati a mano. Dentro `attori` `i.t` va già a quel
+  passo; per una cosa o un'ombra legata a un personaggio si usa `i.q`, così si muovono insieme anche se il passo cambia.
 - `ombraAddosso.x` è a schermo (0…1920), tutto il resto è nel mondo del luogo.
 - La grandezza dei personaggi sta in `pupazzo.scala`: la proporzione tra loro non si ritocca nelle scene.
 - Le luci tingono il luogo «di giorno»: per una notte o un'alba vera il luogo dipinge la sua versione
