@@ -428,7 +428,13 @@ function aSchermo(c: C, fai: () => void): void {
   c.restore();
 }
 
-export function dietro(c: C, Q: Quadro3D, f: Fotogramma): void {
+export function dietro(c: C, Q: Quadro3D | null, f: Fotogramma): void {
+  // senza mondo: un fondo unito, per il banco
+  if (!Q)
+    return aSchermo(c, () => {
+      c.fillStyle = "#c9d6c8";
+      c.fillRect(0, 0, 1920, 1080);
+    });
   const { o } = Q;
   const su = orizzonte(o);
   const V = vista(o);

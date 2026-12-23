@@ -6,6 +6,7 @@
 
 import type { Posto } from "../../motore/contratti";
 import { type P, TAU, type Terna, clamp, lerp, liscio } from "../../motore/numeri";
+import { affiora } from "../../motore/passaggio";
 import type { PosaRocco } from "./posa";
 
 export type Tre = [number, number, number];
@@ -103,9 +104,9 @@ export interface Scheletro {
   /** il centro del cranio (terra) */
   cranio: Tre;
   ossa: Osso[];
-  /** la testa è più vicina a noi del tronco */
-  testaDavanti: boolean;
-  codaDavanti: boolean;
+  /** quanto la testa (e la coda) è dalla nostra parte del tronco: 0 dietro, 1 davanti, in mezzo sta passando */
+  testaDavanti: number;
+  codaDavanti: number;
   /** quanto ha il sedere a terra (seduto o sdraiato), 0…1 */
   siede: number;
 }
@@ -266,5 +267,5 @@ export function scheletro({ x, y, s: intera, t = 0 }: Pick<Posto, "x" | "y" | "s
     return { zampa, lato, davanti, vicina, spalla, ginocchio, caviglia, piede: nelPiede, peso: p.peso };
   };
   const ossa = (["ds", "as", "dd", "ad"] as const).map(osso).sort((a, b) => a.vicina - b.vicina || (a.davanti ? 1 : -1));
-  return { terra, corpo, testa, collo: collo3, cranio, ossa, testaDavanti: Math.cos(yaw) > -0.25, codaDavanti: Math.cos(yaw) < -0.1, siede: aTerra };
+  return { terra, corpo, testa, collo: collo3, cranio, ossa, testaDavanti: affiora(Math.cos(yaw), -0.42, -0.08), codaDavanti: affiora(-Math.cos(yaw), -0.06, 0.26), siede: aTerra };
 }

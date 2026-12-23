@@ -4,6 +4,7 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp, palla, type Terna, terna } from "../../motore/numeri";
+import { affiora, passa, velo } from "../../motore/passaggio";
 import type { Colori } from "./colori";
 import { type Striscia, Toppa, ciuffo, dritto, pezzoNascente } from "./pelle";
 import type { PosaZara } from "./posa";
@@ -190,7 +191,7 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
   const guarda = z([0, 0, 1]); // 1 di fronte, 0 di profilo, −1 di spalle
 
   // ---- le orecchie: una conchiglia, dentro chiara e dietro scura con l'ocello bianco
-  const orecchio = (d: number, giu: number, nasce: boolean) => {
+  const orecchio = (pn: Penna, d: number, giu: number, nasce: boolean) => {
     const gi = clamp(giu, -0.3, 1.2);
     const ap = d * (0.44 + gi * 0.8);
     const gira = 0.5 + gi * 0.4; // quanto la conca guarda di fianco
@@ -258,11 +259,17 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
   const testaYaw = Math.atan2(H.gira([0, 0, 1])[0], guarda);
   const lon = Math.sin(testaYaw) < 0 ? -1 : 1;
   // quello lontano sta dietro la testa; quello vicino le passa davanti quando si gira di lato
-  const vicino = (d: number) => z([d * 0.9, -0.3, -0.45]) > 0.28;
+  const vicino = (d: number) => passa(affiora(z([d * 0.9, -0.3, -0.45]), 0.14, 0.42));
   const orecchi = (sopra: boolean) => {
-    for (const d of [lon, -lon]) if (vicino(d) === sopra) orecchio(d, orecchie[d < 0 ? 0 : 1], sopra);
+    for (const d of [lon, -lon]) {
+      const q = vicino(d);
+      if (sopra) velo(pn, q.sopra, (pn) => orecchio(pn, d, orecchie[d < 0 ? 0 : 1], true));
+      else if (q.dietro) orecchio(pn, d, orecchie[d < 0 ? 0 : 1], false);
+    }
   };
   orecchi(false);
+  // passato il profilo il naso sta di là dal muso
+  const musoDavanti = passa(affiora(guarda, -0.22, 0.02));
 
   // ---- la sagoma: cranio, muso, mandibola, pelo
   const F = new Forma();
@@ -316,19 +323,20 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
       if (guarda > 0) {
         // i lati della canna del naso, e il rossore appena accennato
         for (const d of [-1, 1]) {
-          if (z([d * 0.7, 0, 0.7]) < 0.12) continue;
-          tratto(c, [[d * 15, -12, 96], [d * 16, 6, 105], [d * 19, 22, 109]].map(pro), ow * 0.8, "rgba(110,62,34,.4)");
+          const f = affiora(z([d * 0.7, 0, 0.7]), 0.05, 0.35) * affiora(guarda, 0, 0.2);
+          if (f <= 0) continue;
+          tratto(c, [[d * 15, -12, 96], [d * 16, 6, 105], [d * 19, 22, 109]].map(pro), ow * 0.8 * f, "rgba(110,62,34,.4)");
           const q = pro([d * 62, 30, 68]);
           const r = 25 * s;
           const R = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r);
-          R.addColorStop(0, "rgba(206,96,66,.26)");
+          R.addColorStop(0, `rgba(206,96,66,${0.26 * f})`);
           R.addColorStop(1, "rgba(206,96,66,0)");
           c.fillStyle = R;
           c.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
           // i puntini dei baffi
           for (const [x, y] of d < 0 ? [[27, 40], [37, 45], [29, 50]] : [[28, 42], [36, 41], [33, 51]]) {
             const p = pro([d * x, y, 108 - x * 0.34]);
-            c.fillStyle = "rgba(60,38,26,.55)";
+            c.fillStyle = `rgba(60,38,26,${0.55 * f})`;
             c.beginPath();
             c.arc(p[0], p[1], 1.7 * s, 0, TAU);
             c.fill();
@@ -340,12 +348,13 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
   orecchi(true);
 
   // ---- la bocca, il naso
-  const boccaENaso = () => {
+  const boccaENaso = (pn: Penna) => {
+    const { c } = pn;
     const avanti = ([x, y, z]: P) => pro([x, y, z + 8]);
     const ya = 57;
     const sm = sorriso;
     // di profilo la metà di là non si vede
-    const lati = Math.abs(testaYaw) > 1.0 ? [Math.sin(testaYaw) > 0 ? -1 : 1] : [-1, 1];
+    const lato = (d: number) => affiora(z([d * 0.84, 0, 0.54]), -0.12, 0.2);
     if (bocca > 0.05) {
       const mo = bocca * 31;
       const su = curva([[-27, ya + 3, 98], [-12, ya + 6, 109], [0, ya - 1, 114], [12, ya + 6, 109], [27, ya + 3, 98]].map(avanti));
@@ -375,7 +384,7 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
       c.lineWidth = ow * 0.8;
       c.stroke(f);
     }
-    for (const d of lati) tratto(c, [[0, ya - 3, 114], [d * 11, ya + 6, 111], [d * 24, ya + 6, 102], [d * 38, ya - 5 - sm * 14, 88]].map(avanti), ow * 1.6, K.ink, [0.9, 0.1]);
+    for (const d of [-1, 1]) if (lato(d) > 0) tratto(c, [[0, ya - 3, 114], [d * 11, ya + 6, 111], [d * 24, ya + 6, 102], [d * 38, ya - 5 - sm * 14, 88]].map(avanti), ow * 1.6 * lato(d), K.ink, [0.9, 0.1]);
     tratto(c, [[0, 38, 118], [0, 46, 117], [0, ya - 2, 114]].map(avanti), ow * 1.2, K.ink, [0.6, 0.6]);
     const naso = ([x, y, zz, r]: P) => palla(H, [x * (1 + 0.14 * fremito), y - 3.5 * fremito, zz + 8], r);
     pezzo(pn, new Forma().gusci([[-9.5, 26, 107, 6.5], [9.5, 26, 107, 6.5], [0, 23, 110, 6], [0, 36, 111, 5]].map(naso)), { base: K.naso, w: ow * 0.8, ink: K.ink, luce: [2 * s, -4 * s] });
@@ -385,14 +394,15 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
     c.ellipse(lu[0], lu[1], 4.2 * s, 2.2 * s, 0, 0, TAU);
     c.fill();
   };
-  if (guarda > -0.05) boccaENaso();
+  velo(pn, musoDavanti.sopra, boccaENaso);
 
   // ---- gli occhi: grandi, il taglio allungato che sale verso fuori
   for (const d of [lon, -lon]) {
     const T = 0.5;
     const k = 1 + sorpresa * 0.1;
     const alto = 1 + sorpresa * 0.14 + 0.1 * Math.max(0, su(d));
-    occhio(pn, H, [d * 43, -4, 76], [Math.cos(T) * 27 * k, -d * 3.5, -d * Math.sin(T) * 27 * k], [d * 2, 25.5 * alto, 5], {
+    // di scorcio l'occhio gira via con la pelle
+    velo(pn, affiora(z([d * Math.sin(T), 0, Math.cos(T)]), 0.08, 0.34), (pn) => occhio(pn, H, [d * 43, -4, 76], [Math.cos(T) * 27 * k, -d * 3.5, -d * Math.sin(T) * 27 * k], [d * 2, 25.5 * alto, 5], {
       // un sopracciglio che scende si porta dietro la palpebra
       chiuso: Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.4)),
       gx,
@@ -408,16 +418,17 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
       sotto: Math.max(felice * 0.4 + rabbia * 0.5, strizza),
       ciglia: 1,
       irr: 0.88,
-    });
+    }));
   }
   // ---- i baffi
   for (const d of [-1, 1]) {
-    if (z([d * 0.6, 0, 0.8]) < 0) continue;
+    const f = affiora(z([d * 0.6, 0, 0.8]), -0.08, 0.2);
+    if (f <= 0) continue;
     for (const [y, e, k] of [
       [42, 32, 0],
       [48, 52, 1],
       [54, 72, 2],
     ])
-      tratto(c, [[d * 34, y, 96], [d * 74, (y + e) / 2 - 3, 90], [d * 118, e + Math.sin(t * 2 + k) * 2 + bagnato * 16, 68]].map(pro), ow * 0.55, "rgba(255,250,240,.9)", [0.9, 0]);
+      tratto(c, [[d * 34, y, 96], [d * 74, (y + e) / 2 - 3, 90], [d * 118, e + Math.sin(t * 2 + k) * 2 + bagnato * 16, 68]].map(pro), ow * 0.55 * f, "rgba(255,250,240,.9)", [0.9, 0]);
   }
 }
