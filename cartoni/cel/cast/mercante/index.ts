@@ -18,7 +18,7 @@ export interface PosaMercante extends PosaZoccoli {
 const INK = "#33271c";
 const K0 = { pelo: "#b99a6b", scuro: "#7d6647" };
 
-const LUI = (posa: PosaMercante, t: number): RazzaZoccoli => {
+export const LUI = (posa: PosaMercante, t: number): RazzaZoccoli => {
   const m = (posa.mastica ?? 1) * (1 - Math.min(1, (posa.bocca ?? 0) * 4));
   return {
     scala: 2.9, pelo: K0.pelo, calze: "#a3855a", ventre: "#cdb389", faccia: "#c3a677", muso: "#d8c39c", naso: "#6b533b", zoccolo: "#6b5640", ink: INK,

@@ -9,7 +9,8 @@ import { ciuffo } from "../zara/pelle";
 export function carico(pn: Penna, H: Terna, cosa: "cucciolo" | "cesta", t: number, k: number): void {
   const m = H.pro([0, 62, 92]);
   const avanti = H.gira([0, 0, 1]);
-  const yaw = Math.atan2(avanti[0], avanti[2]);
+  // la cesta è tonda: da ogni parte è larga uguale, e il manico gira tra i denti. Girarla la farebbe di carta, di profilo
+  const yaw = cosa === "cesta" ? 0 : Math.atan2(avanti[0], avanti[2]);
   const B = terna([m[0], m[1], m[2]], { yaw, roll: Math.sin(t * 2.1) * 0.05, s: H.s * k });
   (cosa === "cucciolo" ? cucciolo : cesta)(pn, B, t);
 }

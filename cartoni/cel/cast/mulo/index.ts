@@ -105,7 +105,7 @@ function criniera(b: Banco, storta: boolean, col: string): void {
   } });
 }
 
-function razza(seme: number): RazzaZoccoli {
+export function razza(seme: number): RazzaZoccoli {
   const r = dado(seme * 53 + 11);
   const suo = seme === 0;
   const pelo = suo ? "#8f8a82" : mix("#7d6248", "#64503f", r());

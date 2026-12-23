@@ -5,10 +5,11 @@
 // cuciture) e quelle davanti arrivano dove dice la posa (`mani`), così nodi, sacche e fasce si
 // toccano davvero. Spazio del corpo: x la sua sinistra, y in giù (0 = terra), z avanti.
 
-import type { Penna, Posto } from "../../motore/contratti";
+import type { Appoggio, Penna, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, type Terna, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
 import { Cranio, dueOssa } from "../lince/cranio";
+import { attacca, esce, spallaInVista } from "../lontra/attacchi";
 import { Tubo, type Vista, pezzoNascente, sfera, vista } from "../zara/pelle";
 import { piede } from "../zara/scheletro";
 import type { PosaTozzo } from "./posa";
@@ -94,11 +95,58 @@ export interface Razza {
 
 export const punta = (p: P, v: P, l: number): number[] => p.map((q, j) => (j < 3 ? q + v[j] * l : q));
 
+const LATI = [-1, 1] as const;
+/** Dove posano le zampe (nel corpo; la terra è y = 0): [la destra, la sinistra]. */
+function dovePosa(posa: PosaTozzo, M: Razza): Record<"davanti" | "dietro", number[][]> {
+  const { mani, opera = 1, ampiezza = 1, passo = 0 } = posa;
+  const k = clamp(posa.ritta ?? 1);
+  const va = passo ? clamp(ampiezza) : 0;
+  const fase = passo / TAU;
+  return {
+    davanti: LATI.map((d, i) => {
+      const pf = piede(fase + (d < 0 ? 0.5 : 0) + 0.18, 0.62, M.falcata, M.alza);
+      const [T] = M.davanti.piede;
+      const terra = [T[0] * d, T[1] + pf.y * va, T[2] + pf.z * va];
+      const riposo = [M.riposo[0] * d + Math.sin(TAU * fase) * 4 * va, M.riposo[1], M.riposo[2] - (piede(fase + (d < 0 ? 0.5 : 0), 0.5, 30, 0).z || 0) * va];
+      const m = mani?.[i];
+      const r = m ? riposo.map((v, j) => lerp(v, m[j], opera)) : riposo;
+      return r.map((v, j) => lerp(terra[j], v, k));
+    }),
+    dietro: LATI.map((d) => {
+      const f0 = piede(fase + (d < 0 ? 0 : 0.5), 0.62, M.falcata * lerp(1, 0.5, k), M.alza * lerp(1, 0.7, k));
+      const A = M.dietro.piede;
+      const p = [0, 1, 2].map((j) => lerp(A[0][j], A[1][j], k) * (j ? 1 : d));
+      return [p[0], p[1] + f0.y * va, p[2] + f0.z * va];
+    }),
+  };
+}
+/** Dove tocca terra un tozzo: le zampe che posano, e il sedere da ritto. Per gli `appoggi.ts`. */
+export function appoggiTozzo({ x, y, s }: Posto, posa: PosaTozzo, M: Razza): Appoggio[] {
+  const V = vista(x, y, s, posa.yaw ?? 0.6);
+  const k = clamp(posa.ritta ?? 1);
+  const P = dovePosa(posa, M);
+  const out: Appoggio[] = (["davanti", "dietro"] as const).flatMap((quali) => P[quali].map((p, i) => {
+    const r = M[quali].r[3];
+    const [a, b] = M[quali].piede;
+    const posata = quali === "dietro" ? lerp(a[1], b[1], k) : lerp(a[1], -r, k);
+    const suola = Math.max(0, posata + r * 0.95);
+    const q = V.pro([p[0], suola, p[2] + r * 0.6]);
+    return { zampa: `${quali === "davanti" ? "a" : "d"}${LATI[i] > 0 ? "s" : "d"}`, x: q[0], y: q[1], r: r * 1.5 * q[3], carico: clamp(1 - Math.max(0, posata - p[1] - 2) / 14) };
+  }));
+  const [, gy, gz, gr] = M.ritta[0];
+  if (k > 0.5 && -gy < gr + 8) {
+    const q = V.pro([0, 0, gz]);
+    out.push({ x: q[0], y: q[1], r: gr * q[3], carico: 0.8 * (2 * k - 1) });
+  }
+  return out;
+}
+
+
 export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razza): void {
   const { c } = pn;
   const w = pn.w * 0.94;
   const { yaw = 0.6, testaYaw = yaw * 0.85, testaPitch = 0, testaRoll = 0, chiuso = 0, gx = 0, gy = 0, bocca = 0, sorriso = 0.15, felice = 0, orecchie = [0, 0], resp = 0, passo = 0 } = posa;
-  const { china = 0, mani, opera = 1, collo = 0, triste = 0, rabbia = 0, sorpresa = 0, ampiezza = 1, bagnato = 0 } = posa;
+  const { china = 0, mani, collo = 0, triste = 0, rabbia = 0, sorpresa = 0, ampiezza = 1, bagnato = 0 } = posa;
   const k = clamp(posa.ritta ?? 1);
   const va = passo ? clamp(ampiezza) : 0;
   const fase = passo / TAU;
@@ -142,16 +190,7 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
   const vede = (p: P) => H.gira(p)[2];
 
   // ---- dove vanno le zampe davanti
-  const lati = [-1, 1] as const;
-  const dove = lati.map((d, i) => {
-    const pf = piede(fase + (d < 0 ? 0.5 : 0) + 0.18, 0.62, M.falcata, M.alza);
-    const [T] = M.davanti.piede;
-    const terra = [T[0] * d, T[1] + pf.y * va, T[2] + pf.z * va];
-    const riposo = [M.riposo[0] * d + Math.sin(TAU * fase) * 4 * va, M.riposo[1], M.riposo[2] - (piede(fase + (d < 0 ? 0.5 : 0), 0.5, 30, 0).z || 0) * va];
-    const m = mani?.[i];
-    const r = m ? riposo.map((v, j) => lerp(v, m[j], opera)) : riposo;
-    return r.map((v, j) => lerp(terra[j], v, k));
-  });
+  const { davanti: dove, dietro } = dovePosa(posa, M);
   const B: Banco = { pn, w, s, t, V, CORPO, k, posa, H, h, pro, vede, mani: dove };
   const pezzi: { z: number; fai: () => void }[] = [];
 
@@ -195,21 +234,15 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
   };
 
   // ---- le zampe
+  const spalle: number[][] = [];
   const zampa = (dav: boolean, i: number) => {
-    const d = lati[i];
+    const d = LATI[i];
     const A = dav ? M.davanti : M.dietro;
     const anello = ossa[dav ? 4 : 1];
     const at = A.attacco[0].map((v, j) => lerp(v, A.attacco[1][j], k));
     const a = [anello[0] + d * at[0], anello[1] + at[1], anello[2] + at[2]];
-    let p: number[];
+    const p = dav ? dove[i] : dietro[i];
     let nd: number[];
-    if (dav) p = dove[i];
-    else {
-      const f0 = piede(fase + (d < 0 ? 0 : 0.5), 0.62, M.falcata * lerp(1, 0.5, k), M.alza * lerp(1, 0.7, k));
-      p = [0, 1, 2].map((j) => lerp(A.piede[0][j], A.piede[1][j], k) * (j ? 1 : d));
-      p[1] += f0.y * va;
-      p[2] += f0.z * va;
-    }
     const verso = dav ? [d * lerp(0.15, 0.85, k), lerp(0, 0.7, k), lerp(-1, -0.3, k)] : [d * lerp(0.1, 0.5, k), lerp(-0.1, -0.7, k), 1];
     const g = dueOssa(a, p, A.ossa[0], A.ossa[1], verso);
     if (dav && k > 0.5) {
@@ -226,8 +259,14 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
     const vicina = k > 0.5 ? (dav ? Math.max(fondo(p), fondo(g)) > -6 : cosY > -0.15 || lato > 0.4) : lato > 0.02;
     const col = vicina ? pelo : mix(pelo, "#1f1712", 0.24);
     const calza = M.zampe ? (vicina ? zampePelo : mix(zampePelo, "#1f1712", 0.24)) : null;
+    const ultima = [0, 1, 2].map((j) => lerp(g[j], p[j], 0.82));
+    const spina = Array.from({ length: 19 }, (_, j) => (j < 9 ? [...a, R[0]].map((v, m) => lerp(v, [...g, R[1]][m], j / 9)) : [...g, R[1]].map((v, m) => lerp(v, [...ultima, R[2]][m], (j - 9) / 9))));
+    const attacco = attacca(V, CORPO.C, spina);
+    // la zampa davanti piantata a terra è una colonna del petto: affiora sempre dalla pelle
+    const affiora = attacco.nasce || (dav && p[1] > -40);
+    if (vicina && affiora) spalle.push([...a, R[0]]);
     const fai = (nasce: boolean) => () => {
-      const F = new Forma().catena([sfera(V, [...a, R[0]]), sfera(V, [...g, R[1]]), sfera(V, [...[0, 1, 2].map((j) => lerp(g[j], p[j], 0.82)), R[2]])]);
+      const F = new Forma().catena([sfera(V, [...a, R[0]]), sfera(V, [...g, R[1]]), sfera(V, [...ultima, R[2]])]);
       zampone(F, p, nd, R[3]);
       const pezzoZampa: Pezzo = {
         ...base,
@@ -252,7 +291,11 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
           if (dav) M.dipingiZampa?.(c, B, i, g, p);
         },
       };
-      if (nasce) {
+      if (nasce && !affiora) {
+        // la radice sta dietro il corpo: se ne vede solo quello che gira davanti
+        if (attacco.sopra) zampone(attacco.sopra, p, nd, R[3]);
+        esce(pn, attacco, pezzoZampa);
+      } else if (nasce) {
         const q = V.pro(a);
         const m = V.pro(g);
         const e = V.pro(p);
@@ -289,6 +332,14 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
         luce: [r * 0.26, -r * 0.27],
         deco: (c) => {
           M.dipingi?.(c, B);
+          // attorno a spalle e anche il pelo torna del suo colore: la zampa affiora da lì
+          c.fillStyle = pelo;
+          for (const q of spalle) {
+            const [x, y, r] = spallaInVista(V, CORPO.C, q);
+            c.beginPath();
+            c.arc(x, y, r, 0, TAU);
+            c.fill();
+          }
           // l'ombra della testa sul collo
           c.save();
           c.globalCompositeOperation = "multiply";

@@ -411,7 +411,8 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
 - **Chi parla.** Una didascalia si spezza in *narrazione* (fuori dalle «») e *battute*
   (dentro). `chi` dice di chi sono le battute (`"zara"`, o una lista in ordine). Senza
   `chi` una battuta resta alla narratrice (una frase *ricordata*); ma ogni didascalia
-  con le «» deve dichiarare `chi` (test), anche solo `"narratrice"`.
+  con le «» deve dichiarare `chi` (test), anche solo `"narratrice"`. Se il posto
+  risponde (un grido sull'acqua), `eco: { dopo, forza, volte }` fa tornare la battuta.
 - **Le battute registrate.** Ogni personaggio con un ruolo in `voce.json` dice le sue
   battute con la sua voce: riprese in `episodi/<id>/voce/battute.json` (testo, durata,
   file, voce, e la **bocca**: una cifra 0-9 ogni 40 ms dal volume della ripresa, che il
@@ -576,7 +577,7 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
   `russare` (lungo e pari: il ronfo e il soffio), `sasso` (una zampa che si posa su una
   pietra e *suona*), `soffio` (l'aria di chi passa leggero), `asse` (un'asse che canta);
   da ep04 `fiato` (il fischio della marmotta senza fischio), `crollo` (la zolla che cede
-  e cade in acqua), `strillo` (qualcuno di piccolo), `schizzo`, `guado` (un passo grande
+  e cade in acqua), `strillo` (qualcuno di piccolo), `evviva` (una piazza che grida, senza parole) ed `evviva-eco` (lo stesso che torna dall'acqua, doppio), `schizzo`, `guado` (un passo grande
   nell'acqua, col `ritmo`), `scheggia` (il dente che stacca il legno), `stringe` (la corda
   che si stringe), `coperchio` (la corteccia che si apre), `rane` (il coro che riparte
   tutto insieme, in un istante: dove l'ambiente, che sale in dissolvenza, non basta a
