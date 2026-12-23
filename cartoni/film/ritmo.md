@@ -1,7 +1,7 @@
 # La mappa del ritmo — il film intero
 
 > Tenuta da `cartoni-film`; il metodo è in `docs/REGIA_FILM.md`. Prima stesura, 23/12/2026, dalla prosa di tutti i 24 episodi.
-> **Gli obiettivi sono proposte della regia**, non decisioni di Ray. I momenti cantati vengono dalla proposta sulle canzoni
+> I due film li ha scelti Ray. **Le durate obiettivo restano proposte della regia.** I momenti cantati vengono dalla proposta sulle canzoni
 > e sono da confermare anche loro.
 
 ## Quanto dura
@@ -17,15 +17,15 @@ La prosa sono 30.185 parole, titoli esclusi. La storia, canzoni comprese, viene:
 | Larga come i primi copioni di ep02-ep04 (circa 60%) | 2h32′ |
 | **Obiettivo** | **2h32′** |
 
-## Due film, o uno solo
+## Due film
 
 | | Episodi | Storia | Coi titoli di coda |
 |---|---|---|---|
 | **Primo film** | ep01-ep12 | 1h16′ | 1h18′ |
 | **Secondo film** | ep13-ep24 | 1h16′ | 1h19′ |
-| Film unico, con intervallo dopo ep12 | tutti | 2h32′ | 2h36′ |
+| Film unico (scartato) | tutti | 2h32′ | 2h36′ |
 
-**Proposta della regia: due film, divisi al Gran Fiume** (fine di ep12). Decide Ray; gli episodi sono gli stessi in tutti e due i casi.
+**Due film, divisi al Gran Fiume** (fine di ep12): scelto da Ray il 23/12/2026. Gli episodi sarebbero gli stessi anche in un film solo.
 
 *Perché lì.* È metà esatta. Le altre fini di volume non dividono bene: dopo ep08 il primo film dura 53 minuti e Rocco non è ancora
 tornato a casa; dopo ep16 dura 1h43′ e si chiude in mezzo a una fuga.
@@ -84,7 +84,7 @@ Quattro salite: ep04, ep07, ep12-ep13, ep23. Tra l'una e l'altra si scende davve
 **Il tratto delicato è ep10-ep16**: sette episodi, tre quarti d'ora, tutti tesi, e in mezzo la notte più buia. Per un
 bambino è il punto in cui ci si stanca o ci si spaventa. Quattro contrappesi, tutti già nella prosa:
 
-- la fine del primo film, o l'intervallo, dopo ep12;
+- la fine del primo film dopo ep12;
 - ep14 si gira come una commedia, almeno fino alle pinze: il portinaio, le rime dell'Aquila, i timbri;
 - in ep15 si dà posto a Rocco sugli argini («Qui. Qui. E qui.», p.8) prima del buio;
 - ep16 si apre in piena luce, con l'assiolo buffo e di fretta.
