@@ -258,3 +258,10 @@ Durate stimate, 7 minuti circa in tutto: quelle vere vengono dalle voci. Le paro
 * s26 · Narratrice: Dietro, i colpi di remo si fecero piccoli, poi minuti, poi acqua e basta.
 * s26 · Narratrice: Davanti, tante voci lontane, ancora senza faccia.
 * s27 · Narratrice: Zara toccò l'involto. Accanto al nodo di suo fratello, adesso, ce n'era uno che rispondeva.
+
+## Che cosa serve di nuovo
+
+* **Luoghi**: il Lago del Vespro all'alba con la nebbia; la riva di Rivalba con le passerelle e il masso del Custode; la tana di canne di notte; il molo basso; il lago aperto; l'approdo di sassi al tramonto.
+* **Personaggi**: Brénta (rema, annoda, dà due colpetti), un Custode testuggine che non è Rèmolo, le linci, la lince piccola con la madre, la folaga.
+* **Pose**: Rocco che sale in barca e sta seduto al centro, Rocco che dorme in piedi; Zara che si sporge sull'acqua, Zara seduta in barca.
+* **Oggetti da vicino**: la barca di Brénta, col remo; la corda posata sul legno; il nodo da pescatori accanto all'ultimo nodo di Toraki; il riflesso sfumato di Zara.
