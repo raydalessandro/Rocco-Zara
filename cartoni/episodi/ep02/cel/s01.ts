@@ -16,15 +16,14 @@ export const regia: Regia = {
   cielo: 3,
   tagli: [{ fino: 99, primoPiano: false }],
   camera(i) {
-    const u = liscio(clamp((i.t - 2.6) / (quando(i.battute[0], "quello della") - 2.6)));
-    return respiro(camTra([2420, 880, 0.64], [X + 60, ACQUA - 70, 1.9], u), i.mondo);
+    const u = liscio(clamp((i.t - 2.6) / (quando(i, "quello della") - 2.6)));
+    return respiro(camTra([2420, 880, 0.64], [X + 40, ACQUA - 50, 2.5], u), i.mondo);
   },
   luce: () => LUCI.albaFredda,
   meteo: (i) => ({ vento: 0.12, nebbia: lerp(0.95, 0.55, rampa(i.t, 2, 9)), luccichii: 0.15 }),
   attori(i) {
-    const [v] = i.battute;
-    const verso = quando(v, "con un verso");
-    const ancora = quando(v, "quando arriva");
+    const verso = quando(i, "con un verso");
+    const ancora = quando(i, "quando arriva");
     const c = Math.max(chiama(i.t, verso + 0.3), cenno(i.t, ancora + 0.4, 0.7));
     // dopo aver chiamato si volta verso il bosco: arriva qualcuno
     const sente = rampa(i.t, ancora - 0.5, ancora + 0.1);

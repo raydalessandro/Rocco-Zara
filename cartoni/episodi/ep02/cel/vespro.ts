@@ -11,12 +11,22 @@ import type { PosaLince } from "../../../cel/cast/lince/posa";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import { type Barca, type Dove, barca } from "../../../cel/inserti/barca/bordo";
-import type { Attore, Istante, OmbraATerra } from "../../../cel/motore/contratti";
+import type { Attore, Battuta, Istante, OmbraATerra } from "../../../cel/motore/contratti";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { TAU, clamp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { ciglia, quando, roccoSta, zaraSta } from "../../ep01/cel/incontro";
+import { MOLO } from "../../../cel/luoghi/vespro_molo";
+import { ciglia, quando as aCheSecondo, roccoSta, zaraSta } from "../../ep01/cel/incontro";
 
-export { ciglia, quando, roccoSta, zaraSta };
+export { ciglia, roccoSta, zaraSta };
+
+/** La battuta che contiene queste parole: una didascalia può essere detta in più pezzi, e contarli non serve. */
+export function frase(i: Istante, parole: string): Battuta {
+  const b = i.battute.find((x) => x.testo.includes(parole));
+  if (!b) throw new Error(`«${parole}» non lo dice nessuno`);
+  return b;
+}
+/** A che secondo della scena si sentono queste parole. */
+export const quando = (i: Istante, parole: string): number => aCheSecondo(frase(i, parole), parole);
 
 /** La mattina presto, ancora un poco fredda; e il pomeriggio che scalda, in fondo alla traversata. */
 export const MATTINO = mescolaLuce(LUCI.albaLavata, LUCI.giorno, 0.45);
@@ -75,3 +85,20 @@ export function zaraVa(t: number, da: number, durata: number, strada: number, ya
   const vivo = rampa(u, 0, 0.12) * (1 - rampa(u, 0.86, 1));
   return { dx: Math.sign(yaw) * fatta, posa: { yaw, inPiedi: 1, passo: u > 0 && u < 1 ? passoZara(fatta / Math.abs(Math.sin(yaw))) + 0.001 : 0, ampiezza: vivo } };
 }
+
+/** Zara a ciambella, con l'involto slacciato davanti; `zampa` 0…1: quanto ci è andata sopra. */
+export const dormeZara = (i: Istante, zampa: number): PosaZara => ({
+  dorme: 1,
+  posato: 1,
+  tocca: zampa,
+  yaw: -0.8,
+  testaYaw: -0.45,
+  chiuso: 1,
+  resp: Math.sin((i.mondo / 4.2) * TAU),
+  orecchie: [0.3, 0.35],
+  sorriso: 0.12,
+});
+
+// ---- il molo
+/** La barca ormeggiata: la prua verso il lago (sinistra), la poppa contro la testa del molo. */
+export const ormeggio = (i: Istante, o: Partial<Dove> = {}): Barca => barca({ x: MOLO.barca + 130, y: MOLO.acqua, t: i.mondo, yaw: -Math.PI / 2 + 0.16, onda: 0.45, carico: 0.2, fermo: 1, ...o });
