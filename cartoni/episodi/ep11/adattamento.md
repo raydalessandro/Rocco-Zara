@@ -112,7 +112,7 @@ Durate stimate, 6 minuti circa in tutto: quelle vere vengono dalle voci. Le paro
 
 | Id | Pag. | Titolo | Sec. | Luogo | Luce | Che cosa si vede | Suoni |
 |---|---|---|---|---|---|---|---|
-| s01 | 1 | Per ordine | 16 | Il campo dei carichi, Anguicorte | prima luce, gelo | Stacco secco. Tetti bianchi, la voce prima di tutto. Un telo azzurro di gelo, e l'occhio di Rocco che si apre. Titoli. | una voce che rimbalza tra i tetti |
+| s01 | 1 | Per ordine | 16 | Il campo dei carichi, Anguicorte | prima luce, gelo | La voce comincia già sul nero. Poi i tetti bianchi. Un telo azzurro di gelo, e l'occhio di Rocco che si apre. Titoli. | una voce che rimbalza tra i tetti |
 | s02 | 2 | Un imbuto | 13 | Il campo dei carichi, dalle fessure | prima luce | Dalle fessure del telo, lame di luce. Ombre lunghe di mastini, una a ogni canto. Dall'alto le ombre fanno un disegno che si stringe. | passi che prendono posto |
 | s03 | 3 | Il mulo grigio | 16 | Il posto di blocco | mattino | Il mulo di spalle: il basto, che conosciamo. L'inchino al graduato, preciso. Poi di nuovo al registro. | zoccoli che si mettono in riga |
 | s04 | 4 | La corte assisteva | 19 | Il mercato grande e la loggia | mattino, sole basso | Il mercato, e sopra la loggia piena di sole. Bisce ferme come gioielli. Una sola si muove, avanti e indietro sul bordo. Sotto, i varchi si chiudono. | il mercato che si zittisce; squame sulla pietra |

@@ -169,7 +169,7 @@ Durate stimate, 7 minuti circa in tutto: quelle vere vengono dalle voci. Le paro
 
 | Id | Pag. | Titolo | Sec. | Luogo | Luce | Che cosa si vede | Suoni |
 |---|---|---|---|---|---|---|---|
-| s01 | 1 | La schiena che dorme | 10 | L'argine delle conche alte | primo gelo, alba bianca | Stacco sul gelo. Pietre grandi, bianche di brina, una fila sola dal fianco della montagna al salto dell'acqua. Titoli. | il ruggito, sottile |
+| s01 | 1 | La schiena che dorme | 10 | L'argine delle conche alte | primo gelo, alba bianca | Dal nero, il gelo si sente prima di vedersi. Pietre grandi, bianche di brina, una fila sola dal fianco della montagna al salto dell'acqua. Titoli. | il ruggito, sottile |
 | s02 | 1 | L'altra cosa | 13 | L'argine, una fessura | alba bianca | La camera segue un suono piccolo lungo le pietre, e lo trova: un filo d'acqua che esce dove non deve. | un filo d'acqua che canta |
 | s03 | 2 | Il dritto scivola | 14 | L'argine, le pietre-chiave | mattina di gelo | Da vicino, due pietre storte agganciate di traverso. Accanto, un vuoto della stessa forma. Zampe che cercano di capire. | pietra contro pietra |
 | s04 | 2 | La testa dal lato di sempre | 9 | L'argine, l'incastro vuoto | mattina di gelo | Rocco davanti al vuoto storto. Il corno e l'incastro nella stessa inquadratura, per un momento. Lui gira la testa. |  |

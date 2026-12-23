@@ -144,7 +144,7 @@ Durate stimate, 7 minuti circa in tutto: quelle vere vengono dalle voci. Le paro
 | s20 | 18 | Il Gran Fiume | 18 | Il Gran Fiume, la riva col canneto | tramonto | Le canne si aprono. Acqua, e acqua, e l'altra riva non c'è. I due piccolissimi. Nessuno parla. | acqua larga, bassa, continua |
 | s21 | 18 | Senza appigli | 18 | Il primo canneto | tramonto | Il falco gira, due volte, tre, e non cala. Zara si sistema nell'ombra lunga di Rocco. Tra le canne due occhi di ratto: contano, e spariscono verso sud. | ali, sempre più alte; canne |
 | s22 | 19 | Il fiume parla | 21 | Il canneto, la riva | notte | Il buio sale dall'acqua. Rocco sdraiato, il fianco sulla riva; Zara nella sua curva. Gli occhi di lui si chiudono. | il fiume, largo |
-| s23 | 19 | Fine del primo film | 22 | Il Gran Fiume | notte | L'acqua nel buio, e una luce piccola che ci scorre sopra. Nessuno stacco. Il nero arriva da solo, e il fiume si sente ancora. | solo il fiume, a lungo; poi, piano, la musica |
+| s23 | 19 | Fine del primo film | 22 | Il Gran Fiume | notte | L'acqua nel buio, e una luce piccola che ci scorre sopra. Dopo l'ultima parola si tiene almeno 6 secondi, senza gesti. Il nero arriva da solo, e il fiume si sente ancora. | solo il fiume, a lungo; poi, piano, la musica |
 
 ## Che cosa si dice, scena per scena
 

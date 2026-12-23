@@ -250,4 +250,4 @@ Durate stimate, 6 minuti circa in tutto: quelle vere vengono dalle voci. Le paro
 * **Pose**: Rocco in fila col passo dei buoi, in ginocchio alla crepa, la testa piegata di lato; Zara che cerca un appiglio e si ferma; la proboscide che prende la zampa.
 * **Oggetti da vicino**: i frammenti murati, diritti e capovolti; la nuvola che piove all'insù; la crepa larga quanto il corno; il nodo piatto.
 * **Da non perdere**: il colpo sordo sotto la città si sente all'inizio, a metà e nell'ultima scena. Le spirali hanno la stessa mano delle Coppelle e delle Pietre Incise.
-* **Passaggio con ep11**: qui la carovana esce dalla porta nord, e ep11 comincia di nuovo tra i carichi, in città. Lo stacco sul «PER ORDINE» lo copre: nell'ultima scena si tiene la zampa e non si mostra la strada che si allontana.
+* **Passaggio con ep11**: qui la carovana esce dalla porta nord, e ep11 comincia di nuovo tra i carichi, in città. Lo copre un nero di 4 secondi: nell'ultima scena si tiene la zampa e non si mostra la strada che si allontana; il «PER ORDINE» comincia già sul nero.
