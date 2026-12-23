@@ -28,6 +28,13 @@ export function cima(m: MassoTondo, x: number): number {
   const gobba = Math.sin(u * 2.4 + m.seme) * 0.05 * (1 - Math.abs(u));
   return m.y - m.h * (Math.pow(1 - Math.pow(Math.abs(u), e), 1 / 2.1) + gobba);
 }
+/** La parte del masso che sta sopra la sua linea: serve a tenere l'acqua dietro. */
+export const contorno = (m: MassoTondo): P[] => Array.from({ length: 25 }, (_, i) => {
+  const x = m.x + (i / 24 - 0.5) * m.w;
+  return [x, cima(m, x)];
+});
+/** Un rettangolo, per lo stesso scopo: assi, case. */
+export const riquadro = (da: number, a: number, y0: number, y1: number): P[] => [[da, y0], [a, y0], [a, y1], [da, y1]];
 export function massoTondo(c: C, luce: NomeLuce, m: MassoTondo): void {
   const t = tono(luce);
   const T = TAVOLOZZE[luce];

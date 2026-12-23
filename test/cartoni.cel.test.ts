@@ -90,6 +90,13 @@ describe("cel · il motore", () => {
     expect(difetti({ ...BASE, camera: () => ({ x: 0, y: 0, z: 0 }) }, S).join()).toMatch(/zoom/);
   });
 
+  it("il riflesso è solo dati, e un numero rotto si vede", () => {
+    const con = (sfuma: number): Regia => ({ ...BASE, attori: (i) => BASE.attori(i).map((a) => ({ ...a, riflesso: { y: 900, sfuma } })) });
+    expect(fotogrammaA(con(0.4), S, 0.7).attori[0].riflesso).toEqual({ y: 900, sfuma: 0.4 });
+    expect(difetti(con(0.4), S)).toEqual([]);
+    expect(difetti(con(NaN), S).join()).toMatch(/riflesso.sfuma non è un numero/);
+  });
+
   it("il tempo che fa: brezza se la regia non dice niente, e basta dire quello che cambia", () => {
     expect(fotogrammaA(BASE, S, 0.5).meteo).toEqual(BREZZA);
     expect(fotogrammaA({ ...BASE, meteo: (i) => ({ pioggia: i.t }) }, S, 0.5).meteo).toEqual({ ...BREZZA, pioggia: 0.5 });

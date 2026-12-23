@@ -6,6 +6,7 @@ import { camTra, respiro } from "../../motore/camera";
 import { LUCI, mescolaLuce } from "../../motore/luci";
 import { batti, lerp, liscio } from "../../motore/numeri";
 import { MASSI } from "../rivalba";
+import { NODO_BRENTA } from "../../inserti/corda";
 import { VARCO } from "../rive_basse";
 
 const E = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env;
@@ -29,5 +30,9 @@ const RIPRESE: Record<string, Prova> = {
   piena: gira(5, { luogo: "rivalba", camera: (i) => camTra([2300, 960, 0.8], [2900, 960, 0.8], i.taglio.u, true), luce: () => PIENA, fondale: "notteTempesta", meteo: () => ({ vento: 0.4, piena: 1 }), attori: (i) => [zara(i, MASSI[2].x, MASSI[2].y)] }),
   /** la foglia che tocca lo specchio (ep02 p.7) */
   specchio: gira(6, { luogo: "vespro_specchio", cielo: 2, camera: (i) => camTra([1800, 960, 0.8], [1800, 980, 0.9], i.taglio.u, true), luce: () => LUCI.giorno, fondale: "giorno", meteo: () => ({ vento: 0.15 }), cose: (i) => [{ tipo: "foglia", dati: { x: 1800, y: 960, t: i.t - 2.5 } }] }),
+  /** la corda sulle assi, il nodo di Brénta che si fa e lo strappo (ep02 p.11-13) */
+  corda: gira(6, { luogo: "vespro_largo", camera: (i) => camTra([2420, 1000, 0.95], [2560, 1000, 1.25], i.taglio.u, true), luce: () => LUCI.giorno, fondale: "giorno", cose: (i) => [{ tipo: "assi", piano: "dietro", dati: { x: 2500, y: 1000 } }, { tipo: "corda", dati: { x: 2500, y: 1010, tira: liscio((i.t - 5) / 0.12) * (1 - liscio((i.t - 5.3) / 0.5)), nuovi: [{ u: NODO_BRENTA, fatto: (i.t - 0.5) / 3.5 }] } }] }),
+  /** Rocco dorme in piedi nella luna, e respira */
+  fiato: gira(4, { luogo: "vespro_tana", camera: () => ({ x: 1700, y: 960, z: 0.9 }), luce: () => LUCI.notteLuna, fondale: "notteLuna", attori: (i) => [rocco(i, 1500, 1260, { chiuso: 1 })], cose: (i) => [{ tipo: "fiato", dati: { x: 1000, y: 808, u: (i.t - 0.5) / 2.8, verso: -1 } }] }),
 };
 export const prova: Prova = RIPRESE[E.RIPRESA ?? "ciglio"];
