@@ -1,0 +1,292 @@
+// cartoni/cel/motore/contratti.ts — i contratti tra chi disegna, chi anima e chi gira.
+//
+// La REGIA è pura: dice, per ogni istante, dove sta la camera, che luce c'è e in
+// che posa sono i personaggi. Ne esce un FOTOGRAMMA fatto solo di dati (si può
+// scrivere in JSON). Il DISEGNO prende il fotogramma e lo dipinge, e gira solo
+// nel browser. In mezzo non passa altro: così la regia si prova nei test senza
+// canvas, e una scena si rigira solo se cambiano i suoi dati o i suoi disegni.
+//
+// Chi serve che cosa, trovato per nome (niente registri da aggiornare a mano):
+//   attore  "zara"   → cartoni/cel/cast/zara/index.ts     (export const pupazzo)
+//   luogo   "soglia" → cartoni/cel/luoghi/soglia/index.ts (export const luogo)
+//   cosa    "ramo"   → cartoni/cel/inserti/ramo.ts        (export const inserto)
+//
+// I campi che ci sono non cambiano significato; se ne aggiungono di facoltativi.
+// Le misure sono in pixel di un quadro 1920×1080, a qualunque risoluzione si giri.
+
+// -------------------------------------------------------------------- posa --
+/** Quello che ogni personaggio sa fare. Ogni pupazzo la estende con le sue cose. */
+export interface PosaBase {
+  /** da che parte è girato il corpo (radianti: 0 = verso di noi, negativo = verso sinistra) */
+  yaw?: number;
+  testaYaw?: number;
+  testaPitch?: number;
+  testaRoll?: number;
+  /** palpebre: 0 aperte, 1 chiuse */
+  chiuso?: number;
+  /** sguardo, −1…1: x negativo a sinistra, y negativo in alto */
+  gx?: number;
+  gy?: number;
+  /** grandezza della pupilla, 0…1 */
+  pup?: number;
+  /** apertura della bocca 0…1: la dà `istante.bocca(chi)` */
+  bocca?: number;
+  /** −1 all'ingiù … 1 sorriso pieno */
+  sorriso?: number;
+  /** occhi che ridono, 0…1 */
+  felice?: number;
+  /** [sinistra, destra] a schermo: 0 dritte, 1 basse */
+  orecchie?: [number, number];
+  /** respiro, −1…1 */
+  resp?: number;
+  /** fase del passo (radianti; 0 = fermo) */
+  passo?: number;
+  /** pelo o pelle bagnati, 0…1 */
+  bagnato?: number;
+}
+
+/** Un personaggio in scena. `x`, `y` = dove poggia, nel mondo del luogo. */
+export interface Attore<Posa extends PosaBase = PosaBase> {
+  chi: string;
+  x: number;
+  y: number;
+  posa: Posa;
+  /** moltiplica la scala del pupazzo (che è già giusta rispetto agli altri): serve di rado */
+  scala?: number;
+  /** quanto si vede il filo di luce sul bordo, 0…1 (0,9) */
+  bordo?: number;
+  /** l'ombra di qualcun altro che gli passa addosso: dal bordo x (a schermo) verso destra */
+  ombraAddosso?: { x: number; forza: number; colore?: string };
+}
+
+/** Un oggetto o un effetto: ramo, schegge, stormo, pietra… */
+export interface Cosa<Dati = unknown> {
+  tipo: string;
+  /** dove si disegna rispetto ai personaggi (default "davanti") */
+  piano?: "lontano" | "dietro" | "davanti";
+  /** parallasse, solo per piano "lontano": 0 = cielo, 1 = piano dei personaggi */
+  p?: number;
+  dati: Dati;
+}
+
+// ------------------------------------------------------------------ camera --
+/** Il centro inquadrato (nel mondo del luogo) e lo zoom. */
+export interface Camera {
+  x: number;
+  y: number;
+  z: number;
+}
+
+/**
+ * Che cosa è a fuoco.
+ * "tutto": campo largo. "terra": fondo sfocato, prato e figure nitidi (macro, zampe).
+ * "figure": primo piano, tutto il luogo è sfocato.
+ */
+export type Fuoco = "tutto" | "terra" | "figure";
+
+// -------------------------------------------------------------------- luce --
+export type NomeLuce = "albaFredda" | "giorno" | "tardoPomeriggio" | "tramonto" | "notteTempesta" | "albaLavata";
+
+export interface Luce {
+  /** tinta delle ombre nette sui personaggi (moltiplica quella del pezzo; bianco = giorno) */
+  ombra: string;
+  /** da che parte viene: 1 da destra, −1 da sinistra */
+  lato: number;
+  /** il filo di luce sul bordo delle figure */
+  filo: { colore: string; forza: number };
+  /** la tinta di tutto il quadro, moltiplicata: alto, mezzo, basso */
+  tinta: { alto: string; mezzo: string; basso: string; forza: number };
+  /** il chiarore del sole basso, a schermo */
+  alone: { x: number; y: number; raggio: number; colore: string; forza: number };
+  /** raggi e polline nell'aria, 0…1 */
+  raggi: number;
+  polline: number;
+}
+
+// ------------------------------------------------------------------- meteo --
+/** Il tempo che fa: lo decide la regia, lo dipinge il luogo. */
+export interface Meteo {
+  /** 0 aria ferma … 1 tempesta */
+  vento: number;
+  /** da che parte soffia: 1 verso destra, −1 verso sinistra */
+  verso: number;
+  /** 0 asciutto … 1 diluvio */
+  pioggia: number;
+  /** il fronte della tempesta: 0 non c'è, 1 copre tutto il cielo */
+  fronte: number;
+  /** il chiarore del lampo, 0…1 */
+  lampo: number;
+  /** la saetta: dove cade (0…1 da sinistra a destra) e che forma ha; senza, il lampo è dentro le nuvole */
+  saetta?: { x: number; seme: number };
+  /** nebbia bassa, 0…1 */
+  nebbia: number;
+  /** sole sull'acqua, 0…1 */
+  luccichii: number;
+}
+
+// ------------------------------------------------------------------- luogo --
+/** Uno strato dipinto una volta sola. */
+export interface Strato {
+  id: string;
+  /** parallasse: 0 = fermo (cielo), 1 = il piano dei personaggi */
+  p: number;
+  /** deriva col vento (px al secondo): le nuvole. Lo strato si ripete: il bordo destro continua nel sinistro */
+  deriva?: number;
+  /**
+   * dipinge lo strato su una tela con le proporzioni di `misura`; può cambiare con la luce
+   * e col `cielo` (quale disegno di nuvole)
+   */
+  dipingi(luce: NomeLuce, cielo: number): HTMLCanvasElement;
+  /** quello che si muove su questo strato, alla sua parallasse: acqua, canne, erba dietro le figure. A ogni fotogramma */
+  vivo?(pn: Penna, f: Fotogramma): void;
+}
+
+export interface Luogo {
+  id: string;
+  /** la tela del mondo, il suo punto di vista di partenza e i limiti dello zoom */
+  misura: { w: number; h: number; cx: number; cy: number; z0: number; zMin: number };
+  /** l'altezza del terreno in x: dove poggiano le zampe */
+  terra(x: number): number;
+  strati: readonly Strato[];
+  /** quello che si muove davanti alle zampe (l'erba): dipinto a ogni fotogramma */
+  vivo?(pn: Penna, f: Fotogramma): void;
+  /** l'aria davanti a tutto, in coordinate di schermo 1920×1080 (anche nei primi piani): pioggia, nebbia, foglie nel vento */
+  aria?(pn: Penna, f: Fotogramma): void;
+  /** ciuffi sfocati davanti all'obiettivo: una tela, dipinta una volta */
+  primoPiano?(): HTMLCanvasElement;
+}
+
+// ------------------------------------------------------------------- regia --
+/** Uno stacco dentro la scena. */
+export interface Taglio {
+  /** quando finisce (secondi dall'inizio della scena); l'ultimo dura fino in fondo */
+  fino: number;
+  fuoco?: Fuoco;
+  /** i ciuffi sfocati davanti all'obiettivo (default: sì) */
+  primoPiano?: boolean;
+}
+
+/** Una battuta della scena, coi tempi veri della voce. */
+export interface Battuta {
+  /** "narratrice" o il personaggio */
+  chi: string;
+  testo: string;
+  da: number;
+  a: number;
+}
+
+/** Tutto quello che la regia sa di un istante. */
+export interface Istante {
+  /** secondi dall'inizio della scena (camera e luce: 24 al secondo; attori: 12, il passo dell'animazione disegnata) */
+  t: number;
+  /** lo stesso tempo a 12 disegni al secondo */
+  q: number;
+  /** quanto dura la scena, voci comprese */
+  durata: number;
+  /** il tempo del vento e dell'aria (non riparte da zero a ogni scena) */
+  mondo: number;
+  /** lo stacco di adesso: indice, inizio, fine, e quanto ne è passato (0…1) */
+  taglio: { n: number; da: number; a: number; u: number };
+  /** la bocca di chi parla, 0…1 */
+  bocca(chi: string): number;
+  /**
+   * Le battute in ordine. Le azioni si agganciano qui (`i.battute[2].da`), non a
+   * secondi scritti a mano: quando una voce cambia, la recitazione la segue.
+   */
+  battute: readonly Battuta[];
+}
+
+export interface Regia {
+  luogo: string;
+  tagli: readonly Taglio[];
+  camera(i: Istante): Camera;
+  luce(i: Istante): Luce;
+  /** dal più lontano al più vicino */
+  attori(i: Istante): Attore[];
+  cose?(i: Istante): Cosa[];
+  /** ombre a terra: ellissi nel mondo */
+  ombre?(i: Istante): OmbraATerra[];
+  /** un velo a tutto schermo: il lampo, il buio */
+  velo?(i: Istante): Velo | null;
+  /** quale versione dipinta del luogo (default "giorno") */
+  fondale?: NomeLuce;
+  /** sposta le nuvole: ogni scena ha il suo cielo */
+  nuvole?(i: Istante): number;
+  /** quale disegno di nuvole (un numero qualsiasi; default: uno suo, dal nome della scena) */
+  cielo?: number;
+  /** il tempo che fa (default: brezza) */
+  meteo?(i: Istante): Partial<Meteo>;
+  /** da dove parte `mondo` (default: un numero suo, dal nome della scena) */
+  mondoDa?: number;
+}
+
+export interface OmbraATerra {
+  x: number;
+  y: number;
+  /** semiassi */
+  a: number;
+  b: number;
+  forza: number;
+}
+export interface Velo {
+  colore: string;
+  forza: number;
+}
+
+/** Una pagina di prova: una regia che non sta in un episodio (fogli e prove di movimento). */
+export interface Prova {
+  durata: number;
+  regia: Regia;
+}
+
+// -------------------------------------------------------------- fotogramma --
+/** Un fotogramma, solo dati: quello che passa dalla regia al disegno. */
+export interface Fotogramma {
+  t: number;
+  q: number;
+  mondo: number;
+  luogo: string;
+  fondale: NomeLuce;
+  camera: Camera;
+  fuoco: Fuoco;
+  primoPiano: boolean;
+  nuvole: number;
+  cielo: number;
+  meteo: Meteo;
+  luce: Luce;
+  attori: Attore[];
+  cose: Cosa[];
+  ombre: OmbraATerra[];
+  velo: Velo | null;
+}
+
+// ----------------------------------------------------------------- disegno --
+/** Quello che ha in mano chi disegna. */
+export interface Penna {
+  c: CanvasRenderingContext2D;
+  /** una tela di servizio per le ombre nette */
+  maschera: CanvasRenderingContext2D;
+  luce: Luce;
+  /** lo spessore dell'inchiostro, già giusto per lo zoom */
+  w: number;
+}
+
+/** Dove e quanto grande si disegna un pupazzo. `t` è il tempo suo (12 al secondo). */
+export interface Posto {
+  x: number;
+  y: number;
+  s: number;
+  t: number;
+}
+
+export interface Pupazzo<Posa extends PosaBase = PosaBase> {
+  id: string;
+  /** la sua grandezza rispetto agli altri: è qui che Rocco è più grande di Zara */
+  scala: number;
+  disegna(pn: Penna, posto: Posto, posa: Posa): void;
+}
+
+export interface Inserto<Dati = unknown> {
+  id: string;
+  disegna(pn: Penna, dati: Dati, f: Fotogramma): void;
+}

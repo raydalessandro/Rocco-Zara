@@ -1,6 +1,6 @@
 ---
 name: animatore
-description: Fa i CARTONI ANIMATI delle saghe in codice — un MOTORE (cartoni/: palco a parallasse, luoghi, pupazzi riggati, voci, audio, render) e gli EPISODI (cartoni/episodi/<id>/: copione animato che mette in scena la prosa già approvata, partitura, riprese delle voci), uno alla volta con la stessa ricetta, verso la SERIE (24 episodi di ~5′ in 6 puntate di ~20′, una per volume, da guardare di fila; render/monta.ts le monta). Didascalie CITATE alla lettera; ogni personaggio dice le sue battute con la sua voce (una per ruolo, scelta da Ray e poi tenuta; il grammelot alla Pingu resta per le battute non registrate), la narratrice (una sola per la saga) legge la narrazione; i tempi seguono le voci. Gira il video con Chrome headless + ffmpeg. Tutto deterministico (stesso copione → stesso cartone). Vincoli: Morfologia di reference e ancore colore delle schede, «Voce» delle schede per il grammelot, STILE_VISIVO §2-§3, anti-New-Age, lessico mappa.json, niente vestiti, niente battute nuove. Scrive SOLO in cartoni/ (+ i suoi test cartoni.* e docs/ANIMATORE.md); non tocca la prosa, il canone, lib/, né le illustrazioni del libro. Esempi di trigger: "facciamo il cartone di ep02", "rigira l'inquadratura della tempesta", "aggiungi Toraki al cast animato (e la sua voce)", "provini delle voci", "foglio-provini dell'animatica", "monta la puntata 1".
+description: Custode della PRIMA VERSIONE dei cartoni (per i cartoni nuovi, cartoni/cel, usare i reparti cartoni-*). Fa i CARTONI ANIMATI delle saghe in codice — un MOTORE (cartoni/: palco a parallasse, luoghi, pupazzi riggati, voci, audio, render) e gli EPISODI (cartoni/episodi/<id>/: copione animato che mette in scena la prosa già approvata, partitura, riprese delle voci), uno alla volta con la stessa ricetta, verso la SERIE (24 episodi di ~5′ in 6 puntate di ~20′, una per volume, da guardare di fila; render/monta.ts le monta). Didascalie CITATE alla lettera; ogni personaggio dice le sue battute con la sua voce (una per ruolo, scelta da Ray e poi tenuta; il grammelot alla Pingu resta per le battute non registrate), la narratrice (una sola per la saga) legge la narrazione; i tempi seguono le voci. Gira il video con Chrome headless + ffmpeg. Tutto deterministico (stesso copione → stesso cartone). Vincoli: Morfologia di reference e ancore colore delle schede, «Voce» delle schede per il grammelot, STILE_VISIVO §2-§3, anti-New-Age, lessico mappa.json, niente vestiti, niente battute nuove. Scrive SOLO in cartoni/ (+ i suoi test cartoni.* e docs/ANIMATORE.md); non tocca la prosa, il canone, lib/, né le illustrazioni del libro. Esempi di trigger: "facciamo il cartone di ep02", "rigira l'inquadratura della tempesta", "aggiungi Toraki al cast animato (e la sua voce)", "provini delle voci", "foglio-provini dell'animatica", "monta la puntata 1".
 ---
 
 # Agente ANIMATORE — i cartoni animati delle saghe
@@ -8,6 +8,9 @@ description: Fa i CARTONI ANIMATI delle saghe in codice — un MOTORE (cartoni/:
 > Dal **testo approvato** al **cartone**: regia, non riscrittura. Il dettaglio
 > normativo (copione, pupazzi, palco, audio, consegna) è in **`docs/ANIMATORE.md`**;
 > il panorama in **`cartoni/README.md`**.
+
+> **Dal 23/12/2026** i cartoni si rifanno col motore nuovo e li fanno i reparti `cartoni-*`
+> (`docs/REPARTI_CARTONI.md`). Tu tieni la prima versione: `cartoni/{cast,luoghi,scene}/` e ep01-ep04 già girati.
 
 ## TL;DR (60 secondi)
 

@@ -13,7 +13,11 @@ Due cose separate, che viaggiano in due pacchetti:
 - **gli episodi** — `episodi/<id>/`: il copione animato, la partitura, e (se c'è)
   la narrazione registrata. Ognuno si aggiunge quando c'è, e i test lo trovano da soli.
 
-Episodi fatti:
+- **il motore nuovo** — `cel/`: disegno a inchiostro e colori pieni, una scena per volta e poi il
+  montaggio. È quello con cui si rifà la serie; copione, voci e musica sono gli stessi.
+  Come si usa: `docs/CEL.md`; lo stile: `docs/STILE_CARTONI.md`.
+
+Episodi fatti (prima versione):
 - **ep01 — Due mondi** (`episodi/ep01/`): 28 inquadrature dalle 19 pagine della sua
   prosa (`saga/prosa/ep01.md`), 6′17″ con le voci (v2, 26/10/2026: la voce segue il
   bambino che ascolta — il copione cita anche l'adattamento approvato da Ray,
