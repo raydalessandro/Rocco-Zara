@@ -39,6 +39,7 @@ export const regia: Regia = recita(
     camera: (i) => respiro(perTaglio(i, [{ da: [2230, 890, 1.15], a: [2220, 880, 1.28], morbida: true }, { da: [2050, 1000, 0.98], a: [1970, 1010, 1.08], morbida: true }]), i.mondo),
     luce: (i) => luceFilm("ep03", "s22", i.t / i.durata),
     peso: true,
+    terreno: true,
     inerzia: true,
     meteo: () => ({ vento: 0.08, nebbia: 0.2 }),
     attori,

@@ -21,6 +21,7 @@ export const regia: Regia = recita(
     camera: (i) => respiro(camTra([2450, 930, 0.66], [4200, 930, 0.7], i.t / (i.durata + 1), true), i.mondo),
     luce: (i) => soloSotto(luceFilm("ep03", "s23b", i.t / i.durata)),
     peso: true,
+    terreno: true,
     inerzia: true,
     meteo: () => ({ vento: 0.06, nebbia: 0.25 }),
     attori,

@@ -19,10 +19,10 @@ function attori(i: Istante): Attore[] {
   if (i.taglio.n === 0) {
     const spinge = 0.5 + 0.5 * Math.sin(t * 1.3);
     return [
-      lince(i, 5, 2400, Y, { yaw: -1.1, testaYaw: -0.95, testaPitch: 0.3, gy: 0.6, inPiedi: 1, acquattata: 0.25 }),
+      lince(i, 5, 2450, Y, { yaw: -1.1, testaYaw: -0.95, testaPitch: 0.3, gy: 0.6, inPiedi: 1, acquattata: 0.25 }),
       lince(i, 2, 2760, Y, { yaw: -0.5, testaYaw: -0.95, testaPitch: 0.05 }),
       zara(i, ZARA, Y, { yaw: -0.65, testaYaw: -0.75, gx: -0.4, sorriso: 0.2 }),
-      rocco(i, 1560, nellAcqua(MOLO.acqua + 6, IN_ACQUA), { ...IN_ACQUA, testaPitch: 0.02 - 0.03 * spinge, spinta: 0.15 * spinge, chiuso: 0.12 + 0.12 * spinge }, { appoggia: false }),
+      rocco(i, 1480, nellAcqua(MOLO.acqua + 6, IN_ACQUA), { ...IN_ACQUA, testaPitch: 0.02 - 0.03 * spinge, spinta: 0.15 * spinge, chiuso: 0.12 + 0.12 * spinge }, { appoggia: false }),
     ];
   }
   const m = va(t, piccola - 1.6, 5.2, -1500);
@@ -42,6 +42,7 @@ export const regia: Regia = recita(
     camera: (i) => respiro(perTaglio(i, [{ da: [2180, 930, 0.68], a: [2230, 940, 0.76], morbida: true }, { da: [ZARA - 10, 920, 1.1], a: [ZARA - 10, 900, 1.3], morbida: true }]), i.mondo),
     luce: (i) => soloSotto(luceFilm("ep03", "s03", i.t / i.durata)),
     peso: true,
+    terreno: true,
     inerzia: true,
     meteo: () => ({ vento: 0.25, nebbia: 0.15, luccichii: 0.5 }),
     attori,

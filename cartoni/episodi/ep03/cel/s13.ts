@@ -52,6 +52,7 @@ export const regia: Regia = recita(
       ),
     luce: (i) => soloSotto(luceFilm("ep03", "s13", i.t / i.durata)),
     peso: true,
+    terreno: true,
     inerzia: true,
     meteo: () => ({ vento: 0.12, nebbia: 0.35, luccichii: 0.4 }),
     attori,

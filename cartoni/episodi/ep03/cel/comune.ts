@@ -120,7 +120,7 @@ export function galoppa(t: number, punti: readonly Punto[], da: number, aria: nu
   return { x: lerp(arriva, b.x + scorre(punti[k + 2].x - b.x), u), y: b.y, posa: { ...base, passo: (k + lerp(1.3, 1.42, u)) * TAU, ampiezza: 1, inPiedi: 1 - 0.2 * giu, acquattata: 0.2 * giu, schiaccia: 0.2 * giu, coda: 0.35 }, fermo: false };
 }
 /** Quanto scivola chi si ferma da una corsa. */
-const SCIVOLA = 170;
+const SCIVOLA = 90;
 
 /** Su un molo o su un masso il terreno finisce presto: l'ombra resta sotto la figura, se no cade nell'aria sopra l'acqua. */
 export const soloSotto = (l: Luce): Luce => ({ ...l, portata: { lunga: 0.1, forza: 0.6 * (l.portata?.forza ?? 0.4), morbida: l.portata?.morbida ?? 0.5 } });

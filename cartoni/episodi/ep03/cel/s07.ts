@@ -46,6 +46,7 @@ export const regia: Regia = recita(
     luce: (i) => soloSotto(luceFilm("ep03", "s07", i.t / i.durata)),
     voluti: [{ da: 8, a: 11.8, perche: "la corsa sui massi: ogni atterraggio la abbassa di colpo" }],
     peso: true,
+    terreno: true,
     inerzia: true,
     meteo: () => ({ vento: 0.2, nebbia: 0.1, luccichii: 0.7 }),
     attori,

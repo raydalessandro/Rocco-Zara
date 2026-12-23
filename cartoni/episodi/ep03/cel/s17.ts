@@ -28,6 +28,7 @@ export const regia: Regia = recita(
     },
     luce: (i) => luceFilm("ep03", "s17", i.t / i.durata),
     peso: true,
+    terreno: true,
     meteo: () => ({ vento: 0.1, nebbia: 0.2 }),
     attori,
   },

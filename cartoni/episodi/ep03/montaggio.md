@@ -42,5 +42,5 @@ I balzi sono in `cel/comune.ts`: `balza` di sasso in sasso senza fretta (s02, s0
 lo stesso passo di 0,43 s: i rumori dei sassi cadono dov'erano. Su molo e massi la luce passa da `soloSotto`: l'ombra portata
 lunga cadeva nell'aria sopra l'acqua.
 
-Alla rigenerazione finale del film: in s01b, s02, s04, s07, s08, s09, s13, s14 e s23b si può accendere `terreno: true` (`docs/PESO.md`)
-e provare a togliere `soloSotto`.
+Dopo quel giro, per la rigenerazione finale (nel codice, non ancora nel video): `terreno: true` in tutte le scene con figure, e la sonda
+non segna più zampe che scivolano se non il freno voluto di s07; s03, Rocco più indietro, perché il corno copriva il muso della lince.
