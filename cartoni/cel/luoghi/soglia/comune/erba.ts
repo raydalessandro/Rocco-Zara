@@ -90,24 +90,35 @@ export function erba({ c }: Penna, f: Fotogramma, L: readonly Filo[], dove: "die
   const hw = 960 / f.camera.z + 90;
   const y0 = f.camera.y - 540 / f.camera.z - 20;
   const y1 = f.camera.y + 540 / f.camera.z + 150;
-  const chi = f.attori.map((a) => ({ x: a.x, y: a.y, r: (PIEDE[a.chi] ?? 80) * (a.scala ?? 1) }));
+  // col peso si sa dov'è ogni zampa, e l'erba si corica solo lì; senza, attorno a tutto il corpo
+  const zampe = f.peso?.figure.flatMap((p) => p.appoggi ?? []);
+  const chi = zampe
+    ? zampe.map((q) => ({ x: q.x, y: q.y, r: q.r * 1.7, alta: 0.42, giu: 0.62 * q.carico }))
+    : f.attori.map((a) => ({ x: a.x, y: a.y, r: (PIEDE[a.chi] ?? 80) * (a.scala ?? 1), alta: 0.2, giu: 0.42 }));
   // un ramo posato davanti ai piedi ha schiacciato l'erba che gli starebbe sopra: si deve vedere se è intero
   const rami = dove === "davanti" ? f.cose.filter((q) => q.tipo === "ramo").map((q) => ({ ...RAMO, ...(q.dati as { x?: number; y?: number }) })) : [];
   // la linea dei piedi: chi è piantato più in basso sta davanti
-  const piedi = chi.length ? Math.max(...chi.map((a) => a.y)) + 4 : 1e9;
+  const piedi = f.attori.length ? Math.max(...f.attori.map((a) => a.y)) + 4 : 1e9;
+  // ma accanto a una zampa conta la sua: un filo nato dietro di lei non le passa davanti
+  const linea = (e: Filo) => {
+    if (!zampe) return piedi;
+    let y = -1e9;
+    for (const q of zampe) if (Math.abs(e.x - q.x) < q.r * 1.3) y = Math.max(y, q.y + 2);
+    return y > -1e9 ? y : piedi;
+  };
   for (const e of L) {
-    if (e.y > piedi !== (dove === "davanti")) continue;
+    if (e.y > linea(e) !== (dove === "davanti")) continue;
     if (e.x < f.camera.x - hw || e.x > f.camera.x + hw || e.y < y0 || e.y > y1) continue;
     let a = e.a * (1 - 0.45 * vento) + piega(e.x, e.y, t, verso, vento, e.fase);
     let h = e.h;
     for (const z of chi) {
       const dx = (e.x - z.x) / z.r;
-      const dy = (e.y - z.y - 6) / (z.r * 0.2);
+      const dy = (e.y - z.y - 6) / (z.r * z.alta);
       const d = dx * dx + dy * dy;
       if (d < 1) {
         const p = Math.min(1, (1 - d) * 1.6);
         a += (dx >= 0 ? 1 : -1) * p * 1.15;
-        h *= 1 - 0.42 * p;
+        h *= 1 - z.giu * p;
       }
     }
     for (const q of rami) {
