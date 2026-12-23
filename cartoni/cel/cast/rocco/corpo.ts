@@ -33,13 +33,15 @@ export function zampa(pn: Penna, S: Scheletro, o: Osso, C: Colori, modo: Modo): 
     return;
   }
   const s = T.s;
+  const su = o.davanti ? 0 : S.siede;
   pezzo(pn, F, {
     base: modo === "lontana" ? C.lontana : C.base,
     ombra: OMBRA,
     luce: [13 * s, -9 * s],
     ink: INK,
     w,
-    sfuma: [cima[0], cima[1] - 6 * s, cima[0], cima[1] + 66 * s],
+    // da seduto la coscia si legge: il contorno le gira anche sopra
+    sfuma: [cima[0], cima[1] - (6 + (modo === "lontana" ? 170 : 52) * su) * s, cima[0], cima[1] + (66 - (modo === "lontana" ? 140 : 66) * su) * s],
     deco: (c) => {
       // l'unghia sta sulla punta del dito e gira con lui
       for (const { dx, p } of [...dita].sort((a, d) => T.pro(o.piede(a.p))[2] - T.pro(o.piede(d.p))[2])) {
@@ -57,6 +59,7 @@ export function zampa(pn: Penna, S: Scheletro, o: Osso, C: Colori, modo: Modo): 
         c.lineWidth = w * 0.6;
         c.stroke();
       }
+      C.addosso?.(c);
       // le pieghe al polso, di traverso alla zampa
       const g = T.pro(o.ginocchio);
       const a = T.pro(o.caviglia);
@@ -137,7 +140,10 @@ export function tronco(pn: Penna, S: Scheletro, C: Colori, resp: number, bagnato
           V.closePath();
         }
       c.fillStyle = C.chiaro;
+      c.globalAlpha = 1 - S.siede;
       c.fill(V);
+      c.globalAlpha = 1;
+      C.addosso?.(c);
       // le pieghe della corazza morbida: dietro la spalla, davanti all'anca, al collo
       const piega = (punti: { p: number[]; v: number }[], k: number) => {
         let tr: number[][] = [];
@@ -230,10 +236,12 @@ export function coda(pn: Penna, S: Scheletro, C: Colori, t: number, vento: numbe
     [a, -236, -278],
     [e, -186, -274],
   ].map((p, i) => {
-    const q = B.pro(p);
+    // da seduto la coda si posa di fianco: sotto terra non va
+    const g = B.terra([p[0] + S.siede * i * i * 13, p[1], p[2] + S.siede * i * 14]);
+    const q = S.terra.pro([g[0], Math.min(g[1], -12), g[2]]);
     return [q[0] + soffio * i * i * 7 * s, q[1] - Math.abs(soffio) * i * i * 3.4 * s];
   });
-  pezzo(pn, new Forma().arto(P.map((q, i) => [q[0], q[1], [15, 11, 8, 6.5][i] * s])), { base: C.base, ombra: OMBRA, w, ink: INK, luce: [4 * s, -4 * s], sfuma: [P[0][0], P[0][1] - 4 * s, P[1][0], P[1][1]] });
+  pezzo(pn, new Forma().arto(P.map((q, i) => [q[0], q[1], [15, 11, 8, 6.5][i] * s])), { base: C.base, ombra: OMBRA, w, ink: INK, luce: [4 * s, -4 * s], sfuma: [P[0][0], P[0][1] - 4 * s, P[1][0], P[1][1]], deco: C.addosso });
   const [m, f] = [P[2], P[3]];
   const l = Math.hypot(f[0] - m[0], f[1] - m[1]) || 1;
   const d = [(f[0] - m[0]) / l, (f[1] - m[1]) / l];
