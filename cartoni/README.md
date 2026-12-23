@@ -29,8 +29,8 @@ Episodi fatti (prima versione):
   (`episodi/ep03/adattamento.md`), 7′11″ con le voci — Rivalba sull'acqua coi Massi del
   Consiglio, Cervara la lince giovane (lo specchio di Zara), il camoscio dell'Altura,
   la notte alle Coppelle, i due riflessi.
-- **ep04 — Il primo nodo** (`episodi/ep04/`): 52 inquadrature dalle 19 pagine
-  (`saga/prosa/ep04.md`), 6′34″ con le voci — la piena la sera del rito, il varco alle
+- **ep04 — Il primo nodo** (`episodi/ep04/`): 33 scene sul testo adattato
+  (`episodi/ep04/adattamento.md`), 6′50″ con le voci — la piena la sera del rito, il varco alle
   rive basse e Rocco che ci si mette di traverso, le staffette sui massi, Cervara che fa
   un passo di lato, il coro delle rane che tace e riprende quando il nodo chiude, il
   nodino vecchio sulla pietra. Chiude la prima puntata (i Laghi del Vespro).
