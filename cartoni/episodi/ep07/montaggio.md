@@ -28,6 +28,6 @@ respirare»: quasi tre secondi senza voce, con l'acqua lontana; s29, dopo l'ulti
 
 ## Consuntivo
 
-Montato il 23/12/2026: 30 scene, 6′40″ (sette secondi sono la coda, che nel film non c'è). LUFS_QUI. Render: circa 30 minuti in 1080p
+Montato il 23/12/2026: 30 scene, 6′40″ (sette secondi sono la coda, che nel film non c'è). −18 LUFS. Render: circa 30 minuti in 1080p
 (4 processori, un processo per scena), più 6 di montaggio. Le scene si sono girate due volte, perché nel frattempo erano cambiati
 gli attacchi delle zampe di tasso, ricci e orso.
