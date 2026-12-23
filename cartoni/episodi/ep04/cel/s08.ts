@@ -1,8 +1,7 @@
 // s08 · In testa (p.5): Cervara sul primo masso, dritta, manda avanti la fila col muso.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { type Attore, MASSI, NOTTE, linceFerma, ombra, pausa, portatrice, scena } from "./comune";
+import { gira, type Attore, MASSI, linceFerma, pausa, portatrice, scena } from "./comune";
 
 const { b } = scena("s08");
 const [testa, zampa, masso] = b;
@@ -12,9 +11,8 @@ const P = MASSI[0];
 /** Il cenno del muso: di là. */
 const cenno = (t: number, a: number) => rampa(t, a, a + 0.35) * (1 - rampa(t, a + 0.55, a + 1.0));
 
-export const regia: Regia = {
+export const regia = gira("s08", {
   luogo: "rivalba",
-  fondale: "notteTempesta",
   cielo: 5,
   tagli: [{ fino: PARLA, primoPiano: false }, { fino: TUTTI, fuoco: "terra", primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
@@ -26,7 +24,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => NOTTE,
   meteo: () => ({ vento: 0.4, piena: 0.93 }),
   attori(i): Attore[] {
     const { t } = i;
@@ -43,5 +40,4 @@ export const regia: Regia = {
     // chi è già passato, e chi aspetta sulla passerella
     return [vai(2110, 2, 0.8), vai(2640, 4, 0.2), cervara, vai(1190, 6, 1e3, "cucciolo"), vai(860, 3, 1e3, "cesta")];
   },
-  ombre: () => [ombra(P.x + 40, P.y, 190), ombra(1190, 1180), ombra(860, 1180)],
-};
+}, { gesti: [{ chi: "cervara", gesto: "fierezza", su: "Si fa così" }] });

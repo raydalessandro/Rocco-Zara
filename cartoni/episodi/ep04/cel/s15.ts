@@ -1,7 +1,6 @@
 // s15 · Le staffette (p.12): di masso in masso, un piccolo, un altro, la cesta coi musi dei topi d'acqua.
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
-import { type Attore, NOTTE, portatrice, quando, scena } from "./comune";
+import { gira, type Attore, portatrice, quando, scena } from "./comune";
 
 const { b } = scena("s15");
 const UN_ALTRO = quando(b[0], "Un piccolo");
@@ -16,9 +15,8 @@ const FILA = [
 ] as const;
 const dove = (k: number, t: number) => FILA[k].x0 + V * t;
 
-export const regia: Regia = {
+export const regia = gira("s15", {
   luogo: "rivalba",
-  fondale: "notteTempesta",
   cielo: 5,
   tagli: [{ fino: UN_ALTRO, primoPiano: false }, { fino: CESTA, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
@@ -30,9 +28,8 @@ export const regia: Regia = {
           : { x: dove(2, i.t) + 70, y: 930, z: 1.02 + 0.12 * i.taglio.u },
       i.mondo,
     ),
-  luce: () => NOTTE,
   meteo: () => ({ vento: 0.4, piena: 0.95 }),
   attori(i): Attore[] {
     return FILA.map((f, k) => portatrice(i, dove(k, i.t), f.x0, { seme: f.seme, porta: f.porta }));
   },
-};
+});
