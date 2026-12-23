@@ -13,13 +13,13 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   // «ci hanno trovati»: l'imbuto si stringe, fino al mulo che s'inchina
   { da: "s01", a: "s03", ritardo: 11.5, brano: { id: "tempesta-e-riparo", sezione: "nubi", vol: 0.3, entra: 3, esce: 3 } },
   // la corte al sole: poche note, fredde e pulite
-  { da: "s04", a: "s04", bpm: 58, accordi: ["Dm", "Bb", "Gm", "A"], bpa: 4, arpa: "rado", vel: 0.45, ritardo: 1.5 },
+  { da: "s04", a: "s04", bpm: 58, accordi: ["Dm", "Bb", "Gm", "A"], bpa: 4, arpa: "rado", vel: 0.75, ritardo: 1.5 },
   // il segno del mulo, il basto: lo conosciamo
   { da: "s05", a: "s05", ritardo: 8.2, brano: { id: "acqua-e-notte", sezione: "ricordo", vol: 0.32, entra: 2, esce: 3 } },
   // dal nero: il falco sa a metà, Bissa vuole il suo turno
   { da: "s07", a: "s08", ritardo: 1.4, brano: { id: "tempesta-e-riparo", sezione: "vento", vol: 0.28, entra: 2, esce: 3.5 } },
   // la fila che avanza: un passo e una sosta, nel basso
-  { da: "s09", a: "s10", bpm: 54, accordi: ["Dm", "Gm", "Bb", "A"], bpa: 4, basso: "radici", timpani: "cuore", vel: 0.4, ritardo: 1.2 },
+  { da: "s09", a: "s10", bpm: 54, accordi: ["Dm", "Gm", "Bb", "A"], bpa: 4, basso: "radici", timpani: "cuore", vel: 0.7, ritardo: 1.2 },
   // s11-s12: niente. Poi il litigio, dal nero
   { da: "s13", a: "s13", ritardo: 0.8, brano: { id: "tempesta-e-riparo", sezione: "tempesta", vol: 0.28, entra: 0.6, esce: 2.5 } },
   // s14: quattro tratti. Dopo «Scusa», quando la strada si apre, si ricomincia a camminare
@@ -29,7 +29,7 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   // l'ultimo inchino, e la strada sua
   { da: "s19", a: "s19", ritardo: 1.2, brano: { id: "acqua-e-notte", sezione: "largo", vol: 0.36, entra: 2, esce: 3.5 } },
   // la lista è cresciuta di uno
-  { da: "s20", a: "s20", bpm: 52, accordi: ["Dm", "Gm", "Dm"], bpa: 4, arpa: "rado", vel: 0.4, ritardo: 9 },
+  { da: "s20", a: "s20", bpm: 52, accordi: ["Dm", "Gm", "Dm"], bpa: 4, arpa: "rado", vel: 0.7, ritardo: 9 },
 ];
 
 export default suona(SEZIONI);

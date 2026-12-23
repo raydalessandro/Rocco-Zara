@@ -16,7 +16,7 @@ function attori(i: Istante): Attore[] {
   const m = cammino("mastino", t, PASSA - 1.2, T.durata - PASSA + 0.6, 620);
   const volta = rampa(t, PASSA - 2.2, PASSA - 1.2);
   return [
-    lui(i, 4440 + m.dx, Y + 26, { yaw: lerp(-1.1, 1.15, volta), testaYaw: lerp(-1, 1.12, rampa(t, PASSA - 2.4, PASSA - 1.4)), testaPitch: 0.02, ...m.posa }),
+    lui(i, 4580 + m.dx, Y + 26, { yaw: lerp(-1.1, 1.15, volta), testaYaw: lerp(-1, 1.12, rampa(t, PASSA - 2.4, PASSA - 1.4)), testaPitch: 0.02, ...m.posa }),
     rocco(i, R, Y, { ...ASPETTA, testaYaw: lerp(0.62, 0.95, rampa(t, 0.5, 1.6)), testaPitch: 0.16, resp: 1.6 * Math.sin(t * 2.2) }),
     zara(i, FUORI.x - 40, FUORI.y, { yaw: 1.05, inPiedi: 1, ampiezza: 0, testaYaw: 1.05, testaPitch: -0.1, orecchie: [0.05, 0.05], sorriso: -0.15, coda: 0.2 }),
   ];

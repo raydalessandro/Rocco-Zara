@@ -19,7 +19,7 @@ function attori(i: Istante): Attore[] {
   const dopo = rampa(t, URTO + 1.4, URTO + 2.6);
   const cane = t < URTO + 0.35
     ? lui(i, c.x, Y, { ...c.posa, testaPitch: 0.1 })
-    : lui(i, URTO_X + 370, Y, { yaw: -1.1, testaPitch: lerp(0.2, 0.02, dopo), carica: 0.4 * (1 - dopo) });
+    : lui(i, URTO_X + 420, Y, { yaw: -1.1, testaPitch: lerp(0.2, 0.02, dopo), carica: 0.4 * (1 - dopo) });
   return [
     cane,
     rocco(i, RX + u.dx, Y, { ...ASPETTA, ...u.posa, testaYaw: lerp(0.62, 0.8, dopo), testaPitch: 0.24 - 0.12 * dopo + (u.posa.testaPitch ?? 0), chiuso: 0.9 * rampa(t, URTO - 0.2, URTO - 0.05) * (1 - rampa(t, URTO + 1.8, URTO + 2.4)), resp: (1 + dopo) * Math.sin(t * 2.6) }),

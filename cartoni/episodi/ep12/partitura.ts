@@ -13,13 +13,13 @@ const SEZIONI: (Sezione | SezioneBrano)[] = [
   // il vento da solo, poi il valico col suo dente
   { da: "s01", a: "s02", ritardo: 9, brano: { id: "tempesta-e-riparo", sezione: "nubi", vol: 0.28, entra: 3, esce: 3 } },
   // avanti, solo: i suoi passi nel basso
-  { da: "s03", a: "s03", bpm: 60, accordi: ["Bm", "G", "Em", "A"], bpa: 4, basso: PASSI_ROCCO, vel: 0.5, ritardo: 4.5 },
-  { da: "s05", a: "s05", bpm: 54, accordi: ["Dm", "Bb", "Gm", "A"], bpa: 4, arpa: "rado", vel: 0.4, ritardo: 1.5 },
+  { da: "s03", a: "s03", bpm: 60, accordi: ["Bm", "G", "Em", "A"], bpa: 4, basso: PASSI_ROCCO, vel: 0.8, ritardo: 4.5 },
+  { da: "s05", a: "s05", bpm: 54, accordi: ["Dm", "Bb", "Gm", "A"], bpa: 4, arpa: "rado", vel: 0.7, ritardo: 1.5 },
   // l'uso, detto a voce bassa
-  { da: "s06", a: "s06", bpm: 50, accordi: ["Dm", "Dm", "Gm", "A"], bpa: 4, basso: "radici", timpani: "cuore", vel: 0.35, ritardo: 2 },
+  { da: "s06", a: "s06", bpm: 50, accordi: ["Dm", "Dm", "Gm", "A"], bpa: 4, basso: "radici", timpani: "cuore", vel: 0.65, ritardo: 2 },
   // tra una carica e l'altra: l'ombra
-  { da: "s09", a: "s09", bpm: 50, accordi: ["Dm", "Gm", "Bb"], bpa: 4, arpa: "rado", vel: 0.35, ritardo: 2 },
-  { da: "s11", a: "s11", bpm: 48, accordi: ["Dm", "A"], bpa: 6, timpani: "cuore", vel: 0.35, ritardo: 5 },
+  { da: "s09", a: "s09", bpm: 50, accordi: ["Dm", "Gm", "Bb"], bpa: 4, arpa: "rado", vel: 0.65, ritardo: 2 },
+  { da: "s11", a: "s11", bpm: 48, accordi: ["Dm", "A"], bpa: 6, timpani: "cuore", vel: 0.65, ritardo: 5 },
   // il corno intero, nella luce; poi il campo che si apre, e il congedo
   { da: "s14", a: "s16", ritardo: 5.6, brano: { id: "acqua-e-notte", sezione: "largo", vol: 0.36, entra: 3, esce: 3 } },
   // delle orme che escono

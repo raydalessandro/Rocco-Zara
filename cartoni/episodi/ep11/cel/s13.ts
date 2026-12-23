@@ -24,7 +24,7 @@ function attori(i: Istante): Attore[] {
   const verso = (x: number, k: number) => lerp(x < LEI ? 1.1 : -1.1, x < LEI ? 0.75 : -0.75, rampa(t, LARGA + 0.2 * k, LARGA + 0.5 + 0.2 * k));
   const bestia = (x: number, k: number) => ({ yaw: x < LEI ? 0.95 : -0.95, testaYaw: verso(x, k), testaPitch: 0.02 });
   const scatta = rampa(t, FALCO + 0.15, FALCO + 0.4);
-  const falco = artiglio(i, PALO.x, PALO.cima, { yaw: -0.8, testaYaw: -0.85, testaPitch: 0.3, ali: lerp(0.3, 0.95, scatta), colpo: 0.4 * scatta, giu: 0.2 * scatta, rabbia: 0.6, orecchie: undefined });
+  const falco = artiglio(i, PALO.x, PALO.cima, { yaw: -0.8, testaYaw: -0.85, testaPitch: 0.3, ali: lerp(0.3, 0.95, scatta), colpo: 0.4 * scatta, giu: 0.2 * scatta, chiuso: 0, rabbia: 0.6, orecchie: undefined });
   if (n === 2) return [falco];
   const lei = bissa(i, LEI - 1000 + s.d, TERRA + 40, {
     yaw: 1.1, testaYaw: lerp(0.35, 0.95, rampa(t, LARGA, LARGA + 0.5)), testaPitch: -0.28 * rampa(t, LARGA, LARGA + 0.4), striscia: Math.max(0.25, s.vivo), alzata: lerp(0.8, 1, dopo), onda: s.d / 60, rabbia: 0.75, coda: 0.4,
