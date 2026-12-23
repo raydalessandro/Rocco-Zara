@@ -28,7 +28,7 @@ export const regia: Regia = recita({
   luogo: "argine_chiave",
   mondoDa: 60,
   tagli: [{ fino: 99, primoPiano: false }],
-  camera: (i) => respiro(camTra([3010, 800, 0.7], [3040, 800, 0.67], i.t / i.durata, true), i.mondo),
+  camera: (i) => respiro(camTra([2990, 806, 0.7], [2960, 810, 0.67], i.t / i.durata, true), i.mondo),
   meteo: () => ({ vento: 0.15, nebbia: 0.15 }),
   attori,
 }, { vita: 0.6 });

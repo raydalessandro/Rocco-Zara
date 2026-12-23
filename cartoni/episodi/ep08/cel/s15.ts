@@ -20,13 +20,18 @@ function lei(i: Istante): Attore {
   const fermo = rampa(i.t, ferma - 0.35, ferma + 0.15);
   const verso = liscio(rampa(v, -0.4, 0.4));
   const yaw = tra(-1.2, 1.2, verso);
+  // la strada vera sotto le zampe: di tre quarti il passo a schermo è più corto
   let strada = 0;
-  const passi = 60;
-  for (let k = 0; k < passi; k++) strada += Math.abs(Math.cos(w * ((t * (k + 0.5)) / passi - ferma))) * ((LARGO * w * t) / passi);
+  const passi = 120;
+  for (let k = 0; k < passi; k++) {
+    const c = Math.cos(w * ((t * (k + 0.5)) / passi - ferma));
+    const y = tra(-1.2, 1.2, liscio(rampa(c, -0.4, 0.4)));
+    strada += (Math.abs(c) / Math.max(0.3, Math.abs(Math.sin(y)))) * ((LARGO * w * t) / passi);
+  }
   const parla = da(i, "Toraki non aspetta", -0.3, 0.4);
   const taglia = da(i, "Abbiamo dato", 0.5, 0.4);
   return zara(i, x, LITE.y, {
-    yaw: tra(yaw, 0.85, fermo), testaYaw: tra(yaw * 0.85, 0.95, fermo), testaPitch: tra(0.1, -0.14, parla) - 0.06 * taglia, inPiedi: 1, passo: passoZara(strada / Math.sin(1.2)) + 0.001, ampiezza: Math.min(1, 0.35 + Math.abs(v) * 2) * (1 - fermo),
+    yaw: tra(yaw, 0.85, fermo), testaYaw: tra(yaw * 0.85, 0.95, fermo), testaPitch: tra(0.1, -0.14, parla) - 0.06 * taglia, inPiedi: 1, passo: passoZara(strada) + 0.001, ampiezza: 1 - fermo,
     coda: 0.7 + 0.45 * Math.sin(i.t * 4.2), rabbia: 0.35 + 0.35 * parla, gx: 0.3 * fermo, gy: -0.3 * parla, orecchie: [0.45, 0.45], sorriso: -0.35, pup: 0.42, gonfia: 0.12 * parla,
   });
 }
