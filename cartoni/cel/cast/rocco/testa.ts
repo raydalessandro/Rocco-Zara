@@ -5,7 +5,7 @@
 
 import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
-import { type P, TAU, clamp, curva, lerp, ondeggia, palla } from "../../motore/numeri";
+import { type P, TAU, clamp, curva, curva3, lerp, ondeggia, palla } from "../../motore/numeri";
 import { ANCORE, type Colori, INK, OMBRA, PIEGA } from "./colori";
 import type { PosaRocco } from "./posa";
 import type { Spazio } from "./scheletro";
@@ -166,7 +166,8 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
 
   // ------------------------------------------------------------ cranio e muso
   const mas = bocca * 20;
-  if (bocca > 0.05) pezzo(pn, new Forma().gusci([h(0, 82 + mas, 98, 48), h(0, 66, 40, 58)]), { base: C.lontana, ombra: OMBRA, w, ink: INK, luce: [8 * s, -6 * s] });
+  const J = new Forma().gusci([h(0, 82 + mas, 98, 48), h(0, 66, 40, 58)]);
+  if (bocca > 0.05) pezzo(pn, J, { base: C.lontana, ombra: OMBRA, w, ink: INK, luce: [8 * s, -6 * s] });
   const K = new Forma()
     .gusci([h(-10, -12, 0, 99), h(10, -12, 0, 99), h(-42, 38, 34, 62), h(42, 38, 34, 62)])
     .gusci([h(-38, 30, 36, 62), h(38, 30, 36, 62), h(-27, 54, 112, 49), h(27, 54, 112, 49), h(0, 22, 104, 50)])
@@ -240,26 +241,54 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     });
   }
   if (viso > -0.45) {
+    // aprendo la bocca gli angoli scendono con la mandibola
+    const angolo = 74 - sorriso * 13 + mas * 0.45;
     const M = [
-      [-64, 74 - sorriso * 13, 96],
+      [-64, angolo, 96],
       [-42, 88 + sorriso * 3, 130],
       [-16, 95 + sorriso * 1.5, 151],
       [0, 99, 157],
       [16, 95 + sorriso * 1.5, 151],
       [42, 88 + sorriso * 3, 130],
-      [64, 74 - sorriso * 13, 96],
+      [64, angolo, 96],
     ];
-    const su = M.filter((q) => H.gira([q[0] * 1.1, 0, q[2] - 74])[2] > -8);
+    // Il labbro lontano gira attorno al muso: si ferma dove a schermo quasi non avanza più,
+    // se no l'angolo della bocca si ripiega e sale verso la narice.
+    const lato = H.gira([1, 0, 0])[2] < 0 ? 1 : -1; // il lato lontano
+    const labbro = curva3(M, 8);
+    const meta = (labbro.length - 1) / 2;
+    const lontano = (lato > 0 ? labbro.slice(meta) : labbro.slice(0, meta + 1).reverse()).map((q) => [...q]);
+    const vicino = lato > 0 ? labbro.slice(0, meta) : labbro.slice(meta + 1).reverse();
+    const avanza = (p: P, q: P) => lato * H.gira(norma([q[0] - p[0], q[1] - p[1], q[2] - p[2]]))[0] - 0.35;
+    let fin = 0;
+    while (fin < lontano.length - 1 && avanza(lontano[fin], lontano[fin + 1]) > 0) fin++;
+    // il punto esatto dove gira, fra un campione e l'altro: così girando la testa non scatta
+    if (fin > 0 && fin < lontano.length - 1) {
+      const prima = avanza(lontano[fin - 1], lontano[fin]);
+      const dopo = avanza(lontano[fin], lontano[fin + 1]);
+      const u = prima / (prima - dopo) - 0.5;
+      const accanto = lontano[u < 0 ? fin - 1 : fin + 1];
+      lontano[fin] = lontano[fin].map((v, i) => lerp(v, accanto[i], Math.abs(u)));
+    }
+    const orizzonte = Math.abs(lontano[fin][0]);
+    const su = [...vicino, ...lontano.slice(0, fin + 1)];
     if (bocca > 0.05 && su.length > 2) {
       const giu = [...su].reverse().map(([x, y, z]) => {
-        const k = 1 - Math.pow(Math.abs(x) / 66, 2);
-        return [x * 0.86, y + (12 + mas * 1.35) * k, z - 14];
+        // la bocca si chiude a punta ai due angoli: quello vicino, e dove finisce il labbro che si vede
+        const k = 1 - Math.pow(Math.min(1, Math.abs(x) / (x * lato > 0 ? orizzonte : 64)), 2);
+        return [x * lerp(1, 0.86, k), y + (12 + mas * 1.35) * k, z - 14 * k];
       });
       const f = new Path2D();
-      curva(su.map((q) => H.pro(q)))
-        .concat(curva(giu.map((q) => H.pro(q))))
+      su.concat(giu)
+        .map((q) => H.pro(q))
         .forEach((q, i) => (i ? f.lineTo(q[0], q[1]) : f.moveTo(q[0], q[1])));
       f.closePath();
+      // di profilo la bocca resta dentro il muso e la mandibola
+      const muso = new Path2D();
+      muso.addPath(K.p);
+      muso.addPath(J.p);
+      c.save();
+      c.clip(muso);
       c.fillStyle = "#5f2c2c";
       c.fill(f);
       c.save();
@@ -273,10 +302,11 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       c.strokeStyle = INK;
       c.lineWidth = w * 0.9;
       c.stroke(f);
+      c.restore();
     }
     if (su.length > 1) linea(su, 1.6, INK, [0.1, 0.1]);
     for (const d of [-1, 1])
-      if (H.gira([d, 0, 0.3])[2] > 0.25) linea([[d * 62, 65 - sorriso * 13, 92], [d * 70, 75 - sorriso * 13, 88], [d * 68, 85 - sorriso * 12, 90]], 1.1, INK);
+      if (H.gira([d, 0, 0.3])[2] > 0.25) linea([[d * 62, angolo - 9, 92], [d * 70, angolo + 1, 88], [d * 68, angolo + 11, 90]], 1.1, INK);
   }
   // occhi e sopracciglia: prima quello lontano
   for (const d of lati) {
