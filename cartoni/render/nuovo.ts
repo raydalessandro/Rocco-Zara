@@ -1,15 +1,15 @@
 // cartoni/render/nuovo.ts — lo scheletro di un episodio nuovo, dalla sua prosa.
 //
-//   npx tsx cartoni/render/nuovo.ts --episodio ep02 [--luogo SOGLIA]
+//   npx tsx cartoni/render/nuovo.ts --episodio ep02
 //
 // Legge saga/prosa/<id>.md e scrive cartoni/episodi/<id>/{copione,partitura}.ts:
-// un'inquadratura per pagina, che già gira (il luogo, due pupazzi fermi, le
-// bocche agganciate alle voci), con TUTTE le frasi della pagina pronte da
+// un'inquadratura per pagina, con TUTTE le frasi della pagina pronte da
 // citare nei commenti — tempi proposti a una velocità di lettura comoda, il
 // corsivo segnato come pensiero, e chi parla indovinato dove la prosa lo dice
 // («disse Zara»). Da lì si fa regia: si scelgono le didascalie (alla lettera:
-// il test lo controlla), si spezza una pagina in più inquadrature, si muovono
-// camera e attori, si scrivono i suoni e la musica.
+// il test lo controlla), si spezza una pagina in più inquadrature, si scrivono
+// i suoni e la musica. Le immagini non stanno qui: ogni scena ha la sua regia in
+// cartoni/episodi/<id>/cel/<scena>.ts (docs/CEL.md).
 // Non sovrascrive niente: se l'episodio c'è già, si ferma.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -50,8 +50,7 @@ const q = (s: string) => JSON.stringify(s);
 
 function main(): void {
   const id = arg("episodio");
-  if (!id || !/^ep\d{2,}$/.test(id)) throw new Error("uso: nuovo.ts --episodio epNN [--luogo SOGLIA]");
-  const luogo = arg("luogo", "SOGLIA")!;
+  if (!id || !/^ep\d{2,}$/.test(id)) throw new Error("uso: nuovo.ts --episodio epNN");
   const prosa = join(RADICE, "saga/prosa", `${id}.md`);
   if (!existsSync(prosa)) throw new Error(`manca la prosa: ${prosa} (il cartone viene dopo la prosa approvata)`);
   const cartella = join(RADICE, "cartoni/episodi", id);
@@ -62,7 +61,6 @@ function main(): void {
   const pagine: { n: number; frasi: Frase[] }[] = [];
   for (let i = 1; i < parti.length; i += 2) pagine.push({ n: Number(parti[i]), frasi: frasi(parti[i + 1].replace(/<!--[\s\S]*?-->/g, "")) });
   const COST = id.toUpperCase();
-  const file = (luogo === "SOGLIA" ? "soglia" : luogo.toLowerCase());
 
   let s = `// cartoni/episodi/${id}/copione.ts — il copione animato di «${id} — ${titolo}».
 //
@@ -70,25 +68,13 @@ function main(): void {
 // cartoni/render/nuovo.ts: un'inquadratura per pagina, con le frasi della pagina
 // pronte da citare nei commenti. Da qui si fa regia (docs/ANIMATORE.md §1):
 // si scelgono le didascalie (ALLA LETTERA: test/cartoni.episodi.test.ts), si
-// mette chi parla (\`chi\`), si spezzano le pagine, si muovono camera e attori.
+// mette chi parla (\`chi\`), si spezzano le pagine. Le immagini di ogni scena
+// stanno in cartoni/episodi/${id}/cel/<scena>.ts (docs/CEL.md).
 // Una frase che per la voce va riscritta NON si cambia qui: va in
 // cartoni/episodi/${id}/adattamento.md (il secondo cancello, approvato da Ray).
 
-import { type PosaRocco } from "../../cast/rocco";
-import { type PosaZara } from "../../cast/zara";
-import { ${luogo} } from "../../luoghi/${file}";
-import { type Camera } from "../../motore/fotogramma";
 import { type Episodio, type Inquadratura } from "../../motore/montaggio";
-import { ease } from "../../motore/tempo";
-import { LUCI } from "../../scene/luci";
 import { SFONDO } from "../../scene/palco";
-import { palcoscenico } from "../../scene/palcoscenico";
-import { camTra } from "../../scene/regia";
-
-const { scena, R, Z } = palcoscenico(${luogo});
-
-/** Zara e Rocco in cima, a guardarsi (ingombri: docs/ANIMATORE.md §1). */
-const CIMA = { zara: -310, rocco: 240 } as const;
 `;
   const ids: string[] = [];
   for (const p of pagine) {
@@ -114,14 +100,6 @@ const ${sid}: Inquadratura = {
 ${righe.join("\n")}
   ],
   ambiente: { vento: 0.3 },
-  disegna(t, defs, v) {
-    const L = LUCI.giorno;
-    const cam: Camera = camTra({ x: 0, y: -150, zoom: 1 }, { x: 0, y: -170, zoom: 1.15 }, ease.dentroFuori(t / 8));
-    const zp: PosaZara = { t, andatura: "fermo", bocca: v.bocca("zara") };
-    const rp: PosaRocco = { t, andatura: "fermo", bocca: v.bocca("rocco") };
-    const att = Z(CIMA.zara, zp, 1, L, defs) + R(CIMA.rocco, rp, -1, L, defs);
-    return { cam, livelli: scena(t, defs, { mondo: v.t, cam, luce: L, attori: att }) };
-  },
 };
 `;
   }
@@ -154,7 +132,7 @@ export default suona(SEZIONI);
   writeFileSync(join(cartella, "copione.ts"), s);
   writeFileSync(join(cartella, "partitura.ts"), partitura);
   console.log(`${id} «${titolo}»: ${pagine.length} inquadrature (una per pagina) → ${cartella}/{copione,partitura}.ts`);
-  console.log("Ora: scegli le didascalie (togli i // alle frasi che vuoi, alla lettera), metti chi parla, fai regia.");
+  console.log("Ora: scegli le didascalie (togli i // alle frasi che vuoi, alla lettera), metti chi parla; poi la regia, scena per scena, in cel/.");
 }
 
 main();

@@ -98,8 +98,18 @@ export interface Inquadratura {
   ambiente?: Ambiente;
   /** Un brano che suona sotto l'inquadratura (una canzone: la ninna-nanna…). */
   brano?: UsoBrano;
-  /** Disegna al tempo locale t della storia (secondi dall'inizio dell'inquadratura). */
-  disegna(t: number, defs: Defs, scena: InScena): Disegno;
+  /**
+   * Disegna al tempo locale t della storia (secondi dall'inizio dell'inquadratura).
+   * Serve solo alla prima versione dei cartoni: col motore nuovo le immagini stanno in
+   * cartoni/episodi/<ep>/cel/, e qui non si mette.
+   */
+  disegna?(t: number, defs: Defs, scena: InScena): Disegno;
+}
+
+/** Il disegno di un'inquadratura della prima versione; chi non ce l'ha si gira con cartoni/cel/gira.ts. */
+function disegno(q: Inquadratura, t: number, defs: Defs): Disegno {
+  if (!q.disegna) throw new Error(`«${q.id}» non ha \`disegna\`: si gira col motore nuovo (cartoni/cel/gira.ts)`);
+  return q.disegna(t, defs, MUTA(t));
 }
 
 export interface Episodio {
@@ -144,7 +154,7 @@ export function postoA(sc: Posto[], t: number): Posto {
 
 function piano(p: Posto, tLoc: number, opacita: number): { piano: Piano; defs: string; velo?: Disegno["velo"] } {
   const defs = new Defs(`${p.q.id}-`);
-  const d = p.q.disegna(tLoc, defs, MUTA(tLoc));
+  const d = disegno(p.q, tLoc, defs);
   return { piano: componiPiano(p.q.id, d.livelli, cameraViva(p.q, d, tLoc), opacita), defs: defs.markup(), velo: d.velo };
 }
 
@@ -175,7 +185,7 @@ export function cameraViva(q: Inquadratura, d: Disegno, tLoc: number): Camera {
  */
 export function velocitaCamera(q: Inquadratura, cam: Camera, tLoc: number): number {
   const t2 = tLoc >= PASSO_CAMERA ? tLoc - PASSO_CAMERA : tLoc + PASSO_CAMERA;
-  const c2 = q.disegna(t2, new Defs("v-", true), MUTA(t2)).cam;
+  const c2 = disegno(q, t2, new Defs("v-", true)).cam;
   const dx = (cam.x - c2.x) * cam.zoom;
   const dy = (cam.y - c2.y) * cam.zoom;
   const dz = Math.abs(Math.log(cam.zoom / Math.max(1e-6, c2.zoom))) * 540;
