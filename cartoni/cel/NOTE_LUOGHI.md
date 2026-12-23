@@ -96,3 +96,27 @@ Ogni luogo dice già di che cosa è fatto, punto per punto; chi non dice niente 
 * **Acqua bassa**: il `gran_guado` tra le due rive, il `guado_piccolo`, il varco di `rive_basse`.
 * I luoghi visti dall'alto non dicono niente: lì le ombre sotto le zampe non hanno senso.
 * Chi sta in barca o su un masso: `appoggia` sull'attore, come dice `docs/PESO.md`.
+
+## Gli oggetti (`inserti/`), dati e misure
+
+Si mettono tra le `cose` dell'inquadratura. Dove non è detto altro `(x, y)` è il centro, `gira` è in radianti e
+`s` o `scala` vale 1. Chi cade o scivola lo muove la regia, scrivendo `x`, `y` e `gira` in funzione del tempo.
+
+**Ep05**
+
+* `cestino {x, y, w, gira, piena, seme}`: `(x, y)` è il centro del fondo; `piena` è "pesce", "corde", "castagne" o "niente".
+* `travetto {x, y, lunga, gira, seme}`.
+* `palo_steso {x, y, lunga, seme}`: `y` è dove tocca terra; di suo è lungo 1900, come il palo maestro in piedi.
+* `sassetto {x0, y0, punti, u}`: `u` sono i **secondi dal lancio**. Tocca a 0,62, a 1,12 e a 1,51 (`tocca(i)`, per i
+  suoni), all'ultimo punto affonda. Lasciar correre `u` altri 5 secondi: i cerchi si allargano e finiscono da soli.
+* `cordoncino {x, y, scala, su, vento}`: `(x, y)` è dove è legato. "polso" gira attorno a una zampa larga circa 150
+  a scala 1, che va messa sotto; "maniglia" porta con sé l'anello di ferro; "palo" sta su un palo largo 190.
+
+**Ep07 e ep08**
+
+* `pietra_dritta {x, y, s, gira}`: 420 per 300.
+* `funi {tratti: [[x1, y1, x2, y2], …], tesa, grossa}`: `puntoFune(tratto, u, tesa, t, n)` dice dove passa la corda, per le zampe.
+* `mucchio {x, y, quante, s}`: `y` è la terra. Il pezzo dopo la virgola fa scendere la prossima pietra al suo posto.
+* `fascia {x, y, s, posa}`: su `PIANO.fascia` di `pietre_incise_lastra`.
+* `nodo_vecchio {x, y, s, sciolto, corda}`: su `PIANO.nodo`. `corda` da 0 a 1 in cinque o sei secondi: prima arriva la
+  corda da sinistra, poi tre giri, poi stringe.
