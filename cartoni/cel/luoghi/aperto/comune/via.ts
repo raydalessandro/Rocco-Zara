@@ -7,6 +7,7 @@ import { pennellata } from "../../../motore/pittura";
 import { ciuffi } from "../../soglia/comune/ciuffi";
 import { stendiErba } from "../../soglia/comune/natura";
 import { colorePrato, prateria } from "../../soglia/comune/prateria";
+import { erbaTranne } from "../../soglia/comune/suolo";
 import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
 import { aria } from "../../soglia/comune/tempesta";
 import { trave } from "../../vespro/comune/legni";
@@ -52,6 +53,7 @@ export function creaVia(o: { id: string; crocevia?: boolean; campo?: boolean; ca
     id: o.id,
     misura: { w: W, h: H, cx: 3200, cy: 900, z0: 0.66, zMin: 0.61 },
     terra: () => TERRA,
+    suolo: erbaTranne(libero),
     strati: [
       ...distesa({ w: W, h: H, or: OR, seme: 3, nubi: 3, vie: VIE, mandrie: true }),
       {

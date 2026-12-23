@@ -9,6 +9,7 @@ import { ciuffi } from "../soglia/comune/ciuffi";
 import { nebbia } from "../soglia/comune/lago";
 import { alPiede, stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { tono } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { conRiflesso, sciaDiLuna } from "../vespro/comune/acqua";
@@ -40,6 +41,7 @@ export const luogo: Luogo = {
   id: "rivalba_sentiero",
   misura: MISURA,
   terra: (x) => Math.round(sentiero(x) + 40),
+  suolo: erbaTranne(sulSentiero),
   strati: [
     ...fondoDelLago({ misura: MISURA, w: W, h: H, or: OR, seme: 12, nubi: 12, luna: LUNA }),
     {

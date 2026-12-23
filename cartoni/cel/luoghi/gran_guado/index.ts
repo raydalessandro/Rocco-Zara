@@ -8,6 +8,7 @@ import { pennellata } from "../../motore/pittura";
 import { acquaViva } from "../soglia/comune/lago";
 import { sotto } from "../soglia/comune/natura";
 import { prateria } from "../soglia/comune/prateria";
+import { ACQUA_BASSA, DURO, ERBA } from "../soglia/comune/suolo";
 import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { tempoAria } from "../soglia/comune/vento";
@@ -25,7 +26,9 @@ export const RIVE = { nord: 2300, sud: 5300, y: 1330, fondo: 1420 } as const;
 export const PALO = { x: 1500, cima: 560, y: 1210 } as const;
 const PELO = 1392;
 const dentro = (x: number) => clamp((x - RIVE.nord) / 340) * clamp((RIVE.sud - x) / 340);
-const erba = prateria(W, PRIMAVERA, { da: 0, a: W, alto: () => 1130, fondo: 1790, fitto: 11, h: [18, 50], seme: 5401, libero: (x, y) => (x > RIVE.nord - 480 && x < RIVE.sud + 480) || (y > 1200 && y < 1520) || (Math.abs(x - 1430) < 460 && y < 1230) });
+/** Dove l'erba non cresce. */
+const nuda = (x: number, y: number) => (x > RIVE.nord - 480 && x < RIVE.sud + 480) || (y > 1200 && y < 1520) || (Math.abs(x - 1430) < 460 && y < 1230);
+const erba = prateria(W, PRIMAVERA, { da: 0, a: W, alto: () => 1130, fondo: 1790, fitto: 11, h: [18, 50], seme: 5401, libero: nuda });
 
 function riva(c: CanvasRenderingContext2D, l: NomeLuce, d: -1 | 1): void {
   const t = tono(l);
@@ -60,6 +63,7 @@ export const luogo: Luogo = {
   id: "gran_guado",
   misura: { w: W, h: H, cx: 3800, cy: 940, z0: 0.66, zMin: 0.61 },
   terra: (x) => lerp(RIVE.y, RIVE.fondo, clamp(dentro(x) * 1.3)),
+  suolo: (x, y) => (dentro(x) > 0.2 ? ACQUA_BASSA : nuda(x, y) ? DURO : ERBA),
   strati: [
     ...distesa({ w: W, h: H, or: 760, seme: 7, nubi: 2, vie: [[-100, 60, 3, W + 100, 44, 3]], mandrie: true }),
     {

@@ -5,6 +5,7 @@ import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { nebbia } from "../soglia/comune/lago";
 import { profilo } from "../soglia/comune/natura";
+import { NEVE } from "../soglia/comune/suolo";
 import { aria } from "../soglia/comune/tempesta";
 import { fondoDeiMonti, montagna } from "../forterocca/comune/monti";
 import { torre } from "../forterocca/comune/pietra";
@@ -29,6 +30,7 @@ export const luogo: Luogo = {
   id: "torri",
   misura: { w: W, h: H, cx: 2500, cy: 900, z0: 0.64, zMin: 0.61 },
   terra: () => TERRA,
+  suolo: NEVE,
   strati: [
     ...fondoDeiMonti({ w: W, h: H, or: 760, alti: 560, seme: 25, neve: 1, gelo: 1, nudo: true, luna: { x: W * 0.35, y: 220, r: 46 } }),
     {

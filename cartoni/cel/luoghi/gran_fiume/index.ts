@@ -10,6 +10,7 @@ import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
 import { type Specchio, acquaViva, nebbia } from "../soglia/comune/lago";
 import { foschia, stendiErba } from "../soglia/comune/natura";
 import { type Verdi, colorePrato, prateria } from "../soglia/comune/prateria";
+import { DURO, ERBA } from "../soglia/comune/suolo";
 import { tono } from "../soglia/comune/tavolozza";
 import { aria, cieloVivo } from "../soglia/comune/tempesta";
 import { P_LUNA, luna, sciaDiLuna, stendiAcqua } from "../vespro/comune/acqua";
@@ -38,6 +39,7 @@ export const luogo: Luogo = {
   id: "gran_fiume",
   misura: MISURA,
   terra: () => TERRA,
+  suolo: (x, y) => (y > prato(x) ? ERBA : DURO),
   strati: [
     { id: "cielo", p: 0.1, dipingi: (l) => dipingiCielo(l, { w: W, h: H, or: OR }) },
     { id: "nuvole", p: 0.13, deriva: 2, dipingi: (l, n) => dipingiNuvole(l, n + 6, { w: W, h: H, or: OR }), vivo: (pn, f) => cieloVivo(pn, f, { w: W, or: OR }) },

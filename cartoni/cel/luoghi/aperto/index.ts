@@ -5,6 +5,7 @@ import { contesto, tela } from "../../motore/inchiostro";
 import { nebbia } from "../soglia/comune/lago";
 import { profilo } from "../soglia/comune/natura";
 import { prateria } from "../soglia/comune/prateria";
+import { erbaTranne } from "../soglia/comune/suolo";
 import { aria } from "../soglia/comune/tempesta";
 import { massoTondo } from "../vespro/comune/sassi";
 import { montagna } from "../forterocca/comune/monti";
@@ -17,12 +18,15 @@ const H = 1800;
 export const TERRA = 1330;
 const VIE: readonly Riga[] = [[-100, 34, 1.6, W + 100, 26, 1.6], [-100, 120, 4, W + 100, 96, 4], [-100, 300, 9, W + 100, 250, 9], [2550, 0, 0.5, 2500, 640, 24], [2550, 0, 0.5, 700, 640, 20], [2550, 0, 0.5, 4500, 640, 20], [1200, 0, 0.5, 3600, 640, 18]];
 const ciglio = profilo([[-40, 1120], [900, 1150], [2000, 1186], [3200, 1190], [4300, 1150], [W + 40, 1110]]);
-const erba = prateria(W, VERDI_CONCA, { da: 0, a: W, alto: ciglio, fondo: 1790, fitto: 8, h: [18, 50], seme: 5201, libero: (x, y) => Math.sin(x * 0.004 + y * 0.01) > -0.1 });
+/** Dove l'erba non cresce. */
+const nuda = (x: number, y: number) => Math.sin(x * 0.004 + y * 0.01) > -0.1;
+const erba = prateria(W, VERDI_CONCA, { da: 0, a: W, alto: ciglio, fondo: 1790, fitto: 8, h: [18, 50], seme: 5201, libero: nuda });
 
 export const luogo: Luogo = {
   id: "aperto",
   misura: { w: W, h: H, cx: 2600, cy: 860, z0: 0.64, zMin: 0.61 },
   terra: () => TERRA,
+  suolo: erbaTranne(nuda),
   strati: [
     ...distesa({ w: W, h: H, or: 560, seme: 1, nubi: 1, vie: VIE, mandrie: true }),
     {
