@@ -9,6 +9,8 @@ export interface PosaLince extends Omit<PosaZara, "involto" | "gonfia" | "schiac
   zampaAlCiuffo?: number;
   /** seduta male: la schiena molle, la testa bassa, 0…1 (ep03 p.13) */
   male?: number;
+  /** malinconica, 0…1: gli occhi scendono verso l'esterno, le macchie sopra salgono verso il centro, la bocca giù un poco */
+  triste?: number;
   /** ogni lince ha il suo manto; Cervara è sempre lei */
   seme?: number;
   /** 1 = piccola: testa grande, zampe corte, orecchie grandi (le si dà anche `scala: 0.6`) */

@@ -10,7 +10,7 @@
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| 1. Motore | `cartoni-motore` | `cartoni/cel/motore/`, `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,REPARTI_CARTONI,STILE_CARTONI}.md` |
+| 1. Motore | `cartoni-motore` | `cartoni/cel/motore/`, `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
 | 2. Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
 | | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |
@@ -77,6 +77,9 @@ né si coprono? 10. c'è qualcosa che lo stile vieta?
 
 Ogni nota ha: scena e secondo, che cosa si vede, gravità (**blocca**, **da correggere**, **rifinitura**), reparto.
 
+A episodio finito chi lo ha montato dà a `cartoni-motore` la sua riga per `docs/QUADERNO_CARTONI.md`: scene, durata, che cosa si è
+riusato e che cosa inventato, tempi.
+
 ## Debiti aperti
 
 - **Zara**: il corpo e l'attacco degli arti (chiesto da Ray); col pelo gonfio la testa si stacca dal collo. → `cartoni-zara`
@@ -86,7 +89,6 @@ Ogni nota ha: scena e secondo, che cosa si vede, gravità (**blocca**, **da corr
 - **Brani sotto più scene**: oggi un brano sta in una sola inquadratura. Va permesso a una `Sezione` della partitura (da/a
   inquadratura) di suonare un taglio di un brano. Il motore non cambia: le sezioni seguono già i tempi veri; in
   `cartoni/render/suona.ts` si aggiunge solo la lettura di quei posti. → `cartoni-musica`, d'accordo con `cartoni-voci`
-- **Versione film**: `monta.ts --stagione` mette in fila gli episodi coi loro titoli e «continua in…». Serve segnare nel copione quali
-  titoli e quali code valgono solo per l'episodio da solo, e saltarli nel film (`docs/REGIA_FILM.md`). → `cartoni-motore`
-- **Copione**: ogni inquadratura deve ancora avere `disegna`, che serve solo alla prima versione. Va reso
-  facoltativo prima di ep05. → `cartoni-motore`
+- **Passaggi del film**: `monta.ts --film` unisce gli episodi sul nero, come sono. Le dissolvenze tra episodi e i suoni che
+  cominciano sul nero (`cartoni/film/ritmo.md`, «I passaggi») vanno ancora fatti. → `cartoni-motore`
+- **Titoli solo dell'episodio**: segnati in ep01; in ep02-ep04 li segna chi li gira (`solo`, `docs/CEL.md`). → `cartoni-montaggio`

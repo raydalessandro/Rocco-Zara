@@ -32,11 +32,16 @@ export interface Didascalia {
   canto?: string;
 }
 
+/** Lo stesso girato serve a due montaggi: l'episodio da solo e il film intero (docs/REGIA_FILM.md). */
+export type Versione = "episodio" | "film";
+
 /** Titoli (non citazioni): testa e coda dell'episodio. */
 export interface Titolo {
   da: number;
   a: number;
   righe: { testo: string; corpo: number; y: number; spaziatura?: number; peso?: number; corsivo?: boolean; colore?: string }[];
+  /** solo quando l'episodio si guarda da solo, o solo nel film intero (default: sempre) */
+  solo?: Versione;
 }
 
 export const FONT = "Fraunces, 'Iowan Old Style', Palatino, Georgia, serif";

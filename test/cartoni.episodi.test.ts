@@ -28,7 +28,7 @@ import { VOCI } from "../cartoni/cast/voci";
 import { type Adattamento, fonteDidascalia, fontiDelCopione, leggiAdattamento } from "../cartoni/motore/adattamento";
 import { aCapo } from "../cartoni/motore/didascalie";
 import { inSvg } from "../cartoni/motore/fotogramma";
-import { type Episodio, durata, fotogramma, scaletta } from "../cartoni/motore/montaggio";
+import { type Episodio, durata, fotogramma, perVersione, scaletta } from "../cartoni/motore/montaggio";
 import { DURATA_EPISODIO, puntataDi, puntate, titoliVolumi, titoloDallaProsa } from "../cartoni/motore/serie";
 import { type Battute, type Narrazione, daNarrare, daRecitare } from "../cartoni/motore/voce";
 import { conLeVoci } from "../cartoni/player/cartone";
@@ -232,7 +232,14 @@ for (const { id, ep, narr, bat, adatt } of EPISODI) {
     const epV = conLeVoci(ep, narr, bat);
     const sc = scaletta(epV);
 
-    it("stesso tempo → stesso fotogramma; SVG ben chiusi (un campione per inquadratura)", () => {
+    // la prima versione si disegna nel copione, i cartoni nuovi in cel/: un episodio sta di qua o di là
+    const disegnate = ep.inquadrature.filter((q) => q.disegna).length;
+
+    it("o tutte le inquadrature hanno `disegna` (prima versione) o nessuna (motore nuovo)", () => {
+      expect([0, ep.inquadrature.length]).toContain(disegnate);
+    });
+
+    it.runIf(disegnate)("stesso tempo → stesso fotogramma; SVG ben chiusi (un campione per inquadratura)", () => {
       for (const p of sc) {
         const t = p.inizio + p.q.durata * 0.37;
         const svg = inSvg(fotogramma(epV, t, sc));
@@ -242,7 +249,11 @@ for (const { id, ep, narr, bat, adatt } of EPISODI) {
       }
     });
 
-    it("in fila, senza buchi; dissolvenze più corte di chi le precede; apre e chiude sul nero", () => {
+    it("si può montare da solo e nel film", () => {
+      for (const v of ["episodio", "film"] as const) expect(perVersione(epV, v).inquadrature.length, v).toBeGreaterThan(0);
+    });
+
+    it("in fila, senza buchi; dissolvenze più corte di chi le precede; ids diversi", () => {
       let t = 0;
       sc.forEach((p, i) => {
         expect(p.inizio).toBeCloseTo(t, 9);
@@ -252,6 +263,9 @@ for (const { id, ep, narr, bat, adatt } of EPISODI) {
       });
       expect(durata(epV)).toBeCloseTo(t, 9);
       expect(new Set(epV.inquadrature.map((q) => q.id)).size).toBe(epV.inquadrature.length);
+    });
+
+    it.runIf(disegnate)("apre e chiude sul nero", () => {
       expect(fotogramma(epV, 0, sc).velo?.opacita).toBeCloseTo(1, 3);
       expect(fotogramma(epV, durata(epV), sc).velo?.opacita ?? 0).toBeGreaterThan(0.95);
     });

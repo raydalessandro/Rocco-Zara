@@ -195,6 +195,9 @@ export interface Taglio {
    * finisce il taglio di prima, che intanto va avanti sotto: tempi e voci non cambiano
    */
   sfuma?: number;
+  /** un altro luogo solo per questo taglio (default: quello della regia), con la sua versione dipinta */
+  luogo?: string;
+  fondale?: NomeLuce;
 }
 
 /** Una battuta della scena, coi tempi veri della voce. */
