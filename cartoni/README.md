@@ -89,8 +89,8 @@ python3 cartoni/render/ascolta.py --episodio ep02    # si capisce? un riconoscit
   voce cambia. Dicono le
   battute vere (le «» della prosa, `chi: "zara"` nel copione), registrate una volta
   (`render/narra.ts`) in `episodi/<id>/voce/battute.json`; la bocca del pupazzo segue
-  il volume della ripresa. Le voci sono sintetiche (Kokoro, Piper) e trasformate:
-  più acute e piccole o più gravi e grandi (`tono`), più lente o svelte (`lentezza`).
+  il volume della ripresa. Le voci sono sintetiche (Sibilia e Qwen3-TTS le scelte, Kokoro e Piper le provvisorie, trasformate:
+  più acute e piccole o più gravi e grandi (`tono`), più lente o svelte (`lentezza`)).
   Il cast è in `voce/voce.json`: ogni ruolo è *da scegliere* (con una voce provvisoria
   e i suoi provini) o *scelto* da Ray — e da lì non si cambia (un test lo controlla).
 - **Il grammelot resta** (come Pingu: il ritmo, le vocali e la melodia della battuta
@@ -184,7 +184,7 @@ cartoni/
 4. **Il caso è seminato.** `Math.random` e gli orologi sono banditi (test). Nei cicli
    che scartano ciò che è fuori campo, ogni elemento ha il **suo** generatore
    (`elemento(seme, i)`): altrimenti le cose saltano quando la camera si muove.
-   L'unica cosa non deterministica — le voci sintetiche (Piper non ridice mai una
+   L'unica cosa non deterministica — le voci sintetiche (quasi nessuna ridice mai una
    frase identica) — sta fuori, nelle riprese registrate, che si tengono.
 5. **Anti-New-Age.** La pietra è *tiepida*, non magica: niente bagliori (test), al
    massimo un filo di vapore nell'aria fredda dell'alba. Niente suoni magici.
