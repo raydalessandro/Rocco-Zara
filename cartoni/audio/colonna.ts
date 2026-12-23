@@ -86,7 +86,7 @@ export function colonna(ep: Episodio, o: OpzColonna): Bus {
   if (o.brani) musicaR.mescola(o.brani, o.volBrani ?? 1);
 
   const fx = new Bus(tot + 5);
-  for (const s of suoni(ep)) effetto(fx, s.nome, s.tg, s.vol ?? 1, s.durata, s.ritmo);
+  for (const s of suoni(ep)) effetto(fx, s.nome, s.tg, s.vol ?? 1, s.durata, s.ritmo, s.colpi);
   const fxR = riverbero(fx, 0.12, 0.7, 0.4);
 
   const amb = new Bus(tot + 1);

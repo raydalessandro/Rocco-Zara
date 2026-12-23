@@ -7,6 +7,8 @@
 // c'è — altrimenti, o con --grammelot, in grammelot); con --narratrice le
 // riprese della voce narrante (voce/narrazione.json). Per leggere le riprese
 // serve ffmpeg.
+// Con --passi <file.json> (lo scrive cel/gira.ts) i passi suonano quando le zampe toccano terra:
+// { "s09": { "0": [0.1, 0.62, …] } } sono i colpi del primo suono di s09.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -67,6 +69,8 @@ async function main(): Promise<void> {
   const epV = conLeVoci(ep, narr, bat);
   if (epV.senzaRipresa.length) console.warn(`⚠ ${epV.senzaRipresa.length} pezzi di narrazione senza ripresa (restano solo scritti):\n  ${epV.senzaRipresa.join("\n  ")}`);
   if (epV.senzaRegistrazione.length) console.warn(`⚠ ${epV.senzaRegistrazione.length} battute senza registrazione (dette in grammelot):\n  ${epV.senzaRegistrazione.join("\n  ")}`);
+  const passi = arg("passi") ? (JSON.parse(readFileSync(arg("passi")!, "utf8")) as Record<string, Record<string, number[]>>) : {};
+  epV.inquadrature = epV.inquadrature.map((q) => (passi[q.id] ? { ...q, suoni: q.suoni?.map((s, n) => ({ ...s, colpi: passi[q.id][n] ?? s.colpi })) } : q));
   const voci = new Bus(durata(epV) + 3);
   battute(voci, epV.voci, VOCI);
   const file = new Map<string, Float32Array>();

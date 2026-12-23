@@ -77,6 +77,9 @@ export const regia: Regia = {
 - **Chi sta in una barca o nell'acqua** ha `finoA`: sotto quella quota y del mondo non si disegna. Il taglio è dritto,
   quindi davanti ci vuole qualcosa che lo copra (lo scafo, il pelo dell'acqua).
 - **Il peso** è `peso: true` sulla regia, da ep05 in tutte: ombre vere, zampe che non scivolano, terreno che cede. Si usa come dice `docs/PESO.md`.
+- **Il peso** è `peso: true` sulla regia: ombre vere, zampe che non scivolano, terreno che cede. Si usa come dice `docs/PESO.md`.
+- **I passi di Rocco** (`passi` nei `suoni` del copione) suonano quando le sue zampe toccano terra, entro la durata scritta: `gira.ts` lo
+  legge dalla regia. Dove non lo si vede camminare resta il `ritmo` del copione. Se cammina anche dopo, si allunga la durata.
 - **Un riflesso nell'acqua** è `riflesso` sull'attore: `{ y: 870, sfuma: 0.4 }` lo capovolge sotto quella quota; senza `y`
   l'acqua è vista dall'alto, da chi ci si specchia, e la figura resta dritta. `sfuma` e `onda` possono cambiare nel
   tempo, `solo: true` lascia il riflesso senza la figura. Prova: `cartoni/cel/prove/riflesso.ts`.

@@ -29,6 +29,8 @@ export interface Suono {
   durata?: number;
   /** Per i suoni ritmici: colpi (o cicli) al secondo, presi dall'andatura in scena. */
   ritmo?: number;
+  /** I colpi veri, in secondi dall'inizio del suono: li calcola chi gira, guardando le zampe. Con questi il ritmo non conta. */
+  colpi?: readonly number[];
 }
 
 /** L'aria di un'inquadratura, per la colonna sonora d'ambiente. */
