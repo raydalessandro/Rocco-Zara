@@ -94,14 +94,27 @@ export const titoliA = (titoli: readonly Titolo[], t: number): TitoloInQuadro[] 
     .filter((x) => x.forza > 0)
     .map(({ righe, forza }) => ({ forza, righe: righe.map((r, n) => ({ ...r, forza: clamp(forza * 1.4 - n * 0.2) })) }));
 
+type Ripresa = Pick<Scena, "id" | "durata" | "voci" | "titoli">;
+
 /** Il fotogramma (solo dati) di una scena al tempo t. Puro. */
-export function fotogrammaA(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci" | "titoli">, t: number): Fotogramma {
-  const q = Math.floor(t * DISEGNI + 1e-6) / DISEGNI;
+export function fotogrammaA(regia: Regia, s: Ripresa, t: number): Fotogramma {
   let n = regia.tagli.findIndex((x) => t < x.fino - 1e-6);
   if (n < 0) n = regia.tagli.length - 1;
+  const titoli = titoliA(s.titoli ?? [], t);
+  const f: Fotogramma = { ...nelTaglio(regia, s, t, n), ...(titoli.length ? { titoli } : {}) };
+  // si entra sfumando: il taglio di prima va avanti sotto, e se ne va piano
+  const sfuma = n > 0 ? (regia.tagli[n].sfuma ?? 0) : 0;
+  const k = sfuma > 0 ? (t - regia.tagli[n - 1].fino) / sfuma : 1;
+  return k < 1 - 1e-6 ? { ...f, uscente: { quadro: nelTaglio(regia, s, t, n - 1), forza: clamp(1 - k) } } : f;
+}
+
+/** Il quadro di un taglio al tempo t, senza titoli né dissolvenze. */
+function nelTaglio(regia: Regia, s: Ripresa, t: number, n: number): Fotogramma {
+  const q = Math.floor(t * DISEGNI + 1e-6) / DISEGNI;
   const taglio = regia.tagli[n];
   const da = n > 0 ? regia.tagli[n - 1].fino : 0;
-  const a = n === regia.tagli.length - 1 ? Math.max(s.durata, da) : taglio.fino;
+  // chi esce in dissolvenza finisce quando non si vede più: così la camera non si ferma a metà
+  const a = n === regia.tagli.length - 1 ? Math.max(s.durata, da) : taglio.fino + (regia.tagli[n + 1].sfuma ?? 0);
   const mondo = (regia.mondoDa ?? (fnv1a32(s.id) % 6000) / 10) + t;
   const battute: Battuta[] = s.voci.map((v) => ({ chi: v.chi, testo: v.testo, da: v.da, a: v.da + v.durata }));
   const i: Istante = {
@@ -113,7 +126,6 @@ export function fotogrammaA(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci
     bocca: (chi) => boccaDi(s.voci, chi, t),
     battute,
   };
-  const titoli = titoliA(s.titoli ?? [], t);
   const iq: Istante = { ...i, t: q, mondo: mondo - t + q, bocca: (chi) => boccaDi(s.voci, chi, q) };
   return {
     t,
@@ -132,7 +144,6 @@ export function fotogrammaA(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci
     cose: regia.cose?.(i) ?? [],
     ombre: regia.ombre?.(i) ?? [],
     velo: regia.velo?.(i) ?? null,
-    ...(titoli.length ? { titoli } : {}),
   };
 }
 
@@ -146,6 +157,11 @@ export function difetti(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci">, 
   regia.tagli.forEach((x, n) => {
     if (x.fino <= (n > 0 ? regia.tagli[n - 1].fino : 0)) out.add(`${s.id}: il taglio ${n + 1} finisce prima di cominciare`);
     if (n < regia.tagli.length - 1 && x.fino >= s.durata) out.add(`${s.id}: il taglio ${n + 1} finisce a ${x.fino}s, ma la scena dura ${s.durata.toFixed(1)}s`);
+    if (x.sfuma === undefined) return;
+    const da = n > 0 ? regia.tagli[n - 1].fino : 0;
+    const lungo = (n < regia.tagli.length - 1 ? x.fino : s.durata) - da;
+    if (n === 0) out.add(`${s.id}: il primo taglio non può sfumare: come si entra nella scena lo dice il copione (entrata)`);
+    else if (!(x.sfuma > 0 && x.sfuma <= lungo)) out.add(`${s.id}: il taglio ${n + 1} sfuma per ${x.sfuma}s, ma dura ${lungo.toFixed(1)}s`);
   });
   if (!regia.tagli.length) return [`${s.id}: nessun taglio`];
   const rotti = new Set<string>();

@@ -90,7 +90,7 @@ export interface Camera {
 export type Fuoco = "tutto" | "terra" | "figure";
 
 // -------------------------------------------------------------------- luce --
-export type NomeLuce = "albaFredda" | "giorno" | "tardoPomeriggio" | "tramonto" | "notteTempesta" | "albaLavata";
+export type NomeLuce = "albaFredda" | "giorno" | "tardoPomeriggio" | "tramonto" | "notteTempesta" | "albaLavata" | "notteLuna";
 
 export interface Luce {
   /** tinta delle ombre nette sui personaggi (moltiplica quella del pezzo; bianco = giorno) */
@@ -127,6 +127,8 @@ export interface Meteo {
   nebbia: number;
   /** sole sull'acqua, 0…1 */
   luccichii: number;
+  /** la piena: 0 (o niente) è l'acqua di sempre, 1 il punto più alto. La sentono i luoghi d'acqua */
+  piena?: number;
 }
 
 // ------------------------------------------------------------------- luogo --
@@ -169,6 +171,11 @@ export interface Taglio {
   fuoco?: Fuoco;
   /** i ciuffi sfocati davanti all'obiettivo (default: sì) */
   primoPiano?: boolean;
+  /**
+   * secondi di dissolvenza con cui si entra in questo taglio (senza: stacco netto). Comincia dove
+   * finisce il taglio di prima, che intanto va avanti sotto: tempi e voci non cambiano
+   */
+  sfuma?: number;
 }
 
 /** Una battuta della scena, coi tempi veri della voce. */
@@ -275,6 +282,8 @@ export interface Fotogramma {
   velo: Velo | null;
   /** solo dove ce ne sono: sopra a tutto */
   titoli?: TitoloInQuadro[];
+  /** solo durante una dissolvenza dentro la scena: il taglio che se ne va, e quanto si vede ancora (0..1) */
+  uscente?: { quadro: Fotogramma; forza: number };
 }
 
 // ----------------------------------------------------------------- disegno --

@@ -5,8 +5,8 @@
 
 import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
-import { type P, TAU, clamp, curva, curva3, lerp, ondeggia, palla } from "../../motore/numeri";
-import { ANCORE, type Colori, INK, OMBRA, PIEGA } from "./colori";
+import { type P, TAU, clamp, curva, curva3, lerp, mix, ondeggia, palla } from "../../motore/numeri";
+import { ANCORE, type Colori, FANGO, INK, OMBRA, PIEGA } from "./colori";
 import type { PosaRocco } from "./posa";
 import type { Spazio } from "./scheletro";
 
@@ -45,8 +45,11 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     felice = 0,
     bagnato = 0,
     vento = 0,
+    fango = 0,
   } = posa;
   const s = H.s;
+  // il fango sale dal basso: agli occhi arriva per ultimo
+  const infangato = clamp((fango - 0.62) / 0.15);
   const h = (x: number, y: number, z: number, r: number) => palla(H, [x, y, z], r);
   const linea = (P: readonly P[], k: number, col: string, punta?: P) => tratto(c, P.map((q) => H.pro(q)), w * k, col, punta);
 
@@ -115,6 +118,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
           c.fill(G);
           c.restore();
         } else tratto(c, [A(2, 6, -36), A(-3, 40, -40), A(-4, 74, -36)], w * 0.9, PIEGA);
+        C.addosso?.(c);
       },
     });
     // l'orlo di setole corte
@@ -157,6 +161,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
             if (H.gira([Math.sin(a), 0, Math.cos(a)])[2] > 0.12) giro.push(H.pro([x + r * Math.sin(a), y + 5 * Math.sin(a) + 6 * Math.cos(a), z + r * 0.8 * Math.cos(a)]));
           if (giro.length > 2) tratto(c, giro, w * 0.8, "rgba(104,78,52,.6)");
         }
+        C.addosso?.(c);
         if (bagnato > 0) tratto(c, CORNO.slice(1, 4).map(([x, y, z, r]) => H.pro([x + r * 0.35, y, z + r * 0.8])), 5 * s, `rgba(255,255,255,${0.6 * bagnato})`);
       },
     });
@@ -167,7 +172,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
   // ------------------------------------------------------------ cranio e muso
   const mas = bocca * 20;
   const J = new Forma().gusci([h(0, 82 + mas, 98, 48), h(0, 66, 40, 58)]);
-  if (bocca > 0.05) pezzo(pn, J, { base: C.lontana, ombra: OMBRA, w, ink: INK, luce: [8 * s, -6 * s] });
+  if (bocca > 0.05) pezzo(pn, J, { base: C.lontana, ombra: OMBRA, w, ink: INK, luce: [8 * s, -6 * s], deco: C.addosso });
   const K = new Forma()
     .gusci([h(-10, -12, 0, 99), h(10, -12, 0, 99), h(-42, 38, 34, 62), h(42, 38, 34, 62)])
     .gusci([h(-38, 30, 36, 62), h(38, 30, 36, 62), h(-27, 54, 112, 49), h(27, 54, 112, 49), h(0, 22, 104, 50)])
@@ -190,9 +195,10 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       };
       const chiaro = [1, 3, 5].map((i) => parseInt(C.chiaro.slice(i, i + 2), 16)).join(",");
       if (H.gira([0, 0, 1])[2] > -0.2) alone(H.pro([0, 74, 128]), 88 * s, chiaro, 1);
+      C.addosso?.(c);
       for (const d of [-1, 1]) {
         const n = H.gira([d * 0.75, 0, 0.65])[2];
-        if (n > 0.1) alone(H.pro([d * 76, 38, 62]), 36 * s, "206,112,88", 0.32 * clamp(n * 2) * (1 - 0.4 * bagnato));
+        if (n > 0.1) alone(H.pro([d * 76, 38, 62]), 36 * s, "206,112,88", 0.32 * clamp(n * 2) * (1 - 0.4 * bagnato) * (1 - 0.8 * infangato));
         if (n < 0.1) continue;
         // sotto l'occhio, la guancia, il lato del muso
         linea([[d * 54, 34, 94], [d * 74, 36, 72], [d * 90, 24, 44]], 0.9, PIEGA);
@@ -318,7 +324,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
         gy,
         iride: "#80664a",
         iride2: "#3f3022",
-        pelle: C.base,
+        pelle: mix(C.base, FANGO.scuro, 0.8 * infangato),
         ink: "#241914",
         w,
         pup,

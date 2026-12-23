@@ -104,6 +104,19 @@ export const TAVOLOZZE: Record<NomeLuce, Tavolozza> = {
     foschia: { colore: "#f6f1e2", forza: 0.6 },
     terra: { sat: 1.06, verso: "#9cc4a0", k: 0.1, chiaro: 1.05 },
   },
+  notteLuna: {
+    lato: 1,
+    cielo: {
+      ombra: [[0, "#4a5f94"], [0.4, "#6079ac"], [0.75, "#87a0c6"], [1, "#b4c6da"]],
+      sole: [[0, "#546ba0"], [0.4, "#7189b8"], [0.75, "#9db4d2"], [1, "#c8d6e2"]],
+    },
+    sole: null,
+    nuvole: { tipo: "strisce", ombra: "#7288b4", fondo: "#5f75a2", mezza: "#a2b4d2", luce: "#dfe7f2" },
+    acqua: [[0, "#c2d0de"], [0.3, "#7f98be"], [1, "#455d8c"]],
+    riflesso: "#eef3f8",
+    foschia: { colore: "#b6c6dc", forza: 0.6 },
+    terra: { sat: 0.5, verso: "#7688b4", k: 0.3, chiaro: 1.08 },
+  },
 };
 
 /** Porta un colore di terra (scritto com'è di giorno) nella luce data. */
