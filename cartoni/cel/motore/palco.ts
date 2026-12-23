@@ -153,6 +153,13 @@ export class Palco {
       R.drawImage(F.canvas, 0, 0);
       R.globalCompositeOperation = "destination-out";
       R.drawImage(F.canvas, -d * f.luce.lato, d * 0.75);
+      // dove il quadro taglia la figura non c'è un bordo da illuminare: sulle due strisce
+      // rimaste scoperte la sagoma si sposta solo lungo la striscia
+      const [sx, sy] = [Math.ceil(d), Math.ceil(d * 0.75)];
+      const x = f.luce.lato > 0 ? pw - sx : 0;
+      R.drawImage(F.canvas, x, 0, sx, ph - sy, x, sy, sx, ph - sy);
+      R.drawImage(F.canvas, f.luce.lato > 0 ? sx : 0, 0, pw - sx, sy, f.luce.lato > 0 ? 0 : sx, 0, pw - sx, sy);
+      R.fillRect(x, 0, sx, sy);
       R.globalCompositeOperation = "source-in";
       R.fillStyle = f.luce.filo.colore;
       R.fillRect(0, 0, pw, ph);
