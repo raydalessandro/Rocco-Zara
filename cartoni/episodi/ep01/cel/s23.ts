@@ -17,7 +17,7 @@ function attori(i: Istante): Attore[] {
   const c = rampa(i.t, resto.da - 0.3, resto.da + 0.2);
   return [
     att("rocco", R_PIETRA, CONCA, { ...R, testaYaw: lerp(-0.5, -0.74, g), testaPitch: lerp(0.4, 0.16, g), gx: lerp(-0.2, -0.5, g), gy: lerp(0.9, 0.4, g), pena: 0.2 * c, sorriso: 0.12, abbassa: 0.25 * (1 - g) }),
-    att("zara", Z_PIETRA, CONCA, { ...Z, involto: 0, testaPitch: lerp(0.12, -0.2, g), gy: lerp(0.7, -0.5, g) }),
+    att("zara", Z_PIETRA, CONCA, { ...Z, testaPitch: lerp(0.12, -0.2, g), gy: lerp(0.7, -0.5, g) }),
   ];
 }
 
