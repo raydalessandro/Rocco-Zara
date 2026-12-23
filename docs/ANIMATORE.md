@@ -89,7 +89,8 @@
 
 Un episodio nuovo nasce dalla sua prosa approvata con
 `npx tsx cartoni/render/nuovo.ts --episodio epNN` (un'inquadratura per pagina, le
-frasi della pagina pronte da citare, due pupazzi fermi sul palco): da lì si fa regia.
+frasi della pagina pronte da citare). Le immagini si fanno poi scena per scena in
+`cartoni/episodi/epNN/cel/` ([`CEL.md`](CEL.md)).
 
 ## 1. Il copione (`cartoni/episodi/<id>/copione.ts`)
 
@@ -105,7 +106,7 @@ Un episodio è una lista di **inquadrature**. Ognuna dichiara:
 | `titoli` | testa e coda (non citazioni) | niente nomi reali |
 | `suoni` | effetti a tempo locale (`nome`, `vol`, `durata`, `ritmo`) | il `ritmo` dei passi viene dall'andatura in scena |
 | `ambiente` | `vento`, `pioggia`, `lago` per la colonna d'ambiente; `grilli` (ep03), `rane` e `corrente` (ep04) dove servono | — |
-| `disegna(t, defs, v)` | restituisce `{ cam, livelli, velo? }` | funzione **pura** di `t` |
+| `disegna(t, defs, v)` | restituisce `{ cam, livelli, velo? }` | funzione **pura** di `t`; solo nella prima versione: da ep05 le immagini stanno in `cel/` e qui non si mette |
 
 Il terzo argomento `v` (InScena) porta la scena viva: `v.bocca("zara")` è la bocca di
 chi sta parlando adesso (0..1, dalle sillabe della sua battuta), `v.t` il **tempo vero**
@@ -458,8 +459,9 @@ schermo) la vita va sui livelli a schermo. Costa una seconda chiamata a `disegna
 - **La narratrice la leggerà Ray** (23/12/2026: per ora resta `sibilia`). L'elenco dei pezzi è
   `episodi/ep01/voce/da_leggere.md` (`narra.ts --episodio ep01 --elenco`); le registrazioni si
   mettono con `--importa <cartella>` dopo aver messo `voce: "ray"` alla narratrice in
-  `voce.json`: le durate sono quelle vere, e i tempi delle scene le seguono. Fino ad allora
-  non si registra altra narrazione: gli episodi in `rimandati` tengono la voce di prima.
+  `voce.json`: le durate sono quelle vere, e i tempi delle scene le seguono. Intanto
+  gli episodi si producono con `sibilia`. Se cambiano solo gli id delle scene e non le parole, le
+  riprese si rimettono al loro posto con `--riaccorda`, senza rileggere.
 - **Il timbro si corregge nel missaggio**, non nelle riprese: una candidata può avere il suo
   `calore` con un `timbro` (taglia-bassi, campane, acuti). Si guarda lo spettro accanto a
   quello di una voce naturale: `sibilia` aveva 10 dB in meno sopra i 1200 Hz («sembra al

@@ -92,6 +92,15 @@ const PROVA: Episodio = {
 };
 
 describe("cartoni — determinismo", () => {
+  it("un'inquadratura senza `disegna` (motore nuovo) prende le voci e i tempi come le altre; se la si chiede alla prima versione, dice dove si gira", () => {
+    const senza: Episodio = { ...PROVA, inquadrature: PROVA.inquadrature.map(({ disegna: _, ...q }) => q) };
+    const [a, b] = [PROVA, senza].map((ep) => conVoce(ep, { voci: VOCI }));
+    expect(b.inquadrature.every((q) => q.disegna === undefined)).toBe(true);
+    expect(scaletta(b).map((p) => [p.inizio, p.fine])).toEqual(scaletta(a).map((p) => [p.inizio, p.fine]));
+    expect(b.voci).toEqual(a.voci);
+    expect(() => fotogramma(b, 1)).toThrow(/cel\/gira/);
+  });
+
   it("stesso tempo → stesso fotogramma, byte per byte (anche con le voci)", () => {
     for (const ep of [PROVA, conVoce(PROVA, { voci: VOCI })]) {
       const sc = scaletta(ep);
@@ -339,13 +348,13 @@ describe("cartoni — pupazzi e camera vivi (il movimento)", () => {
     const macro: Inquadratura = { ...ferma, id: "m", disegna: () => ({ cam: { x: 0, y: 0, zoom: 1 }, livelli: [{ id: "a", contenuto: "<g/>", schermo: true }] }) };
     let mossa = 0;
     for (const t of [0.5, 1.7, 3.1]) {
-      const c = cameraViva(ferma, ferma.disegna(t, new Defs(), { t, bocca: () => 0 }), t);
+      const c = cameraViva(ferma, ferma.disegna!(t, new Defs(), { t, bocca: () => 0 }), t);
       mossa = Math.max(mossa, Math.abs(c.x - 100) * 1.5, Math.abs(c.y + 50) * 1.5);
       expect(Math.abs(c.x - 100) * 1.5).toBeLessThanOrEqual(6);
-      expect(cameraViva(fissa, fissa.disegna(t, new Defs(), { t, bocca: () => 0 }), t)).toEqual({ x: 100, y: -50, zoom: 1.5, fissa: true });
-      const k = cameraViva(corre, corre.disegna(t, new Defs(), { t, bocca: () => 0 }), t);
+      expect(cameraViva(fissa, fissa.disegna!(t, new Defs(), { t, bocca: () => 0 }), t)).toEqual({ x: 100, y: -50, zoom: 1.5, fissa: true });
+      const k = cameraViva(corre, corre.disegna!(t, new Defs(), { t, bocca: () => 0 }), t);
       expect(Math.abs(k.x - (100 + 400 * t)) * 1.5).toBeLessThan(0.05);
-      const m = cameraViva(macro, macro.disegna(t, new Defs(), { t, bocca: () => 0 }), t);
+      const m = cameraViva(macro, macro.disegna!(t, new Defs(), { t, bocca: () => 0 }), t);
       expect(m.vitaSchermo).toBeDefined();
       expect(m.x).toBe(0);
     }
