@@ -3,6 +3,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { alla, detta, leonessa, quadro, rocco, testa } from "./comune";
 import { BAGNATO, L, R, fila } from "./s17";
@@ -22,7 +23,7 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "conca_molo_rotto",
     fondale: "tramonto",
@@ -45,4 +46,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "leonessa", gesto: "fierezza", su: "pazienza", dopo: 0 }, { chi: "rocco", gesto: "capisce", su: "Solo fermo", dopo: 0.3 }, { chi: "leonessa", gesto: "dubbio", su: "il minimo", forza: 0.6 }] },
-);
+));

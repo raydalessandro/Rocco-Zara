@@ -3,6 +3,7 @@ import { PALO, PORTA } from "../../../cel/luoghi/forterocca_piazza";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { gracchi, muto, riccio, rocco, zara } from "./comune";
 
@@ -19,7 +20,7 @@ function attori(i: Istante): Attore[] {
     rocco(i, 3300, 1580, { yaw: -2.75, testaYaw: -2.8, testaPitch: -0.12 }),
   ];
 }
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   luogo: "forterocca_piazza",
   fondale: "giorno",
   cielo: 6,
@@ -39,4 +40,4 @@ export const regia: Regia = recita({
   luce: (i) => luceFilm("ep05", "s05", i.t / i.durata),
   meteo: () => ({ vento: 0.4 }),
   attori,
-});
+}));

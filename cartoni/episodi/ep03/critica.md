@@ -15,3 +15,13 @@ ascoltato**: dell'audio sono misurati volumi, silenzi e il momento in cui cadono
 ## Si tiene
 
 s03: la lince che passa resta un attimo dietro la testa di Zara. È quello che racconta la frase, e dura meno di un secondo.
+
+## Secondo giro, sulla versione rigirata (23/12/2026)
+
+| Dove | Che cosa si vedeva |
+|---|---|
+| s03, s06, s16 | Chi camminava verso sinistra muoveva le zampe all'indietro. |
+| s02, s04, s07, s08, s23b | I balzi erano archi senza peso: ora si carica, stacca, assorbe. |
+| s12, s16 | Rocco e Zara si giravano a zampe ferme: ora fanno i passi. |
+| s11a, s12 e tutte quelle sul molo | L'ombra portata cadeva nell'aria accanto al molo. Ora resta sotto le figure. |
+| s24 | Dopo «la cosa sotto il gesto» il volto di Zara sembrava seccato: malinconia al posto di tenerezza. |

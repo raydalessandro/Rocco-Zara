@@ -281,7 +281,7 @@ const SCENE: Inquadratura[] = [
     ],
     ambiente: { vento: 0.15, corrente: 0.12, lago: 0.2 },
     suoni: [
-      { t: 0, nome: "passi", durata: 2.6, vol: 0.12 },
+      { t: 1.2, nome: "passi", durata: 3.7, vol: 0.12 },
     ],
   },
   {

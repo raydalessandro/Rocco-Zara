@@ -1,5 +1,6 @@
 // s16 · Peso, zampa (p.12): solo zampe, da vicino, tutte allo stesso tempo.
 import { passoLince } from "../../../cel/cast/lince/posa";
+import { luogo as rivalba } from "../../../cel/luoghi/rivalba";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { gira, type Attore, MASSI, linceFerma, quando, scena } from "./comune";
 
@@ -22,6 +23,6 @@ export const regia = gira("s16", {
       const d = V * i.t;
       const x = M.x + 200 - k * 345 + d * 0.94;
       // stessa fase per tutte: è questo il ritmo
-      return { chi: "lince", x, y: M.y + 4 + Math.abs(x - M.x) * 0.045, posa: { ...linceFerma(i, 1, seme, []), yaw: 1.2, testaYaw: 1.1, passo: passoLince(d) + 0.01, porta: k % 2 ? "cucciolo" : undefined } };
+      return { chi: "lince", x, y: rivalba.terra(x), posa: { ...linceFerma(i, 1, seme, []), yaw: 1.2, testaYaw: 1.1, passo: passoLince(d) + 0.01, porta: k % 2 ? "cucciolo" : undefined } };
     }).reverse(),
 });
