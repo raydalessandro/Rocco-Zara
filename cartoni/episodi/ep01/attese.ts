@@ -27,6 +27,8 @@ export const ATTESA: Readonly<Record<string, number>> = {
   s25: 1.4,
 };
 
+type Resto = Parameters<NonNullable<Inquadratura["disegna"]>> extends [number, ...infer R] ? R : never;
+
 /** Un'inquadratura del copione con la sua attesa in testa: tutto quello che ha un tempo arriva dopo. */
 export function conAttesa(q: Inquadratura): Inquadratura {
   const d = ATTESA[q.id];
@@ -43,7 +45,7 @@ export function conAttesa(q: Inquadratura): Inquadratura {
       const prima = Math.floor((s.t + d) * s.ritmo + 1e-6) / s.ritmo;
       return { ...s, t: s.t + d - prima, durata: s.durata + prima };
     }),
-    disegna: (t, defs, v) => q.disegna(t - d, defs, v),
+    ...(q.disegna ? { disegna: (t: number, ...resto: Resto) => q.disegna!(t - d, ...resto) } : {}),
   };
 }
 
