@@ -3,9 +3,11 @@
 import { describe, expect, it } from "vitest";
 import { appoggi as rocco } from "../cartoni/cel/cast/rocco/appoggi";
 import { appoggi as zara } from "../cartoni/cel/cast/zara/appoggi";
+import { luogo as rivalba } from "../cartoni/cel/luoghi/rivalba/index";
+import { passoZara } from "../cartoni/cel/cast/zara/posa";
 import type { Appoggi, Attore, Regia } from "../cartoni/cel/motore/contratti";
 import { LUCI } from "../cartoni/cel/motore/luci";
-import { type Terreno, conPeso, scivolate } from "../cartoni/cel/motore/peso";
+import { type Terreno, conPeso, malferme, scivolate } from "../cartoni/cel/motore/peso";
 import { DISEGNI, fotogrammaA } from "../cartoni/cel/motore/ripresa";
 import { affonda } from "../cartoni/cel/motore/terreno";
 
@@ -92,5 +94,50 @@ describe("cartoni — il peso", () => {
       expect(tagli(tipo).flat().every(Number.isFinite), tipo).toBe(true);
     }
     expect([...tagli("duro"), ...tagli("erba")]).toEqual([]);
+  });
+});
+
+describe("cartoni — le zampe sul terreno", () => {
+  // Zara dalla passerella ai massi, fino oltre quello alto
+  const R = { id: "sYY", durata: 14, voci: [] };
+  const V = 190;
+  const T2: Terreno = { piedi: { zara: { appoggi: zara as Appoggi, scala: 1.5 } }, terra: { rivalba: rivalba.terra }, tratti: { rivalba: rivalba.tratti } };
+  const strada = (terreno: boolean): Regia => ({
+    luogo: "rivalba",
+    peso: true,
+    terreno,
+    tagli: [{ fino: 99 }],
+    camera: () => ({ x: 2000, y: 900, z: 1 }),
+    luce: () => LUCI.giorno,
+    attori: ({ t }): Attore[] => [{ chi: "zara", x: 1000 + V * t, y: rivalba.terra(1000 + V * t), posa: { inPiedi: 1, yaw: 1.2, passo: passoZara((V * t) / Math.sin(1.2)) + 0.01 } as Attore["posa"] }],
+  });
+  const fine = R.durata * DISEGNI;
+
+  it("sui massi nessuna zampa scivola, si stacca o regge sul vuoto, e la strada resta della regia", () => {
+    const r = strada(true);
+    const ff = conPeso(r, R, T2, 0, fine);
+    expect(malferme(ff, r, T2)).toEqual([]);
+    ff.forEach((f, k) => expect(f.attori[0].x).toBeCloseTo(1000 + (V * k) / DISEGNI, 6));
+    // il corpo non vola: da un disegno all'altro sale e scende di poco
+    ff.slice(1).forEach((f, k) => expect(Math.abs(f.attori[0].y - ff[k].attori[0].y)).toBeLessThan(20));
+  });
+
+  it("la prova si accorge di una zampa tolta dal suo posto", () => {
+    const r = strada(true);
+    const ff = conPeso(r, R, T2, 0, fine).map((f, k) => (k < 100 || k > 110 ? f : { ...f, attori: f.attori.map((a) => ({ ...a, y: a.y - 30 })) }));
+    expect(malferme(ff, r, T2).map((v) => v.che)).toContain("stacca");
+  });
+
+  it("un pezzo della scena è uguale alla scena intera, ed è fatto solo di dati", () => {
+    const tutti = conPeso(strada(true), R, T2, 0, fine);
+    expect(conPeso(strada(true), R, T2, 120, 200)).toEqual(tutti.slice(120, 200));
+    expect(JSON.parse(JSON.stringify(tutti[150]))).toEqual(tutti[150]);
+  });
+
+  it("spento, non lascia traccia", () => {
+    for (const f of conPeso(strada(false), R, T2, 0, 48)) {
+      expect(f.peso).not.toHaveProperty("terreno");
+      expect(f.attori[0].posa).not.toHaveProperty("piante");
+    }
   });
 });

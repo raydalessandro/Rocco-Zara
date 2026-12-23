@@ -82,7 +82,7 @@ export const regia: Regia = {
   fianco gira, e da un certo punto se ne vede il dentro. Davanti va solo quello che mostra il fuori, a riquadri dello
   stesso verso (un contorno che si ripiega resta bucato). Esempio: `scafoDi` in `inserti/barca/bordo.ts`; la prova da
   tutte le direzioni è `inserti/barca/giro.ts`, il controllo `test/cartoni.barca.test.ts`.
-- **Il peso** è `peso: true` sulla regia, da ep05 in tutte: ombre vere, zampe che non scivolano, terreno che cede. Si usa come dice `docs/PESO.md`.
+- **Il peso** è `peso: true` sulla regia, da ep05 in tutte: ombre vere, zampe che non scivolano, terreno che cede. Con `terreno: true` le zampe si posano sul terreno del luogo, sassi e vuoti compresi. Si usano come dice `docs/PESO.md`.
 - **Un salto** si fa con `salta(t, { stacco, da, a, alto })` (`motore/salto.ts`): dà posto, volo, carica e atterraggio che assorbe, a ogni
   secondo. Per Zara la posa la dà `posaSalto` (`cast/zara/salto.ts`). In volo e sulle pietre `appoggia: false`. Esempio: `prove/salto.ts`.
 - **La coda che resta indietro** è `inerzia: true` sulla regia: negli strappi, nelle frenate e negli atterraggi la coda arriva dopo il
