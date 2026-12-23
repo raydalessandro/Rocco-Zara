@@ -81,3 +81,13 @@ suono e immagine insieme in otto scene, scarto zero. Non ascoltato.
   s15b (Zara che si gira), s18 (Rocco che si pianta).
 - Montato: 7′02″ (421,7 s), −18,0 LUFS, picco −1,2 dBFS; guardato un fotogramma ogni 2,4 secondi. Non ascoltato.
 - **Nessun salto aggiunto**: in ep01 Zara non salta mai, e inventarlo cambiava la storia.
+
+## Quinto giro, 23/12/2026: dalla critica del film
+
+Corrette nelle regie, ancora da rigirare a grandezza piena nella rigenerazione unica del film.
+
+- **s14 (I2)**: l'indomani Zara si ferma un passo prima: il suo muso e quello di Rocco non si toccano più.
+- **s21 (I3)**: sull'involto c'è solo Zara, senza Rocco e la gazza tagliati dai bordi; il lago comincia senza la gazza.
+- **s23, s24 (O8)**: Zara tiene l'involto e la tracolla anche mentre la corda è sulla pietra, come in s07.
+- **s21, s22 (S6)**: Zara sta un poco più a sinistra, il muso di Rocco non le tocca l'orecchio. In s21 via l'ombra delle zampe
+  di Rocco, che cadeva sulle canne davanti; resta la sua ombra a terra. La gazza che resiste è inquadrata un poco più a sinistra.

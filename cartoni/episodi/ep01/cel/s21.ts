@@ -8,7 +8,7 @@ import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { batti, clamp, lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
-import { RIVA_Y, R_RIVA, Z_RIVA, att, ombre, roccoSta, zaraSta } from "./tempesta";
+import { RIVA_Y, R_RIVA, TRA_LE_CANNE, Z_RIVA, att, ombre, roccoSta, zaraSta } from "./tempesta";
 import { GIORNO, rigira } from "./rigiro";
 
 const INVOLTO = 2;
@@ -57,7 +57,7 @@ function iDue(i: Istante): Attore[] {
   // sull'involto lei si stringe appena
   const mio = i.taglio.n === INVOLTO ? rampa(i.taglio.u, 0.25, 0.6) : 0;
   return [
-    att("rocco", R_RIVA, RIVA_Y, { ...R, testaYaw: lerp(-0.85, -0.2, via), testaPitch: 0.02 - 0.1 * via, gx: lerp(-0.4, 0.4, via), gy: -0.4, pena: 0.1, sorriso: 0.1 }),
+    att("rocco", R_RIVA, RIVA_Y, { ...R, testaYaw: lerp(-0.85, -0.2, via), testaPitch: 0.02 - 0.1 * via, gx: lerp(-0.4, 0.4, via), gy: -0.4, pena: 0.1, sorriso: 0.1 }, TRA_LE_CANNE),
     att("zara", Z_RIVA, RIVA_Y, { ...Z, yaw: 0.3, testaYaw: lerp(-0.55, 0.5, via) + 0.12 * mio, testaPitch: -0.24, gx: lerp(-0.45, 0.4, via), gy: -0.55, collo: -0.15 * mio, sorriso: 0 }),
   ];
 }
@@ -75,7 +75,7 @@ export const regia: Regia = rigira(dopoAttesa("s21", {
       [[P.x - 80, P.y - 60, 2.1], [P.x - 70, P.y - 65, 2.25]],
       [[2830, 890, 0.7], [2850, 890, 0.73]],
       [[Z_RIVA - 30, 965, 1.6], [Z_RIVA - 60, 945, 1.75]],
-      [[1230, 930, 1.1], [1420, 870, 0.82]],
+      [[1100, 930, 1.1], [1420, 870, 0.82]],
     ] as const;
     if (n < VIA) {
       const [a, b] = mosse[n];
@@ -83,12 +83,13 @@ export const regia: Regia = rigira(dopoAttesa("s21", {
     }
     // stretta su di lei che resiste; poi si allarga e la lascia andare
     const k = rampa(i.t, parte(i) - 0.1, parte(i) + 1.2);
-    return respiro({ x: lerp(P.x - 90, 2880, k), y: lerp(P.y - 40, 800, k), z: lerp(2.0, 0.7, k) }, i.mondo);
+    return respiro({ x: lerp(P.x - 150, 2880, k), y: lerp(P.y - 40, 800, k), z: lerp(2.0, 0.7, k) }, i.mondo);
   },
   luce: (i) => mescolaLuce(LUCI.albaLavata, GIORNO, i.taglio.n < LAGO ? 0.15 : 0.15 + 0.3 * rampa(i.t, i.battute[2].da, i.battute[2].da + 2.5)),
   meteo: (i) => ({ vento: 0.18, nebbia: 0.2, luccichii: i.taglio.n < LAGO ? 0.1 : 0.1 + 0.9 * rampa(i.t, i.battute[2].da, quando(i.battute[2], "mille")) }),
-  attori: (i) => [gazza(i), ...iDue(i)],
-  ombre: () => ombre(R_RIVA, RIVA_Y, Z_RIVA),
+  // sull'involto c'è solo lei: gli altri due entrerebbero a pezzi, dai bordi
+  attori: (i) => (i.taglio.n === INVOLTO ? iDue(i).slice(1) : [gazza(i), ...iDue(i)]),
+  ombre: (i) => (i.taglio.n === INVOLTO ? [] : ombre(R_RIVA, RIVA_Y, Z_RIVA)),
 }), [
   { chi: "zara", gesto: "allerta", su: "poi l'involto" },
 ]);
