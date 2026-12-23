@@ -28,4 +28,5 @@ cammina segue il bordo già costruito. I rumori sono in `suoni` di ogni scena e 
 
 ## Consuntivo
 
-DA_SCRIVERE
+Montato il 23/12/2026: 27 scene, 6′29″ (sette secondi sono la coda, che nel film non c'è). −18,3 LUFS. Render: circa 40 minuti in 1080p (4
+processori, un processo per scena), più 5 di montaggio.
