@@ -1,0 +1,30 @@
+# ep01 — critica del montato intero
+
+Primo giro, 23/12/2026. Montato: `main` + PR 81 (s01-s10) + PR 82 (s16-s26) + voci di `claude/project-thread-mjiq0a`,
+6′43″. I secondi sono dell'episodio intero; tra parentesi quelli della scena. Guardato un fotogramma al secondo, poi
+più fitto nei punti dubbi. **Non ascoltato**: dell'audio sono misurati solo i volumi.
+
+## Correzioni, dalla più grave
+
+| N. | Secondo | Che cosa si vede | Gravità | Reparto |
+|---|---|---|---|---|
+| 1 | 4:27-4:54 (s18-s19) | La voce dice che l'ombra di Rocco «diventò un posto» e Zara dice «al sicuro», ma Zara sta seduta davanti a lui, dalla parte di chi guarda, e la pioggia le cade addosso e le passa sul muso come sul resto del quadro. Il riparo di roccia accanto è vuoto. Senza audio non si capisce che è protetta. | blocca | regia, blocco 3 |
+| 2 | 5:24,2-5:25,4 (s21, da 14,3) | Cècca vola via passando dietro la testa di Rocco: per un secondo gli spuntano coda, ali e becco dalla testa. | da correggere | regia, blocco 3 |
+| 3 | 5:18,2-5:22 (s21, da 8,3) | «Mille luccichii insieme»: sul lago si vedono pochi trattini chiari, quasi come nelle altre scene. Non si capisce a che cosa Cècca resiste. | da correggere | regia, blocco 3, con luoghi |
+| 4 | 4:30,9-4:33 (s18) · 5:16,5-5:18 (s21) · 5:29-5:34 (s22) · 5:41-5:45 (s24) | Teste tagliate male: a Zara il bordo taglia fronte e orecchie, a Rocco taglia l'occhio a metà. | da correggere | regia, blocco 3 |
+| 5 | 5:49,5-5:51 (s24) · 4:12,5 (s16) | Zara seduta: la coda lascia le zampe e resta un pezzo a righe appoggiato sulla coscia, staccato dal corpo; in s16 sparisce. | da correggere | regia, blocco 3 (`coda` a metà da seduta) |
+| 6 | 2:24-2:33 (s12, da 0 a 9) | Prima del CRACK il ramo sembra già spezzato: l'erba ne copre il centro e si vedono due pezzi. | da correggere | regia, blocco 2 |
+| 7 | 0:23,8-0:27 (s03) | Tre secondi di Zara senza testa, tagliata alle spalle contro il bordo sinistro, mentre la voce parla dell'erba. | da correggere | regia, blocco 1 |
+| 8 | 1:57-1:59 (s09, ultimo taglio) | Dal giorno pieno su Rocco si stacca su Zara in luce di tramonto, e la scena dopo è di nuovo giorno pieno: sembra un errore di luce. | rifinitura | regia, blocco 1 |
+
+## Le giunte fra i blocchi
+
+- s10 → s11 (2:16): nero, stessa luce di giorno prima e dopo. Tiene.
+- s15c → s16 (3:57): dal tramonto al giorno in dissolvenza, con la musica già finita. Si legge come il giorno dopo.
+- Volume: −19,5 LUFS, 5,3 LU di escursione, nessun gradino fra i blocchi.
+- Titoli di testa e di coda: leggibili, stesso carattere, nessuna figura sotto.
+
+## Che cosa funziona e non si tocca
+
+La corsa di Zara, la pietra e la corda da vicino, le zampe di Rocco, il canneto, la sera di s15c, il fronte di
+tempesta che avanza alle loro spalle, l'alba, la partenza sulla canzone.
