@@ -10,7 +10,7 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, type Pezzo, pezzo } from "../../motore/inchiostro";
 import { type P, clamp, lerp } from "../../motore/numeri";
-import { type Vista, pezzoNascente } from "../zara/pelle";
+import { type Vista, pezzoNascente, servizio } from "../zara/pelle";
 
 /** Quanto sporge dal tronco una sfera dell'arto: 0 è dentro o dietro, 1 è tutta fuori. `sopra`: ha il tronco sotto di sé. */
 function sporge(V: Vista, tronco: readonly (readonly number[])[], q: P): { e: number; sopra: boolean } {
@@ -79,3 +79,89 @@ export function esce(pn: Penna, A: Attacco, o: Pezzo): void {
   // comincia un poco prima della spalla, dalla parte opposta alla mano
   pezzoNascente(pn, A.sopra, o, [x - ((A.a[0] - x) / l) * r * 0.6, y - ((A.a[1] - y) / l) * r * 0.6], A.a);
 }
+
+/** Un punto della pelle si vede, o il corpo gli passa davanti? Per cinghie e collari: un giro non passa mai sopra la groppa. */
+export function inVista(V: Vista, tronco: readonly P[], p: P, soglia = 3): boolean {
+  const [x, y, z, k] = V.pro(p);
+  return aSchermo(V, tronco).every(([a, b, c, r]) => {
+    const d2 = r * r - (x - a) ** 2 - (y - b) ** 2;
+    return d2 <= 0 || c + Math.sqrt(d2) < z + soglia * k;
+  });
+}
+/** Il tratto più lungo di un giro che si vede tutto di fila. */
+export function trattoInVista(V: Vista, tronco: readonly P[], giro: readonly P[], soglia?: number): number[][] {
+  let [meglio, ora]: [P[], P[]] = [[], []];
+  for (const p of giro) {
+    if (inVista(V, tronco, p, soglia)) ora.push(p);
+    else ora = [];
+    if (ora.length > meglio.length) meglio = ora;
+  }
+  return meglio.map((p) => V.pro(p));
+}
+
+/** Una coda nasce dalla groppa come un arto: `sotto` intera sotto il tronco, `sopra` solo di spalle, senza il capo tondo. */
+export function coda(pn: Penna, V: Vista, tronco: readonly P[], C: readonly P[], o: Pezzo): { sotto(): void; sopra(): void } {
+  const A = attacca(V, tronco, C);
+  return {
+    sotto: () => pezzo(pn, A.sotto, o),
+    sopra: () => {
+      if (!A.sopra) return;
+      const n = C.length - 1;
+      const [q, m] = [V.pro(C[0]), V.pro(C[Math.max(1, Math.round(n * 0.45))])];
+      const r = C[0][3] * q[3];
+      const l = Math.hypot(m[0] - q[0], m[1] - q[1]);
+      // guardata d'infilata non ha un verso: affiora dall'alto, come cade il pelo
+      const u = l > r * 0.4 ? [(m[0] - q[0]) / l, (m[1] - q[1]) / l] : [0, 1];
+      if (A.nasce) pezzoNascente(pn, A.sopra, o, [q[0] - u[0] * r * 0.9, q[1] - u[1] * r * 0.9], [q[0] + u[0] * r * 0.9, q[1] + u[1] * r * 0.9]);
+      else esce(pn, A, o);
+    },
+  };
+}
+
+/**
+ * Di spalle, a quattro zampe: la testa sta di là dal collo, e il collo di là dalla groppa. Si disegna il corpo, poi
+ * la testa, poi si ripassa il corpo SENZA collo, solo dove copre la testa. Così il collo non finisce mai a cappuccio.
+ */
+export function oltreIlDorso(pn: Penna, testa: Forma | null, tronco: (pn: Penna) => void): void {
+  if (!testa) return;
+  // un filo più larga della testa: anche il suo contorno va coperto
+  const larga = new Path2D();
+  const w = pn.w * 1.8;
+  for (let i = 0; i < 12; i++) larga.addPath(testa.p, new DOMMatrix([1, 0, 0, 1, Math.cos((i / 6) * Math.PI) * w, Math.sin((i / 6) * Math.PI) * w]));
+  larga.addPath(testa.p);
+  // su una tela a parte, ritagliata una volta sola: un clip dal vivo lascerebbe un filo d'inchiostro lungo il taglio
+  const { c } = pn;
+  const L = servizio(pn);
+  const m = c.getTransform();
+  const og = (w * 2 + 4) * m.a;
+  const pende = [testa.b[0] * m.b, testa.b[2] * m.b];
+  const x0 = Math.max(0, Math.floor(testa.b[0] * m.a + m.e - og));
+  const y0 = Math.max(0, Math.floor(testa.b[1] * m.d + Math.min(...pende) + m.f - og));
+  const x1 = Math.min(c.canvas.width, Math.ceil(testa.b[2] * m.a + m.e + og));
+  const y1 = Math.min(c.canvas.height, Math.ceil(testa.b[3] * m.d + Math.max(...pende) + m.f + og));
+  if (x1 <= x0 || y1 <= y0) return;
+  L.save();
+  L.setTransform(1, 0, 0, 1, 0, 0);
+  L.beginPath();
+  L.rect(x0, y0, x1 - x0, y1 - y0);
+  L.clip();
+  L.globalCompositeOperation = "source-over";
+  L.clearRect(x0, y0, x1 - x0, y1 - y0);
+  L.setTransform(m);
+  tronco({ ...pn, c: L });
+  L.globalCompositeOperation = "destination-in";
+  L.fillStyle = "#000";
+  L.fill(larga);
+  L.restore();
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.drawImage(L.canvas, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+  c.restore();
+}
+
+/**
+ * Quanto si chiude l'occhio di chi volta la testa oltre il profilo, prima di sparire dietro la guancia: niente fessure
+ * sul bordo, e niente musi ciechi. `a` è l'angolo dell'occhio dal naso, `d` il suo lato.
+ */
+export const voltaOcchio = (vede: (n: P) => number, d: number, a: number): number =>
+  vede([0, 0, 1]) > 0 ? 0 : clamp((0.3 - vede([d * Math.sin(a), 0, Math.cos(a)])) / 0.18);

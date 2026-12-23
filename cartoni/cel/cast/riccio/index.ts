@@ -37,11 +37,18 @@ const ACULEI: readonly P[] = (() => {
   for (let i = 0; i < 13; i++) for (let j = 0; j < 9; j++) Q.push([0.02 + i * 0.076 + (r() - 0.5) * 0.02, (j - 4 + (i % 2 ? 0.5 : 0)) * 0.44 + (r() - 0.5) * 0.12, 0.85 + r() * 0.35]);
   return Q.filter(([, a]) => Math.abs(a) < 1.95);
 })();
+/** Quelli della groppa, che girano attorno al sedere: [quanto è girata indietro, a, lungo] */
+const SULLA_GROPPA: readonly P[] = (() => {
+  const r = dado(41);
+  const Q: number[][] = [];
+  for (const [i, n] of [9, 8, 6, 3].entries()) for (let j = 0; j < n; j++) Q.push([0.3 + i * 0.36, (j - (n - 1) / 2) * (3.7 / 9) * (1 + i * 0.05) + (r() - 0.5) * 0.12, 0.85 + r() * 0.35]);
+  return Q;
+})();
 /** E quelli della testa: [longitudine, latitudine]. */
 const SULLA_TESTA: readonly P[] = (() => {
   const r = dado(23);
   const Q: number[][] = [];
-  for (let i = 0; i < 6; i++) for (let j = 0; j < 17; j++) Q.push([(j - 8 + (i % 2 ? 0.5 : 0)) * 22 + (r() - 0.5) * 6, 86 - i * 17, 0.85 + r() * 0.35]);
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 17; j++) Q.push([(j - 8 + (i % 2 ? 0.5 : 0)) * 22 + (r() - 0.5) * 6, 86 - i * 17, 0.85 + r() * 0.35]);
   // la faccia resta scoperta
   return Q.filter(([lon, lat]) => lat > 52 || Math.abs(lon) > 100 - lat * 0.55);
 })();
@@ -60,6 +67,12 @@ export function razza(posa: PosaRiccio): Razza {
     const f = CORPO.fuori(u, a);
     const l = CORPO.lungo(u);
     return [b, b.map((v, j) => v + (f[j] * alza - l[j] * 0.75) * lungo * k)];
+  };
+  const diGroppa = ({ CORPO }: Banco, [g, a, k]: P) => {
+    const [o, f, l] = [CORPO.centro(0), CORPO.fuori(0, a), CORPO.lungo(0)];
+    const n = f.map((v, j) => v * Math.cos(g) - l[j] * Math.sin(g));
+    const b = n.map((v, j) => o[j] + v * o[3] * 0.97);
+    return { n, A: b, Z: b.map((v, j) => v + (n[j] * (alza + 0.2) + [0, 0.45, 0][j]) * lungo * k) };
   };
   const diTesta = ([lon, lat, k]: P) => {
     const b = TESTA.pelle(lon, lat, 0.97);
@@ -93,6 +106,10 @@ export function razza(posa: PosaRiccio): Razza {
         const [A, Z] = diSchiena(b, q).map((p) => b.V.pro(p));
         F.poli(triangolo(A, Z, 5.2 * b.s));
       }
+      for (const q of SULLA_GROPPA) {
+        const { A, Z } = diGroppa(b, q);
+        F.poli(triangolo(b.V.pro(A), b.V.pro(Z), 5.2 * b.s));
+      }
     },
     dipingi(c, b) {
       const { V, CORPO } = b;
@@ -107,6 +124,15 @@ export function razza(posa: PosaRiccio): Razza {
         triangolo(A, Z, 6.4 * b.s).forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])));
         c.fill();
       }
+      const dietro = SULLA_GROPPA.map((q) => diGroppa(b, q)).filter(({ n }) => V.verso(n) > -0.15).map(({ A, Z }) => [V.pro(A), V.pro(Z)]);
+      c.fillStyle = aculeo;
+      for (const [A, Z] of dietro) {
+        c.beginPath();
+        c.arc(A[0], A[1], 11 * b.s, 0, 7);
+        triangolo(A, Z, 9 * b.s).forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])));
+        c.fill();
+      }
+      for (const [A, Z] of dietro) spina(c, b, A, Z);
       for (const q of ACULEI) {
         if (V.verso(CORPO.fuori(q[0], q[1])) < -0.15) continue;
         const [A, Z] = diSchiena(b, q).map((p) => V.pro(p));

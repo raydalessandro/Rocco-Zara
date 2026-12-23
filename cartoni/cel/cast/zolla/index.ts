@@ -7,6 +7,7 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, type Terna, clamp, curva, curva3, dado, lerp, palla } from "../../motore/numeri";
+import { voltaOcchio } from "../lontra/attacchi";
 import { type Banco, type RazzaZoccoli, falcata, zoccoli } from "../montanaro/corpo";
 import type { PosaZoccoli, Punto } from "../montanaro/posa";
 
@@ -18,7 +19,7 @@ export interface PosaZolla extends PosaZoccoli {
 }
 const K = { pelle: "#7c7873", chiaro: "#9c978f", scuro: "#5c5854", zanna: "#cfc8ba", ink: "#26221f" };
 
-function testa(b: Banco, H: Terna): void {
+function testa(b: Banco, H: Terna, soloCranio = false): Forma {
   const { pn, V, R, t } = b;
   const { c } = pn;
   const posa = b.posa as PosaZolla;
@@ -71,6 +72,14 @@ function testa(b: Banco, H: Terna): void {
     const su = clamp(posa.proboscideSu ?? (posa.proboscide ? 1 : 0));
     const dond = Math.sin(t * 0.8) * 4;
     const giu = [[0, 6, 32, 20], [0, 34, 47, 17], [dond * 0.3, 70, 52, 13.5], [dond, 106, 50, 11], [dond * 1.2, 134, 56, 9], [dond * 1.2, 142 - 10 * riccio, 70, 7.5]].map(([x, y, z, r]) => h(x, y, z, r));
+    // col muso basso la proboscide si posa e si arrotola in avanti, non entra nella terra
+    const suolo = V.pro([0, 0, 90])[1];
+    for (const [i, q] of giu.entries()) {
+      const sotto = q[1] + q[2] - suolo;
+      if (sotto <= 0) continue;
+      q[1] -= sotto;
+      q[0] += sotto * 0.5 * Math.sin(testaYaw) + (i % 2 ? 1 : -1) * 0.1 * sotto;
+    }
     let Q = giu;
     if (su > 0 && posa.proboscide) {
       const m = V.pro(R(posa.proboscide));
@@ -93,31 +102,34 @@ function testa(b: Banco, H: Terna): void {
   };
 
   for (const d of guarda < -0.1 ? [] : [lon, -lon]) if (vede([d, 0, -0.35]) < 0.25) orecchio(d);
-  if (guarda < 0.1) naso();
+  if (guarda < 0.1 && !soloCranio) naso();
   if (bocca > 0.05) pezzo(pn, new Forma().gusci([h(0, 30, 14, 15), h(0, 38 + bocca * 12, 32, 8)]), { ...base, base: "#8d6a62" });
-  pezzo(pn, new Forma().gusci([h(-11, -22, -6, 27), h(11, -22, -6, 27), h(0, 6, 4, 34), h(0, 4, 24, 24)]).gusci([h(0, 6, 4, 32), h(0, 28, 14, 18)]), { ...base, deco: (c) => {
+  const cranio = new Forma().gusci([h(-11, -22, -6, 27), h(11, -22, -6, 27), h(0, 6, 4, 34), h(0, 4, 24, 24)]).gusci([h(0, 6, 4, 32), h(0, soloCranio ? 8 : 28, 14, 18)]);
+  pezzo(pn, cranio, { ...base, deco: (c) => {
+    if (guarda < -0.3) return; // la fronte è di là
     // le crepe, chiare come commessure
     for (const L of [[[-14, -40, 14], [-9, -30, 24], [-13, -20, 26]], [[10, -38, 16], [13, -28, 24], [8, -18, 30]], [[2, -26, 27], [0, -14, 34], [3, -6, 38]]]) tratto(c, L.map(pro), w * 1.2, "rgba(190,182,170,.7)", [0.1, 0.1]);
     for (const d of [-1, 1]) if (vede([d * 0.85, 0, 0.45]) > 0.05) for (const [y, z] of [[2, 24], [7, 20], [12, 17]]) tratto(c, [[d * 19, y, z + 8], [d * 27, y + 2, z - 2], [d * 31, y - 2, z - 14]].map(pro), w * 0.8, "rgba(48,42,40,.42)", [0.1, 0.1]);
   } });
-  if (guarda > -0.1)
+  if (!soloCranio)
     for (const d of [lon, -lon]) {
       const a = 0.95;
       const r = 8.4 * (1 + 0.12 * sorpresa);
-      occhio(pn, H, [d * 28, -7, 19], [Math.cos(a) * r, d * -1.2 * triste, -d * Math.sin(a) * r], [0, r * 0.92, 1], { chiuso: Math.max(chiuso, 0.26 * (1 - sorpresa)), gx, gy, iride: "#6b4526", iride2: "#2a190d", pup: posa.pup ?? 0.52, pelle: K.pelle, ink: K.ink, w: w * 0.85, irr: 0.94, felice, rabbia: -1.1 * triste });
+      occhio(pn, H, [d * 28, -7, 19], [Math.cos(a) * r, d * -1.2 * triste, -d * Math.sin(a) * r], [0, r * 0.92, 1], { chiuso: Math.max(chiuso, 0.26 * (1 - sorpresa), voltaOcchio(vede, d, a)), gx, gy, iride: "#6b4526", iride2: "#2a190d", pup: posa.pup ?? 0.52, pelle: K.pelle, ink: K.ink, w: w * 0.85, irr: 0.94, felice, rabbia: -1.1 * triste });
     }
   if (guarda >= 0.1) {
     if (vede([lon, 0, 0.2]) > -0.6) zanna(lon);
     naso();
     zanna(-lon);
-  } else for (const d of [-1, 1]) if (vede([d, 0, 0]) > 0.2) zanna(d);
+  } else if (!soloCranio) for (const d of [-1, 1]) if (vede([d, 0, 0]) > 0.2) zanna(d);
   for (const d of [lon, -lon]) if (guarda < -0.1 || vede([d, 0, -0.35]) >= 0.25) orecchio(d);
+  return cranio;
 }
 
 export const LEI: RazzaZoccoli = {
   scala: 3.55, pelo: K.pelle, calze: "#787470", ventre: "#87827b", faccia: K.pelle, muso: K.pelle, naso: K.scuro, zoccolo: K.scuro, ink: K.ink,
   iride: "#6b4526", iride2: "#2a190d", pup: 0.5, palpebra: 0.3, occhio: 0.8,
-  gamba: 146, lungo: 88, grosso: 2.0, zampa: 3.0, collo: 58, colloGrosso: 0.86, colloVia: 0.95, garrese: 6, testa: 1.62, musoLungo: 1, orecchio: 1, spaccato: false, unghioni: "#b5aea2", coda: "corta",
+  gamba: 146, lungo: 88, grosso: 2.0, zampa: 3.8, coscia: 0.8, collo: 58, colloGrosso: 0.86, colloVia: 0.95, garrese: 6, testa: 1.62, musoLungo: 1, orecchio: 1, spaccato: false, unghioni: "#b5aea2", coda: "corta",
   mantello(c, { V, CORPO, pn }) {
     // le commessure: un selciato che ha camminato; e in groppa i segni dei pesi
     const r = dado(12);

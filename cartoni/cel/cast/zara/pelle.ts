@@ -209,7 +209,7 @@ export function ciuffo(pro: (p: P) => number[], b: P, fuori: P, piega: P, largo:
 // ---------------------------------------------------------------- attacchi --
 const strati = new WeakMap<HTMLCanvasElement, CanvasRenderingContext2D>();
 /** Una tela di servizio grande come quella della penna. */
-function servizio(pn: Penna): CanvasRenderingContext2D {
+export function servizio(pn: Penna): CanvasRenderingContext2D {
   let s = strati.get(pn.maschera.canvas);
   if (!s) {
     const { width, height } = pn.c.canvas;

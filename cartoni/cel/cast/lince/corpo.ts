@@ -10,6 +10,7 @@ import { type Striscia, Tubo, type Vista, ciuffo, dritto, pezzoNascente, sfera, 
 import { type Zampa, scheletro } from "../zara/scheletro";
 import { carico } from "./carico";
 import { Cranio, dueOssa } from "./cranio";
+import { coda as codaDi, oltreIlDorso, voltaOcchio } from "../lontra/attacchi";
 import type { PosaLince } from "./posa";
 
 export interface Manto {
@@ -93,7 +94,7 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
   const base: Pezzo = { base: pelo, w: ow, ink: INK, ombra: "rgb(196,166,166)" };
 
   // ---- la coda: corta, a punta nera
-  const coda = () => {
+  const coda = (() => {
     const sale = clamp(posa.coda ?? 0);
     const G = T[0];
     const onda = Math.sin(t * 1.6) * 5;
@@ -104,7 +105,7 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
       return [p[0] + siede * u * vicina * 30, Math.min(p[1], -14), p[2], p[3]];
     });
     const C = new Tubo(ossa, [0, -1, 1], 5);
-    pezzo(pn, C.sagoma(V), {
+    return codaDi(pn, V, CORPO.C, C.C, {
       ...base,
       luce: [4.5 * s, -5 * s],
       deco: (c) => {
@@ -117,7 +118,7 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
         c.fill();
       },
     });
-  };
+  })();
 
   // ---- le zampe
   const orecchioVicino = H.pro([vicina * 78, -62, 34]);
@@ -143,10 +144,11 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
       const z1 = g[0][2] + 34;
       const meta = [clamp((q[0] - z1 * sinY) / (Math.abs(cosY) < 0.25 ? 0.25 * Math.sign(cosY || 1) : cosY), -92, 92), q[1], z1];
       const piede = [0, 1, 2].map((j) => lerp(g[3][j], meta[j], k) + (j === 2 ? Math.sin(Math.PI * k) * 26 : 0));
-      const gomito = dueOssa(g[0], piede, 64, 68, [vicina * 0.7, 0.8, 0.3]);
+      const gomito = dueOssa(g[0], piede, 64, 68, [vicina * 2.2, 0.35, -0.5]);
       const polso = [0, 1, 2].map((j) => lerp(gomito[j], piede[j], 0.78));
-      g[1] = [...gomito, g[1][3]];
-      g[2] = [...polso, g[2][3]];
+      g[0] = [...g[0].slice(0, 3), g[0][3] * lerp(1, 1.1, k)];
+      g[1] = [...gomito, g[1][3] * lerp(1, 0.96, k)];
+      g[2] = [...polso, g[2][3] * lerp(1, 0.84, k)];
       g[3] = [...piede, g[3][3]];
       const via = piede.map((v, j) => v - gomito[j]);
       const l = Math.hypot(...via) || 1;
@@ -182,7 +184,7 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
       const alza = z.davanti && z.d === vicina ? zampaAlCiuffo : 0;
       const m = [lerp((g[0] + p[0]) / 2, g[0], alza), lerp((g[1] + p[1]) / 2, g[1] + 12 * s, alza)];
       const [da, al] = z.davanti ? [[lerp(a[0], m[0], 0.1), lerp(a[1], m[1], 0.1)], [lerp(a[0], m[0], 0.95), lerp(a[1], m[1], 0.95)]] : [[a[0], a[1] - 16 * s], [lerp(a[0], g[0], 0.55), lerp(a[1], Math.max(g[1], a[1] + 24 * s), 0.75)]];
-      if (alza > 0.25) pezzo(pn, F, { ...o, sfuma: [a[0], a[1] - 20 * s, a[0], a[1] + 20 * s] });
+      if (alza > 0.25) pezzoNascente(pn, F, o, [a[0], a[1]], [lerp(a[0], g[0], 0.9), lerp(a[1], g[1], 0.9)]);
       else pezzoNascente(pn, F, o, da, al);
     } else pezzo(pn, F, o);
     // le dita dello zampone
@@ -204,14 +206,15 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
   const sopra = ordine.filter(davantiAlTronco);
 
   // ---- il tronco
+  const via = H.gira([0, 0, 1])[2] < -0.3 && cosY < 0;
   const pancia = (u: number) => lerp(3.0, 1.75, Math.pow(clamp((u - 0.1) / 0.9), 0.8));
   const SCHIENA = macchie(M.seme, M.fitte, 0.04, 0.9, 1.75, 8.5);
-  const tronco = () => {
-    const F = CORPO.sagoma(V);
+  const tronco = (fino = 1, su = pn) => {
+    const F = CORPO.sagoma(V, new Forma(), 0, fino);
     // la gorgiera e il pelo del petto: fitti, morbidi
-    for (const [u, a, l] of [[0.93, 0, 9], [0.86, 0.6, 9], [0.86, -0.6, 9], [0.78, 0.1, 8], [0.74, 2.8, 15], [0.78, -2.8, 15], [0.68, 3.14, 14], [0.88, 1.5, 11], [0.88, -1.5, 11], [0.8, 1.75, 10], [0.8, -1.75, 10], [0.86, 2.4, 13], [0.86, -2.4, 13]])
+    if (fino === 1) for (const [u, a, l] of [[0.93, 0, 9], [0.86, 0.6, 9], [0.86, -0.6, 9], [0.78, 0.1, 8], [0.74, 2.8, 15], [0.78, -2.8, 15], [0.68, 3.14, 14], [0.88, 1.5, 11], [0.88, -1.5, 11], [0.8, 1.75, 10], [0.8, -1.75, 10], [0.86, 2.4, 13], [0.86, -2.4, 13]])
       F.poli(ciuffo(V.pro, CORPO.pelle(u, a, 0.9), CORPO.fuori(u, a), CORPO.lungo(u).map((v) => -v), 12, l * (1 - bagnato * 0.8)));
-    pezzo(pn, F, {
+    pezzo(su, F, {
       ...base,
       luce: [11 * s, -12 * s],
       deco: (c) => {
@@ -219,6 +222,7 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
         strisce(V, CORPO, SCHIENA).colora(c, macchia);
         for (const [u, a] of [[0.83, 2.9], [0.77, 3.4], [0.7, 2.85], [0.65, 3.3], [0.88, 3.45], [0.58, 2.95]])
           if (V.verso(CORPO.fuori(u, a)) > 0.2) tratto(c, [[u + 0.012, a - 0.2], [u - 0.02, a], [u + 0.008, a + 0.18]].map(([p, q]) => V.pro(CORPO.pelle(p, q, 1.01))), ow * 0.8, "rgba(130,104,76,.55)");
+        if (via) return; // la testa è di là: niente ombra sul dorso
         c.save();
         c.globalCompositeOperation = "multiply";
         c.fillStyle = "rgba(172,140,132,.55)";
@@ -235,11 +239,13 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
   const dietro = bassa && nuca[2] - V.pro(T[2])[2] < -52 * s;
   const col = { pelo, lontano, chiaro, macchia };
   if (dietro) testa(pn, H, posa, M, col, t);
-  if (cosY > -0.1) coda();
+  // quello che porta pende dalla bocca: sotto il mento, davanti al petto
+  const cesta = () => posa.porta && carico(pn, H, posa.porta, t, (piccola ? 0.92 : 0.8) * (posa.porta === "cesta" ? 1.25 : 1));
+  if (via) cesta(); // di spalle il corpo la copre
+  coda.sotto();
   for (const z of ordine) if (!davantiAlTronco(z)) zampa(z, "lontana");
   for (const z of sopra) zampa(z, "dietro");
   tronco();
-  if (cosY <= -0.1) coda();
   const inAria = (z: Zampa) => zampaAlCiuffo > 0.25 && z.davanti && z.d === vicina;
   for (const z of sopra.filter((z) => !z.davanti)) zampa(z, "nasce");
   for (const z of sopra.filter((z) => z.davanti && !inAria(z))) zampa(z, "nasce");
@@ -249,9 +255,13 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
     strisce(V, CORPO, SCHIENA).colora(c, macchia);
     c.restore();
   }
-  // quello che porta pende dalla bocca: sotto il mento, davanti al petto
-  if (posa.porta) carico(pn, H, posa.porta, t, (piccola ? 0.92 : 0.8) * (posa.porta === "cesta" ? 1.25 : 1));
-  if (!dietro) testa(pn, H, posa, M, col, t);
+  if (cosY <= -0.1) coda.sopra();
+  if (!via) cesta();
+  if (!dietro) {
+    const sagoma = testa(pn, H, posa, M, col, t);
+    // di spalle la groppa sta davanti alla testa
+    if (via && dorme < 0.5) oltreIlDorso(pn, sagoma, (su) => tronco(0.58, su));
+  }
   // la zampa che sistema il ciuffo passa davanti alla testa
   for (const z of zampe.filter(inAria)) zampa(z, "nasce");
 }
@@ -295,7 +305,7 @@ const sopracciglia = (k: number): Striscia[] => [
   [[[lerp(25, 18, k), lerp(45, 58, k)], [32, lerp(56, 52, k)], [lerp(42, 47, k), lerp(63, 42, k)]], 6 + 2 * k],
 ];
 
-function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto, K: Colori, t: number): void {
+function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto, K: Colori, t: number): Forma {
   const { c, w: ow } = pn;
   const { gx = 0, gy = 0, bocca = 0, orecchie = [0, 0], ciuffi = [0, 0], rabbia = 0, pup = 0.4, felice = 0, sorpresa = 0, dorme = 0, bagnato = 0, piccola = 0, triste = 0 } = posa;
   const sorriso = (posa.sorriso ?? 0.1) - 0.75 * triste;
@@ -374,6 +384,29 @@ function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto
     for (const [a, b, zz, l, an] of BASETTE)
       F.poli(ciuffo(pro, [d * a, b, zz], [d * Math.cos(an - 0.3), Math.sin(an - 0.3), -0.15], [-d * Math.sin(an) * 0.3, Math.cos(an - 0.5) * 0.9, -0.1], 21, l * folto + 5));
   for (const [a, zz, l, k] of [[-11, 22, 9, -0.5], [2, 20, 13, 0.35], [13, 22, 8, 0.7]]) F.poli(ciuffo(pro, [a, -93, zz], [0, -1, 0.1], [k, -0.1, -0.7], 8, l));
+  // oltre il profilo il naso e la bocca spuntano da dietro il muso: prima loro, poi la testa
+  const oltre = guarda < -0.05;
+  const musetto = () => {
+
+    // ---- la bocca, il naso
+    const avanti = ([a, b, q]: P) => pro([a, b, q + 5]);
+    const ya = 56;
+    if (bocca > 0.05) {
+      const mo = bocca * 28;
+      const Q = curva([[-26, ya + 3, 96], [-12, ya + 6, 107], [0, ya - 1, 112], [12, ya + 6, 107], [26, ya + 3, 96], [13, ya + 7 + mo, 98], [-13, ya + 7 + mo, 98]].map(avanti), 7, true);
+      pezzo(pn, new Forma().poli(Q), { base: "#6a2f2c", w: ow * 0.8, ink: INK, forza: 0, deco: (c) => {
+        const l = avanti([0, ya + 15 + mo, 92]);
+        c.fillStyle = "#d9857a";
+        c.beginPath();
+        c.ellipse(l[0], l[1], 19 * s, 13 * s, 0, 0, TAU);
+        c.fill();
+      } });
+    }
+    for (const d of Math.abs(giro) > 1.0 ? [-lon] : [-1, 1]) tratto(c, [[0, ya - 3, 112], [d * 11, ya + 5, 109], [d * 24, ya + 5, 100], [d * 37, ya - 3 - sorriso * 14, 86]].map(avanti), ow * 1.6, INK, [0.9, 0.1]);
+    tratto(c, [[0, 38, 116], [0, 46, 115], [0, ya - 2, 112]].map(avanti), ow * 1.2, INK, [0.6, 0.6]);
+    pezzo(pn, new Forma().gusci([[-10, 26, 110, 6.5], [10, 26, 110, 6.5], [0, 23, 113, 6], [0, 36, 114, 5]].map(h)), { base: "#b07a66", w: ow * 0.8, ink: INK, luce: [2 * s, -4 * s] });
+  };
+  if (oltre) musetto();
   pezzo(pn, F, {
     base: K.pelo, w: ow, ink: INK, luce: [13 * s, -13 * s], ombra: "rgb(200,170,166)",
     deco: (c) => {
@@ -384,7 +417,7 @@ function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto
         c.fillStyle = K.chiaro;
         c.fill(new Forma().gusci([[88, 34, 6, 24], [76, 60, 8, 26], [92, 78, 0, 18], [70, 92, 0, 16]].map(([a, b, q, r]) => h([d * a, b, q, r]))).p);
       }
-      if (guarda > -0.1)
+      if (guarda > -0.45)
         for (const d of [-1, 1])
           if (z([d * 0.5, -0.3, 0.8]) > 0.05) {
             // il chiaro attorno all'occhio
@@ -415,32 +448,15 @@ function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto
     if (z([d * 0.95, 0, 0.3]) > -0.1)
       for (const [a, b, q, l] of [[98, 62, 2, 26], [88, 84, 4, 24]]) tratto(c, [[d * (a - 6), b - 14, q + 6], [d * a, b, q], [d * (a - 3), b + l * folto * 0.6, q - 2]].map(pro), 8 * s, K.macchia, [0.2, 0]);
   orecchi(true);
-  if (guarda < -0.05) return;
-
-  // ---- la bocca, il naso
-  const avanti = ([a, b, q]: P) => pro([a, b, q + 5]);
-  const ya = 56;
-  if (bocca > 0.05) {
-    const mo = bocca * 28;
-    const Q = curva([[-26, ya + 3, 96], [-12, ya + 6, 107], [0, ya - 1, 112], [12, ya + 6, 107], [26, ya + 3, 96], [13, ya + 7 + mo, 98], [-13, ya + 7 + mo, 98]].map(avanti), 7, true);
-    pezzo(pn, new Forma().poli(Q), { base: "#6a2f2c", w: ow * 0.8, ink: INK, forza: 0, deco: (c) => {
-      const l = avanti([0, ya + 15 + mo, 92]);
-      c.fillStyle = "#d9857a";
-      c.beginPath();
-      c.ellipse(l[0], l[1], 19 * s, 13 * s, 0, 0, TAU);
-      c.fill();
-    } });
-  }
-  for (const d of Math.abs(giro) > 1.0 ? [-lon] : [-1, 1]) tratto(c, [[0, ya - 3, 112], [d * 11, ya + 5, 109], [d * 24, ya + 5, 100], [d * 37, ya - 3 - sorriso * 14, 86]].map(avanti), ow * 1.6, INK, [0.9, 0.1]);
-  tratto(c, [[0, 38, 116], [0, 46, 115], [0, ya - 2, 112]].map(avanti), ow * 1.2, INK, [0.6, 0.6]);
-  pezzo(pn, new Forma().gusci([[-10, 26, 110, 6.5], [10, 26, 110, 6.5], [0, 23, 113, 6], [0, 36, 114, 5]].map(h)), { base: "#b07a66", w: ow * 0.8, ink: INK, luce: [2 * s, -4 * s] });
+  if (!oltre) musetto();
+  else if (z([-lon * 0.7, 0, 0.7]) > 0.2) tratto(c, [[-lon * 11, 61, 114], [-lon * 24, 61, 105], [-lon * 37, 53 - sorriso * 14, 91]].map(pro), ow * 1.6, INK, [0.1, 0.1]);
 
   // ---- gli occhi: il taglio calmo, orlato di scuro
   for (const d of [lon, -lon]) {
     const a = 0.52;
     const k = 1 + sorpresa * 0.1 + 0.08 * piccola;
     occhio(pn, H, [d * 43, -4, 74], [Math.cos(a) * 26 * k, d * lerp(-4.5, 4.5, triste), -d * Math.sin(a) * 26 * k], [d * 2, 23.5 * k, 5], {
-      chiuso, gx, gy, iride: M.iride, iride2: M.iride2, pup, pelle: K.pelo, ink: "#231a14", w: ow * 1.12, rabbia: rabbia - 1.15 * triste, felice, sotto: felice * 0.4, irr: 0.88,
+      chiuso: Math.max(chiuso, voltaOcchio(z, d, a)), gx, gy, iride: M.iride, iride2: M.iride2, pup, pelle: K.pelo, ink: "#231a14", w: ow * 1.12, rabbia: rabbia - 1.15 * triste, felice, sotto: felice * 0.4, irr: 0.88,
     });
   }
   // ---- i baffi, bianchi
@@ -448,4 +464,5 @@ function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto
     if (z([d * 0.6, 0, 0.8]) < 0) continue;
     for (const [b, e, k] of [[42, 34, 0], [48, 54, 1], [53, 72, 2]]) tratto(c, [[d * 34, b, 94], [d * 72, (b + e) / 2 - 3, 88], [d * 112, e + Math.sin(t * 2 + k) * 2 + bagnato * 16, 66]].map(pro), ow * 0.55, "rgba(255,252,244,.9)", [0.9, 0]);
   }
+  return F;
 }

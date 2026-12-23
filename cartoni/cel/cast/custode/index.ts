@@ -7,6 +7,7 @@ import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
 import { Cranio } from "../lince/cranio";
+import { voltaOcchio } from "../lontra/attacchi";
 import { Tubo, sfera, vista, zona } from "../zara/pelle";
 import { piede } from "../zara/scheletro";
 import type { PosaCustode } from "./posa";
@@ -217,30 +218,32 @@ function custode(pn: Penna, { x, y, s, t }: Posto, posa: PosaCustode): void {
           }
         },
       });
-      if (gz([0, 0, 1]) < -0.1) return;
-      if (bocca > 0.04) {
-        const m = bocca * 15;
-        const Q = [[-22, 19, 40], [-9, 19, 53], [0, 21, 56], [9, 19, 53], [22, 19, 40], [11, 21 + m, 46], [-11, 21 + m, 46]].map(pro);
-        pezzo(pn, new Forma().poli(curva(Q, 6, true)), { base: "#7a453f", w: w * 0.7, ink: K.ink, forza: 0 });
-      }
-      // la bocca: il taglio lungo del becco, che gira fin sotto l'occhio
       const lon = Math.sin(testaYaw) < 0 ? -1 : 1;
-      for (const d of gz([1, 0, 0]) * lon < -0.88 ? [-lon] : [-1, 1])
-        tratto(c, [[0, 20, 57], [d * 9, 17, 54], [d * 22, 19, 42], [d * 34, 15 - sorriso * 8, 22]].map(pro), w * 1.4, K.ink, [0.8, 0.1]);
-      for (const d of [-1, 1])
-        if (gz([d * 0.3, 0, 0.95]) > 0.1) {
-          const q = pro([d * 5, 2, 55]);
-          c.fillStyle = K.ink;
-          c.beginPath();
-          c.ellipse(q[0], q[1], 2 * s, 1.5 * s, 0, 0, TAU);
-          c.fill();
+      // oltre il profilo il becco è di là: resta l'occhio, finché la guancia non lo copre
+      if (gz([0, 0, 1]) > -0.05) {
+        if (bocca > 0.04) {
+          const m = bocca * 15;
+          const Q = [[-22, 19, 40], [-9, 19, 53], [0, 21, 56], [9, 19, 53], [22, 19, 40], [11, 21 + m, 46], [-11, 21 + m, 46]].map(pro);
+          pezzo(pn, new Forma().poli(curva(Q, 6, true)), { base: "#7a453f", w: w * 0.7, ink: K.ink, forza: 0 });
         }
+        // la bocca: il taglio lungo del becco, che gira fin sotto l'occhio
+        for (const d of gz([1, 0, 0]) * lon < -0.88 ? [-lon] : [-1, 1])
+          tratto(c, [[0, 20, 57], [d * 9, 17, 54], [d * 22, 19, 42], [d * 34, 15 - sorriso * 8, 22]].map(pro), w * 1.4, K.ink, [0.8, 0.1]);
+        for (const d of [-1, 1])
+          if (gz([d * 0.3, 0, 0.95]) > 0.1) {
+            const q = pro([d * 5, 2, 55]);
+            c.fillStyle = K.ink;
+            c.beginPath();
+            c.ellipse(q[0], q[1], 2 * s, 1.5 * s, 0, 0, TAU);
+            c.fill();
+          }
+      }
       // gli occhi: slavati, le palpebre pesanti
       for (const d of [lon, -lon]) {
         const a = 0.72;
         const R = 12.5;
-        if (gz([d * Math.sin(a), 0, Math.cos(a)]) < 0.3) continue; // di taglio resterebbe una scheggia
-        occhio(pn, H, [d * 24, -9, 27], [Math.cos(a) * R, 0, -d * Math.sin(a) * R], [0, R, 1], { chiuso: Math.max(chiuso, giovane ? 0.14 : 0.24), gx, gy, iride: giovane ? "#cdb878" : "#c3d0ba", iride2: giovane ? "#7c6a34" : "#7d9080", pup, pelle: K.scura, ink: "#2a211d", w: w * 0.95, felice, sotto: 0.12 + felice * 0.3, irr: 0.9 });
+        if (gz([0, 0, 1]) > 0 && gz([d * Math.sin(a), 0, Math.cos(a)]) < 0.3) continue; // di taglio resterebbe una scheggia
+        occhio(pn, H, [d * 24, -9, 27], [Math.cos(a) * R, 0, -d * Math.sin(a) * R], [0, R, 1], { chiuso: Math.max(chiuso, giovane ? 0.14 : 0.24, voltaOcchio(gz, d, a)), gx, gy, iride: giovane ? "#cdb878" : "#c3d0ba", iride2: giovane ? "#7c6a34" : "#7d9080", pup, pelle: K.scura, ink: "#2a211d", w: w * 0.95, felice, sotto: 0.12 + felice * 0.3, irr: 0.9 });
         if (gz([d * 0.7, 0, 0.7]) > 0.1) tratto(c, [[d * 15, 6, 41], [d * 26, 9, 33], [d * 36, 4, 20]].map(pro), w * 0.9, "rgba(66,56,50,.7)");
       }
     },
