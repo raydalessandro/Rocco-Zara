@@ -24,9 +24,9 @@ import { suonaBattuta } from "../cartoni/audio/grammelot";
 import { Bus, SR, arpa } from "../cartoni/audio/sintesi";
 import { SOGLIA } from "../cartoni/luoghi/soglia";
 import { caso, elemento, fnv1a32 } from "../cartoni/motore/caso";
-import { aCapo } from "../cartoni/motore/didascalie";
+import { type Titolo, aCapo } from "../cartoni/motore/didascalie";
 import { aSchermo, inSvg, matriceLivello } from "../cartoni/motore/fotogramma";
-import { type Episodio, durata, fotogramma, postoA, scaletta, suoni } from "../cartoni/motore/montaggio";
+import { type Episodio, durata, fotogramma, perVersione, postoA, scaletta, suoni } from "../cartoni/motore/montaggio";
 import { segmenta, sillabe, sillabeParola } from "../cartoni/motore/parola";
 import { Defs } from "../cartoni/motore/svg";
 import { anticipo, assesto, ease, molla, traccia } from "../cartoni/motore/tempo";
@@ -38,7 +38,7 @@ import { cameraViva, type Inquadratura } from "../cartoni/motore/montaggio";
 import { METEO_SERENO, piegaErba, pieghaDiPassaggio } from "../cartoni/scene/meteo";
 import { type Battute, type Narrazione, boccaBattuta, boccaRipresa, chiaveClip, conVoce, daNarrare, daRecitare, impronta, pianifica } from "../cartoni/motore/voce";
 import { type Brani, postiDeiBrani, versiCantati } from "../cartoni/audio/brani";
-import { DURATA_EPISODIO, puntataDi, puntate, titoliVolumi, titoloDallaProsa } from "../cartoni/motore/serie";
+import { DURATA_EPISODIO, film, puntataDi, puntate, titoliVolumi, titoloDallaProsa } from "../cartoni/motore/serie";
 import { FINE_NODI, insertoCorda, insertoNodino, insertoPietra } from "../cartoni/scene/inserti";
 import { custodiaDelPegno, galleggia, riflesso } from "../cartoni/scene/lago";
 import { APPRODO, COPPELLE, CUORE, LAGO_VESPRO, ORLO, RIVA, RIVALBA, RIVE, RIVE_BASSE, nelVarco, sulMassoDelConsiglio, sullaPasserella } from "../cartoni/luoghi/rivalba";
@@ -92,6 +92,21 @@ const PROVA: Episodio = {
 };
 
 describe("cartoni — determinismo", () => {
+  it("la versione film salta i titoli e la coda dell'episodio da solo, e il resto non cambia", () => {
+    const riga = [{ testo: "x", corpo: 40, y: 400 }];
+    const [a, b] = PROVA.inquadrature;
+    const titoli: Titolo[] = [{ da: 0, a: 1, righe: riga }, { da: 1, a: 2, righe: riga, solo: "episodio" }, { da: 2, a: 3, righe: riga, solo: "film" }];
+    const ep: Episodio = { ...PROVA, inquadrature: [{ ...a, titoli }, { ...b, solo: "episodio" }] };
+    const [solo, film] = [perVersione(ep, "episodio"), perVersione(ep, "film")];
+    expect(solo.inquadrature.map((q) => q.id)).toEqual(["a", "b"]);
+    expect(film.inquadrature.map((q) => q.id)).toEqual(["a"]);
+    expect(solo.inquadrature[0].titoli!.map((x) => x.da)).toEqual([0, 1]);
+    expect(film.inquadrature[0].titoli!.map((x) => x.da)).toEqual([0, 2]);
+    expect(scaletta(film)[0].fine).toBe(scaletta(solo)[0].fine);
+    // in mezzo non si può: sposterebbe i tempi di voci e musica
+    expect(() => perVersione({ ...ep, inquadrature: [{ ...a, solo: "episodio" }, b] }, "film")).toThrow(/in fondo/);
+  });
+
   it("un'inquadratura senza `disegna` (motore nuovo) prende le voci e i tempi come le altre; se la si chiede alla prima versione, dice dove si gira", () => {
     const senza: Episodio = { ...PROVA, inquadrature: PROVA.inquadrature.map(({ disegna: _, ...q }) => q) };
     const [a, b] = [PROVA, senza].map((ep) => conVoce(ep, { voci: VOCI }));
@@ -967,6 +982,9 @@ describe("cartoni — la serie: 24 episodi di ~5′, a quattro a quattro in 6 pu
     ]);
     expect(() => puntate({ arcs: {}, episodes: { ep01: { arc: "x" } } }, {})).toThrow(/arco/);
     expect(() => puntate(g, { 1: "uno" })).toThrow(/titolo/);
+    // i due film, divisi dopo ep12
+    expect([film(serie, 1)[0], film(serie, 1).at(-1), film(serie, 2)[0]]).toEqual(["ep01", "ep12", "ep13"]);
+    expect([...film(serie, 1), ...film(serie, 2)]).toEqual(serie.flatMap((p) => p.episodi));
     expect(titoliVolumi("| Vol | Titolo |\n|---|---|\n| 3 | [il Gran Ducato](VOLUME_3.md) | `pianura_alta` |")).toEqual({ 3: "il Gran Ducato" });
     expect(titoloDallaProsa("# ep02 — Il regno senza riflesso\n\n## Pagina 1")).toBe("Il regno senza riflesso");
   });

@@ -28,7 +28,7 @@ import { VOCI } from "../cartoni/cast/voci";
 import { type Adattamento, fonteDidascalia, fontiDelCopione, leggiAdattamento } from "../cartoni/motore/adattamento";
 import { aCapo } from "../cartoni/motore/didascalie";
 import { inSvg } from "../cartoni/motore/fotogramma";
-import { type Episodio, durata, fotogramma, scaletta } from "../cartoni/motore/montaggio";
+import { type Episodio, durata, fotogramma, perVersione, scaletta } from "../cartoni/motore/montaggio";
 import { DURATA_EPISODIO, puntataDi, puntate, titoliVolumi, titoloDallaProsa } from "../cartoni/motore/serie";
 import { type Battute, type Narrazione, daNarrare, daRecitare } from "../cartoni/motore/voce";
 import { conLeVoci } from "../cartoni/player/cartone";
@@ -247,6 +247,10 @@ for (const { id, ep, narr, bat, adatt } of EPISODI) {
         expect((svg.match(/<g[ >]/g) ?? []).length).toBe((svg.match(/<\/g>/g) ?? []).length);
         expect(svg).not.toMatch(/NaN|undefined|Infinity/);
       }
+    });
+
+    it("si può montare da solo e nel film", () => {
+      for (const v of ["episodio", "film"] as const) expect(perVersione(epV, v).inquadrature.length, v).toBeGreaterThan(0);
     });
 
     it("in fila, senza buchi; dissolvenze più corte di chi le precede; ids diversi", () => {

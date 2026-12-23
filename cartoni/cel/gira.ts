@@ -8,6 +8,8 @@
 //        [--fermo 9.8]         niente video: un fotogramma solo
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --monta             cuce le scene girate (gira quelle che mancano o sono cambiate)
 //        [--scena s12,s13,s14] solo un pezzo dell'episodio, per esempio il minuto montato
+//   Con --film si gira l'episodio com'è nel film: senza i titoli e la coda segnati «solo: "episodio"» nel copione
+//   (con --monta esce <ep>_film.mp4; si rigirano solo le scene che cambiano). Poi li unisce render/monta.ts --film.
 //   npx tsx cartoni/cel/gira.ts --prova cartoni/cel/cast/zara/prova.ts   una pagina di prova (con --foglio, --fermo…)
 //
 // Come funziona: la regia della scena (episodi/<id>/cel/<scena>.ts) si valuta qui e
@@ -27,7 +29,8 @@ import { availableParallelism } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
-import type { Episodio } from "../motore/montaggio";
+import type { Versione } from "../motore/didascalie";
+import { type Episodio, perVersione } from "../motore/montaggio";
 import type { Battute, Narrazione } from "../motore/voce";
 import { conLeVoci } from "../player/cartone";
 import { apriChromium } from "../render/gira.mjs";
@@ -52,6 +55,8 @@ const numero = (nome: string): number | undefined => {
 const LARGA = numero("larghezza") ?? 1920;
 const LAVORATORI = Math.max(1, numero("lavoratori") ?? Math.min(4, Math.max(1, availableParallelism() - 1)));
 
+const VERSIONE: Versione = flag("film") ? "film" : "episodio";
+
 const impronta = (...pezzi: string[]) => {
   const h = createHash("sha256");
   for (const p of pezzi) h.update(p).update("\0");
@@ -63,12 +68,16 @@ const dati = (f: Fotogramma[]): Fotogramma[] =>
   JSON.parse(JSON.stringify(f, (_, v) => (typeof v === "number" ? Math.round(v * 1e5) / 1e5 : v))) as Fotogramma[];
 
 // ---------------------------------------------------------- episodio e regie --
-async function episodio(id: string): Promise<Scena[]> {
+async function episodio(id: string): Promise<{ tutte: Scena[]; diverse: Set<string>; tagliata: boolean }> {
   const cartella = join(RADICE, "cartoni/episodi", id);
   if (!existsSync(join(cartella, "copione.ts"))) throw new Error(`episodio sconosciuto: ${id}`);
   const ep = ((await import(pathToFileURL(join(cartella, "copione.ts")).href)) as { default: Episodio }).default;
   const leggi = <T>(f: string): T | null => (existsSync(join(cartella, "voce", f)) ? (JSON.parse(readFileSync(join(cartella, "voce", f), "utf8")) as T) : null);
-  return scene(conLeVoci(ep, leggi<Narrazione>("narrazione.json"), leggi<Battute>("battute.json")));
+  const epV = conLeVoci(ep, leggi<Narrazione>("narrazione.json"), leggi<Battute>("battute.json"));
+  const tutte = scene(perVersione(epV, VERSIONE));
+  // le scene che nel film non sono uguali (un titolo in meno, niente coda dopo) si tengono a parte
+  const daSolo = new Map(scene(perVersione(epV, "episodio")).map((s) => [s.id, JSON.stringify(s)]));
+  return { tutte, diverse: new Set(tutte.filter((s) => daSolo.get(s.id) !== JSON.stringify(s)).map((s) => s.id)), tagliata: tutte.length < epV.inquadrature.length };
 }
 
 const fileRegia = (ep: string, scena: string) => join(RADICE, "cartoni/episodi", ep, "cel", `${scena}.ts`);
@@ -238,12 +247,13 @@ interface Pronta {
   scena: Scena;
   file: string;
 }
-async function giraScena(ep: string, s: Scena, regia: Regia): Promise<Pronta> {
+const cartellaScene = (ep: string, diversa: boolean) => join(FUORI, ep, `scene${diversa ? "_film" : ""}${LARGA === 1920 ? "" : `_${LARGA}`}`);
+async function giraScena(ep: string, s: Scena, regia: Regia, diversa: boolean): Promise<Pronta> {
   const guai = difetti(regia, s);
   if (guai.length) throw new Error(`la regia non torna:\n  ${guai.join("\n  ")}`);
   const ff = dati(fotogrammi(regia, s));
   const js = await disegni(ff);
-  const file = join(FUORI, ep, LARGA === 1920 ? "scene" : `scene_${LARGA}`, `${s.id}.mp4`);
+  const file = join(cartellaScene(ep, diversa), `${s.id}.mp4`);
   const chiave = impronta(js, JSON.stringify(ff));
   if (existsSync(file) && existsSync(`${file}.chiave`) && readFileSync(`${file}.chiave`, "utf8") === chiave) {
     console.log(`${s.id}: già girata, uguale`);
@@ -256,7 +266,7 @@ async function giraScena(ep: string, s: Scena, regia: Regia): Promise<Pronta> {
 }
 
 /** Cuce scene contigue: stacchi, dissolvenze e neri del copione, e l'audio dell'episodio. */
-function monta(ep: string, pronte: Pronta[], intero: boolean, uscita: string): void {
+function monta(ep: string, pronte: Pronta[], intero: boolean, sfumaAudio: boolean, uscita: string): void {
   const primo = pronte[0].scena.primo;
   const filtri: string[] = [];
   let ultimo = "";
@@ -284,12 +294,14 @@ function monta(ep: string, pronte: Pronta[], intero: boolean, uscita: string): v
     durata += s.fotogrammi;
   });
   mkdirSync(dirname(uscita), { recursive: true });
+  // se si toglie la coda la musica non è finita: se ne va piano col nero
+  const suono = sfumaAudio ? `afade=t=out:st=${durata / FPS - 2}:d=2,${LIVELLO}` : LIVELLO;
   ffmpeg(
     ...pronte.flatMap((p) => ["-i", p.file]),
     "-ss", `${primo / FPS}`, "-t", `${durata / FPS}`, "-i", audio(ep),
     "-filter_complex", filtri.join(";"),
     "-map", `[${ultimo}]`, "-map", `${pronte.length}:a`,
-    "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-af", LIVELLO, ...CODIFICA_AUDIO, "-movflags", "+faststart", uscita,
+    "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-af", suono, ...CODIFICA_AUDIO, "-movflags", "+faststart", uscita,
   );
   console.log(`montate ${pronte.length} scene, ${(durata / FPS).toFixed(1)}s → ${relative(RADICE, uscita)}`);
 }
@@ -352,10 +364,10 @@ async function main(): Promise<void> {
 
   const ep = arg("episodio");
   if (!ep) throw new Error("uso: gira.ts --episodio ep01 (--elenco | --scena s12 | --monta), oppure --prova <file.ts>");
-  const tutte = await episodio(ep);
+  const { tutte, diverse, tagliata } = await episodio(ep);
   if (flag("elenco")) {
     for (const s of tutte) {
-      const girata = existsSync(join(FUORI, ep, "scene", `${s.id}.mp4`));
+      const girata = existsSync(join(cartellaScene(ep, diverse.has(s.id)), `${s.id}.mp4`));
       console.log(`${s.id.padEnd(5)} ${s.inizio.toFixed(1).padStart(6)}s  ${s.durata.toFixed(1).padStart(5)}s  ${existsSync(fileRegia(ep, s.id)) ? (girata ? "girata" : "regia ") : "—     "}  ${s.titolo}`);
     }
     return;
@@ -378,7 +390,7 @@ async function main(): Promise<void> {
   if (!flag("monta")) {
     for (const { s, regia } of lavoro) {
       if (await assaggio(s.id, s, regia, join(FUORI, ep, "assaggi"), () => audio(ep))) continue;
-      const p = await giraScena(ep, s, regia);
+      const p = await giraScena(ep, s, regia, diverse.has(s.id));
       // da guardare con le voci: la scena senza la coda, col suo pezzo di audio
       unisci(p.file, audio(ep), s.primo / FPS, s.fotogrammi / FPS, join(FUORI, ep, "assaggi", `${s.id}.mp4`));
     }
@@ -389,10 +401,10 @@ async function main(): Promise<void> {
     if (prima && prima.primo + prima.fotogrammi !== s.primo) throw new Error(`tra ${prima.id} e ${s.id} mancano delle scene: si montano solo scene di fila`);
   });
   const pronte: Pronta[] = [];
-  for (const { s, regia } of lavoro) pronte.push(await giraScena(ep, s, regia));
+  for (const { s, regia } of lavoro) pronte.push(await giraScena(ep, s, regia, diverse.has(s.id)));
   const intero = pronte.length === tutte.length;
   const nome = intero ? ep : `${ep}_${pronte[0].scena.id}-${pronte[pronte.length - 1].scena.id}`;
-  monta(ep, pronte, intero, join(FUORI, ep, `${nome}${LARGA === 1920 ? "" : `_${LARGA}`}.mp4`));
+  monta(ep, pronte, intero, intero && tagliata, join(FUORI, ep, `${nome}${VERSIONE === "film" ? "_film" : ""}${LARGA === 1920 ? "" : `_${LARGA}`}.mp4`));
 }
 
 main()
