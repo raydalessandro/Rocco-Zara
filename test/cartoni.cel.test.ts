@@ -75,6 +75,16 @@ describe("cel · il motore", () => {
     expect(difetti({ ...con, tagli: [{ fino: 1, sfuma: 0.3 }, { fino: 99 }] }, S).join()).toMatch(/copione/);
   });
 
+  it("un taglio può stare in un altro luogo, e sfumarci: chi esce resta nel suo", () => {
+    const r: Regia = { ...BASE, fondale: "tramonto", tagli: [{ fino: 1 }, { fino: 99, luogo: "altura", fondale: "albaLavata", sfuma: 0.5 }] };
+    const dove = (f: { luogo: string; fondale: string } | undefined) => [f?.luogo, f?.fondale];
+    expect(dove(fotogrammaA(r, S, 0.5))).toEqual(["soglia", "tramonto"]);
+    const meta = fotogrammaA(r, S, 1.25);
+    expect(dove(meta)).toEqual(["altura", "albaLavata"]);
+    expect(dove(meta.uscente?.quadro)).toEqual(["soglia", "tramonto"]);
+    expect(difetti(r, S)).toEqual([]);
+  });
+
   it("la bocca si muove solo mentre si parla", () => {
     expect(boccaDi(S.voci, "zara", 0.3)).toBe(0);
     expect(boccaDi(S.voci, "zara", 0.7)).toBeGreaterThan(0.6);
@@ -206,7 +216,7 @@ describe.each(conRegie)("cel · le regie di %s", (id) => {
       for (const tipo of new Set(ff.flatMap((f) => f.cose.map((c) => c.tipo)))) {
         expect([`${tipo}.ts`, `${tipo}/index.ts`].some((p) => existsSync(join(CEL, "inserti", p))), tipo).toBe(true);
       }
-      expect(existsSync(join(CEL, "luoghi", regia.luogo, "index.ts")), regia.luogo).toBe(true);
+      for (const l of new Set(ff.map((f) => f.luogo))) expect(existsSync(join(CEL, "luoghi", l, "index.ts")), l).toBe(true);
     }
   });
 
