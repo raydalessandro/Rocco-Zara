@@ -4,7 +4,7 @@
     python3 cartoni/render/leggi_voce.py lavoro.json
 
 lavoro.json:
-    {"motore": "piper" | "kokoro", "modello": "it_IT-paola-medium" | "if_sara",
+    {"motore": "piper" | "kokoro" | "sibilia" | "qwen", "modello": "it_IT-paola-medium" | "if_sara" | …,
      "modelli": "<cartella dei modelli>",
      "lentezza": 1.15, "variazione": 0.55, "cadenza": 0.5, "tono": 0,
      "pezzi": [{"testo": "...", "file": "/percorso/uscita.wav", "lentezza": 1.2}]}
@@ -21,6 +21,16 @@ I motori:
   non servono. Esce sempre identica (a parità di modello e di macchina). Il
   `modello` può essere un miscuglio di voci: «if_sara*0.3+ef_dora*0.7» (così il
   cast cresce: l'italiano lo legge comunque, la voce cambia).
+
+- sibilia (Sibilia-TTS, modello italiano su CSM, una voce di donna): non ha
+  comandi di passo, `lentezza` non conta.
+- qwen (Qwen3-TTS Base): `modello` è «Qwen3-TTS-12Hz-1.7B-Base@rocco»; dopo la @ il
+  nome di una ripresa in cartoni/voce/riferimenti/ (riferimenti.json): la voce è
+  quella, uguale in tutti gli episodi. Anche qui `lentezza` non conta.
+Questi due improvvisano: di ogni pezzo si fanno `prese` riprese (4), si fanno
+trascrivere a Whisper e si tiene quella che si capisce meglio (a pari merito la più
+vicina alla durata di mezzo). Il seme viene dal testo: sulla stessa macchina il
+risultato non cambia.
 
 `tono` (semitoni) rende la voce più acuta E più piccola (una bambina, un
 cucciolo) o più grave e più grande (tono negativo): si fa leggere più lenta
@@ -40,13 +50,19 @@ come una folla.
 
 Se i modelli non ci sono nella cartella li scarica: Piper da HuggingFace
 (rhasspy/piper-voices), Kokoro dalle release di kokoro-onnx su GitHub.
-Serve: pip install piper-tts (per piper), pip install kokoro-onnx (per kokoro).
+Sibilia (DeepMount00/Sibilia-TTS) e Qwen (Qwen/<modello>) da HuggingFace.
+Serve: pip install piper-tts (per piper), kokoro-onnx (per kokoro), qwen-tts e
+faster-whisper (per sibilia e qwen).
 """
 
+import difflib
 import json
+import re
 import sys
+import unicodedata
 import urllib.request
 import wave
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -185,9 +201,162 @@ def coro(motore, lavoro: dict, testo: str, lentezza: float, k: float) -> tuple[n
     return somma, sr
 
 
+def parole(s: str) -> list[str]:
+    piano = "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not unicodedata.combining(c))
+    return re.findall(r"[a-z]+", piano)
+
+
+class Orecchio:
+    """Whisper: quanto si capisce di una ripresa (0..1)."""
+
+    def __init__(self, cartella: Path):
+        from faster_whisper import WhisperModel
+
+        locale = cartella / "faster-whisper-small"
+        self.w = WhisperModel(str(locale) if locale.exists() else "small", device="cpu", compute_type="int8", download_root=str(cartella))
+
+    def capito(self, a: np.ndarray, sr: int, testo: str) -> float:
+        zitto = np.zeros(8000, dtype=np.float32)
+        x = np.concatenate([zitto, ricampiona(a, sr, 16000), zitto])
+        segmenti, _ = self.w.transcribe(x, language="it", beam_size=5, condition_on_previous_text=False)
+        voluto, sentito = parole(testo), parole(" ".join(s.text for s in segmenti))
+        uguali = sum(b.size for b in difflib.SequenceMatcher(None, voluto, sentito, autojunk=False).get_matching_blocks())
+        return uguali / max(len(voluto), len(sentito), 1)
+
+
+def scarica(repo: str, dove: Path) -> str:
+    if not (dove / "config.json").exists():
+        from huggingface_hub import snapshot_download
+
+        print(f"scarico {repo} in {dove}…", file=sys.stderr)
+        snapshot_download(repo, local_dir=dove)
+    return str(dove)
+
+
+class APrese:
+    """Un motore che improvvisa: più riprese per pezzo, e si tiene la migliore."""
+
+    LOTTO = 7
+    BUONE = 2  # riprese capite del tutto che bastano
+    sr = 24000
+
+    def __init__(self, lavoro: dict, cartella: Path):
+        self.prese = int(lavoro.get("prese", 4))
+        self.orecchio = Orecchio(cartella)
+
+    def lotto(self, testi: list[str]) -> list[np.ndarray]:
+        raise NotImplementedError
+
+    def leggi_tutti(self, testi: list[str]):
+        """Dà (indice, ripresa) lotto per lotto; i pezzi di lunghezza simile vanno insieme."""
+        import torch
+
+        ordine = sorted(range(len(testi)), key=lambda i: len(testi[i]))
+        for k in range(0, len(ordine), self.LOTTO):
+            gruppo = ordine[k : k + self.LOTTO]
+            avute: dict[int, list[tuple[float, np.ndarray]]] = {i: [] for i in gruppo}
+            for presa in range(self.prese):
+                # chi ha già abbastanza riprese capite del tutto non ne chiede altre
+                manca = [i for i in gruppo if sum(v >= 1 for v, _ in avute[i]) < self.BUONE]
+                if not manca:
+                    break
+                torch.manual_seed(zlib.crc32("|".join(testi[i] for i in manca).encode()) + presa)
+                with torch.no_grad():
+                    fatte = self.lotto([testi[i] for i in manca])
+                for i, a in zip(manca, fatte):
+                    a = rifila(np.clip(np.asarray(a, dtype=np.float32).reshape(-1), -1, 1), self.sr)
+                    avute[i].append((self.orecchio.capito(a, self.sr, testi[i]) if len(a) else 0.0, a))
+            for i in gruppo:
+                meglio = max(v for v, _ in avute[i])
+                buone = [a for v, a in avute[i] if v >= meglio - 1e-6]
+                if meglio < 1:
+                    print(f"  capito {meglio:.0%}: «{testi[i]}»", file=sys.stderr)
+                yield i, self.scegli(buone, float(np.median([len(a) for _, a in avute[i] if len(a)] or [0])))
+
+    def scegli(self, buone: list[np.ndarray], mezzo: float) -> np.ndarray:
+        """Tra le riprese capite meglio, quella dal passo più normale."""
+        return min(buone, key=lambda a: abs(len(a) - mezzo))
+
+
+class Sibilia(APrese):
+    def __init__(self, lavoro: dict, cartella: Path):
+        super().__init__(lavoro, cartella)
+        import torch
+        from transformers import AutoProcessor, CsmForConditionalGeneration
+
+        d = scarica(f"DeepMount00/{lavoro['modello']}", cartella / lavoro["modello"])
+        self.p = AutoProcessor.from_pretrained(d)
+        self.m = CsmForConditionalGeneration.from_pretrained(d, dtype=torch.float32).eval()
+
+    def lotto(self, testi):
+        dialoghi = [[{"role": "0", "content": [{"type": "text", "text": t}]}] for t in testi]
+        i = self.p.apply_chat_template(dialoghi, tokenize=True, return_dict=True, padding=True)
+        tetto = int(18 + max(len(t) for t in testi) * 1.1)  # 12,5 passi al secondo
+        return [a.cpu().numpy() for a in self.m.generate(**i, output_audio=True, max_new_tokens=tetto)]
+
+
+class Qwen(APrese):
+    BUONE = 3
+
+    def __init__(self, lavoro: dict, cartella: Path):
+        super().__init__(lavoro, cartella)
+        import soundfile as sf
+        import torch
+        from qwen_tts import Qwen3TTSModel
+
+        modello, _, nome = lavoro["modello"].partition("@")
+        d = scarica(f"Qwen/{modello}", cartella / modello)
+        self.m = Qwen3TTSModel.from_pretrained(d, device_map="cpu", dtype=torch.float32)
+        rif = Path(__file__).resolve().parent.parent / "voce/riferimenti"
+        r = json.loads((rif / "riferimenti.json").read_text(encoding="utf-8"))[nome]
+        self.voce = self.m.create_voice_clone_prompt(ref_audio=str(rif / r["file"]), ref_text=r["testo"])
+        self.ripresa, self.sr_ripresa = sf.read(str(rif / r["file"]), dtype="float32")
+        self.dette = {tuple(parole(t)): tratto for t, tratto in r.get("dette", {}).items()}
+
+    def leggi_tutti(self, testi):
+        """Le battute già dette nella ripresa scelta si tagliano da lì; le altre si registrano."""
+        altre = []
+        for i, t in enumerate(testi):
+            tratto = self.dette.get(tuple(parole(t)))
+            if not tratto:
+                altre.append(i)
+                continue
+            self.sr = self.sr_ripresa
+            da, a = (int(x * self.sr) for x in tratto)
+            yield i, rifila(self.ripresa[da:a], self.sr)
+        for k, a in super().leggi_tutti([testi[i] for i in altre]):
+            yield altre[k], a
+
+    def scegli(self, buone, mezzo):
+        """Le battute corte gli vengono frettolose: si tiene la più calma, senza strascichi."""
+        return max((a for a in buone if len(a) <= mezzo * 1.4), key=len, default=buone[0])
+
+    def lotto(self, testi):
+        tetto = int(25 + max(len(t) for t in testi) * 1.3)
+        a, sr = self.m.generate_voice_clone(text=testi, language=["Italian"] * len(testi), voice_clone_prompt=self.voce * len(testi), max_new_tokens=tetto)
+        self.sr = sr
+        return a
+
+
+def scrivi(p: dict, a: np.ndarray, sr: int) -> None:
+    with wave.open(p["file"], "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((a * 32767).astype("<i2").tobytes())
+    print(json.dumps({"file": p["file"], "durata": round(len(a) / sr, 3), "sr": sr, "bocca": bocca(a, sr)}), flush=True)
+
+
 def main() -> None:
     lavoro = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     cartella = Path(lavoro["modelli"])
+    improvvisa = {"sibilia": Sibilia, "qwen": Qwen}.get(lavoro.get("motore"))
+    if improvvisa:
+        kt = 2 ** (float(lavoro.get("tono", 0)) / 12)
+        motore = improvvisa(lavoro, cartella)
+        for i, a in motore.leggi_tutti([p["testo"] for p in lavoro["pezzi"]]):
+            scrivi(lavoro["pezzi"][i], a, int(round(motore.sr * kt)))
+        return
     motore = (Kokoro if lavoro.get("motore") == "kokoro" else Piper)(lavoro, cartella)
     k = 2 ** (float(lavoro.get("tono", 0)) / 12)
     for p in lavoro["pezzi"]:
@@ -198,12 +367,7 @@ def main() -> None:
             a = motore.leggi(p["testo"], p.get("lentezza", lavoro["lentezza"]) * k)
             a = rifila(np.clip(a, -1, 1), motore.sr)
             sr_out = int(round(motore.sr * k))
-        with wave.open(p["file"], "wb") as w:
-            w.setnchannels(1)
-            w.setsampwidth(2)
-            w.setframerate(sr_out)
-            w.writeframes((a * 32767).astype("<i2").tobytes())
-        print(json.dumps({"file": p["file"], "durata": round(len(a) / sr_out, 3), "sr": sr_out, "bocca": bocca(a, sr_out)}), flush=True)
+        scrivi(p, a, sr_out)
 
 
 if __name__ == "__main__":

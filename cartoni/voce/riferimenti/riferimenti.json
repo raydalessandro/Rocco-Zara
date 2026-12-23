@@ -1,0 +1,25 @@
+{
+  "_cosa": "Le riprese scelte da Ray da cui nascono le voci col motore qwen: il modello le ascolta e dice le battute con quella stessa voce. Il nome è quello dopo la @ in voce.json (modello). Cambiare un riferimento = cambiare voce: serve un nome nuovo. In «dette» ci sono le battute già pronunciate nella ripresa, coi secondi da dove a dove: quelle si usano così come Ray le ha ascoltate.",
+  "rocco": {
+    "file": "rocco.flac",
+    "testo": "Scusa! ... Sei piccola. ... Anch'io. ... Rocco. ... Dove va, il resto? ... Vengo anch'io.",
+    "dette": {
+      "Scusa!": [0, 0.6],
+      "Anch'io.": [4.64, 5.3],
+      "Rocco.": [6.24, 6.8],
+      "Dove va, il resto?": [7.84, 8.9],
+      "Vengo anch'io.": [9.68, 10.42]
+    }
+  },
+  "zara": {
+    "file": "zara.flac",
+    "testo": "Sono giovane. ... Zara. ... Dove passo io, passi tu. ... Nella tua ombra mi sono sentita al sicuro. ... Avanti. Dove i regni si toccano.",
+    "dette": {
+      "Sono giovane.": [0, 1.08],
+      "Zara.": [1.66, 2.34],
+      "Dove passo io, passi tu.": [3.1, 4.95],
+      "Nella tua ombra mi sono sentita al sicuro.": [5.7, 8.2],
+      "Avanti. Dove i regni si toccano.": [8.92, 11.62]
+    }
+  }
+}

@@ -2,33 +2,43 @@
   "_cosa": "Le voci della saga: UNA narratrice e UNA voce per ogni personaggio, scelte da Ray e poi sempre quelle (test/cartoni.motore.test.ts lo controlla). Finché una voce è da-scegliere si usa la sua provvisoria e le riprese sono provini. Le candidate sono il vivaio: ogni ruolo ne prende una, due ruoli mai la stessa.",
   "narratrice": {
     "stato": "scelta",
-    "voce": "paola-bambina",
+    "voce": "sibilia",
     "scelta": {
       "da": "Ray",
-      "il": "2026-09-26",
-      "come": "Paola, un poco più lenta e più acuta: la voce di una bambina"
+      "il": "2026-12-23",
+      "come": "Sibilia (cast E): una donna, senza accento straniero"
     }
   },
   "personaggi": {
     "rocco": {
-      "stato": "da-scegliere",
-      "voce": null,
-      "provvisoria": "nicola-grande",
+      "stato": "scelta",
+      "voce": "qwen-rocco",
       "provini": [
         "nicola-grande",
-        "nicola-ragazzo"
+        "nicola-ragazzo",
+        "qwen-rocco"
       ],
-      "come": "maschio, grande e gentile, un po' lento; esita prima di parlare (saga/bible/rocco.md, «Voce»)"
+      "come": "maschio, grande e gentile, un po' lento; esita prima di parlare (saga/bible/rocco.md, «Voce»)",
+      "scelta": {
+        "da": "Ray",
+        "il": "2026-12-23",
+        "come": "cast F: il gigante buono, giovane e chiaro"
+      }
     },
     "zara": {
-      "stato": "da-scegliere",
-      "voce": null,
-      "provvisoria": "sara-ragazza",
+      "stato": "scelta",
+      "voce": "qwen-zara",
       "provini": [
         "sara-ragazza",
-        "sara-cucciola"
+        "sara-cucciola",
+        "qwen-zara"
       ],
-      "come": "femmina, giovane tigre, svelta e asciutta (saga/bible/zara.md, «Voce»)"
+      "come": "femmina, giovane tigre, svelta e asciutta (saga/bible/zara.md, «Voce»)",
+      "scelta": {
+        "da": "Ray",
+        "il": "2026-12-23",
+        "come": "cast F: bambina sicura di sé, più acuta"
+      }
     },
     "cecca": {
       "stato": "da-scegliere",
@@ -262,6 +272,27 @@
       "lentezza": 1.0,
       "tono": -1,
       "licenza": "Apache 2.0 (Kokoro-82M, hexgrad; le voci del miscuglio sono del modello)"
+    },
+    "sibilia": {
+      "descrizione": "Sibilia-TTS: una donna, italiana, al passo naturale di chi racconta",
+      "motore": "sibilia",
+      "modello": "Sibilia-TTS",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 dichiarata (DeepMount00/Sibilia-TTS), ma non dice su quali registrazioni è addestrato: da chiarire solo se si pubblica (per ora no: Ray, 23/12/2026)"
+    },
+    "qwen-rocco": {
+      "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/rocco.flac): un ragazzo grande e grosso, morbido e gentile, un po' timido",
+      "motore": "qwen",
+      "modello": "Qwen3-TTS-12Hz-1.7B-Base@rocco",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
+    },
+    "qwen-zara": {
+      "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/zara.flac): una bambina di dieci anni, chiara, asciutta e diretta",
+      "motore": "qwen",
+      "modello": "Qwen3-TTS-12Hz-1.7B-Base@zara",
+      "lentezza": 1,
+      "licenza": "Apache 2.0 (Qwen3-TTS; il riferimento è creato con Qwen3-TTS VoiceDesign, non è la voce di una persona)"
     }
   },
   "pronuncia": {
