@@ -28,11 +28,11 @@ export const limone = (scena: string, u: number): Luce => {
 };
 
 // --------------------------------------------------------------- chi c'è --
-/** Ognuno respira e sbatte gli occhi a tempo suo. */
+/** Ognuno respira e sbatte gli occhi a tempo suo, mai mentre parla. */
 const viva = (i: Istante, chi: string, seme: number) => ({
   resp: Math.sin(i.mondo * 1.8 + seme * 1.7),
   testaRoll: ondeggia(i.mondo * 0.4, seme) * 0.015,
-  chiuso: batti(i.mondo % 9, [0.9 + ((seme * 0.7) % 1.6), 4.3 + ((seme * 1.1) % 2.3)]),
+  chiuso: i.battute.some((b) => b.chi === chi && i.t > b.da - 0.3 && i.t < b.a) ? 0 : batti(i.mondo % 9, [0.9 + ((seme * 0.7) % 1.6), 4.3 + ((seme * 1.1) % 2.3)]),
   bocca: i.bocca(chi),
 });
 type Altro = Partial<Attore>;
