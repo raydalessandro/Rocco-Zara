@@ -2,9 +2,10 @@
 import { sentiero } from "../../../cel/luoghi/rivalba_sentiero";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { alPasso, cervara, ombreDi, va, zara } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { alPasso, cervara, va, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
   const { t } = i;
@@ -20,15 +21,19 @@ function attori(i: Istante): Attore[] {
     zara(i, x, sentiero(x) + 74, { ...passo, involto: 0, testaYaw: lerp(1, 0.75, g), testaPitch: -0.04 * g, gx: 0.4 * g, gy: -0.15 * g, sorriso: lerp(0.1, 0.3, rampa(t, due.a - 2, due.a)) }),
   ];
 }
-export const regia: Regia = {
-  luogo: "rivalba_sentiero",
-  fondale: "albaFredda",
-  cielo: 6,
-  mondoDa: 816,
-  tagli: [{ fino: 5.9, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
-  camera: (i) => respiro(perTaglio(i, [{ da: [2050, 890, 0.64], a: [2560, 900, 0.68] }, { da: [2170, 860, 1.06], a: [3000, 880, 1.16] }]), i.mondo),
-  luce: () => LUCI.albaFredda,
-  meteo: () => ({ vento: 0.12, nebbia: 0.35 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "rivalba_sentiero",
+    fondale: fondaleFilm("ep03", "s25"),
+    cielo: 6,
+    mondoDa: 816,
+    tagli: [{ fino: 5.9, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+    camera: (i) => respiro(perTaglio(i, [{ da: [2050, 890, 0.64], a: [2560, 900, 0.68] }, { da: [2170, 860, 1.06], a: [3000, 880, 1.16] }]), i.mondo),
+    luce: (i) => luceFilm("ep03", "s25", i.t / i.durata),
+    peso: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.12, nebbia: 0.35 }),
+    attori,
+  },
+  { gesti: [{ chi: "zara", gesto: "tenerezza", su: "Non lo era", dopo: 0.3, forza: 0.7 }] },
+);

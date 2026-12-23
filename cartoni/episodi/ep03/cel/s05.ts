@@ -5,8 +5,9 @@ import { barca } from "../../../cel/inserti/barca/bordo";
 import { MOLO } from "../../../cel/luoghi/rivalba_molo";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
-import { alPasso, cervara, ombreDi, rocco, va, zara } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { alPasso, cervara, rocco, soloSotto, va, zara } from "./comune";
 
 const Y = MOLO.y;
 /** Quando fa «tec»: poco dopo «venne un suono piccolo». */
@@ -28,23 +29,27 @@ function attori(i: Istante): Attore[] {
     cervara(i, 2830 + x + g.d, Y, { ...alPasso(g, 1.2), testaPitch: -0.06 }),
   ];
 }
-export const regia: Regia = {
-  luogo: "rivalba_molo",
-  cielo: 2,
-  mondoDa: 120,
-  tagli: [{ fino: 6.5, primoPiano: false }, { fino: 20.3, primoPiano: false }, { fino: 99, primoPiano: false }],
-  camera: (i) =>
-    respiro(
-      perTaglio(i, [
-        { da: [2720, 850, 0.72], a: [3130, 850, 0.72] },
-        { da: [1080, 1000, 0.95], a: [1230, 1130, 1.45], morbida: true },
-        { da: [2280, 900, 0.62], a: [2280, 900, 0.65] },
-      ]),
-      i.mondo,
-    ),
-  luce: () => LUCI.giorno,
-  meteo: () => ({ vento: 0.2, nebbia: 0.12, luccichii: 0.45 }),
-  attori,
-  cose: (i) => [nave(i).dietro, nave(i).davanti],
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "rivalba_molo",
+    fondale: fondaleFilm("ep03", "s05"),
+    cielo: 2,
+    mondoDa: 120,
+    tagli: [{ fino: 6.5, primoPiano: false }, { fino: 20.3, primoPiano: false }, { fino: 99, primoPiano: false }],
+    camera: (i) =>
+      respiro(
+        perTaglio(i, [
+          { da: [2720, 850, 0.72], a: [3130, 850, 0.72] },
+          { da: [1080, 1000, 0.95], a: [1230, 1130, 1.45], morbida: true },
+          { da: [2280, 900, 0.62], a: [2280, 900, 0.65] },
+        ]),
+        i.mondo,
+      ),
+    luce: (i) => soloSotto(luceFilm("ep03", "s05", i.t / i.durata)),
+    peso: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.2, nebbia: 0.12, luccichii: 0.45 }),
+    attori,
+    cose: (i) => [nave(i).dietro, nave(i).davanti],
+  },
+);

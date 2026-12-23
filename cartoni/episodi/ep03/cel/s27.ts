@@ -1,8 +1,9 @@
 // s27 · Lo specchio (p.17): i due riflessi uno accanto all'altro. La domanda. Poi quattro secondi fermi.
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { batti, rampa } from "../../../cel/motore/numeri";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { cervara, zara } from "./comune";
 import { ACQUA, specchiata } from "./s26";
 
@@ -17,14 +18,19 @@ function attori(i: Istante): Attore[] {
     zara(i, ACQUA.zara.x, ACQUA.zara.y, { involto: 0, yaw: 0.15, testaYaw: 0.05 + 0.4 * v, testaPitch: 0.03, gx: 0.5 * v, pup: 0.58, sorriso: 0.08, chiuso: batti(t, [2.6, chi.a + 1.92]) }, specchiata(0.16 - 0.06 * pari, 0.14)),
   ];
 }
-export const regia: Regia = {
-  luogo: "vespro_specchio",
-  fondale: "albaLavata",
-  cielo: 2,
-  mondoDa: 925.6,
-  tagli: [{ fino: 99, primoPiano: false }],
-  camera: (i) => respiro(camTra([1810, 1070, 1.08], [1810, 1050, 1.32], i.t / (i.battute[1].a + 1), true), i.mondo),
-  luce: () => LUCI.albaLavata,
-  meteo: () => ({ vento: 0.05, nebbia: 0.15 }),
-  attori,
-};
+export const regia: Regia = recita(
+  {
+    luogo: "vespro_specchio",
+    fondale: fondaleFilm("ep03", "s27"),
+    cielo: 2,
+    mondoDa: 925.6,
+    tagli: [{ fino: 99, primoPiano: false }],
+    camera: (i) => respiro(camTra([1810, 1070, 1.08], [1810, 1050, 1.32], i.t / (i.battute[1].a + 1), true), i.mondo),
+    luce: (i) => luceFilm("ep03", "s27", i.t / i.durata),
+    peso: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.05, nebbia: 0.15 }),
+    attori,
+  },
+  { gesti: [{ chi: "zara", gesto: "dubbio", su: "chi delle due", dopo: 0.4, forza: 0.6 }] },
+);

@@ -1,9 +1,10 @@
 // s19 · Per compagnia (p.13): Cervara parla alle conche. La frase si ferma a metà. Zara arriva e si siede, storta anche lei.
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { alPasso, cervara, ombreDi, va, zara } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { alPasso, cervara, va, zara } from "./comune";
 import { FACCIA, SPALLE } from "./s17";
 import { STORTA } from "./s18";
 
@@ -26,14 +27,18 @@ function attori(i: Istante): Attore[] {
     cervara(i, SPALLE.lei, SPALLE.y, { ...STORTA, yaw: 2.85, testaYaw: 2.8 + 0.2 * sente, orecchie: [0.3 - 0.35 * sente, 0.2 * sente] }),
   ];
 }
-export const regia: Regia = {
-  luogo: "coppelle",
-  fondale: "notteLuna",
-  mondoDa: 632,
-  tagli: [{ fino: 9.7, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
-  camera: (i) => respiro(perTaglio(i, [{ da: [2090, 890, 1.5], a: [2090, 880, 1.7], morbida: true }, { da: [2180, 1130, 0.9], a: [2190, 1130, 0.98], morbida: true }]), i.mondo),
-  luce: () => LUCI.notteLuna,
-  meteo: () => ({ vento: 0.08, nebbia: 0.2 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "coppelle",
+    fondale: fondaleFilm("ep03", "s19"),
+    mondoDa: 632,
+    tagli: [{ fino: 9.7, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+    camera: (i) => respiro(perTaglio(i, [{ da: [2090, 890, 1.5], a: [2090, 880, 1.7], morbida: true }, { da: [2180, 1130, 0.9], a: [2190, 1130, 0.98], morbida: true }]), i.mondo),
+    luce: (i) => luceFilm("ep03", "s19", i.t / i.durata),
+    peso: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.08, nebbia: 0.2 }),
+    attori,
+  },
+  { gesti: [{ chi: "cervara", gesto: "malinconia", su: "e nessuno", dopo: 0.5 }] },
+);

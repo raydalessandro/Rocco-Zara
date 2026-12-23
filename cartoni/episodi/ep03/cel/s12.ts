@@ -3,9 +3,10 @@ import { cammina } from "../../../cel/cast/rocco/moto";
 import { MOLO } from "../../../cel/luoghi/rivalba_molo";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
-import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { ombreDi, rocco, zara } from "./comune";
+import { TAU, lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { rocco, soloSotto, zara } from "./comune";
 import { POSTO } from "./s11a";
 
 const YAW = -1.15;
@@ -29,6 +30,8 @@ function attori(i: Istante): Attore[] {
     zara(i, POSTO, MOLO.y + 0.6 * giu, { yaw: -2.75, testaYaw: lerp(-2.7, -3.75, guarda), testaPitch: 0.08 - 0.06 * verso, testaRoll: 0.03 * verso, orecchie: [0.2, 0.2] }),
     rocco(i, QUI - fine + m.dx - 190 * gira, MOLO.y + giu, {
       ...m.posa,
+      // si gira coi passi, piano: un giro intero di zampe
+      passo: m.posa.passo! + TAU * gira,
       yaw: lerp(YAW, 2.95 - 2 * Math.PI, gira),
       testaYaw: lerp(YAW * 0.95, 2.95 - 2 * Math.PI + 0.35 * verso, rampa(t, FERMO, FERMO + 1.7)),
       testaPitch: 0.14 + (m.posa.testaPitch ?? 0),
@@ -37,15 +40,18 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = {
-  luogo: "rivalba_molo",
-  fondale: "tramonto",
-  cielo: 5,
-  mondoDa: 325,
-  tagli: [{ fino: 99, primoPiano: false }],
-  camera: (i) => respiro(camTra([2380, 830, 0.72], [2370, 850, 0.8], i.t / i.durata, true), i.mondo),
-  luce: () => LUCI.tramonto,
-  meteo: () => ({ vento: 0.08, nebbia: 0.18, luccichii: 0.8 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "rivalba_molo",
+    fondale: fondaleFilm("ep03", "s12"),
+    cielo: 5,
+    mondoDa: 325,
+    tagli: [{ fino: 99, primoPiano: false }],
+    camera: (i) => respiro(camTra([2380, 830, 0.72], [2370, 850, 0.8], i.t / i.durata, true), i.mondo),
+    luce: (i) => soloSotto(luceFilm("ep03", "s12", i.t / i.durata)),
+    peso: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.08, nebbia: 0.18, luccichii: 0.8 }),
+    attori,
+  },
+);

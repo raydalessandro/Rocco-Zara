@@ -1,9 +1,10 @@
 // s22 · Prima tu, poi la zampa (p.15): Cervara si alza e mostra il passo, una volta, lentissima.
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { alPasso, cervara, ombreDi, quando, va, zara } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { alPasso, cervara, quando, va, zara } from "./comune";
 import { FACCIA } from "./s17";
 
 function attori(i: Istante): Attore[] {
@@ -29,14 +30,18 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = {
-  luogo: "coppelle",
-  fondale: "notteLuna",
-  mondoDa: 695,
-  tagli: [{ fino: 8, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
-  camera: (i) => respiro(perTaglio(i, [{ da: [2230, 890, 1.15], a: [2220, 880, 1.28], morbida: true }, { da: [2050, 1000, 0.98], a: [1970, 1010, 1.08], morbida: true }]), i.mondo),
-  luce: () => LUCI.notteLuna,
-  meteo: () => ({ vento: 0.08, nebbia: 0.2 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "coppelle",
+    fondale: fondaleFilm("ep03", "s22"),
+    mondoDa: 695,
+    tagli: [{ fino: 8, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+    camera: (i) => respiro(perTaglio(i, [{ da: [2230, 890, 1.15], a: [2220, 880, 1.28], morbida: true }, { da: [2050, 1000, 0.98], a: [1970, 1010, 1.08], morbida: true }]), i.mondo),
+    luce: (i) => luceFilm("ep03", "s22", i.t / i.durata),
+    peso: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.08, nebbia: 0.2 }),
+    attori,
+  },
+  { gesti: [{ chi: "zara", gesto: "capisce", su: "Poi la zampa", dopo: 0.5 }] },
+);

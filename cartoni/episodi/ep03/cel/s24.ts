@@ -2,9 +2,10 @@
 import { sentiero } from "../../../cel/luoghi/rivalba_sentiero";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { alPasso, cervara, ombreDi, quando, va, zara } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { alPasso, cervara, quando, va, zara } from "./comune";
 
 const LEI = 2640;
 const ZARA = 2130;
@@ -29,23 +30,27 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = {
-  luogo: "rivalba_sentiero",
-  fondale: "albaFredda",
-  cielo: 6,
-  mondoDa: 800,
-  tagli: [{ fino: 4.7, primoPiano: false }, { fino: 9.7, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
-  camera: (i) =>
-    respiro(
-      perTaglio(i, [
-        { da: [2340, 900, 0.7], a: [2420, 910, 0.8], morbida: true },
-        { da: [LEI + 10, suolo(LEI) - 400, 1.75], a: [LEI + 10, suolo(LEI) - 415, 2.05], morbida: true },
-        { da: [ZARA + 90, suolo(ZARA) - 400, 1.5], a: [ZARA + 90, suolo(ZARA) - 415, 1.7], morbida: true },
-      ]),
-      i.mondo,
-    ),
-  luce: () => LUCI.albaFredda,
-  meteo: () => ({ vento: 0.1, nebbia: 0.4 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "rivalba_sentiero",
+    fondale: fondaleFilm("ep03", "s24"),
+    cielo: 6,
+    mondoDa: 800,
+    tagli: [{ fino: 4.7, primoPiano: false }, { fino: 9.7, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+    camera: (i) =>
+      respiro(
+        perTaglio(i, [
+          { da: [2340, 900, 0.7], a: [2420, 910, 0.8], morbida: true },
+          { da: [LEI + 10, suolo(LEI) - 400, 1.75], a: [LEI + 10, suolo(LEI) - 415, 2.05], morbida: true },
+          { da: [ZARA + 90, suolo(ZARA) - 400, 1.5], a: [ZARA + 90, suolo(ZARA) - 415, 1.7], morbida: true },
+        ]),
+        i.mondo,
+      ),
+    luce: (i) => luceFilm("ep03", "s24", i.t / i.durata),
+    peso: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.1, nebbia: 0.4 }),
+    attori,
+  },
+  { gesti: [{ chi: "cervara", gesto: "malinconia", su: "sistemarsi", dopo: 0.6, forza: 0.7 }, { chi: "zara", gesto: "malinconia", su: "la cosa sotto", dopo: 0.5, forza: 0.6 }] },
+);
