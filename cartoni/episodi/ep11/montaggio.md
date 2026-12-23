@@ -24,3 +24,10 @@ tratti; s18, la prima pausa del Mercante; s20, la scaglia ferma.
 - Il colore del film qui è un limone freddo: a piena forza Rocco diventa verde, perciò `limone()` in `cel/comune.ts` ne usa due terzi.
 - s06, s15 e s20 hanno la stessa inquadratura di Aspide, apposta: è il ritornello dell'episodio.
 - I quattro «tec» di s14 cadono sui due segni fatti due volte. Se cambia il gesto, si sposta il suono.
+
+## Consuntivo
+
+- 20 scene più la coda dei titoli, 5′20″ (versione film 5′14″). Volume −17,8 LUFS.
+- Render circa 27′ (una scena per processo, 3 lavoratori), montaggio 4′, versione film 5′30″.
+- Con le voci vere due pause si erano mangiate i silenzi (s11, s15) e due tagli erano scesi sotto il secondo: rimessi nel copione.
+- I titoli di coda stanno in s21, solo dell'episodio: dentro l'ultima scena, nel film lasciavano sei secondi neri.

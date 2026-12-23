@@ -13,6 +13,7 @@
 | 03 | 32 | 7′11″ | Rocco, Zara, le voci scelte, i rumori, la partitura della prima versione da riadattare | Cervara e le linci, il camoscio, la barca di Brénta, Rivalba e le Coppelle, il riflesso nell'acqua | circa 28′, più 6 di montaggio | circa 2 ore e mezza di regia e montaggio; 4 correzioni in un giro |
 | 04 | 33 | 7′22″ | Rivalba, le rive basse, le Coppelle, l'Altura, Rocco, Zara, le linci, Cervara, il Custode, Brénta, le lontre, la marmotta, la barca | il primo nodo che si chiude, la frana della tana, la cesta sul tetto, i passi in fila sui massi | circa 28′ (4 scene insieme), più 8 di montaggio | — |
 | 05 | 27 | 6′29″ | la Leonessa, il tasso, l'orso, i caprioli, le voci, i brani di Suno a tagli, la grammatica delle inquadrature, i volti, il peso | Forterocca e la Conca, il molo che si siede e si rifà | circa 40′, più 5 di montaggio | circa un'ora di regia e montaggio; 1 giro di correzioni |
+| 11 | 20 | 5′20″ | l'Anguicorte, Rocco, Zara, i tempi sulle parole, i colori del film, i brani a tagli | Aspide e la fila delle scaglie, il mulo e lo stilo, un silenzio intero senza musica | circa 27′, più 4 di montaggio | regia sui tempi stimati, poi un giro sulle voci |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
 
@@ -48,3 +49,7 @@ Che cosa resta e che cosa si rifà per un altro film: `docs/METODO_CARTONI.md`, 
   altri vogliono `appoggia: false` (ep02).
 - **L'alone di `albaLavata` e `tramonto` sta sopra alle figure** e sbiadisce Zara: in ep02 è al 40%.
 - **Nel copione `...quadri(...)` porta i suoi `suoni`** e cancella quelli scritti prima nella stessa scena: i `suoni` vanno dopo (ep04).
+- **I titoli di coda sono una scena a parte**, `solo: "episodio"`. Se stanno in fondo all'ultima scena, nella versione film spariscono le righe
+  ma resta il nero vuoto: in ep11 erano sei secondi (ep11).
+- **All'arrivo delle voci si rileggono i silenzi e i tagli corti.** Le pause pensate sui tempi stimati si restringono, e un taglio può scendere
+  sotto il secondo: un elenco delle durate lo mostra prima del render (ep11).
