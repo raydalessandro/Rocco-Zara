@@ -49,6 +49,8 @@ export interface PosaBase {
   passo?: number;
   /** pelo o pelle bagnati, 0…1 */
   bagnato?: number;
+  /** di quanto restano indietro le parti molli, punto per punto (unità del pupazzo, a schermo): lo scrive inerzia.ts, mai la regia */
+  tira?: readonly (readonly number[])[];
 }
 
 /** Un personaggio in scena. `x`, `y` = dove poggia, nel mondo del luogo. */
@@ -92,6 +94,9 @@ export interface Appoggio {
 }
 /** Dove tocca terra un personaggio, data la posa. Puro: `cartoni/cel/cast/<id>/appoggi.ts`, `export const appoggi`. */
 export type Appoggi<Posa extends PosaBase = PosaBase> = (posto: Posto, posa: Posa) => Appoggio[];
+
+/** Le parti molli di un personaggio, dall'attacco alla punta, nel mondo. Puro: `cartoni/cel/cast/<id>/molle.ts`, `export const molle`. */
+export type Molle<Posa extends PosaBase = PosaBase> = (posto: Posto, posa: Posa) => readonly (readonly number[])[];
 
 /**
  * I punti da tenere d'occhio, nel mondo: il corpo (nuca, coda…) e le zampe, che a ogni passo si fermano di colpo ed è giusto così.
@@ -299,6 +304,8 @@ export interface Regia {
    * Le `ombre` scritte a mano sotto le figure non si disegnano più
    */
   peso?: boolean;
+  /** code e parti molli restano indietro negli strappi e poi si assestano (inerzia.ts) */
+  inerzia?: boolean;
   /** gli strappi voluti (un colpo, un crac), in secondi della scena: `--sonde` non li segnala. Non cambiano il disegno */
   voluti?: readonly { da: number; a: number; perche: string }[];
   /** ombre a terra: ellissi nel mondo */
