@@ -13,8 +13,8 @@ const GENTE: readonly Una[] = [
   { x: 1180, y: 1262, seme: 3, posa: { yaw: 0.5, testaYaw: 0.9 } },
   { x: 2280, y: 1270, seme: 4, posa: { inPiedi: 1, yaw: 1.2, testaYaw: 1.1 }, va: 24 },
   { x: 2010, y: 1300, seme: 6, posa: { yaw: -0.7, testaYaw: -0.9 } },
-  { x: 3300, y: 1262, seme: 9, posa: { inPiedi: 1, yaw: -0.8, testaYaw: -0.5 } },
-  { x: 3800, y: 1300, seme: 5, posa: { yaw: 0.4, testaYaw: 0.2 } },
+  { x: 3430, y: 1262, seme: 9, posa: { inPiedi: 1, yaw: -0.8, testaYaw: -0.5 } },
+  { x: 3900, y: 1300, seme: 5, posa: { yaw: 0.4, testaYaw: 0.2 } },
   { x: CUSTODE.x + 480, y: 1290, seme: 7, posa: { yaw: -0.6, testaYaw: -0.7 } },
 ];
 const dove = (g: Una, i: Istante) => g.x + (g.va ?? 0) * i.t;
@@ -24,7 +24,7 @@ export const regia: Regia = {
   cielo: 1,
   tagli: [{ fino: 5.25, primoPiano: false }, { fino: 99, primoPiano: false, sfuma: 0.8 }],
   camera: (i) =>
-    respiro(i.taglio.n === 0 ? camTra([1560, 890, 0.64], [1900, 905, 0.68], i.taglio.u) : perTaglio(i, [{ da: [0, 0, 1], a: [0, 0, 1] }, { da: [520, 1010, 1.12], a: [3340, 1030, 1.16], morbida: true }]), i.mondo),
+    respiro(i.taglio.n === 0 ? camTra([1560, 890, 0.64], [1900, 905, 0.68], i.taglio.u) : perTaglio(i, [{ da: [0, 0, 1], a: [0, 0, 1] }, { da: [520, 1010, 1.12], a: [3420, 1030, 1.12], morbida: true }]), i.mondo),
   luce: () => MATTINO,
   meteo: () => ({ vento: 0.25, nebbia: 0.4, luccichii: 0.3 }),
   attori: (i): Attore[] =>

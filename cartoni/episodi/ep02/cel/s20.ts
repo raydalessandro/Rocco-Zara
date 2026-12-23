@@ -4,17 +4,18 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Regia } from "../../../cel/motore/contratti";
 import { LUCI } from "../../../cel/motore/luci";
 import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { FERMA, att, brentaSta, centro, equipaggio, inMezzo, linceSta, quando, roccoFermo, zaraSta } from "./vespro";
+import { FERMA, att, brentaSta, centro, equipaggio, inMezzo, linceSta, ombraDi, quando, roccoFermo, zaraSta } from "./vespro";
 
-/** Il ricordo sta fuori dalla barca, più in là sullo stesso lago: sbiadito. */
-const RICORDO = 1200;
+/** Il ricordo è la riva di s03, sbiadita. */
+const RICORDO = 2500;
+const RIVA = 1270;
 const MUSI = [1, 4, 2, 6, 3, 5].map((seme, k) => ({ x: RICORDO - 800 + k * 320, seme }));
 
 export const regia: Regia = {
   luogo: "vespro_largo",
   cielo: 3,
   tagli: [
-    { fino: 4.2, fuoco: "figure", primoPiano: false },
+    { fino: 4.2, luogo: "vespro_riva", fuoco: "figure", primoPiano: false },
     { fino: 7.2, primoPiano: false, sfuma: 1.4 },
     { fino: 11.9, fuoco: "figure", primoPiano: false },
     { fino: 99, fuoco: "figure", primoPiano: false },
@@ -23,7 +24,7 @@ export const regia: Regia = {
     const c = centro(FERMA);
     return respiro(
       perTaglio(i, [
-        { da: [RICORDO - 260, ACQUA - 320, 1.7], a: [RICORDO + 200, ACQUA - 320, 1.8] },
+        { da: [RICORDO - 260, RIVA - 290, 1.45], a: [RICORDO + 200, RIVA - 290, 1.55] },
         { da: [c.zara.x + 60, 940, 0.82], a: [c.zara.x + 60, 960, 0.9] },
         { da: [c.zara.x - 180, ACQUA - 300, 1.5], a: [c.zara.x - 170, ACQUA - 305, 1.62] },
         { da: [c.zara.x - 20, c.zara.y - 335, 1.9], a: [c.zara.x - 20, c.zara.y - 345, 2.5], morbida: true },
@@ -35,7 +36,7 @@ export const regia: Regia = {
   velo: (i) => (i.taglio.n === 0 ? { colore: "#f2e6cf", forza: 0.34 } : null),
   meteo: () => ({ vento: 0.05, nebbia: 0.25, luccichii: 0.2 }),
   attori(i): Attore[] {
-    if (i.taglio.n === 0) return MUSI.map((m, k) => att("lince", { x: m.x, y: ACQUA + (k % 2 ? 0 : 24) }, { ...linceSta(i, m.seme, [1.6 + k * 0.4]), inPiedi: k % 2, yaw: 0.3 * Math.sin(k * 2), testaYaw: ondeggia(i.t * 0.4, m.seme) * 0.15, gy: 0.2 }, { bordo: 0.4 }));
+    if (i.taglio.n === 0) return MUSI.map((m, k) => att("lince", { x: m.x, y: RIVA + (k % 2 ? 0 : 24) }, { ...linceSta(i, m.seme, [1.6 + k * 0.4]), inPiedi: k % 2, yaw: 0.3 * Math.sin(k * 2), testaYaw: ondeggia(i.t * 0.4, m.seme) * 0.15, gy: 0.2 }));
     const b = inMezzo(i);
     const Z = zaraSta(i, [6.1, 9.9, 14.6]);
     const va = quando(i, "se ne andò");
@@ -64,4 +65,5 @@ export const regia: Regia = {
     });
   },
   cose: (i) => (i.taglio.n === 0 ? [] : [inMezzo(i).dietro, inMezzo(i).davanti]),
+  ombre: (i) => (i.taglio.n === 0 ? MUSI.map((m, k) => ombraDi(m.x, RIVA + (k % 2 ? 0 : 24), 190)) : []),
 };
