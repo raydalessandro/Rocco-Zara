@@ -17,6 +17,8 @@ export interface Vista {
   or: number;
   /** dove finisce il lago sull'orizzonte (0 = niente lago, w = niente pianura) */
   riva: number;
+  /** sull'acqua lontana, i «mille luccichii» (vedi `Specchio`) */
+  mille?: number;
 }
 const linea = (V: Vista) => curva(RIVA.map(([x, y]) => [V.riva + x, V.or + y]), 8);
 
@@ -165,7 +167,7 @@ export function dipingiLontano(luce: NomeLuce, V: Vista): HTMLCanvasElement {
 /** L'acqua, la nebbia sul lago, le mandrie. */
 export function lontanoVivo(V: Vista): (pn: Penna, f: Fotogramma) => void {
   const RV = linea(V);
-  const S: Specchio = { or: V.or, fondo: V.or + 420, da: () => 0, a: bordo(RV, 1), seme: 17 + V.riva, n: Math.round(clamp(V.riva / 1500, 0, 3) * 300) };
+  const S: Specchio = { or: V.or, fondo: V.or + 420, da: () => 0, a: bordo(RV, 1), seme: 17 + V.riva, n: Math.round(clamp(V.riva / 1500, 0, 3) * 300), mille: V.mille };
   return (pn, f) => {
     if (V.riva > 0) {
       acquaViva(pn, f, S);

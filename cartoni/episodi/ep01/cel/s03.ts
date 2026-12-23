@@ -1,4 +1,4 @@
-// s03 · In cima si fermò (p.1): la frenata e il fiato, l'erba come un pelo che respira, e la luce intera con lei dentro.
+// s03 · In cima si fermò (p.1): la frenata e il fiato, l'erba da sola come un pelo che respira, e la luce intera con lei dentro.
 import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
@@ -63,8 +63,8 @@ export const regia: Regia = {
     respiro(
       perTaglio(i, [
         { da: [1290, 960, 0.98], a: [1390, 930, 1.2], morbida: true },
-        // rasoterra: l'erba piega tutta da una parte, attorno alle zampe
-        { da: [1570, 1195, 2.15], a: [1760, 1185, 2.0], morbida: true },
+        // rasoterra, solo erba: piega tutta da una parte. Zara resta fuori, un pezzo di lei sembrerebbe uno sbaglio
+        { da: [1960, 1165, 2.3], a: [2120, 1160, 2.15], morbida: true },
         { da: [1500, 850, 0.82], a: [1500, 838, 0.68], morbida: true },
       ]),
       i.mondo,
@@ -72,10 +72,12 @@ export const regia: Regia = {
   luce: () => LUCI.giorno,
   meteo: (i) => ({ vento: lerp(0.5, 0.85, rampa(i.t, 1.6, quando(i.battute[1], "tutta da una parte"))), verso: 1, luccichii: 0.5 }),
   attori(i) {
+    if (i.taglio.n === 1) return [];
     const { x, posa } = lei(i, i.t);
     return [zara(x, i.taglio.n === 2 ? 1235 : TERRA, posa)];
   },
   ombre(i) {
+    if (i.taglio.n === 1) return [];
     const { x } = lei(i, i.q);
     return ombra(x, i.taglio.n === 2 ? 1235 : TERRA, i.taglio.n === 2 ? 205 : 250);
   },

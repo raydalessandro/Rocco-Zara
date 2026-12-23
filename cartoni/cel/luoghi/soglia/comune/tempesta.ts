@@ -4,7 +4,7 @@
 import type { Fotogramma, Luce, Penna } from "../../../motore/contratti";
 import { contesto, pennino, tela } from "../../../motore/inchiostro";
 import { mescolaLuce } from "../../../motore/luci";
-import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
+import { type P, TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
 import { TAVOLOZZE } from "./tavolozza";
 import { tempoAria } from "./vento";
@@ -223,9 +223,36 @@ const GOCCE = (() => {
   return Array.from({ length: 620 }, () => [r(), r(), r(), r()]);
 })();
 /** La pioggia davanti a noi, in coordinate di schermo: tre distanze, inclinata dal vento. */
-export function pioggia({ c }: Penna, f: Fotogramma): void {
+export function pioggia(pn: Penna, f: Fotogramma, asciutto?: readonly P[]): void {
+  if (f.meteo.pioggia <= 0) return;
+  if (!asciutto) return cade(pn, f);
+  // sotto un tetto non piove: la pioggia si disegna a parte, e lì si toglie, coi bordi morbidi
+  const { c } = pn;
+  const { width: w, height: h } = c.canvas;
+  if (!aParte || aParte.width !== w || aParte.height !== h) aParte = tela(w, h);
+  const q = contesto(aParte);
+  const m = c.getTransform();
+  q.setTransform(1, 0, 0, 1, 0, 0);
+  q.clearRect(0, 0, w, h);
+  q.setTransform(m);
+  cade({ ...pn, c: q }, f);
+  const { x, y, z } = f.camera;
+  q.save();
+  q.globalCompositeOperation = "destination-out";
+  q.filter = `blur(${(16 * z * m.a).toFixed(1)}px)`;
+  q.fillStyle = "#000";
+  q.beginPath();
+  asciutto.forEach((p, i) => q[i ? "lineTo" : "moveTo"](960 + (p[0] - x) * z, 540 + (p[1] - y) * z));
+  q.fill();
+  q.restore();
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.drawImage(aParte, 0, 0);
+  c.restore();
+}
+let aParte: HTMLCanvasElement | null = null;
+function cade({ c }: Penna, f: Fotogramma): void {
   const { pioggia: k, vento, verso } = f.meteo;
-  if (k <= 0) return;
   const t = f.mondo; // l'acqua va a 24: a 12 sfarfalla
   const a = verso * (0.08 + 0.62 * vento);
   c.save();
@@ -260,12 +287,57 @@ export function pioggia({ c }: Penna, f: Fotogramma): void {
   c.restore();
 }
 
+/** Le gocce che si gonfiano sull'orlo di un tetto e cadono, una ogni tanto per punto. Nel mondo del luogo. */
+export function gocciola({ c }: Penna, f: Fotogramma, orlo: readonly P[], terra: number): void {
+  const k = f.meteo.pioggia;
+  if (k <= 0.05) return;
+  c.save();
+  c.lineCap = "round";
+  c.fillStyle = "#e6eef8";
+  c.strokeStyle = "#e6eef8";
+  orlo.forEach(([x, y], i) => {
+    const ogni = 0.8 + ((i * 0.618) % 1) * 0.9;
+    const u = ((f.mondo + i * 0.47) % ogni) - 0.34;
+    if (u < 0) {
+      // si gonfia, attaccata alla roccia
+      const s = 1 + u / 0.34;
+      c.globalAlpha = 0.75 * k;
+      c.beginPath();
+      c.ellipse(x, y + 5 * s, 2.6 * s, 5.5 * s, 0, 0, TAU);
+      c.fill();
+      return;
+    }
+    const giu = 1500 * u * u + 60 * u;
+    const fine = terra + (i % 3) * 9;
+    if (y + giu < fine) {
+      c.globalAlpha = 0.8 * k;
+      c.lineWidth = 3.4;
+      c.beginPath();
+      c.moveTo(x, y + giu);
+      c.lineTo(x, y + giu - Math.min(giu, 8 + 46 * u));
+      c.stroke();
+      return;
+    }
+    const w = (u - (Math.sqrt(3600 + 6000 * (fine - y)) - 60) / 3000) / 0.22;
+    if (w > 1) return;
+    c.globalAlpha = (1 - w) * 0.8 * k;
+    c.lineWidth = 2.2;
+    c.beginPath();
+    for (const d of [-1, -0.35, 0.4, 1]) {
+      c.moveTo(x + d * 14 * (0.3 + w), fine - 15 * w * (1.6 - w));
+      c.lineTo(x + d * 18 * (0.3 + w), fine - 15 * w * (1.6 - w) - 5 * (1 - w));
+    }
+    c.stroke();
+  });
+  c.restore();
+}
+
 const SCHIZZI = (() => {
   const r = dado(103);
   return Array.from({ length: 260 }, () => [r(), r(), r(), r()]);
 })();
 /** Dove l'acqua batte: coroncine sul prato e sulle pietre. Nel mondo del luogo. */
-export function schizzi({ c }: Penna, f: Fotogramma, alto: (x: number) => number, fondo: number): void {
+export function schizzi({ c }: Penna, f: Fotogramma, alto: (x: number) => number, fondo: number, coperto?: (x: number, y: number) => boolean): void {
   const k = f.meteo.pioggia;
   if (k <= 0.05) return;
   const hw = 960 / f.camera.z;
@@ -281,6 +353,7 @@ export function schizzi({ c }: Penna, f: Fotogramma, alto: (x: number) => number
     const y0 = alto(x);
     const vv = (v + giro * 0.377) % 1;
     const y = y0 + 10 + vv * (fondo - y0);
+    if (coperto?.(x, y)) continue;
     const s = 5 + 13 * vv;
     c.globalAlpha = (1 - w) * 0.7;
     c.lineWidth = 1.4 + vv * 1.4;
@@ -322,8 +395,10 @@ export function volanti({ c }: Penna, f: Fotogramma): void {
   c.restore();
 }
 
+/** Tutta l'aria davanti all'obiettivo, con una zona (nel mondo del luogo) dove non piove. */
+export const ariaCon = (asciutto: readonly P[]) => (pn: Penna, f: Fotogramma): void => aria(pn, f, asciutto);
 /** Tutta l'aria davanti all'obiettivo: si aggancia a `luogo.aria`. */
-export function aria(pn: Penna, f: Fotogramma): void {
+export function aria(pn: Penna, f: Fotogramma, asciutto?: readonly P[]): void {
   if (f.meteo.fronte > 0 && f.fondale !== "notteTempesta") {
     // sotto il fronte la terra perde il sole, da destra
     const { c } = pn;
@@ -347,5 +422,5 @@ export function aria(pn: Penna, f: Fotogramma): void {
     c.fillStyle = g;
     c.fillRect(0, 480, 1920, 600);
   }
-  pioggia(pn, f);
+  pioggia(pn, f, asciutto);
 }

@@ -42,7 +42,7 @@ function iDue(i: Istante): Attore[] {
     const g = rampa(i.taglio.u, 0.15, 0.4);
     return [
       att("rocco", XR, TERRA, { ...R, yaw: 2.35, testaYaw: lerp(1.9, 1.62, g), testaPitch: -0.02, gx: 0.5, gy: 0, pena: 0.4, orecchie: [R.orecchie[0], R.orecchie[1]] }),
-      att("zara", XZ, TERRA + 20, { ...Z, yaw: 2.4, testaYaw: lerp(1.7, 1.5, g), testaPitch: -0.12, gx: 0.5, gy: -0.1, coda: 0.2 }),
+      att("zara", XZ, TERRA + 20, { ...Z, yaw: 2.4, testaYaw: lerp(1.7, 1.5, g), testaPitch: -0.12, gx: 0.5, gy: -0.1 }),
     ];
   }
   // annusa: il muso si alza, gli occhi si chiudono un momento; «Non di lago»: li riapre
@@ -74,7 +74,6 @@ function iDue(i: Istante): Attore[] {
       sorpresa: 0.4 * capisce,
       pup: lerp(0.5, 0.38, capisce),
       gonfia: 0.25 * capisce,
-      coda: 0.4 * capisce,
       orecchie: [Z.orecchie[0] + 0.35 * soffia * (1 - capisce), Z.orecchie[1] + 0.35 * soffia * (1 - capisce)],
     }),
   ];
@@ -90,7 +89,7 @@ export const regia: Regia = {
       perTaglio(i, [
         { da: [1530, 1055, 1.75], a: [1530, 1085, 2.1], morbida: true },
         { da: [1590, 850, 0.8], a: [1660, 830, 0.68], morbida: true },
-        { da: [1660, 790, 0.96], a: [1640, 800, 1.06], morbida: true },
+        { da: [1660, 760, 0.94], a: [1640, 760, 1.02], morbida: true },
       ]),
       i.mondo,
     ),

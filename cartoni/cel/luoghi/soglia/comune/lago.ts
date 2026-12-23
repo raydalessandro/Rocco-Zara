@@ -16,6 +16,8 @@ export interface Specchio {
   n: number;
   /** quanto sono grandi da vicino */
   scala?: number;
+  /** «mille luccichii insieme»: oltre 0,8 di `luccichii` si accendono altrettante scaglie in più, questo tanto per ogni increspatura */
+  mille?: number;
 }
 const visto = new Map<number, number[][]>();
 function punti(S: Specchio): number[][] {
@@ -75,7 +77,36 @@ export function acquaViva({ c }: Penna, f: Fotogramma, S: Specchio): void {
       c.stroke();
     }
   }
+  milleLuccichii(c, f, S, t);
   c.restore();
+}
+
+/** Il sole pieno sull'acqua: scaglie fitte, più grandi verso riva, e tante accese insieme. */
+function milleLuccichii(c: CanvasRenderingContext2D, f: Fotogramma, S: Specchio, t: number): void {
+  const k = clamp((f.meteo.luccichii - 0.8) / 0.2);
+  if (!S.mille || k <= 0) return;
+  const r = dado(S.seme + 500);
+  const s = S.scala ?? 1;
+  c.fillStyle = "#fffbe8";
+  for (let i = 0; i < S.n * S.mille; i++) {
+    const [u, q, fase, g] = [r(), r(), r() * TAU, r()];
+    const v = Math.pow(q, 1.15);
+    const y = lerp(S.or + 5, S.fondo, v);
+    const da = S.da(y);
+    const a = S.a(y);
+    if (a - da < 20) continue;
+    // ognuna ha il suo respiro, lento: si accende, resta, si spegne
+    const b = Math.pow(0.5 + 0.5 * Math.sin(t * (0.9 + g * 1.3) + fase), 2.2);
+    if (b < 0.06) continue;
+    const l = (4.5 + 22 * v) * (0.5 + 0.75 * g) * s * (0.6 + 0.4 * b);
+    const x = lerp(da + 12, a - 12, u) + Math.sin(t * 0.7 + fase) * 5;
+    c.globalAlpha = k * b * (0.75 + 0.25 * g);
+    c.beginPath();
+    c.moveTo(x - l, y);
+    c.quadraticCurveTo(x, y - l * 0.4, x + l, y);
+    c.quadraticCurveTo(x, y + l * 0.4, x - l, y);
+    c.fill();
+  }
 }
 
 /** Banchi di nebbia che scivolano piano: `y` e `h` dicono dove stanno. */

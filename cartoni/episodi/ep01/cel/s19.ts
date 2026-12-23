@@ -19,8 +19,8 @@ function lui(i: Istante): Attore {
     ...P,
     testaPitch: 0.2 + 0.12 * s,
     gy: 0.35 + 0.45 * s,
-    testaYaw: lerp(-0.85, -0.55, s),
-    gx: lerp(-0.2, 0.35, s),
+    testaYaw: lerp(-1.0, -0.9, s),
+    gx: lerp(-0.2, -0.45, s),
     pup: lerp(0.52, 0.66, s),
     sorriso: 0.5 * c,
     orecchie: [lerp(P.orecchie[0], 0.05, s), lerp(P.orecchie[1], 0.1, s)],
@@ -38,12 +38,12 @@ function lei(i: Istante): Attore {
   return att(
     "zara",
     RIPARATA,
-    CONCA + 24,
+    CONCA + 6,
     {
       ...Z,
-      testaYaw: lerp(0.35, -0.05, volta) + 0.12 * via - 0.55 * l,
+      testaYaw: lerp(-0.2, 0.25, volta) - 0.12 * via + 0.35 * l,
       testaPitch: 0.02 + 0.05 * via - 0.12 * l,
-      gx: lerp(0.2, -0.55, volta) + 0.7 * via - 0.5 * l,
+      gx: lerp(-0.2, 0.55, volta) - 0.7 * via + 0.5 * l,
       gy: lerp(0.05, -0.15, volta) + 0.3 * via - 0.45 * l,
       sorriso: 0.15 * volta + 0.3 * via,
       schiaccia: 0,
@@ -62,9 +62,9 @@ export const regia: Regia = {
   camera: (i) =>
     respiro(
       perTaglio(i, [
-        { da: [1830, 925, 1.65], a: [1840, 915, 1.8], morbida: true },
-        { da: [1500, 660, 1.24], a: [1510, 670, 1.34], morbida: true },
-        { da: [1680, 830, 0.86], a: [1640, 850, 0.7], morbida: true },
+        { da: [1190, 790, 1.18], a: [1170, 790, 1.28], morbida: true },
+        { da: [1320, 720, 1.12], a: [1310, 730, 1.2], morbida: true },
+        { da: [1330, 830, 0.9], a: [1400, 850, 0.7], morbida: true },
       ]),
       i.mondo,
     ),
