@@ -90,7 +90,7 @@ export interface Camera {
 export type Fuoco = "tutto" | "terra" | "figure";
 
 // -------------------------------------------------------------------- luce --
-export type NomeLuce = "albaFredda" | "giorno" | "tardoPomeriggio" | "tramonto" | "notteTempesta" | "albaLavata";
+export type NomeLuce = "albaFredda" | "giorno" | "tardoPomeriggio" | "tramonto" | "notteTempesta" | "albaLavata" | "notteLuna";
 
 export interface Luce {
   /** tinta delle ombre nette sui personaggi (moltiplica quella del pezzo; bianco = giorno) */
@@ -127,6 +127,8 @@ export interface Meteo {
   nebbia: number;
   /** sole sull'acqua, 0…1 */
   luccichii: number;
+  /** la piena: 0 (o niente) è l'acqua di sempre, 1 il punto più alto. La sentono i luoghi d'acqua */
+  piena?: number;
 }
 
 // ------------------------------------------------------------------- luogo --

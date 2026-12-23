@@ -1,4 +1,4 @@
-// cartoni/cel/motore/luci.ts — le sei luci condivise, e come si passa dall'una all'altra.
+// cartoni/cel/motore/luci.ts — le luci condivise, e come si passa dall'una all'altra.
 //
 // Una luce è una sola per tutto il quadro: tinge fondale e personaggi insieme.
 // I colori di base dei pupazzi restano quelli delle schede: il caldo e il freddo
@@ -72,6 +72,16 @@ export const LUCI: Record<NomeLuce, Luce> = {
     alone: { x: 180, y: 520, raggio: 1000, colore: "#ffe0b4", forza: 0.34 },
     raggi: 0.4,
     polline: 0.15,
+  },
+  /** Notte serena: la luna fa le ombre nette e il bordo chiaro, e intorno si vede lontano. */
+  notteLuna: {
+    ombra: "#aebbe4",
+    lato: 1,
+    filo: { colore: "#d6e2ff", forza: 0.7 },
+    tinta: { alto: "#4a5f94", mezzo: "#7288ba", basso: "#54699a", forza: 0.72 },
+    alone: SENZA_ALONE,
+    raggi: 0,
+    polline: 0,
   },
 };
 
