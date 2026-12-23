@@ -37,12 +37,14 @@ function attori(i: Istante): Attore[] {
   const spinge = P.reduce((m, [a, s]) => Math.max(m, rampa(i.t, a - 0.7, a) * (1 - rampa(i.t, s, s + 0.25))), 0);
   const giu = da(i, "E la chiave giusta", 0.4, 1);
   const parla = da(i, "Serve la chiave", -0.5, 0.6);
+  // il capocava la tiene sotto con le zampe, finché non salta via
+  const regge = P.reduce((m, [a, s]) => Math.max(m, rampa(i.t, a - 0.75, a - 0.1) * (1 - rampa(i.t, s, s + 0.3))), 0);
   const mani = (d: number) => [[-26 * d, -150, 40], [26 * d, -154, 46]] as const;
   return [
     sta(i, "stambecco", 3, 3560, 1420, { yaw: -1, testaYaw: -0.95, testaPitch: -0.12 + 0.32 * salti + 0.2 * giu, seme: 2, sorpresa: 0.7 * salti, gy: 0.5 * salti }),
-    sta(i, "capocava", 1, 2330, 1430, {
+    sta(i, "capocava", 1, 2520, 1430, {
       yaw: 0.7, testaYaw: tra(0.75, 0.2, parla) + 0.35 * giu, testaPitch: tra(-0.3 + 0.3 * salti, 0.05, parla) + 0.14 * giu, gx: tra(0.6, 0.1, parla), gy: tra(-0.5 + salti, 0, parla) + 0.5 * giu,
-      mani: mani(1), opera: spinge, sorpresa: 0.6 * salti, triste: 0.3 + 0.5 * giu, sorriso: -0.3,
+      mani: [[tra(-26, 34, regge), tra(-150, -186, regge), 40], [tra(26, 78, regge), tra(-154, -176, regge), 46]], opera: Math.max(spinge, regge), sorpresa: 0.6 * salti, triste: 0.3 + 0.5 * giu, sorriso: -0.3,
     }, { scala: 1.5 }),
     sta(i, "riccio", 2, 2960, 1440, { capo: 1, yaw: -0.6, testaYaw: -0.55 + 0.6 * salti, testaPitch: -0.35 + 0.4 * salti, mani: mani(0.8), opera: spinge, ritti: salti, sorpresa: salti, gy: -0.3 + 0.7 * giu, sorriso: -0.2 }, { scala: 1.45 }),
     sta(i, "fagotto", 5, 1990, 1440, { yaw: 0.7, testaYaw: 0.75, testaPitch: -0.3 + 0.45 * salti, ciuffo: salti, coda: 0.7 * salti, gx: 0.5, gy: -0.4 + 0.8 * giu, sorriso: -0.1 }, { scala: 1.45 }),

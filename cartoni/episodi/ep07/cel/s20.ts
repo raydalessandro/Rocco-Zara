@@ -6,7 +6,7 @@ import { DIGA } from "../../../cel/luoghi/argine";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione/index";
-import { FILM, agganciato, da, funi, sta, tira, tra, va, zara } from "./comune";
+import { FILM, agganciato, da, funi, imbraco, sta, tira, tra, va, zara } from "./comune";
 
 const A = 1330;
 function attori(i: Istante): Attore[] {
@@ -33,13 +33,13 @@ function attori(i: Istante): Attore[] {
 }
 function cose(i: Istante): Cosa[] {
   const [a, b, c] = [22 * tira(i.t, 0), 22 * tira(i.t, 1.4), 22 * tira(i.t, 2.6)];
-  // le corde gli passano addosso e vanno da chi tira; quando arriva Fagotto ce n'è una in più
+  // le corde partono dalle cinghie, dietro di lui, e vanno da chi tira; quando arriva Fagotto ce n'è una in più
   const nuova = i.taglio.n ? da(i, "quelle giuste", -0.4, 0.8) : 0;
   const tratti: [number, number, number, number][] = [
     [3080, 830, 2170 - b, 1145], [3330, 850, 3900 + a, 1080], [3360, 930, 4290 + b, 1110], [3010, 930, 2440 - c, 1240],
   ];
   if (nuova > 0) tratti.push([1935, 1230, tra(1935, 2990, nuova), tra(1230, 1000, nuova)]);
-  return [funi(tratti, 0.88)];
+  return [funi(tratti, 0.88, "dietro"), ...imbraco()];
 }
 export const regia: Regia = recita(
   {

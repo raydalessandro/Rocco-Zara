@@ -40,7 +40,7 @@ function cose(i: Istante): Cosa[] {
   const u = Math.max(0, i.t - strappo(i));
   // da loro al palo dall'altra parte dell'acqua; poi il capo rotto vola via
   const capo: [number, number] = u ? [tra(3800, 2760, 1 - Math.exp(-2.4 * u)), Math.min(1330, 1150 - 420 * u + 900 * u * u)] : [3944, 1190];
-  return [funi([[1990 - d, 1090, 2410 - d, 1180], [2410 - d, 1180, ...capo]], u ? 0 : 1)];
+  return [funi([[1990 - d, 1090, 2410 - d, 1180], [2410 - d, 1180, ...capo]], u ? 0 : 1, "dietro")];
 }
 export const regia: Regia = recita({
   ...FILM("s15"),

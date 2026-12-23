@@ -5,7 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { FILM, agganciato, da, dice, tra, zara } from "./comune";
+import { FILM, agganciato, da, dice, imbraco, tra, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
   const arriva = liscio(rampa(i.t, 1.4, 3.6));
@@ -30,6 +30,7 @@ export const regia: Regia = recita(
     camera: (i) => respiro(camTra([2700, 800, 1.5], [2700, 795, 1.56], i.t / i.durata), i.mondo),
     meteo: () => ({ vento: 0.25, nebbia: 0.1, piena: 0.9 }),
     attori,
+    cose: () => imbraco(),
   },
   { vita: { rocco: 0.3, zara: 1 }, gesti: [{ chi: "zara", gesto: "malinconia", su: "Reggo", dopo: 0.7 }, { chi: "zara", gesto: "tenerezza", su: "Le frasi intere", dopo: 0.4 }] },
 );

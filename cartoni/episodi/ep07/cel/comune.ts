@@ -76,6 +76,15 @@ export const agganciato = (i: Istante, posa: PosaRocco = {}, via = 0, altro: Par
 /** Le corde: tesa da ognuno fino a lui. */
 export const funi = (tratti: readonly (readonly [number, number, number, number])[], tesa = 1, piano: "dietro" | "davanti" = "davanti") => ({ tipo: "funi", piano, dati: { tratti, tesa } }) as const;
 
+/** Una cinghia di corda: dalla schiena alla pancia, tonda come il fianco. */
+const cinghia = (x0: number, y0: number, x1: number, y1: number, tonda: number) => {
+  const p = (u: number): [number, number] => [lerp(x0, x1, u) + tonda * 4 * u * (1 - u), lerp(y0, y1, u)];
+  const tratto = (a: number, b: number): [number, number, number, number] => [...p(a), ...p(b)];
+  return [funi([tratto(0, 0.17), tratto(0.17, 0.34)]), funi([tratto(0.34, 0.5), tratto(0.5, 0.66)]), funi([tratto(0.66, 0.83), tratto(0.83, 1)])];
+};
+/** Le due cinghie attorno a Rocco agganciato. Chi tira è legato qui, dietro di lui. */
+export const imbraco = () => [...cinghia(3108, 653, 3152, 1056, 34), ...cinghia(3388, 674, 3350, 1043, 34)];
+
 /** Uno che tira una corda all'indietro: il corpo va e viene. */
 export const tira = (t: number, seme: number, passo = 1.1): number => 0.5 + 0.5 * Math.sin(t * passo * 2 + seme * 0.9);
 export const tra = (a: number, b: number, u: number) => lerp(a, b, u);

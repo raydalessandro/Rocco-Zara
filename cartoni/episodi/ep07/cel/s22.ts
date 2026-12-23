@@ -5,7 +5,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { FILM, PRESA, agganciato, dice, funi, sta, tra, zara } from "./comune";
+import { FILM, PRESA, agganciato, dice, funi, imbraco, sta, tra, zara } from "./comune";
 
 const slitta = (i: Istante) => dice(i, "slittò") + 0.1;
 /** Rimorde appena la narratrice dice «Poi lo storto»: un attimo prima, l'aggancio si vede. */
@@ -35,7 +35,7 @@ function attori(i: Istante): Attore[] {
     zara(i, 2340, 1350, { yaw: 0.8, testaYaw: 0.9, testaPitch: -0.15, alza: 0.8, coda: 0.9, gonfia: 0.5, sorpresa: 1, gx: 0.5, gy: -0.3, pup: 0.3, ...fermi }),
   ];
 }
-const cose = (i: Istante): Cosa[] => (i.taglio.n === 1 ? [funi([[3080, 830, 2120, 1110], [3330, 850, 3900, 1080], [3360, 930, 4260, 1110]], 0.7)] : []);
+const cose = (i: Istante): Cosa[] => (i.taglio.n === 1 ? [funi([[3080, 830, 2120, 1110], [3330, 850, 3900, 1080], [3360, 930, 4260, 1110]], 0.7, "dietro"), ...imbraco()] : imbraco());
 export const regia: Regia = recita(
   {
     ...FILM("s22"),
