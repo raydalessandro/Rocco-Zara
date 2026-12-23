@@ -6,7 +6,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { NOTTE, agganciato, dice, sta, zara } from "./comune";
+import { FILM, agganciato, dice, sta, zara } from "./comune";
 
 /** Il grido: da qui in poi passa di torre in torre. */
 const grido = (i: Istante) => dice(i, "TIENE!");
@@ -32,7 +32,7 @@ function cose(i: Istante): Cosa[] {
   ];
 }
 export const regia: Regia = recita({
-  ...NOTTE,
+  ...FILM("s19"),
   luogo: "argine",
   mondoDa: 370,
   tagli: [{ fino: 5.35, primoPiano: false }, { fino: 99, luogo: "torri", primoPiano: false }],

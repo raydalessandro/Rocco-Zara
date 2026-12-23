@@ -5,10 +5,9 @@ import { giroDoppio } from "../../../cel/cast/toraki/index";
 import { PIETRA_NUDA, TERRA } from "../../../cel/luoghi/neve_antica";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { NOTTE, da, dice, sta, tra, va } from "./comune";
+import { FILM, da, dice, sta, tra, va } from "./comune";
 
 const X = PIETRA_NUDA.x - 620;
 function attori(i: Istante): Attore[] {
@@ -31,8 +30,7 @@ function attori(i: Istante): Attore[] {
 }
 export const regia: Regia = recita(
   {
-    ...NOTTE,
-    luce: () => LUCI.notteLuna,
+    ...FILM("s23"),
     luogo: "neve_antica",
     mondoDa: 450,
     tagli: [{ fino: 6.65, primoPiano: false }, { fino: 99, primoPiano: false }],

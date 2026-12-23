@@ -5,7 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { GELO, da, rocco, tra, zara } from "./comune";
+import { FILM, da, rocco, tra, zara } from "./comune";
 
 const X = 1500;
 function attori(i: Istante): Attore[] {
@@ -22,7 +22,7 @@ function attori(i: Istante): Attore[] {
 }
 export const regia: Regia = recita(
   {
-    ...GELO,
+    ...FILM("s29"),
     luogo: "argine_chiuso",
     mondoDa: 570,
     tagli: [{ fino: 99, primoPiano: false, fuoco: "figure" }],

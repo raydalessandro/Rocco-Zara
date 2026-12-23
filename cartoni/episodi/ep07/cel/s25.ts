@@ -3,11 +3,9 @@
 import { POSE, fermo } from "../../../cel/cast/rocco/moto";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { GELO, dice, funi, rocco, sta, tira, tra, zara } from "./comune";
-import { LUCE_GELO } from "../../../cel/luoghi/forterocca/comune/fuochi";
+import { FILM, dice, funi, rocco, sta, tira, tra, zara } from "./comune";
 
 const S = 0.62;
 const X = 3140;
@@ -44,9 +42,7 @@ function cose(i: Istante): Cosa[] {
   return [...muro, funi([[X - 40 - 90 * u, 1010 + 62 * u, 2505 - t, 1210], [X + 60 - 90 * u, 1050 + 62 * u, 2300 - t, 1180]], 0.85, "dietro")];
 }
 export const regia: Regia = recita({
-  ...GELO,
-  // dal blu della notte al sole basso
-  luce: (i) => mescolaLuce(mescolaLuce(LUCI.albaFredda, LUCE_GELO, 0.25), LUCE_GELO, liscio(rampa(i.t, 0.5, 6))),
+  ...FILM("s25"),
   luogo: "argine_chiuso",
   mondoDa: 490,
   tagli: [{ fino: 6.25, primoPiano: false }, { fino: 99, primoPiano: false }],

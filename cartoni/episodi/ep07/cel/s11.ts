@@ -5,7 +5,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { clamp, liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { GELO, da, dice, sta, tra } from "./comune";
+import { FILM, da, dice, sta, tra } from "./comune";
 
 /** Le tre prove: quando arriva all'incastro, e quando salta via. L'ultima cade mentre il capocava sta zitto. */
 const prove = (i: Istante): [number, number][] => {
@@ -54,7 +54,7 @@ function cose(i: Istante): Cosa[] {
 }
 export const regia: Regia = recita(
   {
-    ...GELO,
+    ...FILM("s11"),
     luogo: "argine_chiave",
     mondoDa: 210,
     tagli: [{ fino: 99, primoPiano: false }],

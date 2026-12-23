@@ -4,7 +4,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { NOTTE, dice, sta } from "./comune";
+import { FILM, dice, sta } from "./comune";
 
 const colpo = (i: Istante) => dice(i, "Arrivò prima") - 0.25;
 const S = { scala: 0.6 };
@@ -20,7 +20,7 @@ function attori(i: Istante): Attore[] {
   ];
 }
 export const regia: Regia = recita({
-  ...NOTTE,
+  ...FILM("s14"),
   luogo: "argine",
   mondoDa: 270,
   tagli: [{ fino: 5.9, primoPiano: false }, { fino: 99, primoPiano: false }],

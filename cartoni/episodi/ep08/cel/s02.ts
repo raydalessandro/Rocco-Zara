@@ -6,7 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { GIORNO, da, dice, rocco, sta, tra, uno, va, zara } from "./comune";
+import { FILM, da, dice, rocco, sta, tra, uno, va, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
   const inizio = dice(i, "Noi della Conca");
@@ -40,7 +40,7 @@ function attori(i: Istante): Attore[] {
 }
 export const regia: Regia = recita(
   {
-    ...GIORNO,
+    ...FILM("s02"),
     luogo: "forterocca_piazza",
     mondoDa: 40,
     tagli: [{ fino: 13.95, primoPiano: false }, { fino: 16.9, primoPiano: false }, { fino: 99, primoPiano: false }],

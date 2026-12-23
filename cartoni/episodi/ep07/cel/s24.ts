@@ -4,11 +4,9 @@ import { passoDi } from "../../../cel/cast/montanaro/posa";
 import { FALCATA_MULO } from "../../../cel/cast/mulo/index";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { NOTTE, da, dice, sta, tra, va } from "./comune";
-import { LUCE_TORCE } from "../../../cel/luoghi/forterocca/comune/fuochi";
+import { FILM, da, dice, sta, tra, va } from "./comune";
 
 const MUCCHIO = { x: 1330, y: 1330 } as const;
 /** Si ferma quando la voce ha detto «Non suonava più vuoto»; lì posa. */
@@ -37,9 +35,7 @@ const cose = (i: Istante): Cosa[] => [{ tipo: "mucchio", piano: "davanti", dati:
 
 export const regia: Regia = recita(
   {
-    ...NOTTE,
-    // la notte che va verso il chiaro
-    luce: () => mescolaLuce(LUCE_TORCE, LUCI.albaFredda, 0.3),
+    ...FILM("s24"),
     luogo: "argine",
     mondoDa: 470,
     tagli: [{ fino: 99, primoPiano: false }],

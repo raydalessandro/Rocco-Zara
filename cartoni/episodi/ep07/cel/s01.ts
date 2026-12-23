@@ -2,10 +2,10 @@
 // non si vede ancora.
 import type { Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { GELO } from "./comune";
+import { } from "./comune";
 
 export const regia: Regia = {
-  ...GELO,
+  ...FILM("s01"),
   luogo: "argine",
   mondoDa: 10,
   tagli: [{ fino: 99, primoPiano: false }],

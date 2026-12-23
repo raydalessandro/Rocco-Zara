@@ -5,7 +5,7 @@ import { VUOTO } from "../../../cel/luoghi/argine_dente";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione/index";
-import { GELO, da, rocco, sta, tra, zara } from "./comune";
+import { FILM, da, rocco, sta, tra, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
   // le dita del capocava arrivano al segno e si fermano lì
@@ -22,7 +22,7 @@ function attori(i: Istante): Attore[] {
 }
 export const regia: Regia = recita(
   {
-    ...GELO,
+    ...FILM("s28"),
     luogo: "argine_dente",
     mondoDa: 550,
     tagli: [{ fino: 8.25, primoPiano: false }, { fino: 99, primoPiano: false }],

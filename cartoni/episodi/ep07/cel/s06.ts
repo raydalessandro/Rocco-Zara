@@ -6,7 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { GELO, mulo, sta } from "./comune";
+import { FILM, mulo, sta } from "./comune";
 
 /** Le squadre stanno lontane, sotto le pietre. */
 const S = { scala: 0.52 };
@@ -25,7 +25,7 @@ function attori(i: Istante): Attore[] {
   ];
 }
 export const regia: Regia = recita({
-  ...GELO,
+  ...FILM("s06"),
   luogo: "argine",
   mondoDa: 110,
   tagli: [{ fino: 9.2, primoPiano: false }, { fino: 99, primoPiano: false }],

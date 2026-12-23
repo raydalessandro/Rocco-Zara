@@ -2,10 +2,10 @@
 // centro. Lì ci si ferma.
 import type { Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { GELO } from "./comune";
+import { } from "./comune";
 
 export const regia: Regia = {
-  ...GELO,
+  ...FILM("s02"),
   luogo: "argine",
   mondoDa: 24,
   tagli: [{ fino: 7.6, primoPiano: false }, { fino: 99, primoPiano: false }],

@@ -5,7 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio, ondeggia } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { ALBA, da, dice, rocco, sta, tra, zara } from "./comune";
+import { FILM, da, dice, rocco, sta, tra, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
   if (i.taglio.n === 0) {
@@ -26,7 +26,7 @@ function attori(i: Istante): Attore[] {
 }
 export const regia: Regia = recita(
   {
-    ...ALBA,
+    ...FILM("s01"),
     luogo: "forterocca_porta",
     mondoDa: 10,
     tagli: [{ fino: 9.35, primoPiano: true }, { fino: 99, primoPiano: false, sfuma: 0.8 }],

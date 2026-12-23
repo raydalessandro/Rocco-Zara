@@ -6,7 +6,7 @@ import { DIGA } from "../../../cel/luoghi/argine";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione/index";
-import { NOTTE, agganciato, da, funi, sta, tira, tra, va, zara } from "./comune";
+import { FILM, agganciato, da, funi, sta, tira, tra, va, zara } from "./comune";
 
 const A = 1330;
 function attori(i: Istante): Attore[] {
@@ -43,7 +43,7 @@ function cose(i: Istante): Cosa[] {
 }
 export const regia: Regia = recita(
   {
-    ...NOTTE,
+    ...FILM("s20"),
     luogo: "argine",
     mondoDa: 390,
     tagli: [{ fino: 8.55, primoPiano: false }, { fino: 99, primoPiano: false }],

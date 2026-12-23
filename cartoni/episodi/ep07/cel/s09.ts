@@ -3,7 +3,7 @@
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione/index";
-import { GELO, da, mulo, rocco, sta, tra } from "./comune";
+import { FILM, da, mulo, rocco, sta, tra } from "./comune";
 
 function attori(i: Istante): Attore[] {
   if (i.taglio.n === 0) {
@@ -24,7 +24,7 @@ function attori(i: Istante): Attore[] {
 }
 export const regia: Regia = recita(
   {
-    ...GELO,
+    ...FILM("s09"),
     luogo: "argine_via",
     mondoDa: 170,
     tagli: [{ fino: 8.45, primoPiano: false }, { fino: 99, primoPiano: false }],

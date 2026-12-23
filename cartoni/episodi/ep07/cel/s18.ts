@@ -6,7 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import { liscio, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { ACQUA, NOTTE, PRESA, agganciato, dice, rocco, tra } from "./comune";
+import { FILM, ACQUA, PRESA, agganciato, dice, rocco, tra } from "./comune";
 
 /** L'aggancio: dopo «di traverso nell'incastro», prima di «Morse la pietra». */
 const morso = (i: Istante) => dice(i, "Morse la pietra") - 0.35;
@@ -39,7 +39,7 @@ function attori(i: Istante): Attore[] {
   return [{ ...a, x: a.x + dx, y: a.y + dy }];
 }
 export const regia: Regia = recita({
-  ...NOTTE,
+  ...FILM("s18"),
   luogo: "argine",
   mondoDa: 350,
   tagli: [{ fino: 6.2, primoPiano: false }, { fino: 10.6, primoPiano: false }, { fino: 99, primoPiano: false }],

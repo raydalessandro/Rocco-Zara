@@ -1,4 +1,4 @@
-// Quello che le scene di ep08 hanno in comune: le luci dell'estate in alto, dalla prima luce alla sera, e la gente della
+// Quello che le scene di ep08 hanno in comune: i colori, e la gente della
 // Conca che sta o cammina in fila, ognuno col suo passo. Gli attrezzi delle parole (`dice`, `da`) sono quelli di ep07.
 import { FALCATA_GIURATO } from "../../../cel/cast/giurato/index";
 import { FALCATA_MONTANARO } from "../../../cel/cast/montanaro/index";
@@ -7,23 +7,13 @@ import { passoDi } from "../../../cel/cast/orso/posa";
 import { FALCATA_RICCIO } from "../../../cel/cast/riccio/index";
 import { FALCATA_STAMBECCO } from "../../../cel/cast/stambecco/index";
 import { FALCATA_TASSO } from "../../../cel/cast/tasso/gesti";
-import { LUCE_ALBA_ROSA, LUCE_TORCE } from "../../../cel/luoghi/forterocca/comune/fuochi";
-import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
-import { sta } from "../../ep07/cel/comune";
+import type { Attore, Istante } from "../../../cel/motore/contratti";
+import { colori, sta } from "../../ep07/cel/comune";
 
 export { alPasso, da, dice, rocco, sta, tra, va, zara } from "../../ep07/cel/comune";
 
-// ------------------------------------------------------------------- luci --
-/** La prima luce, rosa: le partenze. */
-export const ALBA = { fondale: "tramonto", luce: () => LUCE_ALBA_ROSA, cielo: 3, peso: true } satisfies Partial<Regia>;
-export const GIORNO = { fondale: "giorno", luce: () => LUCI.giorno, cielo: 1, peso: true } satisfies Partial<Regia>;
-/** Il terzo giorno: la luce dura del litigio, senza calore. */
-const DURA_ = mescolaLuce(LUCI.giorno, LUCI.albaLavata, 0.45);
-export const DURA = { fondale: "giorno", luce: () => DURA_, cielo: 5, peso: true } satisfies Partial<Regia>;
-/** Il sole basso delle promesse. */
-export const BASSO = { fondale: "tardoPomeriggio", luce: () => LUCI.tardoPomeriggio, cielo: 2, peso: true } satisfies Partial<Regia>;
-export const NOTTE = { fondale: "notteLuna", luce: () => LUCE_TORCE, cielo: 4, peso: true } satisfies Partial<Regia>;
+/** Fondale e luce di ogni scena vengono dalla mappa dei colori del film. */
+export const FILM = colori("ep08", 1);
 
 // ---------------------------------------------------------------- la gente --
 const PASSI = {
@@ -47,3 +37,6 @@ export const uno = (i: Istante, chi: Gente, seme: number, x: number, y: number, 
     ...posa,
   }, { bocca: "", ...altro });
 };
+
+/** Il quadro della porta col solco: vuoto in s03, col doppio passo in s25. */
+export const PORTA = { da: [2300, 905, 0.68], a: [2300, 915, 0.71] } as const;

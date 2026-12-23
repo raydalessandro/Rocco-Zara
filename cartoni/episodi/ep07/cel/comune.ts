@@ -10,21 +10,19 @@ import { POSE, colPunto, fermo } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import type { PosaZara } from "../../../cel/cast/zara/posa";
 import { BRECCIA, INCASTRO } from "../../../cel/luoghi/argine";
-import { LUCE_GELO, LUCE_TORCE } from "../../../cel/luoghi/forterocca/comune/fuochi";
-import type { Attore, Istante, Luce, PosaBase, Regia } from "../../../cel/motore/contratti";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
+import type { Attore, Istante, PosaBase, Regia } from "../../../cel/motore/contratti";
 import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { quando } from "../../../cel/recitazione/index";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { alPasso, va } from "../../ep03/cel/comune";
 
 export { alPasso, va };
 
 // ------------------------------------------------------------------- luci --
-/** Il giorno di gelo, e la notte delle torce: la regia ci mette sopra il resto. */
-export const GELO = { fondale: "albaLavata", luce: () => LUCE_GELO, cielo: 4, peso: true } satisfies Partial<Regia>;
-export const NOTTE = { fondale: "notteLuna", luce: () => LUCE_TORCE, cielo: 2, peso: true } satisfies Partial<Regia>;
-/** Verso sera, col cielo che si spegne. */
-export const CALA: Luce = mescolaLuce(LUCE_GELO, LUCI.tardoPomeriggio, 0.45);
+/** Fondale e luce di una scena, dalla mappa dei colori del film (docs/COLORI_FILM.md). `cielo`: la versione dipinta. */
+export const colori = (ep: string, cielo: number) => (scena: string) =>
+  ({ fondale: fondaleFilm(ep, scena), luce: (i: Istante) => luceFilm(ep, scena, i.t / i.durata), cielo, peso: true }) satisfies Partial<Regia>;
+export const FILM = colori("ep07", 4);
 
 // --------------------------------------------------------------- le parole --
 /** A che secondo della scena arriva una parola. */

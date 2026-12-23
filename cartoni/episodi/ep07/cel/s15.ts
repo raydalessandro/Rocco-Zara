@@ -6,7 +6,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { NOTTE, da, dice, funi, rocco, sta, tira, tra, zara } from "./comune";
+import { FILM, da, dice, funi, rocco, sta, tira, tra, zara } from "./comune";
 
 /** La corda grossa si spezza dopo «La chiave non c'era». */
 const strappo = (i: Istante) => dice(i, "La chiave non c'era") + 1.5;
@@ -43,7 +43,7 @@ function cose(i: Istante): Cosa[] {
   return [funi([[1990 - d, 1090, 2410 - d, 1180], [2410 - d, 1180, ...capo]], u ? 0 : 1)];
 }
 export const regia: Regia = recita({
-  ...NOTTE,
+  ...FILM("s15"),
   luogo: "argine",
   mondoDa: 290,
   tagli: [{ fino: 2.6, primoPiano: false }, { fino: 99, primoPiano: false }],

@@ -6,7 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { GELO, da, rocco, tra } from "./comune";
+import { FILM, da, rocco, tra } from "./comune";
 
 const S = 1.45;
 /** La zampa alta, piegata sulla nocca: il gesto della misura, contro la pietra. */
@@ -35,7 +35,7 @@ function attori(i: Istante): Attore[] {
 }
 export const regia: Regia = recita(
   {
-    ...GELO,
+    ...FILM("s05"),
     luogo: "argine_vecchio",
     mondoDa: 80,
     tagli: [{ fino: 6.4, primoPiano: false }, { fino: 10.45, primoPiano: false }, { fino: 99, primoPiano: false }],

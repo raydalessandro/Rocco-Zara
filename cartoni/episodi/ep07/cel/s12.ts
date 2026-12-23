@@ -5,7 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { CALA, GELO, da, rocco, tra, zara } from "./comune";
+import { FILM, da, rocco, tra, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
   const legge = da(i, "lo leggeva", 0, 2.5);
@@ -26,8 +26,7 @@ function attori(i: Istante): Attore[] {
 }
 export const regia: Regia = recita(
   {
-    ...GELO,
-    luce: () => CALA,
+    ...FILM("s12"),
     luogo: "argine_chiave",
     mondoDa: 230,
     tagli: [{ fino: 6.45, primoPiano: false }, { fino: 99, primoPiano: false }],

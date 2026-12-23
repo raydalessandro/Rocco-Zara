@@ -5,7 +5,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
-import { NOTTE, PRESA, agganciato, dice, funi, sta, tra, zara } from "./comune";
+import { FILM, PRESA, agganciato, dice, funi, sta, tra, zara } from "./comune";
 
 const slitta = (i: Istante) => dice(i, "slittò") + 0.1;
 /** Rimorde appena la narratrice dice «Poi lo storto»: un attimo prima, l'aggancio si vede. */
@@ -38,7 +38,7 @@ function attori(i: Istante): Attore[] {
 const cose = (i: Istante): Cosa[] => (i.taglio.n === 1 ? [funi([[3080, 830, 2120, 1110], [3330, 850, 3900, 1080], [3360, 930, 4260, 1110]], 0.7)] : []);
 export const regia: Regia = recita(
   {
-    ...NOTTE,
+    ...FILM("s22"),
     luogo: "argine",
     mondoDa: 430,
     tagli: [{ fino: 5, primoPiano: false }, { fino: 7.9, primoPiano: false }, { fino: 99, primoPiano: false }],
