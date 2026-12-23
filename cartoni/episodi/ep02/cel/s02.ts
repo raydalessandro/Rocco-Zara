@@ -14,7 +14,7 @@ const lui = (i: Istante) => {
 };
 const lei = (i: Istante) => {
   const w = zaraVa(i.t, -1.4, 4.6, 780, YAW);
-  return { x: 2640 + w.dx, y: TERRA, w };
+  return { x: 2520 + w.dx, y: TERRA, w };
 };
 
 export const regia: Regia = {
@@ -22,7 +22,7 @@ export const regia: Regia = {
   fondale: "albaFredda",
   cielo: 2,
   tagli: [{ fino: 99, primoPiano: false }],
-  camera: (i) => respiro(camTra([2440, 990, 1.0], [1960, 895, 0.65], liscio(clamp((i.t - 1.4) / (i.durata - 1.6)))), i.mondo),
+  camera: (i) => respiro(camTra([2440, 990, 1.0], [1920, 895, 0.65], liscio(clamp((i.t - 1.4) / (i.durata - 1.6)))), i.mondo),
   luce: () => LUCI.albaFredda,
   meteo: () => ({ vento: 0.25, nebbia: 0.6, luccichii: 0.25 }),
   attori(i) {

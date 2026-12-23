@@ -11,10 +11,10 @@ const GENTE: readonly Una[] = [
   { x: 260, y: PASSERELLA.y, seme: 1, posa: { yaw: 0.9, testaYaw: 0.8 } },
   { x: 690, y: PASSERELLA.y, seme: 2, posa: { inPiedi: 1, yaw: -0.9, testaYaw: -0.7 } },
   { x: 1180, y: 1262, seme: 3, posa: { yaw: 0.5, testaYaw: 0.9 } },
-  { x: 2330, y: 1270, seme: 4, posa: { inPiedi: 1, yaw: 1.2, testaYaw: 1.1 }, va: 40 },
+  { x: 2280, y: 1270, seme: 4, posa: { inPiedi: 1, yaw: 1.2, testaYaw: 1.1 }, va: 24 },
   { x: 2010, y: 1300, seme: 6, posa: { yaw: -0.7, testaYaw: -0.9 } },
-  { x: 3260, y: 1262, seme: 9, posa: { inPiedi: 1, yaw: -0.8, testaYaw: -0.5 } },
-  { x: 3660, y: 1300, seme: 5, posa: { yaw: 0.4, testaYaw: 0.2 } },
+  { x: 3300, y: 1262, seme: 9, posa: { inPiedi: 1, yaw: -0.8, testaYaw: -0.5 } },
+  { x: 3800, y: 1300, seme: 5, posa: { yaw: 0.4, testaYaw: 0.2 } },
   { x: CUSTODE.x + 480, y: 1290, seme: 7, posa: { yaw: -0.6, testaYaw: -0.7 } },
 ];
 const dove = (g: Una, i: Istante) => g.x + (g.va ?? 0) * i.t;
