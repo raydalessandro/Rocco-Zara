@@ -119,7 +119,8 @@ function scafo(pn: Penna, d: DatiBarca): void {
 
   /** il telo di canne: una gobba bassa tra i due banchi e la prua, legata con due giri di corda */
   const telo = () => {
-    const [z0, z1] = [0.06, 0.64];
+    const via = d.scostato;
+    const [z0, z1] = [lerp(0.06, 0.34, via), lerp(0.64, 0.74, via)];
     const P = (u: number, v: number) => {
       // u lungo la barca, v da un bordo all'altro
       const z = lerp(z0, z1, u);
@@ -127,7 +128,7 @@ function scafo(pn: Penna, d: DatiBarca): void {
       const gobba = Math.pow(Math.sin(Math.PI * clamp(0.06 + u * 0.88)), 0.55) * Math.sin(Math.PI * v);
       const sotto = [0.3, 0.68].reduce((k, m, i) => k + Math.exp(-Math.pow((u - m) / 0.13, 2)) * (13 + d.muove * 9 * Math.sin(d.t * (3.1 + i) + i * 2)), 0);
       const vivo = Math.sin(d.t * 1.3 + u * 5) * 2;
-      return B([lerp(-1, 1, v) * b * 0.96, h + 10 - gobba * (74 + sotto + vivo), z * MEZZA]).slice(0, 2);
+      return B([lerp(-1, 1, v) * b * 0.96, h + 10 - gobba * lerp(74 + sotto + vivo, 66 + 16 * Math.sin(u * 9) + vivo, via) + via * 14 * (1 - u) * (1 - v), z * MEZZA]).slice(0, 2);
     };
     const passi = Array.from({ length: 25 }, (_, i) => i / 24);
     const cima = passi.map((u) => [0.2, 0.35, 0.5, 0.65, 0.8].map((v) => P(u, v)).reduce((a, q) => (q[1] < a[1] ? q : a)));
@@ -141,7 +142,7 @@ function scafo(pn: Penna, d: DatiBarca): void {
         for (let i = 1; i < 12; i++) riga([0, 0.12, 0.25, 0.38, 0.5].map((v) => P(i / 12, lerp(lato, 1 - lato, v))), "rgba(120,94,50,.55)", 3);
       },
     });
-    for (const u of [0.24, 0.76]) {
+    for (const u of via > 0.5 ? [0.84] : [0.24, 0.76]) {
       const Q = [0, 0.1, 0.2, 0.3, 0.4, 0.5].map((v) => P(u, lerp(lato, 1 - lato, v)));
       riga(Q, LEGNO.ink, 7 + w * 1.6);
       riga(Q, LEGNO.corda, 7);
