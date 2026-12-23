@@ -288,7 +288,40 @@
       "motore": "sibilia",
       "modello": "Sibilia-TTS",
       "lentezza": 1,
-      "licenza": "Apache 2.0 dichiarata (DeepMount00/Sibilia-TTS), ma non dice su quali registrazioni è addestrato: da chiarire solo se si pubblica (per ora no: Ray, 23/12/2026)"
+      "licenza": "Apache 2.0 dichiarata (DeepMount00/Sibilia-TTS), ma non dice su quali registrazioni è addestrato: da chiarire solo se si pubblica (per ora no: Ray, 23/12/2026)",
+      "calore": {
+        "bassi": 0,
+        "alti": 0,
+        "timbro": [
+          {
+            "tipo": "taglia-bassi",
+            "f": 95
+          },
+          {
+            "tipo": "campana",
+            "f": 190,
+            "db": -4,
+            "q": 1.2
+          },
+          {
+            "tipo": "campana",
+            "f": 1600,
+            "db": 6,
+            "q": 0.9
+          },
+          {
+            "tipo": "campana",
+            "f": 2900,
+            "db": 7,
+            "q": 0.8
+          },
+          {
+            "tipo": "acuti",
+            "f": 8500,
+            "db": 8
+          }
+        ]
+      }
     },
     "qwen-rocco": {
       "descrizione": "Qwen3-TTS dalla ripresa scelta da Ray (riferimenti/rocco.flac): un ragazzo grande e grosso, morbido e gentile, un po' timido",
