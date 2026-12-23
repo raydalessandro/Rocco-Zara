@@ -99,9 +99,12 @@ async function disegni(ff: Fotogramma[]): Promise<string> {
     });
     return `${g.campo}: { ${voci.join(", ")} }`;
   });
+  const titoli = ff.some((f) => f.titoli);
+  if (titoli) testa += `import carattere from "../../public/fonts/fraunces-latin.woff2";\n`;
   const out = await build({
-    stdin: { contents: `${testa}monta({ ${campi.join(", ")} } as any);\n`, resolveDir: join(RADICE, "cartoni/cel"), loader: "ts" },
+    stdin: { contents: `${testa}monta({ ${campi.join(", ")} } as any${titoli ? ", carattere" : ""});\n`, resolveDir: join(RADICE, "cartoni/cel"), loader: "ts" },
     bundle: true,
+    loader: { ".woff2": "dataurl" },
     format: "iife",
     platform: "browser",
     target: "es2022",
@@ -133,6 +136,7 @@ class Lavoratore {
       this.pagina = await this.browser.newPage();
       await this.pagina.goto("about:blank");
       await this.pagina.addScriptTag({ content: js });
+      await this.pagina.evaluate(() => (globalThis as unknown as { CEL: { pronto: Promise<void> } }).CEL.pronto, null);
       this.js = js;
     }
     const url = await this.pagina.evaluate(
