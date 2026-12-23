@@ -15,6 +15,8 @@ Fatti dire quali scene sono tue, e tieni solo quelle.
   (`saga/bible/STILE_VISIVO.md` §2-§3).
 - **Dopo un'emozione si resta.** Chi ascolta recita quanto chi parla: respira, guarda, abbassa le orecchie. Nessuno sta
   immobile, nessuno si agita.
+- **Da ep05 ogni scena nasce avvolta in `recita({ … })`** (`docs/RECITAZIONE.md`): i volti nuovi sono promossi da Ray. Ep01-ep04
+  la prendono quando si rigirano, una volta sola, con le altre migliorie.
 - Prima il foglio, poi un ritaglio con le voci, poi la scena intera.
 - Se manca una posa, un luogo o un oggetto lo chiedi al suo reparto: non lo disegni nella scena.
 

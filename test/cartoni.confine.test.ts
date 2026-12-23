@@ -13,7 +13,7 @@ const leggi = (f: string) => readFileSync(join(RADICE, f), "utf8");
 const elenco = (d: string) => readdirSync(join(RADICE, d));
 
 /** Le cartelle che un altro film prenderebbe così come sono. */
-const MOTORE = ["cartoni/cel/motore", "cartoni/motore", "cartoni/audio"];
+const MOTORE = ["cartoni/cel/motore", "cartoni/cel/recitazione", "cartoni/motore", "cartoni/audio"];
 /** File che stanno lì ma sono di questa storia: a un altro film ne servono altri. */
 const DELLA_STORIA = new Set(["cartoni/motore/serie.ts", "cartoni/audio/temi.ts"]);
 

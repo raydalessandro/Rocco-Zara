@@ -37,6 +37,12 @@ export interface PosaBase {
   felice?: number;
   /** [sinistra, destra] a schermo: 0 dritte, 1 basse */
   orecchie?: [number, number];
+  /** [sinistra, destra] a schermo, per chi guarda (come `orecchie`): ogni sopracciglio, −1 giù … 1 su, sommato al resto */
+  ciglio?: [number, number];
+  /** la palpebra di sotto che sale, 0…1: il sorriso che arriva agli occhi, o il sospetto */
+  strizza?: number;
+  /** il naso che si muove, 0…1: un fremito, un'annusata */
+  naso?: number;
   /** respiro, −1…1 */
   resp?: number;
   /** fase del passo (radianti; 0 = fermo) */

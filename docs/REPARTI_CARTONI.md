@@ -1,10 +1,10 @@
 # I REPARTI DEI CARTONI — chi fa che cosa, per tutta la saga
 
 > Doc-compagno degli agenti `cartoni-*`. Confermati da Ray il 23/12/2026 (la musica l'ha chiesta lui
-> lo stesso giorno, e così la regia del film intero, le inquadrature e il peso): dodici reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
+> lo stesso giorno, e così la regia del film intero, le inquadrature, la recitazione e il peso): tredici reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
 > lo stile è `docs/STILE_CARTONI.md`; la serie, il copione e le voci sono in `docs/ANIMATORE.md`.
 
-## I dodici reparti
+## I tredici reparti
 
 **Costruiscono una volta per tutte** (quello che fanno serve a tutti gli episodi dopo):
 
@@ -17,6 +17,7 @@
 | | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |
 | 3. Luoghi | `cartoni-luoghi` | `cartoni/cel/luoghi/`, `cartoni/cel/inserti/` (paesaggi, meteo, oggetti, macro) |
 | 4. Voci e suono | `cartoni-voci` | `cartoni/voce/`, `cartoni/audio/` (tranne i tre file della musica), `cartoni/cast/voci.ts`, `cartoni/render/{narra.ts,suona.ts,ascolta.py,leggi_voce.py}`, e di ogni episodio `voce/` |
+| 13. Recitazione | `cartoni-recitazione` | `cartoni/cel/recitazione/`, `docs/RECITAZIONE.md` (sguardi, palpebre, orecchie, respiro, reazioni: di tutti, senza conoscere nessuno) |
 | 5. Musica | `cartoni-musica` | `cartoni/brani/`, `cartoni/audio/{temi.ts,brani.ts,partitura.ts}`, e di ogni episodio `partitura.ts` |
 
 **Tiene insieme tutto il film:**
@@ -86,7 +87,8 @@ riusato e che cosa inventato, tempi.
 
 - **Zara**: il corpo e l'attacco degli arti (chiesto da Ray); col pelo gonfio la testa si stacca dal collo. → `cartoni-zara`
 - **Rocco e Zara**: colori e segni da riportare sulle schede. → `cartoni-rocco`, `cartoni-zara`
-- **`quando` e `ciglia`** stanno in `ep01/cel/incontro.ts` ma servono a tutte le regie: da portare nel motore. → `cartoni-motore`
+- **`ciglia`** sta in `ep01/cel/incontro.ts` ma serve a tutte le regie: da portare nel motore (`quando` adesso è in `cartoni/cel/recitazione/`). → `cartoni-motore`
+- **Recitazione**: `ciglio`, `strizza` e `naso` li disegnano solo Rocco e Zara; agli altri che parlano da vicino vanno aggiunti. → `cartoni-cast`
 - **Rane**: nel canneto di s15b si sentono soltanto, manca il pupazzo. → `cartoni-cast`
 - **Brani sotto più scene**: oggi un brano sta in una sola inquadratura. Va permesso a una `Sezione` della partitura (da/a
   inquadratura) di suonare un taglio di un brano. Il motore non cambia: le sezioni seguono già i tempi veri; in
