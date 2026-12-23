@@ -4,18 +4,19 @@
 // Tutto il suo carattere sta lì (scheda: «lo scatto della testa verso ogni riflesso»).
 
 import { clamp, lerp, liscio, rampa, scatto } from "../../motore/numeri";
+import { DISEGNI } from "../../motore/ripresa";
 import { battito } from "./ali";
 import type { PosaCecca } from "./posa";
 
 type Numeri = { [K in keyof PosaCecca as PosaCecca[K] extends number | undefined ? K : never]?: number };
 
-/** La testa (o quello che si vuole) a scatti: a ogni tappa ci arriva in due disegni, passa di poco oltre e si ferma. */
+/** La testa (o quello che si vuole) a scatti: a ogni tappa ci arriva in un attimo, passa di poco oltre e si ferma. */
 export function aScatti(t: number, tappe: readonly (readonly [number, Numeri])[]): Numeri {
   let n = 0;
   while (n + 1 < tappe.length && t >= tappe[n + 1][0]) n++;
   const ora = tappe[n];
   const prima = n > 0 ? tappe[n - 1][1] : ora[1];
-  const u = n > 0 ? scatto(t + 1 / 12, ora[0], 0.42) : 1;
+  const u = n > 0 ? scatto(t + 1 / DISEGNI, ora[0], 0.42) : 1;
   const out: Record<string, number> = {};
   const A = prima as Record<string, number>;
   const B = ora[1] as Record<string, number>;
