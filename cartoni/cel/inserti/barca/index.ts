@@ -13,7 +13,18 @@ const LEGNO = { fuori: "#94683f", chiaro: "#c79a64", dentro: "#5d4130", fondo: "
 const N = 30;
 const U = Array.from({ length: N + 1 }, (_, i) => -1 + (2 * i) / N);
 
+/** Da lontano si rimpicciolisce tutto attorno a (x, y); l'inchiostro cala meno, così la barca non svanisce. */
 function barca(pn: Penna, d: DatiBarca): void {
+  const { c } = pn;
+  c.save();
+  c.translate(d.x, d.y);
+  c.scale(d.scala, d.scala);
+  c.translate(-d.x, -d.y);
+  scafo({ ...pn, w: pn.w / Math.sqrt(d.scala) }, d);
+  c.restore();
+}
+
+function scafo(pn: Penna, d: DatiBarca): void {
   const { c } = pn;
   const w = pn.w;
   const B = sullaBarca(d);
@@ -106,7 +117,54 @@ function barca(pn: Penna, d: DatiBarca): void {
     riga([V.pro([sx, sy + 7, sz - 12]), V.pro([sx, sy + 10, sz + 12])], LEGNO.corda, 6);
   };
 
+  /** il telo di canne: una gobba bassa tra i due banchi e la prua, legata con due giri di corda */
+  const telo = () => {
+    const [z0, z1] = [0.06, 0.64];
+    const P = (u: number, v: number) => {
+      // u lungo la barca, v da un bordo all'altro
+      const z = lerp(z0, z1, u);
+      const [b, h] = orlo(z);
+      const gobba = Math.pow(Math.sin(Math.PI * clamp(0.06 + u * 0.88)), 0.55) * Math.sin(Math.PI * v);
+      const sotto = [0.3, 0.68].reduce((k, m, i) => k + Math.exp(-Math.pow((u - m) / 0.13, 2)) * (13 + d.muove * 9 * Math.sin(d.t * (3.1 + i) + i * 2)), 0);
+      const vivo = Math.sin(d.t * 1.3 + u * 5) * 2;
+      return B([lerp(-1, 1, v) * b * 0.96, h + 10 - gobba * (74 + sotto + vivo), z * MEZZA]).slice(0, 2);
+    };
+    const passi = Array.from({ length: 25 }, (_, i) => i / 24);
+    const cima = passi.map((u) => [0.2, 0.35, 0.5, 0.65, 0.8].map((v) => P(u, v)).reduce((a, q) => (q[1] < a[1] ? q : a)));
+    const lato = vicina < 0 ? 0 : 1;
+    const F = new Forma().poli([...cima, ...passi.map((u) => P(u, lato)).reverse()]);
+    pezzo(pn, F, {
+      base: "#b7a066", w, ink: LEGNO.ink, luce: [8, -12], ombra: "rgb(186,164,150)",
+      deco: (c) => {
+        // le canne, per lungo, e le legature di traverso
+        for (let j = 0; j <= 9; j++) riga(passi.map((u) => P(u, lerp(lato, 0.5, j / 9))), "rgba(96,74,38,.5)", 2.2);
+        for (let i = 1; i < 12; i++) riga([0, 0.12, 0.25, 0.38, 0.5].map((v) => P(i / 12, lerp(lato, 1 - lato, v))), "rgba(120,94,50,.55)", 3);
+      },
+    });
+    for (const u of [0.24, 0.76]) {
+      const Q = [0, 0.1, 0.2, 0.3, 0.4, 0.5].map((v) => P(u, lerp(lato, 1 - lato, v)));
+      riga(Q, LEGNO.ink, 7 + w * 1.6);
+      riga(Q, LEGNO.corda, 7);
+    }
+  };
+
+  /** lo specchio di poppa: si vede da fuori quando la barca va via, da dentro quando viene */
+  const specchio = (col: string, fuori: boolean) => {
+    const [b, h] = orlo(-1);
+    const S = (x: number, k: number) => B([x * b * lerp(1, 0.72, k * k), lerp(h, 66, k), -MEZZA + 26 * k]).slice(0, 2);
+    const F = new Forma().poli([S(-1, 0), S(1, 0), ...[0.25, 0.5, 0.75, 1].map((k) => S(1, k)), ...[1, 0.75, 0.5, 0.25].map((k) => S(-1, k))]);
+    galla(() => pezzo(pn, F, { base: col, w, ink: LEGNO.ink, luce: [8, -10], forza: fuori ? 1 : 0, ombra: "rgb(188,160,164)", deco: (c) => {
+      for (const k of [0.27, 0.52, 0.77]) riga([S(-1, k), S(1, k)], "rgba(52,32,20,.75)", 3.4);
+      if (!fuori) return;
+      c.fillStyle = "rgba(46,32,30,.34)";
+      c.fillRect(d.x - 900, d.y - 24, 1800, 30);
+    } }));
+    orla([S(-1, 0), S(1, 0)], fuori ? 15 : 12);
+  };
+  const viaDaNoi = -Math.cos(d.yaw);
+
   if (d.parte === "dietro") {
+    if (viaDaNoi < -0.12) specchio(LEGNO.dentro, false);
     disegnaRemo(-vicina as -1 | 1);
     const F = new Forma().poli([...bordo(-vicina), ...bordo(vicina, 26).reverse()]);
     pezzo(pn, F, {
@@ -130,6 +188,7 @@ function barca(pn: Penna, d: DatiBarca): void {
     }
     orla(bordo(-vicina), 13);
     scalmo(-vicina as -1 | 1);
+    if (d.telo) telo();
     // la cima arrotolata a prua
     const p = B([0, orlo(0.72)[1] - 4, 0.72 * MEZZA]);
     for (const [r, h] of [[44, 0], [38, -11], [30, -21]]) {
@@ -174,6 +233,7 @@ function barca(pn: Penna, d: DatiBarca): void {
       c.fillRect(d.x - 900, d.y - 24, 1800, 30);
     },
   }));
+  if (viaDaNoi > 0.12) specchio("#855c37", true);
   // il dritto di prua
   const pr = [B([0, orlo(1)[1] - 34, MEZZA + 16]), B([0, -80, MEZZA - 6]), B([0, 0, MEZZA - 44])];
   galla(() => {
@@ -186,7 +246,7 @@ function barca(pn: Penna, d: DatiBarca): void {
   riga(L.map((q) => [q[0], q[1] - 3]), "rgba(255,240,205,.55)", 5);
   scalmo(vicina);
   // l'acqua che la bagna
-  const verso = Math.sin(d.yaw) > 0 ? 1 : -1;
+  const verso = Math.sign(Math.sin(d.yaw) || 1) * Math.max(0.35, Math.abs(Math.sin(d.yaw))); // di scorcio la scia si stringe
   const va = 1 - clamp(d.fermo);
   for (const [a, b, q, sp] of [[-800, 790, 3, 6], [-560, 300, 15, 4], [-120, 700, 24, 3.4]])
     tratto(c, [0, 0.25, 0.5, 0.75, 1].map((u) => [d.x + verso * lerp(a, b, u), d.y + q + Math.sin(d.t * 2.3 + u * 9 + q) * 3]), sp, "rgba(240,246,244,.8)");

@@ -35,6 +35,11 @@ export interface Dove {
   /** la fase della vogata (giri), e 1 = remi tirati in barca */
   fase?: number;
   fermo?: number;
+  /** il carico sotto il telo di canne, a prua (ep03, ep04): 1 c'è; il telo respira appena. `muove` 0…1: qualcosa si muove sotto */
+  telo?: number;
+  muove?: number;
+  /** la barca intera, più piccola o più grande attorno a (x, y): da lontano è 0.12. `poppa` e `posto()` la seguono */
+  scala?: number;
 }
 export interface DatiBarca extends Required<Dove> {
   parte: "dietro" | "davanti";
@@ -54,7 +59,7 @@ export const orlo = (u: number): number[] => [
   -128 - 26 * u * u - (u > 0 ? 84 * Math.pow(u, 3) : 22 * u * u),
 ];
 
-/** Un punto della barca → il mondo: [x, y, profondità, scala]. */
+/** Un punto della barca → il mondo a grandezza piena (`scala` la mette chi disegna): [x, y, profondità, scala]. */
 export function sullaBarca(d: DatiBarca): (p: P) => number[] {
   const V = vista(0, 0, 1, d.yaw);
   const { dy, ang } = galleggia(d);
@@ -91,6 +96,7 @@ export interface Posto {
   x: number;
   y: number;
   finoA: number;
+  scala: number;
 }
 export interface Barca {
   dietro: Cosa<DatiBarca>;
@@ -104,11 +110,11 @@ export interface Barca {
   voga(): Pick<PosaLontra, "mani" | "remi" | "china">;
 }
 export function barca(o: Dove): Barca {
-  const d = { yaw: Math.PI / 2 - 0.16, carico: 0, onda: 1, fase: 0, fermo: 0, ...o };
+  const d = { yaw: Math.PI / 2 - 0.16, carico: 0, onda: 1, fase: 0, fermo: 0, telo: 0, muove: 0, scala: 1, ...o };
   const B = sullaBarca({ ...d, parte: "dietro" });
   const qui = (p: P): Posto => {
     const q = B(p);
-    return { x: q[0], y: q[1], finoA: d.y };
+    return { x: lerp(d.x, q[0], d.scala), y: lerp(d.y, q[1], d.scala), finoA: d.y, scala: d.scala };
   };
   return {
     dietro: { tipo: "barca", piano: "dietro", dati: { ...d, parte: "dietro" } },

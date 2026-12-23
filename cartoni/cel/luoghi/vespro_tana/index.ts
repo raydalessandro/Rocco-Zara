@@ -2,7 +2,7 @@
 
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { clamp, dado, mix } from "../../motore/numeri";
+import { type P, clamp, dado, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
 import { type Canneto, canneto, folto } from "../soglia/comune/canne";
 import { ciuffi } from "../soglia/comune/ciuffi";
@@ -15,7 +15,7 @@ import { conRiflesso } from "../vespro/comune/acqua";
 import { VERDI_VESPRO, acquaVicina, fondoDelLago } from "../vespro/comune/base";
 import { colle } from "../vespro/comune/colli";
 import { palafitta, passerella, tanaDiCanne } from "../vespro/comune/legni";
-import { bagnasciuga, massoTondo } from "../vespro/comune/sassi";
+import { type MassoTondo, bagnasciuga, contorno, massoTondo } from "../vespro/comune/sassi";
 
 const W = 4400;
 const H = 1800;
@@ -28,7 +28,13 @@ export const TANA = { x: 2760, bocca: { x: 2700, w: 800, h: 520 } } as const;
 /** Dove dorme Rocco, fuori. */
 export const FUORI = { x: 1560 } as const;
 
-const VICINA: Specchio = { or: 1040, fondo: 1580, da: () => 0, a: (y) => (y < 1150 ? W : 1100 - 1100 * Math.pow(clamp((y - 1150) / 420), 1 / 1.4)), seme: 601, n: 340, scala: 1.1, mille: 5 };
+const SASSI: MassoTondo[] = [{ x: 1030, y: riva(1030) + 40, w: 230, h: 116, seme: 643 }, { x: 820, y: riva(820) + 20, w: 130, h: 60, seme: 645, acqua: true }];
+/** la cupola della tana, da un piede all'altro */
+const CUPOLA: P[] = Array.from({ length: 41 }, (_, i) => {
+  const u = i / 20 - 1;
+  return [TANA.x + u * 620, TERRA - 6 - 760 * Math.pow(1 - u * u, 1 / 2.3)];
+});
+const VICINA: Specchio = { or: 1040, fondo: 1580, da: () => 0, a: (y) => (y < 1150 ? W : 1100 - 1100 * Math.pow(clamp((y - 1150) / 420), 1 / 1.4)), seme: 601, n: 340, scala: 1.1, mille: 5, davanti: [CUPOLA, ...SASSI.map(contorno)] };
 const CANNE: Canneto = {
   da: 3080, a: 4400, y: [1120, 1200], h: [380, 640], n: 460, seme: 607, specchio: 60,
   fitto: (x) => clamp((x - 3080) / 260) * (0.75 + 0.25 * Math.sin(x * 0.011)),
@@ -72,7 +78,7 @@ export const luogo: Luogo = {
         stendiErba(e, { w: W, h: H, alto, colore, seme: 641 });
         bagnasciuga(c, l, riva, 0, W);
         c.drawImage(e.canvas, 0, 0);
-        for (const m of [{ x: 1030, y: riva(1030) + 40, w: 230, h: 116, seme: 643 }, { x: 820, y: riva(820) + 20, w: 130, h: 60, seme: 645, acqua: true }]) massoTondo(c, l, m);
+        for (const m of SASSI) massoTondo(c, l, m);
         // l'ombra della tana, lontano dalla luna
         const t = tono(l);
         const r = dado(647);
