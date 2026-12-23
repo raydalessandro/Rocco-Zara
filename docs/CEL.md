@@ -66,6 +66,17 @@ export const regia: Regia = {
   reggere un poco oltre `i.durata`.
 - **Le sei luci** sono in `cartoni/cel/motore/luci.ts`. Si passa dall'una all'altra con `mescolaLuce`.
 
+- **Il tempo che fa** è `meteo: (i) => ({ pioggia: 0.6, vento: 0.8 })`: lo dice la regia, lo dipinge il luogo. Senza,
+  c'è una brezza. `cielo` sceglie il disegno delle nuvole (senza, ogni scena ha il suo).
+
+## Chi dipinge un luogo
+
+- Uno strato si dipinge una volta (`dipingi(luce, cielo)`); quello che si muove su di lui sta in `strato.vivo`, alla sua
+  parallasse e **dietro** le figure. `luogo.vivo` è davanti alle zampe, `luogo.aria` davanti a tutto, a schermo.
+- Uno strato con `deriva` **si ripete**: il bordo destro deve continuare nel sinistro.
+- In primo piano gli strati sono sfocati, ma `strato.vivo` no: guarda `f.fuoco` e disegna più morbido o niente. Sul piano
+  delle figure (`p: 1`) in primo piano non viene chiamato.
+
 ## Prima di consegnare
 
 1. `npx vitest run test/cartoni.cel.test.ts`: tagli dentro la scena, numeri veri, bocca che si muove
@@ -77,8 +88,9 @@ export const regia: Regia = {
 
 - Niente `Math.random`, `Date` o `performance.now`: il caso è `dado(seme)`.
 - Un fotogramma è fatto di soli dati: niente funzioni o tele dentro `posa` e `dati`.
-- Dentro `attori` il tempo `i.t` va già a 12 al secondo; in tutto il resto a 24. Per una cosa o
-  un'ombra legata a un personaggio si usa `i.q`, così si muovono insieme.
+- Il passo dei disegni è **uno per tutta la saga**: `DISEGNI` in `cartoni/cel/motore/ripresa.ts`, oggi 24 come la
+  camera. Nessun pupazzo e nessuna scena ha il suo: niente tempi arrotondati a mano. Dentro `attori` `i.t` va già a quel
+  passo; per una cosa o un'ombra legata a un personaggio si usa `i.q`, così si muovono insieme anche se il passo cambia.
 - `ombraAddosso.x` è a schermo (0…1920), tutto il resto è nel mondo del luogo.
 - La grandezza dei personaggi sta in `pupazzo.scala`: la proporzione tra loro non si ritocca nelle scene.
 - Le luci tingono il luogo «di giorno»: per una notte o un'alba vera il luogo dipinge la sua versione

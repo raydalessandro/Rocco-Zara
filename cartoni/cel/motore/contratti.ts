@@ -103,16 +103,42 @@ export interface Luce {
   polline: number;
 }
 
+// ------------------------------------------------------------------- meteo --
+/** Il tempo che fa: lo decide la regia, lo dipinge il luogo. */
+export interface Meteo {
+  /** 0 aria ferma … 1 tempesta */
+  vento: number;
+  /** da che parte soffia: 1 verso destra, −1 verso sinistra */
+  verso: number;
+  /** 0 asciutto … 1 diluvio */
+  pioggia: number;
+  /** il fronte della tempesta: 0 non c'è, 1 copre tutto il cielo */
+  fronte: number;
+  /** il chiarore del lampo, 0…1 */
+  lampo: number;
+  /** la saetta: dove cade (0…1 da sinistra a destra) e che forma ha; senza, il lampo è dentro le nuvole */
+  saetta?: { x: number; seme: number };
+  /** nebbia bassa, 0…1 */
+  nebbia: number;
+  /** sole sull'acqua, 0…1 */
+  luccichii: number;
+}
+
 // ------------------------------------------------------------------- luogo --
 /** Uno strato dipinto una volta sola. */
 export interface Strato {
   id: string;
   /** parallasse: 0 = fermo (cielo), 1 = il piano dei personaggi */
   p: number;
-  /** deriva col vento (px al secondo): le nuvole */
+  /** deriva col vento (px al secondo): le nuvole. Lo strato si ripete: il bordo destro continua nel sinistro */
   deriva?: number;
-  /** dipinge lo strato su una tela grande quanto `misura`; può cambiare con la luce */
-  dipingi(luce: NomeLuce): HTMLCanvasElement;
+  /**
+   * dipinge lo strato su una tela con le proporzioni di `misura`; può cambiare con la luce
+   * e col `cielo` (quale disegno di nuvole)
+   */
+  dipingi(luce: NomeLuce, cielo: number): HTMLCanvasElement;
+  /** quello che si muove su questo strato, alla sua parallasse: acqua, canne, erba dietro le figure. A ogni fotogramma */
+  vivo?(pn: Penna, f: Fotogramma): void;
 }
 
 export interface Luogo {
@@ -124,6 +150,8 @@ export interface Luogo {
   strati: readonly Strato[];
   /** quello che si muove davanti alle zampe (l'erba): dipinto a ogni fotogramma */
   vivo?(pn: Penna, f: Fotogramma): void;
+  /** l'aria davanti a tutto, in coordinate di schermo 1920×1080 (anche nei primi piani): pioggia, nebbia, foglie nel vento */
+  aria?(pn: Penna, f: Fotogramma): void;
   /** ciuffi sfocati davanti all'obiettivo: una tela, dipinta una volta */
   primoPiano?(): HTMLCanvasElement;
 }
@@ -149,9 +177,9 @@ export interface Battuta {
 
 /** Tutto quello che la regia sa di un istante. */
 export interface Istante {
-  /** secondi dall'inizio della scena (camera e luce: 24 al secondo; attori: 12, il passo dell'animazione disegnata) */
+  /** secondi dall'inizio della scena (dentro `attori` va al passo dei disegni, come `q`) */
   t: number;
-  /** lo stesso tempo a 12 disegni al secondo */
+  /** lo stesso tempo al passo dei disegni (`DISEGNI` in ripresa.ts: uno per tutta la saga) */
   q: number;
   /** quanto dura la scena, voci comprese */
   durata: number;
@@ -184,6 +212,10 @@ export interface Regia {
   fondale?: NomeLuce;
   /** sposta le nuvole: ogni scena ha il suo cielo */
   nuvole?(i: Istante): number;
+  /** quale disegno di nuvole (un numero qualsiasi; default: uno suo, dal nome della scena) */
+  cielo?: number;
+  /** il tempo che fa (default: brezza) */
+  meteo?(i: Istante): Partial<Meteo>;
   /** da dove parte `mondo` (default: un numero suo, dal nome della scena) */
   mondoDa?: number;
 }
@@ -219,6 +251,8 @@ export interface Fotogramma {
   fuoco: Fuoco;
   primoPiano: boolean;
   nuvole: number;
+  cielo: number;
+  meteo: Meteo;
   luce: Luce;
   attori: Attore[];
   cose: Cosa[];
@@ -237,7 +271,7 @@ export interface Penna {
   w: number;
 }
 
-/** Dove e quanto grande si disegna un pupazzo. `t` è il tempo suo (12 al secondo). */
+/** Dove e quanto grande si disegna un pupazzo. `t` è il tempo suo, al passo dei disegni. */
 export interface Posto {
   x: number;
   y: number;

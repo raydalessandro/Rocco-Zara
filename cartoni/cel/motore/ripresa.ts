@@ -7,12 +7,18 @@
 import { fnv1a32 } from "../../motore/caso";
 import { type Episodio, scaletta } from "../../motore/montaggio";
 import { type EpisodioConVoce, type EventoVoce, boccaBattuta } from "../../motore/voce";
-import type { Battuta, Fotogramma, Istante, Regia } from "./contratti";
+import type { Battuta, Fotogramma, Istante, Meteo, Regia } from "./contratti";
 import { clamp } from "./numeri";
 
 export const FPS = 24;
-/** disegni al secondo dei personaggi */
-export const DISEGNI = 12;
+/** Il tempo di una scena che non dice niente: brezza da sinistra. */
+export const BREZZA: Meteo = { vento: 0.35, verso: 1, pioggia: 0, fronte: 0, lampo: 0, nebbia: 0, luccichii: 0 };
+/**
+ * Disegni al secondo dei personaggi: IL passo di tutta la saga, si cambia solo qui.
+ * Uguale a FPS: con 12 la figura stava ferma un fotogramma sì e uno no mentre la camera
+ * andava avanti, e camminate e carrellate si vedevano a scatti (Ray, 23/12/2026).
+ */
+export const DISEGNI: number = FPS;
 
 /** Una voce della scena, a tempo locale. */
 export type Voce = Pick<EventoVoce, "chi" | "testo" | "durata" | "piano" | "clip"> & { da: number };
@@ -107,6 +113,8 @@ export function fotogrammaA(regia: Regia, s: Pick<Scena, "id" | "durata" | "voci
     fuoco: taglio.fuoco ?? "tutto",
     primoPiano: taglio.primoPiano ?? true,
     nuvole: regia.nuvole?.(i) ?? 0,
+    cielo: regia.cielo ?? fnv1a32(s.id) % 7,
+    meteo: { ...BREZZA, ...regia.meteo?.(i) },
     luce: regia.luce(i),
     attori: regia.attori(iq),
     cose: regia.cose?.(i) ?? [],
