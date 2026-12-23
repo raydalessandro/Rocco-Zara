@@ -13,6 +13,7 @@ regia (funzione pura del tempo) → fotogramma (solo dati) → disegno (canvas i
 | Dove | Che cosa | Come lo si chiama |
 |---|---|---|
 | `cartoni/cel/motore/` | contratti, camera, luci, inchiostro, palco | si importa |
+| `cartoni/cel/recitazione/` | dà vita ai volti di chi parla e di chi ascolta | `recita(regia, { gesti })` |
 | `cartoni/cel/cast/<id>/index.ts` | un pupazzo: `export const pupazzo` | `attori: [{ chi: "<id>", … }]` |
 | `cartoni/cel/cast/<id>/posa.ts` | quello che sa fare in più di `PosaBase` | |
 | `cartoni/cel/luoghi/<id>/index.ts` | un luogo a strati: `export const luogo` | `luogo: "<id>"` |
@@ -81,6 +82,8 @@ export const regia: Regia = {
 - **La versione film** (`docs/REGIA_FILM.md`): nel copione `solo: "episodio"` segna i titoli, e le inquadrature di coda, che nel
   film non ci sono; `solo: "film"` i titoli che ci sono solo lì (il nome del regno). Si monta con `--monta --film`; i tempi del
   resto non cambiano, per questo si saltano solo inquadrature in fondo.
+- **I volti si animano da soli** avvolgendo la regia: `export const regia = recita({ … })`, da `cartoni/cel/recitazione`. Con poche
+  righe si aggiungono gesti sulle parole: `docs/RECITAZIONE.md`.
 - **I titoli di testa e di coda** sono nel copione (`titoli`) e li mette il motore, sopra a tutto. La regia non fa
   niente: lascia solo un cielo libero dove cadono le righe. Per cambiarne le parole o i tempi si cambia il copione.
 

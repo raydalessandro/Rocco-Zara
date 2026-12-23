@@ -170,7 +170,11 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
     sorpresa = 0,
     dorme = 0,
     bagnato = 0,
+    ciglio = [0, 0],
+    strizza = 0,
+    naso: fremito = 0,
   } = posa;
+  const su = (d: number) => (d < 0 ? ciglio[0] : ciglio[1]);
   const chiuso = Math.max(posa.chiuso ?? 0, dorme > 0.6 ? 1 : 0);
   const g = gonfia * (1 - bagnato * 0.5);
   const s = H.s;
@@ -298,11 +302,11 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
           if (z([d * 0.5, -0.3, 0.8]) > 0.05)
             riempi(
               [
-                [d * 24, -34, 88],
-                [d * 38, -50, 80],
-                [d * 60, -46, 68],
-                [d * 72, -26, 60],
-                [d * 48, -32, 80],
+                [d * 24, -34 - 11 * su(d), 88],
+                [d * 38, -50 - 16 * su(d), 80],
+                [d * 60, -46 - 16 * su(d), 68],
+                [d * 72, -26 - 7 * su(d), 60],
+                [d * 48, -32 - 7 * su(d), 80],
               ],
               K.crema,
             );
@@ -373,9 +377,9 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
     }
     for (const d of lati) tratto(c, [[0, ya - 3, 114], [d * 11, ya + 6, 111], [d * 24, ya + 6, 102], [d * 38, ya - 5 - sm * 14, 88]].map(avanti), ow * 1.6, K.ink, [0.9, 0.1]);
     tratto(c, [[0, 38, 118], [0, 46, 117], [0, ya - 2, 114]].map(avanti), ow * 1.2, K.ink, [0.6, 0.6]);
-    const naso = ([x, y, zz, r]: P) => palla(H, [x, y, zz + 8], r);
+    const naso = ([x, y, zz, r]: P) => palla(H, [x * (1 + 0.14 * fremito), y - 3.5 * fremito, zz + 8], r);
     pezzo(pn, new Forma().gusci([[-9.5, 26, 107, 6.5], [9.5, 26, 107, 6.5], [0, 23, 110, 6], [0, 36, 111, 5]].map(naso)), { base: K.naso, w: ow * 0.8, ink: K.ink, luce: [2 * s, -4 * s] });
-    const lu = avanti([4, 25, 120]);
+    const lu = avanti([4, 25 - 3.5 * fremito, 120]);
     c.fillStyle = "rgba(255,240,230,.7)";
     c.beginPath();
     c.ellipse(lu[0], lu[1], 4.2 * s, 2.2 * s, 0, 0, TAU);
@@ -387,8 +391,10 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
   for (const d of [lon, -lon]) {
     const T = 0.5;
     const k = 1 + sorpresa * 0.1;
-    occhio(pn, H, [d * 43, -4, 76], [Math.cos(T) * 27 * k, -d * 3.5, -d * Math.sin(T) * 27 * k], [d * 2, 25.5 * (1 + sorpresa * 0.14), 5], {
-      chiuso,
+    const alto = 1 + sorpresa * 0.14 + 0.1 * Math.max(0, su(d));
+    occhio(pn, H, [d * 43, -4, 76], [Math.cos(T) * 27 * k, -d * 3.5, -d * Math.sin(T) * 27 * k], [d * 2, 25.5 * alto, 5], {
+      // un sopracciglio che scende si porta dietro la palpebra
+      chiuso: Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.4)),
       gx,
       gy,
       iride: "#a9cf80",
@@ -399,7 +405,7 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
       pup,
       rabbia,
       felice,
-      sotto: felice * 0.4 + rabbia * 0.5,
+      sotto: Math.max(felice * 0.4 + rabbia * 0.5, strizza),
       ciglia: 1,
       irr: 0.88,
     });
