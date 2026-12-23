@@ -15,9 +15,9 @@ function attori(i: Istante): Attore[] {
   const aspetta = rampa(t, 1, 2);
   const capito = rampa(t, no.a - 0.3, no.a + 0.7);
   return [
-    muto(i, 1480, MOLO.piedi, { seme: 1, yaw: 0.9 }),
-    muto(i, 1650, MOLO.piedi + 8, { seme: 3, yaw: 0.85 }),
-    capocorda(i, 1760, MOLO.piedi + 50, { ritta: 1, yaw: 0.7, testaPitch: 0.15 * capito }),
+    muto(i, 1330, MOLO.piedi, { seme: 1, yaw: 0.9 }),
+    muto(i, 1500, MOLO.piedi + 8, { seme: 3, yaw: 0.85 }),
+    capocorda(i, 1610, MOLO.piedi + 40, { ritta: 1, yaw: 0.7, testaPitch: 0.15 * capito }),
     leonessa(i, L.x, L.y, { inPiedi: 1, yaw: 0.85, testaYaw: 0.8, testaPitch: lerp(0, 0.05, capito), gx: 0.3 }),
     rocco(i, R.x, R.y, {
       testaYaw: -0.8, testaPitch: lerp(0.02, 0.26, capito), collo: lerp(-10 * aspetta, 24, capito), gx: -0.35, gy: lerp(-0.1, 0.65, capito), pup: lerp(0.6, 0.5, capito), sorriso: lerp(0.3 * aspetta, -0.12, capito), pena: 0.65 * capito, orecchie: [0.55 * capito, 0.55 * capito],

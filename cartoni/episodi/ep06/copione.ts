@@ -28,10 +28,7 @@ const SCENE: Inquadratura[] = [
     didascalie: [
       { da: 5.7, a: 11.8, pagina: 2, testo: "Il mercato dell'Orlo suonava prima di vedersi: richiami corti, sacche trascinate." },
     ],
-    ambiente: { vento: 0.4, lago: 0.2 },
-    suoni: [
-      { t: 3.2, nome: "gazza", vol: 0.12 },
-    ],
+    ambiente: { vento: 0.4 },
   },
   {
     // Il mercato dell'Orlo · mattino di sole
@@ -43,10 +40,7 @@ const SCENE: Inquadratura[] = [
     didascalie: [
       { da: 1.5, a: 7.6, pagina: 2, testo: "Una gazza e un ratto facevano finta di niente così forte che si vedeva da lontano." },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 5.5, nome: "luccichio", vol: 0.4 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // L'ombra di Rocco, sul ciglio · mattino di sole
@@ -62,7 +56,7 @@ const SCENE: Inquadratura[] = [
       { da: 10.8, a: 12.7, pagina: 1, testo: "«E il come?»", chi: "rocco" },
       { da: 13, a: 15.3, pagina: 1, testo: "«Il come si trova.»", chi: "zara" },
     ],
-    ambiente: { vento: 0.35, lago: 0.15 },
+    ambiente: { vento: 0.4 },
   },
   {
     // Il banco delle castagne · mattino di sole
@@ -74,12 +68,7 @@ const SCENE: Inquadratura[] = [
     didascalie: [
       { da: 1.5, a: 10.5, pagina: 3, testo: "Lo scambio doveva avvenire al banco delle castagne. Dall'altra parte c'era una biscia, con l'aria di chi non compra mai castagne." },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 2, nome: "sasso", vol: 0.3 },
-      { t: 2.25, nome: "sasso", vol: 0.22 },
-      { t: 2.6, nome: "sasso", vol: 0.16 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // Il mercato, la discesa tra i banchi · mattino di sole
@@ -92,14 +81,7 @@ const SCENE: Inquadratura[] = [
       { da: 1.5, a: 4.6, pagina: 3, testo: "«ci penso io, due passi e siamo—»", chi: "fagotto" },
       { da: 4.9, a: 9.3, pagina: 3, testo: "La slitta prese la pietra sbagliata al momento giusto." },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 5.17, nome: "legno", vol: 0.45, durata: 1.1 },
-      { t: 6.3, nome: "crack", vol: 0.5 },
-      { t: 6.37, nome: "crollo", vol: 0.4 },
-      { t: 7.22, nome: "toc", vol: 0.4 },
-      { t: 7.47, nome: "toc", vol: 0.3 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // Il mercato · mattino di sole
@@ -110,12 +92,7 @@ const SCENE: Inquadratura[] = [
     didascalie: [
       { da: 0.4, a: 6.5, pagina: 3, testo: "Tre sacche identiche rotolarono tra i banchi. Una prese il sole e mandò un lampo." },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 0.2, nome: "fruscio", vol: 0.35 },
-      { t: 2, nome: "fruscio", vol: 0.3 },
-      { t: 4.19, nome: "luccichio", vol: 0.45 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // Il mercato · mattino di sole
@@ -128,11 +105,7 @@ const SCENE: Inquadratura[] = [
       { da: 3.2, a: 7.1, pagina: 3, testo: "Cècca mollò la sua sacca e si buttò sul lampo." },
       { da: 7.4, a: 13.4, pagina: 3, testo: "E Sòrcio, da professionista, si sedette fiero sulla refurtiva. Quella sbagliata." },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 5.04, nome: "frullo", vol: 0.5 },
-      { t: 9.56, nome: "zampa", vol: 0.3 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // La cresta e il Mare di Dentro · mattino di sole
@@ -146,13 +119,7 @@ const SCENE: Inquadratura[] = [
       { da: 5.7, a: 13.9, pagina: 4, testo: "Lo sanno gli stambecchi, che non si voltano mai al primo colpo, e lo imparano i forestieri, che si voltano due volte." },
       { da: 14.2, a: 16.9, pagina: 4, testo: "Rocco si voltò due volte." },
     ],
-    ambiente: { vento: 0.4, lago: 0.35 },
-    suoni: [
-      { t: 4.7, nome: "toc", vol: 0.3 },
-      { t: 6.1, nome: "toc", vol: 0.12 },
-      { t: 13.76, nome: "toc", vol: 0.4 },
-      { t: 15.66, nome: "toc", vol: 0.16 },
-    ],
+    ambiente: { vento: 0.4 },
   },
   {
     // Il mercato · mattino di sole
@@ -167,10 +134,7 @@ const SCENE: Inquadratura[] = [
       { da: 9.2, a: 11, pagina: 5, testo: "«Come ti—»", chi: "rocco" },
       { da: 11.3, a: 13.7, pagina: 5, testo: "«Fagotto! Aiutante!»", chi: "fagotto" },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 0.1, nome: "passi", durata: 5.94, vol: 0.35 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // Il mercato · mattino di sole
@@ -182,10 +146,7 @@ const SCENE: Inquadratura[] = [
       { da: 0.4, a: 5.4, pagina: 5, testo: "Nessuno lo ringraziò. Nessuno lo sgridò nemmeno, che era peggio." },
       { da: 5.7, a: 11.8, pagina: 5, testo: "Rocco lo guardò, e gli venne da tenerlo d'occhio. Non per sospetto. Per compagnia." },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 0.2, nome: "passi", durata: 3.6, vol: 0.2 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // Il mercato, dall'alto · mattino di sole
@@ -198,13 +159,7 @@ const SCENE: Inquadratura[] = [
       { da: 4.5, a: 11, pagina: 6, testo: "La terza, quella vera, era finita sotto il banco grande, a due passi dall'ombra di Rocco." },
       { da: 11.3, a: 14.3, pagina: 6, testo: "Il come si era trovato da solo." },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 1, nome: "fruscio", vol: 0.4 },
-      { t: 2.9, nome: "fruscio", vol: 0.45 },
-      { t: 3.5, nome: "sasso", vol: 0.2 },
-      { t: 6.01, nome: "luccichio", vol: 0.4 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // L'ombra di Rocco · mattino di sole
@@ -217,10 +172,7 @@ const SCENE: Inquadratura[] = [
       { da: 1.5, a: 3.4, pagina: 7, testo: "«Sta' largo,»", chi: "zara" },
       { da: 3.7, a: 9.9, pagina: 7, testo: "Rocco fece l'unica cosa che sapeva fare senza rompere niente: restò dov'era, grande." },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 3.26, nome: "passi", durata: 5.6, vol: 0.18 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // Il mercato · mattino di sole
@@ -232,13 +184,7 @@ const SCENE: Inquadratura[] = [
     didascalie: [
       { da: 1.5, a: 5.3, pagina: 8, testo: "«la quarta! c'era una quarta, ci penso io—»", chi: "fagotto" },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 0.5, nome: "fruscio", vol: 0.35 },
-      { t: 1.8, nome: "fruscio", vol: 0.3 },
-      { t: 3.95, nome: "zampa", vol: 0.35 },
-      { t: 4.5, nome: "legno", vol: 0.35, durata: 2.6 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // La piazza del mercato · mattino di sole
@@ -252,7 +198,7 @@ const SCENE: Inquadratura[] = [
       { da: 3.6, a: 7.4, pagina: 8, testo: "Strillò lo scoiattolo, che non sapeva cosa." },
       { da: 7.7, a: 10.9, pagina: 8, testo: "«Ho trovato la sacca che mancava!»", chi: "fagotto" },
     ],
-    ambiente: { vento: 0.3, lago: 0.15 },
+    ambiente: { vento: 0.25 },
   },
   {
     // La piazza del mercato · mattino di sole
@@ -266,10 +212,7 @@ const SCENE: Inquadratura[] = [
       { da: 11.2, a: 14, pagina: 9, testo: "«Questa non è roba nostra,»", chi: "giurati" },
       { da: 14.3, a: 18, pagina: 9, testo: "«Questa è roba giurata. Di qualcun altro.»", chi: "giurati" },
     ],
-    ambiente: { vento: 0.35 },
-    suoni: [
-      { t: 0.4, nome: "luccichio", vol: 0.3 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // L'altro lato della piazza · mattino di sole
@@ -281,10 +224,7 @@ const SCENE: Inquadratura[] = [
     didascalie: [
       { da: 1.5, a: 8.8, pagina: 9, testo: "E Cècca e Sòrcio, dall'altro lato della piazza, cominciarono a camminare all'indietro con naturalezza." },
     ],
-    ambiente: { vento: 0.3 },
-    suoni: [
-      { t: 4.71, nome: "passi", durata: 5.09, vol: 0.25 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // La piazza del mercato · mattino di sole
@@ -300,7 +240,7 @@ const SCENE: Inquadratura[] = [
       { da: 13.8, a: 16.4, pagina: 10, testo: "«E voi la riportereste?»", chi: "giurati" },
       { da: 16.7, a: 18.6, pagina: 10, testo: "«Perché no?»", chi: "rocco" },
     ],
-    ambiente: { vento: 0.3 },
+    ambiente: { vento: 0.25 },
   },
   {
     // Il banco delle pelli · mattino di sole
@@ -316,10 +256,7 @@ const SCENE: Inquadratura[] = [
       { da: 13.7, a: 16.5, pagina: 11, testo: "«Un professionista come me—»", chi: "sorcio" },
       { da: 16.8, a: 22.1, pagina: 11, testo: "«Facciamo un patto: io non ho visto niente, voi non avete visto me.»", chi: "sorcio" },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 0.6, nome: "passi", durata: 9, vol: 0.3 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // Il bordo del mercato · mattino di sole
@@ -331,12 +268,7 @@ const SCENE: Inquadratura[] = [
     didascalie: [
       { da: 1.5, a: 6.9, pagina: 11, testo: "Lo sbatterono fuori dal mercato con la dignità che restava, cioè poca." },
     ],
-    ambiente: { vento: 0.4, lago: 0.2 },
-    suoni: [
-      { t: 2.75, nome: "soffio", vol: 0.4, durata: 0.7 },
-      { t: 3.5, nome: "toc", vol: 0.55 },
-      { t: 0.4, nome: "frullo", vol: 0.15 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // La piazza e il Mare di Dentro · mezzogiorno
@@ -349,7 +281,7 @@ const SCENE: Inquadratura[] = [
       { da: 2, a: 9.5, pagina: 12, testo: "La piazza festeggiò come festeggiano le creste: un evviva corto, e poi l'eco che lo riporta, raddoppiato." },
       { da: 9.8, a: 15.5, pagina: 12, testo: "Così ogni gioia, quassù, viene applaudita due volte, la seconda dall'acqua." },
     ],
-    ambiente: { vento: 0.3, lago: 0.3 },
+    ambiente: { vento: 0.4 },
   },
   {
     // La piazza del mercato · mezzogiorno
@@ -362,10 +294,7 @@ const SCENE: Inquadratura[] = [
       { da: 1.5, a: 11.1, pagina: 12, testo: "La Leonessa guardò i forestieri, la sacca, lo scoiattolo. Poi si annodò un nodino piccolo sul cordone, di quelli che si fanno per ricordare." },
       { da: 11.4, a: 14.7, pagina: 12, testo: "Non disse niente. Ma il nodo restò." },
     ],
-    ambiente: { vento: 0.2 },
-    suoni: [
-      { t: 6.06, nome: "stringe", vol: 0.45 },
-    ],
+    ambiente: { vento: 0.25 },
   },
   {
     // Il banco grande · mezzogiorno
@@ -380,7 +309,7 @@ const SCENE: Inquadratura[] = [
       { da: 10.7, a: 18.2, pagina: 13, testo: "Non capiva cosa avesse fatto di giusto. Nessuno glielo spiegò, perché certe gioie funzionano solo intere." },
       { da: 18.5, a: 22.8, pagina: 13, testo: "Lo scoiattolo smise di chiedere, e si godette l'eco." },
     ],
-    ambiente: { vento: 0.28, lago: 0.15 },
+    ambiente: { vento: 0.25 },
   },
   {
     // Il ciglio, sopra la Via · alba rosa, il Mare di Dentro fermo
@@ -392,7 +321,7 @@ const SCENE: Inquadratura[] = [
     didascalie: [
       { da: 1.3, a: 6.2, pagina: 14, testo: "Il pegno partì l'indomani all'alba: la scaglia tornava a casa." },
     ],
-    ambiente: { vento: 0.25, lago: 0.3 },
+    ambiente: { vento: 0.4 },
   },
   {
     // Il ciglio, sopra la Via · alba rosa
@@ -405,10 +334,7 @@ const SCENE: Inquadratura[] = [
       { da: 2.4, a: 6.6, pagina: 14, testo: "«vi aiuto anche meglio. Ci penso io. Era il piano.»", chi: "fagotto" },
       { da: 6.9, a: 9.7, pagina: 14, testo: "Il momento alto durò fin lì." },
     ],
-    ambiente: { vento: 0.25, lago: 0.3 },
-    suoni: [
-      { t: 0.05, nome: "fruscio", vol: 0.35 },
-    ],
+    ambiente: { vento: 0.4 },
   },
   {
     // Il ciglio, sopra la Via · alba rosa
@@ -429,7 +355,7 @@ const SCENE: Inquadratura[] = [
         ],
       },
     ],
-    ambiente: { vento: 0.25, lago: 0.3 },
+    ambiente: { vento: 0.4 },
   },
 ];
 
