@@ -2,11 +2,11 @@
 import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { VELOCE, ombra, vita, zara } from "./zara_sola";
+import { luceDi, rigira } from "./rigiro";
 
 const TERRA = 1190;
 const X = 1360;
@@ -56,7 +56,7 @@ function lei(i: Istante, t: number): { x: number; posa: PosaZara } {
   };
 }
 
-export const regia: Regia = dopoAttesa("s03", {
+export const regia: Regia = rigira(dopoAttesa("s03", {
   luogo: "soglia",
   cielo: 2,
   tagli: [{ fino: 2.75 }, { fino: 5.6, fuoco: "terra", primoPiano: false }, { fino: 99 }],
@@ -70,7 +70,7 @@ export const regia: Regia = dopoAttesa("s03", {
       ]),
       i.mondo,
     ),
-  luce: () => LUCI.giorno,
+  luce: luceDi("s03"),
   meteo: (i) => ({ vento: lerp(0.5, 0.85, rampa(i.t, 1.6, quando(i.battute[1], "tutta da una parte"))), verso: 1, luccichii: 0.5 }),
   attori(i) {
     if (i.taglio.n === 1) return [];
@@ -82,4 +82,6 @@ export const regia: Regia = dopoAttesa("s03", {
     const { x } = lei(i, i.q);
     return ombra(x, i.taglio.n === 2 ? 1235 : TERRA, i.taglio.n === 2 ? 205 : 250);
   },
-});
+}), [
+  { chi: "zara", gesto: "annusa", su: "come il pelo" },
+]);

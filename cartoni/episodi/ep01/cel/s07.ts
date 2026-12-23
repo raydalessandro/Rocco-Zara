@@ -3,11 +3,11 @@ import type { PosaZara } from "../../../cel/cast/zara/posa";
 import { NODI, puntoCorda } from "../../../cel/inserti/corda";
 import type { Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, liscio, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { ombra, vita, zara } from "./zara_sola";
+import { luceDi, rigira } from "./rigiro";
 
 const LEI = { x: 1300, y: 1206 } as const;
 const C = { x: 1500, y: 860 } as const;
@@ -79,7 +79,7 @@ function cose(i: Istante): Cosa[] {
   return out;
 }
 
-export const regia: Regia = dopoAttesa("s07", {
+export const regia: Regia = rigira(dopoAttesa("s07", {
   luogo: "soglia_conca",
   cielo: 6,
   tagli: [
@@ -98,9 +98,12 @@ export const regia: Regia = dopoAttesa("s07", {
     if (n === 3) return respiro(camTra([CORDA.x - 60, CORDA.y - 30, 1.4], [CORDA.x + 420, CORDA.y - 35, 1.25], u, true), i.mondo);
     return respiro(camTra([1330, 880, 1.7], [1330, 868, 1.95], u, true), i.mondo);
   },
-  luce: () => ({ ...LUCI.giorno, raggi: 0.4 }),
+  luce: (i) => ({ ...luceDi("s07")(i), raggi: 0.4 }),
   meteo: () => ({ vento: 0.2 }),
   attori: (i) => (i.taglio.n === 0 || i.taglio.n === 4 ? [zara(LEI.x, LEI.y, lei(i))] : []),
   ombre: (i) => (i.taglio.n === 0 || i.taglio.n === 4 ? ombra(LEI.x, LEI.y) : []),
   cose,
-});
+}), [
+  { chi: "zara", gesto: "tenerezza", su: "la corda di Toraki" },
+  { chi: "zara", gesto: "malinconia", su: "tocca a te", dopo: 1 },
+]);

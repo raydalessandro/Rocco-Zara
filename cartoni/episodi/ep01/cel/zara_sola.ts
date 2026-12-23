@@ -31,3 +31,6 @@ export const ombra = (x: number, y: number, lunga = 215, forza = 0.55): OmbraATe
   { x: x - 10, y: y + 9, a: lunga, b: 34, forza },
   { x: x + 4, y: y + 6, a: lunga * 0.62, b: 19, forza: forza * 0.8 },
 ];
+
+/** La roccia bassa le sta davanti: un'ombra sotto di lei cadrebbe sulla pietra, davanti alle zampe. */
+export const DIETRO_LA_ROCCIA: Partial<Attore> = { appoggia: false };

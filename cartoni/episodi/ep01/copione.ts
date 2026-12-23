@@ -898,7 +898,7 @@ const s25: Inquadratura = {
     { da: 0.6, a: 6.2, pagina: 19, testo: "Partirono che il sole era basso e il cielo enorme, di quelli che stanno sopra tutti i regni insieme." },
     { da: 7.4, a: 13.4, pagina: 19, testo: "e la collina restò indietro, coi suoi segni e il suo tiepido." },
   ],
-  suoni: [{ t: 0.2, nome: "passi", durata: 7.6, ritmo: 1.76 }],
+  suoni: [{ t: 0.2, nome: "passi", durata: 7.6, ritmo: 1.76 }, { t: 9.1, nome: "passi", durata: 4.7, ritmo: 1.76, vol: 0.4 }],
   ambiente: { vento: 0.4, lago: 0.3 },
   disegna(t, defs, v) {
     const L = LUCI.tramonto;

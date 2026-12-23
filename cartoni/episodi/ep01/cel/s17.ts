@@ -9,6 +9,7 @@ import { lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { ombraZara } from "./incontro";
 import { NOTTE, att, roccoSta, zaraSta } from "./tempesta";
+import { luceDi, rigira } from "./rigiro";
 
 const terra = luogo.terra;
 const XR = 3000;
@@ -95,7 +96,7 @@ function inCammino(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = dopoAttesa("s17", {
+export const regia: Regia = rigira(dopoAttesa("s17", {
   luogo: "soglia_aperto",
   fondale: "notteTempesta",
   cielo: 1,
@@ -108,7 +109,7 @@ export const regia: Regia = dopoAttesa("s17", {
     const x = XR - 260 + fila(i, i.t).dx;
     return respiro({ x: x - 400, y: 985, z: 0.77 }, i.mondo);
   },
-  luce: (i) => mescolaLuce(mescolaLuce(LUCI.giorno, NOTTE, 0.45), mescolaLuce(NOTTE, LUCI.notteTempesta, 0.25), rampa(i.t, 0, 6)),
+  luce: (i) => mescolaLuce(mescolaLuce(luceDi("s16")({ t: 0, durata: 1 }), NOTTE, 0.45), mescolaLuce(NOTTE, LUCI.notteTempesta, 0.25), rampa(i.t, 0, 6)),
   meteo: (i) => ({ vento: 0.8, verso: -1, pioggia: 0.4 * rampa(i.t, 6, 12) }),
   attori: (i) => (i.taglio.n < 2 ? fermi(i) : inCammino(i)),
   ombre(i) {
@@ -116,4 +117,6 @@ export const regia: Regia = dopoAttesa("s17", {
     const z = i.taglio.n < 2 ? XZ : x - AVANTI;
     return [...ombraSotto(x, terra(x), YAW), ...ombraZara(z, terra(z))];
   },
-});
+}), [
+  { chi: "rocco", gesto: "sollievo", su: "un posto", dopo: 0.5, forza: 0.6 },
+]);
