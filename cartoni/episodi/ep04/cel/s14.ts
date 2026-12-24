@@ -44,7 +44,7 @@ export const regia = gira("s14", {
     const Z = zaraFerma(i, -1, [CORRE + 0.9, arriva + 1.7]);
     const lei = rampa(t, arriva - 0.2, arriva + 0.3);
     return [
-      { chi: "rocco", x: VARCO.x, y: nellAcqua(pelo(PIENA), posa), posa: { ...posa, chiuso: batti(t, [1.2]) } },
+      { chi: "rocco", x: VARCO.x, y: nellAcqua(pelo(PIENA), posa), appoggia: false, posa: { ...posa, chiuso: batti(t, [1.2]) } },
       ...(i.taglio.n === 1 ? [] : riva),
       { chi: "zara", x: XZ, y: argine(XZ) + 10, posa: { ...Z, testaYaw: lerp(-0.3, -0.85, lei), testaPitch: -0.06 * lei, orecchie: [-0.25 * lei, -0.25 * lei], sorriso: 0.75 * rampa(t, arriva + 0.3, arriva + 1.2), sorpresa: 0.4 * lei * (1 - rampa(t, arriva + 0.6, arriva + 1.2)) } },
       { chi: "lontra", x: TANE[0].x + 110, y: y + 42 * (1 - su), finoA: y + 2, scala: 1.1, posa: { nuota: 1, seme: 1, yaw: -0.25, testaYaw: lerp(-0.95, 0.1, rampa(t, tiene.da - 0.7, tiene.da - 0.3)), testaPitch: -0.2 * rampa(t, tiene.da - 0.2, tiene.da), bocca: grida, sorpresa: 0.5 * rampa(t, TESTA + 0.4, TESTA + 0.7), sorriso: 0.7 * rampa(t, tiene.a, tiene.a + 0.3), chiuso: batti(t, [TESTA + 0.75]) } },
