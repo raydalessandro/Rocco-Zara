@@ -15,7 +15,8 @@ const PARTE = Math.min(T.fine("Due") + 0.1, COLPO - 1.7);
 const PASSO = T.quando("Rocco arretrò") - 0.5;
 const LEI = T.fine("lì si piantò") + 0.5;
 const R = ROCCO[0] - 40;
-const FERMO = URTO + 265;
+/** I musi si toccano appena: il corno non arriva mai sul viso del cane. */
+const FERMO = URTO + 420;
 /** La zampa va indietro più piano che nella versione a strati: la camera le va accanto. */
 const [VA, LENTA] = [PASSO + 0.15, 0.6];
 const PIANTATA = VA + 0.64 / LENTA;

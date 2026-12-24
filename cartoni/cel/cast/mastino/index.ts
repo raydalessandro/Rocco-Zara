@@ -77,10 +77,14 @@ export function razza(seme: number): Razza {
     testa: {
       cranio: TESTA, larghe: 3, scala: lui ? 0.98 : 1.04,
       su: [[0, -20, 22], [0, -30, 16]],
-      orecchio(b, d, giu) {
+      cresce: true,
+      orecchio(b, d, giu, quanto = 1) {
         const { pn, w, h, s } = b;
         // mozze, corte
-        const F = new Forma().gusci([h(d * 30, -46, -6, 13), h(d * (45 + giu * 6), -54 + giu * 18, -10, 8), h(d * (50 + giu * 8), -62 + giu * 30, -12, 3.5)]);
+        const F = new Forma().gusci([...[[30, -46, -6, 13], [45 + giu * 6, -54 + giu * 18, -10, 8]].map((q, i) => {
+          const [x, y, z, r] = [50 + giu * 8, -62 + giu * 30, -12, 3.5].map((p, j) => lerp(p, q[j], i ? 1 : 0.55 + 0.45 * quanto));
+          return h(d * x, y, z, r);
+        }), h(d * (50 + giu * 8), -62 + giu * 30, -12, 3.5)]);
         pezzo(pn, F, { base: NERO, w, ink: INK, luce: [3 * s, -3 * s] });
       },
       dipingi(c, b) {

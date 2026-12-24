@@ -1,5 +1,6 @@
 // s06 sul set · Tre cariche (p.6): un movimento solo, all'inizio. La camera gira piano attorno ai due che si misurano.
-// Poi l'uso, a voce bassa, e i tre sguardi fermi: il peso, il fiato, la fronte. Il corno resta fuori dalla fila.
+// Poi l'uso, a voce bassa, e i tre sguardi fermi: il peso, il fiato, la fronte. Il fiato e la fronte
+// stanno nello stesso quadro: le due parole sono a mezzo secondo l'una dall'altra. Il corno resta fuori dalla fila.
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { campo, giroLento, soggetto } from "../../../cel/set/mosse";
@@ -14,7 +15,6 @@ const CHI = T.quando("Chi resta") - 0.4;
 const CORNO = T.quando("E il corno") - 0.3;
 const PESO = T.quando("Rocco mise") - 0.4;
 const FIATO = T.quando("Il fiato") - 0.25;
-const FRONTE = T.quando("La fronte") - 0.25;
 const FUORI = T.quando("Il corno lo lasciò") - 0.2;
 
 function attori(i: Istante): Attore[] {
@@ -37,16 +37,15 @@ const MOSSE = [
   DUE.controcampo("coraggio", 0, { testa: 0.44, stringe: 1, fuori: 48 }),
   // il peso: le zampe, dal basso
   campo("paura", [{ ...SOLO, x: ROCCO[0], su: 130, testa: 300 }], { testa: 0.62, posto: 0.5, alto: 0.6, sopra: 60, stringe: 1, fuori: 62 }),
-  DUE.controcampo("coraggio", 0, { testa: 0.62, stringe: 1, fuori: 34, posto: 0.44, alto: 0.5 }),
   DUE.controcampo("coraggio", 0, { testa: 0.86, stringe: 1, fuori: 52, posto: 0.46, alto: 0.6 }),
   DUE.controcampo("coraggio", 0, { testa: 0.5, stringe: 1, fuori: 40, posto: 0.42 }),
 ];
 const f = (t: number, da: number) => ((((t - da) % 3.4) + 3.4) % 3.4) / 2.2;
 export const regia: Regia = sulSet("s06", {
   mondoDa: 918,
-  tagli: [{ fino: USO }, { fino: CHI }, { fino: CORNO }, { fino: PESO }, { fino: FIATO }, { fino: FRONTE }, { fino: FUORI }, { fino: 99 }],
+  tagli: [{ fino: USO }, { fino: CHI }, { fino: CORNO }, { fino: PESO }, { fino: FIATO }, { fino: FUORI }, { fino: 99 }],
   obiettivo: (i) => MOSSE[i.taglio.n].a(i.taglio.n === 0 ? rampa(i.t, 0, USO - 0.5) : 0),
-  sfoca: (i) => [1, 3, 1, 3.5, 1.5, 4, 4.5, 3.5][i.taglio.n],
+  sfoca: (i) => [1, 3, 1, 3.5, 1.5, 4.5, 3.5][i.taglio.n],
   luce: (i) => luceFilm("ep12", "s06", i.t / i.durata),
   lunga: 0.7,
   meteo: () => ({ vento: 0.12 }),
