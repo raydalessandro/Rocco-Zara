@@ -6,7 +6,7 @@ import { quando } from "./incontro";
 import { CONCA, R_PIETRA, Z_PIETRA, att, ombre, roccoSta, zaraSta } from "./tempesta";
 import { luceDi, rigira } from "./rigiro";
 
-function attori(i: Istante): Attore[] {
+export function attori(i: Istante): Attore[] {
   const { t } = i;
   const [avanti, silenzio, vengo] = i.battute;
   const R = roccoSta(i, [1.8, 8.6]);

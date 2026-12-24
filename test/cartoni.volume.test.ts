@@ -41,10 +41,12 @@ describe.each(inVolume)("cel · $ep $id sul set", ({ ep, id }) => {
 
   it("la camera non corre, non si alza troppo, e si muove in un taglio solo", async () => {
     const { s, regia } = await carica(ep, id);
-    const O = fotogrammi(regia, s, 0, s.fotogrammi).map((f) => (f.cose.find((c) => c.tipo === "giro_dietro")?.dati as { o: Obiettivo }).o);
+    const O = fotogrammi(regia, s, 0, s.fotogrammi).map((f) => (f.cose.find((c) => c.tipo === "giro_dietro")?.dati as { o: Obiettivo } | undefined)?.o);
     const mossi = new Set<number>();
     for (let k = 0; k < O.length; k++) {
       const [o, p] = [O[k], O[k - 1]];
+      // un taglio di dettaglio può restare dipinto (`tagli[].luogo`): lì il set non c'è
+      if (!o) continue;
       expect(Math.abs(Math.atan2(o.alta - o.guarda, o.lontana)) * GRADI, `quanto dall'alto, a ${(k / FPS).toFixed(2)} s`).toBeLessThanOrEqual(LIMITI.altezza);
       if (!p || regia.tagli.some((t) => (k - 1) / FPS < t.fino && k / FPS >= t.fino)) continue;
       expect(Math.abs(angolo(o.giro - p.giro)) * GRADI * FPS, `gradi al secondo, a ${(k / FPS).toFixed(2)} s`).toBeLessThanOrEqual(LIMITI.giro);
