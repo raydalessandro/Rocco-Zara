@@ -256,6 +256,11 @@ export interface Luogo {
    * da sinistra a destra. Tra l'uno e l'altro è vuoto. Senza: si posa dappertutto
    */
   tratti?: readonly { da: number; a: number }[];
+  /**
+   * fin dove il suolo viene avanti, verso di noi, dove davanti c'è un bordo (un molo, una terrazza): la y oltre la quale
+   * non si posa più niente. Oltre non cade nessuna ombra, e `--sonde` dice chi ci mette una zampa. Senza: non finisce
+   */
+  orlo?(x: number): number;
   /** di che cosa è fatto lì dove si cammina (default: duro). Lo sentono le zampe, con `peso` */
   suolo?: Suolo | ((x: number, y: number) => Suolo);
   strati: readonly Strato[];
