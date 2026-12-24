@@ -28,7 +28,10 @@ interface Posata {
   sagoma: CanvasRenderingContext2D;
   /** quanto è alta (px del mondo) */
   alta: number;
+  /** dove sta sulla tela, col margine per l'inchiostro e il filo di luce: x, y, larga, alta (px veri) */
+  dove: Riquadro;
 }
+type Riquadro = readonly [number, number, number, number];
 
 /** I disegni che servono, per nome (li mette insieme gira.ts, dalle cartelle). */
 export interface Disegni {
@@ -231,10 +234,32 @@ export class Palco {
       if (p.inclina) S.transform(1, p.inclina, 0, 1, 0, -p.inclina * a.x);
       pu.disegna({ c: S, maschera: (this.mascherina ??= contesto(tela(SAGOMA.w, SAGOMA.h))), luce: f.luce, w }, { x: a.x, y: a.y, s: pu.scala * (a.scala ?? 1), t: f.q }, a.posa);
       S.restore();
-      const visti = piediDallaSagoma(S.getImageData(0, 0, SAGOMA.w, SAGOMA.h).data, SAGOMA.w, SAGOMA.h);
+      const px = S.getImageData(0, 0, SAGOMA.w, SAGOMA.h).data;
+      const visti = piediDallaSagoma(px, SAGOMA.w, SAGOMA.h);
       p.appoggi ??= visti.appoggi.map((q) => ({ x: (q.x - ox) / k, y: (q.y - oy) / k, r: q.r / k, carico: q.carico }));
-      return { sagoma: S, alta: visti.alto / k };
+      return { sagoma: S, alta: visti.alto / k, dove: this.riquadro(px, f.camera.z) };
     });
+  }
+
+  /** Il riquadro della figura sulla tela vera, letto dalla sagoma: fuori di lì non c'è niente da ricalcare. */
+  private riquadro(px: Uint8ClampedArray, z: number): Riquadro {
+    let [x0, y0, x1, y1] = [SAGOMA.w, SAGOMA.h, -1, -1];
+    for (let y = 0, i = 3; y < SAGOMA.h; y++)
+      for (let x = 0; x < SAGOMA.w; x++, i += 4)
+        if (px[i]) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          y1 = y;
+        }
+    const { width: pw, height: ph } = this.canvas;
+    // la sagoma vede `largo` volte il quadro, col centro nello stesso punto
+    const q = (SAGOMA.largo * pw) / SAGOMA.w;
+    const og = 2 * q + (8 + z * 4) * this.k;
+    const X = (v: number) => (v - SAGOMA.w / 2) * q + pw / 2;
+    const Y = (v: number) => (v - SAGOMA.h / 2) * q + ph / 2;
+    const [a, b] = [Math.max(0, Math.floor(X(x0) - og)), Math.max(0, Math.floor(Y(y0) - og))];
+    return [a, b, Math.max(0, Math.min(pw, Math.ceil(X(x1 + 1) + og)) - a), Math.max(0, Math.min(ph, Math.ceil(Y(y1 + 1) + og)) - b)];
   }
 
   private suolo(L: Luogo, x: number, y: number): Suolo {
@@ -381,8 +406,22 @@ export class Palco {
   private attore(a: Attore, f: Fotogramma, L: Luogo, w: number, strati: readonly Dipinto[], p?: PesoFigura, q?: Posata | null): void {
     this.figurina(a, f, L, w, undefined, p?.inclina);
     const { figura: F, filo: R, X } = this;
-    if (p && q) this.addosso(a, p, q.alta, f, L, strati);
     const { width: pw, height: ph } = this.canvas;
+    // le passate sulla figura intera si fermano al suo riquadro
+    const dove = q?.dove ?? [0, 0, pw, ph];
+    if (!dove[2] || !dove[3]) return;
+    const dentro = (c: CanvasRenderingContext2D) => {
+      c.save();
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.beginPath();
+      c.rect(...dove);
+      c.clip();
+    };
+    if (p && q) {
+      dentro(F);
+      this.addosso(a, p, q.alta, f, L, strati);
+      F.restore();
+    }
     this.schermo(F);
     if (a.ombraAddosso) {
       const o = a.ombraAddosso;
@@ -402,6 +441,7 @@ export class Palco {
     const forza = (a.bordo ?? 0.9) * f.luce.filo.forza;
     if (forza > 0) {
       const d = (3.2 + f.camera.z * 3.2) * this.k;
+      dentro(R);
       R.globalCompositeOperation = "copy";
       R.drawImage(F.canvas, 0, 0);
       R.globalCompositeOperation = "destination-out";
@@ -416,6 +456,7 @@ export class Palco {
       R.globalCompositeOperation = "source-in";
       R.fillStyle = f.luce.filo.colore;
       R.fillRect(0, 0, pw, ph);
+      R.restore();
     }
     // la zampa affonda dopo che la luce ha trovato i suoi bordi: dove la copre il terreno non c'è un filo da accendere
     if (p && q && L.suolo)
@@ -425,13 +466,13 @@ export class Palco {
         affonda(c, p.appoggi ?? [], (v) => this.suolo(L, v.x, v.y));
         c.restore();
       }
-    X.setTransform(1, 0, 0, 1, 0, 0);
+    dentro(X);
     X.drawImage(F.canvas, 0, 0);
     if (forza > 0) {
       X.globalAlpha = clamp(forza);
       X.drawImage(R.canvas, 0, 0);
-      X.globalAlpha = 1;
     }
+    X.restore();
   }
 
   private penna(c: CanvasRenderingContext2D, luce: Luce, w: number): Penna {
