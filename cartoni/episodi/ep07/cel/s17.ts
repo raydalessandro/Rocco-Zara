@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, dice, rocco, tra } from "./comune";
 
 const X = 3950;
@@ -21,7 +22,7 @@ function attori(i: Istante): Attore[] {
     }, { scala: 1.12 }),
   ];
 }
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   ...FILM("s17"),
   luogo: "argine",
   mondoDa: 330,
@@ -29,4 +30,4 @@ export const regia: Regia = recita({
   camera: (i) => respiro(camTra([X - 330, 740, 1.18], [X - 330, 730, 1.24], i.t / i.durata), i.mondo),
   meteo: () => ({ vento: 0.5, nebbia: 0.2, piena: 0.9 }),
   attori,
-}, { vita: 0.5 });
+}, { vita: 0.5 }));

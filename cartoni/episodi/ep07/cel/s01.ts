@@ -2,9 +2,10 @@
 // non si vede ancora.
 import type { Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
+import { popola } from "../../../cel/vita";
 import { FILM } from "./comune";
 
-export const regia: Regia = {
+export const regia: Regia = popola({
   ...FILM("s01"),
   luogo: "argine",
   mondoDa: 10,
@@ -12,4 +13,4 @@ export const regia: Regia = {
   camera: (i) => respiro(camTra([1230, 720, 0.86], [1270, 726, 0.88], i.t / i.durata), i.mondo),
   meteo: () => ({ vento: 0.15, nebbia: 0.55 }),
   attori: () => [],
-};
+}, { quanto: 0.4 });

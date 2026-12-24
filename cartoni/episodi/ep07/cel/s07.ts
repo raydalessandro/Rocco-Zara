@@ -5,6 +5,7 @@ import { FALCATA_TASSO, GIUNTE, occhiAlleUscite } from "../../../cel/cast/tasso/
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, dice, sta, va } from "./comune";
 
 const vicini = { scala: 1.35 };
@@ -30,7 +31,7 @@ function attori(i: Istante): Attore[] {
     sta(i, "capocava", 2, 2690, 1450, { yaw: 2.4, testaYaw: 2.2, testaPitch: -0.05 }, { scala: 1.15 }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s07"),
     luogo: "argine",
@@ -48,4 +49,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: { tasso: 0.45 }, gesti: [{ chi: "riccio", gesto: "dubbio", su: "si assestano", dopo: 0.6 }] },
-);
+), { quanto: 0.2 });

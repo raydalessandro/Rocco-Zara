@@ -4,6 +4,7 @@ import { AGGANCIO, VUOTO } from "../../../cel/luoghi/argine_chiave";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, sta } from "./comune";
 
 function attori(i: Istante): Attore[] {
@@ -14,7 +15,7 @@ function attori(i: Istante): Attore[] {
     sta(i, "riccio", 2, 3080, 1430, { capo: 1, yaw: -0.8, testaYaw: -0.75 + 0.2 * u, testaPitch: -0.42, gx: -0.4, gy: -0.6, sorriso: -0.3 }, { scala: 1.5 }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s03"),
     luogo: "argine_chiave",
@@ -32,4 +33,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "capocava", gesto: "malinconia", su: "le aveva girate", dopo: 0.5 }] },
-);
+), { quanto: 0.2 });

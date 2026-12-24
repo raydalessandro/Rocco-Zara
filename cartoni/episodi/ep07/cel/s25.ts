@@ -5,6 +5,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, dice, funi, rocco, sta, tira, tra, zara } from "./comune";
 
 const S = 0.62;
@@ -41,7 +42,7 @@ function cose(i: Istante): Cosa[] {
   const t = 16 * tira(i.t, 0);
   return [...muro, funi([[X - 40 - 90 * u, 1010 + 62 * u, 2505 - t, 1210], [X + 60 - 90 * u, 1050 + 62 * u, 2300 - t, 1180]], 0.85, "dietro")];
 }
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   ...FILM("s25"),
   luogo: "argine_chiuso",
   mondoDa: 490,
@@ -50,4 +51,4 @@ export const regia: Regia = recita({
   meteo: () => ({ vento: 0.08, nebbia: 0.4 }),
   attori,
   cose,
-});
+}));

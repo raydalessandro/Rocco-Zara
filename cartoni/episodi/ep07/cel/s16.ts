@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, tra } from "./comune";
 import { SPECCHIO, alloSpecchio } from "./specchio";
 
@@ -20,7 +21,7 @@ function attori(i: Istante): Attore[] {
     }, SPECCHIO.scala, 0.86),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s16"),
     luogo: "conca_gelata",
@@ -38,4 +39,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: 0.5, gesti: [{ chi: "rocco", gesto: "capisce", su: "esattamente", dopo: 0.3, dura: 2.4, forza: 0.5 }] },
-);
+), { quanto: 0.35 });

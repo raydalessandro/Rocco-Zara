@@ -7,6 +7,7 @@ import { liscio, rampa } from "../../../cel/motore/numeri";
 import { LUCI } from "../../../cel/motore/luci";
 import { luceFilm } from "../../../film/colori";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, rocco, tra, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
@@ -30,7 +31,7 @@ function cose(i: Istante): Cosa[] {
   const u = i.t - i.taglio.da;
   return [{ tipo: "zampa", piano: "davanti", dati: { x: 2140 + 36 * u, y: 1440 - 14 * u, angolo: 0.45, preme: 0.3, scala: 1.15 } }];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s27"),
     // il ricordo delle Coppelle porta con sé la sua notte
@@ -54,4 +55,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "zara", gesto: "capisce", su: "si era voltata", dopo: 1.2, forza: 0.7 }, { chi: "rocco", gesto: "dubbio", su: "Allora chi", dopo: 0.3 }] },
-);
+), { quanto: 0.6 });

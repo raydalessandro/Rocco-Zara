@@ -5,6 +5,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, dice, rocco, sta, tra, uno, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
@@ -41,7 +42,7 @@ function cose(i: Istante): Cosa[] {
     { tipo: "zampa", piano: "davanti", dati: { x: x - 118 + 14 * Math.cos(a) * (1 - tira) - 26 * tira, y: y + 66 + 10 * Math.sin(a) * (1 - tira), angolo: 0.55, preme: 0.5 + 0.4 * tira, scala: 0.72 } },
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s24"),
     luogo: "pietre_incise_lastra",
@@ -53,4 +54,4 @@ export const regia: Regia = recita(
     cose,
   },
   { vita: 0.6 },
-);
+));

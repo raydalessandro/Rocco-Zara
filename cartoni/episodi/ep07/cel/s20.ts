@@ -6,6 +6,7 @@ import { DIGA } from "../../../cel/luoghi/argine";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, agganciato, da, funi, imbraco, sta, tira, tra, va, zara } from "./comune";
 
 const A = 1330;
@@ -41,7 +42,7 @@ function cose(i: Istante): Cosa[] {
   if (nuova > 0) tratti.push([1935, 1230, tra(1935, 2990, nuova), tra(1230, 1000, nuova)]);
   return [funi(tratti, 0.88, "dietro"), ...imbraco()];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s20"),
     luogo: "argine",
@@ -53,4 +54,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "zara", gesto: "tenerezza", su: "quelle giuste", dopo: 0.5 }] },
-);
+));

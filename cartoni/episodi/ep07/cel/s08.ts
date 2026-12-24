@@ -6,6 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, mulo, sta, tra, va } from "./comune";
 
 function attori(i: Istante): Attore[] {
@@ -31,7 +32,7 @@ function attori(i: Istante): Attore[] {
     }, { bocca: "giurato", scala: 1.15 }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s08"),
     luogo: "argine_via",
@@ -49,4 +50,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "orso", gesto: "malinconia", su: "Detto è detto", dopo: 0.9 }] },
-);
+));

@@ -6,6 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, dice, rocco, tra, uno, va } from "./comune";
 
 /** Dove si mettono i piedi: gli orli, e in mezzo la schiena. */
@@ -37,9 +38,10 @@ function attori(i: Istante): Attore[] {
     }, { appoggia: true }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s09"),
+    terreno: false,
     luogo: "canalone",
     mondoDa: 235,
     tagli: [{ fino: 99, primoPiano: false, fuoco: "figure" }],
@@ -48,4 +50,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "rocco", gesto: "imbarazzo", su: "in tanti", dopo: -0.4, forza: 0.6 }] },
-);
+));

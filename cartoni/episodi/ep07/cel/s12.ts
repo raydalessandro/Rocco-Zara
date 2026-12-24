@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, rocco, tra, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
@@ -24,7 +25,7 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s12"),
     luogo: "argine_chiave",
@@ -42,4 +43,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "zara", gesto: "capisce", su: "senza fretta", dopo: 0.4 }, { chi: "rocco", gesto: "dubbio", su: "Storta di traverso", dopo: 0.6, forza: 0.6 }] },
-);
+));

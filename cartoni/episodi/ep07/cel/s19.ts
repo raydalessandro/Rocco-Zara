@@ -6,6 +6,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, agganciato, dice, sta, zara } from "./comune";
 
 /** Il grido: da qui in poi passa di torre in torre. */
@@ -31,7 +32,7 @@ function cose(i: Istante): Cosa[] {
     { tipo: "lumi", piano: "lontano", p: P_VICINE, dati: { dove: TORRI.vicine.map((q) => q.lume), accesi: (u - 0.25) * 1.4 } },
   ];
 }
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   ...FILM("s19"),
   luogo: "argine",
   mondoDa: 370,
@@ -40,4 +41,4 @@ export const regia: Regia = recita({
   meteo: (i) => ({ vento: 0.3, nebbia: 0.2, piena: i.taglio.n ? 0 : 1 }),
   attori,
   cose,
-});
+}));

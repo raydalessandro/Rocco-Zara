@@ -6,6 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, dice, rocco, sta, tra, uno, zara } from "./comune";
 
 const O = SALTO.orlo;
@@ -35,7 +36,7 @@ function attori(i: Istante): Attore[] {
     zara(i, 1360, O + 14, { yaw: 1, testaYaw: 0.95, testaPitch: 0.26, gy: 0.5, gx: 0.3, sorriso: 0.2 * guarda, sorpresa: 0.3 * (1 - guarda) }, { appoggia: true, scala: P }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s08"),
     luogo: "canalone",
@@ -46,4 +47,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "zara", gesto: "capisce", su: "Fece da ponte", dopo: 1 }] },
-);
+));

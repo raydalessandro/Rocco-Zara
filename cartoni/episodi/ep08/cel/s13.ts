@@ -4,6 +4,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { FILM, rocco, tra, zara } from "./comune";
 
@@ -21,7 +22,7 @@ function attori(i: Istante): Attore[] {
 }
 const cose = (i: Istante): Cosa[] =>
   i.taglio.n ? [] : [{ tipo: "zampa", piano: "davanti", dati: { x: 2180, y: 1410 - 70 * (1 - giu(i.t)), angolo: 0.45, alza: 1 - giu(i.t), preme: 0.5 * giu(i.t), scala: 1.2 } }];
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s13"),
     // la lastra è all'ombra: stesso giorno, un velo più freddo
@@ -35,4 +36,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "rocco", gesto: "tenerezza", su: "Nessuno lo disse", dopo: 0.4, forza: 0.7 }] },
-);
+), { quanto: 0.4 });

@@ -6,6 +6,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { attorno } from "./cerchio";
 import { FILM, da, dice, rocco, tra, zara } from "./comune";
 
@@ -27,7 +28,7 @@ const cose = (): Cosa[] => [
   { tipo: "fascia", piano: "davanti", dati: { x: PIANO.fascia[0], y: PIANO.fascia[1] + 60, posa: 1 } },
   { tipo: "nodo_vecchio", piano: "davanti", dati: { x: PIANO.nodo[0], y: PIANO.nodo[1] + 60, s: 1.15, sciolto: 0.15, corda: 0 } },
 ];
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s23"),
     luogo: "pietre_incise_lastra",
@@ -39,4 +40,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "zara", gesto: "sollievo", su: "di quel sì", dopo: 0.9 }, { chi: "rocco", gesto: "tenerezza", su: "meglio delle", dopo: 0, forza: 0.7 }], vita: 0.7 },
-);
+), { quanto: 0.4 });

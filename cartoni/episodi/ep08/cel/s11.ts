@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, rocco, tra, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
@@ -17,7 +18,7 @@ function attori(i: Istante): Attore[] {
     rocco(i, POSTI.rocco - 40, POSTI.y, { yaw: -n + 0.3, testaYaw: tra(-n + 0.25, -n + 0.55, giu), testaPitch: 0.12 + 0.12 * giu, siede: 1, pena: 0.4, orecchie: [0.2 + 0.1 * giu, 0.2 + 0.1 * giu] }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s11"),
     luogo: "orlo_ciglio",
@@ -28,4 +29,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: 0.6 },
-);
+));

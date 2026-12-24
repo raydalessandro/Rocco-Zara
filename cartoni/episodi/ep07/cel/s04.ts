@@ -7,6 +7,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { liscio } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, rocco, tra } from "./comune";
 
 /** Qui le pietre sono ingrandite: lui di conserva, così il corno è grande come il suo vuoto. */
@@ -23,7 +24,7 @@ function attori(i: Istante): Attore[] {
     }, { scala: S, appoggia: false }),
   ];
 }
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   ...FILM("s04"),
   luogo: "argine_chiave",
   mondoDa: 60,
@@ -31,4 +32,4 @@ export const regia: Regia = recita({
   camera: (i) => respiro(camTra([2990, 806, 0.7], [2960, 810, 0.67], i.t / i.durata, true), i.mondo),
   meteo: () => ({ vento: 0.15, nebbia: 0.15 }),
   attori,
-}, { vita: 0.6 });
+}, { vita: 0.6 }), { quanto: 0.35 });

@@ -6,6 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import { liscio, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, ACQUA, PRESA, agganciato, dice, rocco, tra } from "./comune";
 
 /** L'aggancio: dopo «di traverso nell'incastro», prima di «Morse la pietra». */
@@ -16,9 +17,10 @@ function attori(i: Istante): Attore[] {
   if (i.taglio.n === 0) {
     // dalla riva dentro l'acqua, un passo alla volta
     const c = cammina(i.t, { da: -0.6, durata: 7.4, passi: 12, yaw: -1.25 });
-    const giu = rampa(i.t, 2, 6);
     const x = 3950 + c.dx;
-    return [rocco(i, x, tra(1290, 1330, giu), { ...fermo(i.mondo, -1.25), ...c.posa, testaYaw: -1.2, testaPitch: 0.24 + (c.posa.testaPitch ?? 0), collo: 26, acqua: 70 * giu, corrente: 0.7 * giu, spinta: 0.45 * giu, bagnato: 0.7 * giu, chiuso: 0.2 * giu, pena: 0.5, sorriso: -0.3, orecchie: [0.5, 0.5] }, { appoggia: i.t < 2.6 })];
+    // affonda dove comincia l'acqua: prima le zampe davanti, poi tutto
+    const giu = rampa(-x, -3965, -3600);
+    return [rocco(i, x, tra(1290, 1330, giu), { ...fermo(i.mondo, -1.25), ...c.posa, testaYaw: -1.2, testaPitch: 0.24 + (c.posa.testaPitch ?? 0), collo: 26, acqua: 70 * giu, corrente: 0.7 * giu, spinta: 0.45 * giu, bagnato: 0.7 * giu, chiuso: 0.2 * giu, pena: 0.5, sorriso: -0.3, orecchie: [0.5, 0.5] }, { appoggia: giu < 0.12 })];
   }
   const m = morso(i);
   if (i.taglio.n === 1) {
@@ -38,7 +40,7 @@ function attori(i: Istante): Attore[] {
   const a = agganciato(i, { trema: tra(0.7, 0.2, saldo), spinta: tra(0.9, 0.6, saldo), pietra: 0.5 * entra, chiuso: tra(0.2, 0.55, rampa(u, -0.3, 0.1)) - 0.3 * rampa(u, 1.2, 2), testaRoll: 0.09 * (1 - entra) });
   return [{ ...a, x: a.x + dx, y: a.y + dy }];
 }
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   ...FILM("s18"),
   luogo: "argine",
   mondoDa: 350,
@@ -56,4 +58,4 @@ export const regia: Regia = recita({
   meteo: () => ({ vento: 0.4, nebbia: 0.15, piena: 1 }),
   attori,
   cose: (i) => (i.taglio.n === 2 && i.t > morso(i) ? [{ tipo: "schegge", dati: { u: i.t - morso(i), x: PRESA.x, y: PRESA.y + 40 } }] : []),
-}, { vita: 0.35 });
+}, { vita: 0.35 }));

@@ -3,6 +3,7 @@
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, mulo, rocco, sta, tra } from "./comune";
 
 function attori(i: Istante): Attore[] {
@@ -22,7 +23,7 @@ function attori(i: Istante): Attore[] {
     sta(i, "zara", 7, 2420, 1380, { yaw: -0.5, testaYaw: tra(-0.7, 0.5, zv), testaPitch: tra(-0.05, -0.24, zv), gx: tra(-0.5, 0.5, zv), gy: tra(-0.1, -0.5, zv), sorriso: 0.12 * zv, coda: 0.1 }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s09"),
     luogo: "argine_via",
@@ -40,4 +41,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "rocco", gesto: "esita", su: "argine—", dopo: 0.4 }, { chi: "zara", gesto: "tenerezza", su: "Lo so", dopo: 0.7 }] },
-);
+), { quanto: 0.6 });

@@ -5,6 +5,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { clamp, liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, dice, sta, tra } from "./comune";
 
 /** Le tre prove: quando arriva all'incastro, e quando salta via. L'ultima cade mentre il capocava sta zitto. */
@@ -54,7 +55,7 @@ function cose(i: Istante): Cosa[] {
   const p = adesso(i);
   return p ? [{ tipo: "pietra_dritta", piano: p.dentro ? "dietro" : "davanti", dati: { x: p.x, y: p.y, s: 1.08, gira: p.gira } }] : [];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s11"),
     luogo: "argine_chiave",
@@ -67,4 +68,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "capocava", gesto: "malinconia", su: "ormai", dopo: 0.3 }, { chi: "riccio", gesto: "malinconia", su: "ormai", dopo: 0.7 }] },
-);
+));

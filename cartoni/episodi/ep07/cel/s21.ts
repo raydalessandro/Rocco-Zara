@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, agganciato, da, dice, imbraco, tra, zara } from "./comune";
 
 function attori(i: Istante): Attore[] {
@@ -21,7 +22,7 @@ function attori(i: Istante): Attore[] {
     zara(i, tra(1980, 2290, arriva), 1290, { yaw: 0.85, testaYaw: 0.95, testaPitch: -0.2, testaRoll: 0.05 * cede, gx: 0.55, gy: -0.25, collo: 0.55 * arriva, orecchie: [0.25 + 0.3 * cede, 0.25 + 0.3 * cede], sorriso: 0.05, pup: 0.56, inPiedi: 1, passo: passoZara((310 * arriva) / (1.05 * Math.sin(0.85))) + 0.001, ampiezza: rampa(i.t, 1.4, 1.7) * (1 - rampa(i.t, 3.1, 3.6)) }, { scala: 1.05 }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s21"),
     luogo: "argine",
@@ -33,4 +34,4 @@ export const regia: Regia = recita(
     cose: () => imbraco(),
   },
   { vita: { rocco: 0.3, zara: 1 }, gesti: [{ chi: "zara", gesto: "malinconia", su: "Reggo", dopo: 0.7 }, { chi: "zara", gesto: "tenerezza", su: "Le frasi intere", dopo: 0.4 }] },
-);
+));

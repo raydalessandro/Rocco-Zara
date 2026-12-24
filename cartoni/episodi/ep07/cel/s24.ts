@@ -6,6 +6,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { liscio, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione/index";
+import { popola } from "../../../cel/vita";
 import { FILM, da, dice, sta, tra, va } from "./comune";
 
 const MUCCHIO = { x: 1330, y: 1330 } as const;
@@ -33,9 +34,10 @@ function attori(i: Istante): Attore[] {
 }
 const cose = (i: Istante): Cosa[] => [{ tipo: "mucchio", piano: "davanti", dati: { ...MUCCHIO, quante: posate(i) } }];
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     ...FILM("s24"),
+    terreno: false,
     luogo: "argine",
     mondoDa: 470,
     tagli: [{ fino: 99, primoPiano: false }],
@@ -45,4 +47,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "capocava", gesto: "capisce", su: "Non chiedete", dopo: 0.8 }, { chi: "riccio", gesto: "tenerezza", su: "Nessuno chiese", dopo: 0.3 }] },
-);
+));
