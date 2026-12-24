@@ -361,7 +361,11 @@ function testa(pn: Penna, H: ReturnType<typeof terna>, posa: PosaLince, M: Manto
             const u = -d * (30 - i * 8);
             tratto(c, [A(u, -22, 5), A(u + d * 4, 8 + i * 3, 7), A(u + d * (15 - i * 2.4), 36 - i * 4, 5)].map(pro), 9 * s, K.chiaro, [1, 0]);
           }
-        } else area(c, [0, 1, 2, 3, 4, 5, 6, 7].map((i) => A(Math.cos((i / 8) * TAU) * 14, 18 + Math.sin((i / 8) * TAU) * 14, -14)), mix(K.chiaro, K.pelo, 0.4));
+        } else {
+          // la base è del manto, scura solo la punta: tutta nera col tondo chiaro pareva un occhio
+          area(c, conca(0.9, -13, -26), K.pelo);
+          area(c, [[-17, 16], [-7, 24], [7, 24], [17, 16], [8, 9], [-8, 9]].map(([u, v]) => A(u, v, -15)), mix(K.chiaro, K.pelo, 0.3));
+        }
       },
     };
     if (nasce) pezzoNascente(pn, F, o, pro(A(0, -32, -6)), pro(A(0, -8, -6)));
