@@ -456,7 +456,29 @@ export class Palco {
     F.restore();
   }
 
-  private attore(a: Attore, f: Fotogramma, L: Luogo, w: number, strati: readonly Dipinto[], p?: PesoFigura, q?: Posata | null): void {
+  /** La notte e il fuoco addosso alla figura, moltiplicati sui suoi colori. */
+  private lume({ da, a, tinte }: NonNullable<Attore["lume"]>): void {
+    const { figura: F, filo: R } = this;
+    R.setTransform(1, 0, 0, 1, 0, 0);
+    R.globalCompositeOperation = "copy";
+    R.drawImage(F.canvas, 0, 0);
+    R.globalCompositeOperation = "source-over";
+    F.save();
+    this.schermo(F);
+    const g = F.createLinearGradient(da, 0, a, 0);
+    tinte.forEach((t, i) => g.addColorStop(i / (tinte.length - 1), t));
+    F.globalCompositeOperation = "multiply";
+    F.fillStyle = g;
+    F.fillRect(0, 0, W, H);
+    // fuori dalla figura non resta niente
+    F.setTransform(1, 0, 0, 1, 0, 0);
+    F.globalCompositeOperation = "destination-in";
+    F.drawImage(R.canvas, 0, 0);
+    F.restore();
+  }
+
+  private attore(a: Attore, tutti: Fotogramma, L: Luogo, w: number, strati: readonly Dipinto[], p?: PesoFigura, q?: Posata | null): void {
+    const f = a.luce ? { ...tutti, luce: { ...tutti.luce, ...a.luce } } : tutti;
     this.figurina(a, f, L, w, undefined, p?.inclina);
     const { figura: F, filo: R, X } = this;
     const { width: pw, height: ph } = this.canvas;
@@ -475,6 +497,7 @@ export class Palco {
       this.addosso(a, p, q.alta, f, L, strati);
       F.restore();
     }
+    if (a.lume) this.lume(a.lume);
     this.schermo(F);
     if (a.ombraAddosso) {
       const o = a.ombraAddosso;

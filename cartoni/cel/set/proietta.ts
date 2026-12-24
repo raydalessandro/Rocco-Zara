@@ -5,16 +5,23 @@
 // la camera gli ha girato attorno. La luce resta ferma nel mondo, quindi le ombre passano da un lato all'altro.
 
 import type { Attore, Cosa, Istante, Luce, Occhio, PosaBase, Regia } from "../motore/contratti";
-import { clamp } from "../motore/numeri";
+import { ossaZoccoli } from "../cast/montanaro/corpo";
+import { razza as razzaBufalo } from "../cast/bufalo";
+import { clamp, lerp } from "../motore/numeri";
 import { scheletro as ossaRocco } from "../cast/rocco/scheletro";
 import type { PosaRocco } from "../cast/rocco/posa";
 import { scheletro as ossaZara } from "../cast/zara/scheletro";
 import type { PosaZara } from "../cast/zara/posa";
 import { type Obiettivo, angolo, vista } from "./camera";
+import { type Lume, arriva, tinge } from "./lume";
 
 /** Una palla di corpo nel mondo: [x, altezza, z, raggio]. */
 export type Palla = [number, number, number, number];
 export interface Quadro3D {
+  /** che luogo in volume (set/mondi.ts) */
+  luogo: string;
+  /** il fuoco, se c'è: allora la luce è la sua e il sole non fa ombre */
+  lume?: Lume;
   o: Obiettivo;
   /** da dove viene il sole: verso dove sta, a terra, e quanto è lunga un'ombra per uno di altezza */
   sole: { giro: number; lunga: number; forza: number };
@@ -44,8 +51,8 @@ export interface AttoreSet extends Attore {
   mano?: 1 | -1;
 }
 
-export const SCALA: Record<string, number> = { rocco: 1.65, zara: 1.5 };
-const LARGO: Record<string, number> = { rocco: 350, zara: 235 };
+export const SCALA: Record<string, number> = { rocco: 1.65, zara: 1.5, bufalo: 3 };
+const LARGO: Record<string, number> = { rocco: 350, zara: 235, bufalo: 380 };
 
 /** Le catene di palle di un corpo, già nel mondo. */
 function catene(a: AttoreSet, t: number): Palla[][] {
@@ -64,6 +71,7 @@ function catene(a: AttoreSet, t: number): Palla[][] {
       ...S.ossa.map((o) => [metti(o.spalla, 64), metti(o.ginocchio, 52), metti(o.caviglia, 47), metti(o.piede([0, -30, 14]), 56)]),
     ];
   }
+  if (a.chi === "bufalo") return ossaZoccoli(a.posa, razzaBufalo(a.posa), t).map((L) => L.map((q) => metti(q, q[3])));
   const S = ossaZara(a.posa as PosaZara, t);
   const m = (q: readonly number[]) => metti(q, q[3]);
   const testa = metti([S.nuca[0], S.nuca[1] - 50, S.nuca[2] + 18], 76);
@@ -79,20 +87,44 @@ export function giraPosa<P extends PosaBase>(p: P, giro: number, occhio?: Occhio
   return { ...p, yaw, testaYaw, testaRoll: (p.testaRoll ?? 0) * Math.cos(testaYaw) };
 }
 
+/** Il fuoco addosso a una figura larga da `da` ad `a` nel quadro: la parte voltata verso di lui è chiara, l'altra è notte. */
+function alLume(l: Lume, o: Obiettivo, x: number, z: number, da: number, a: number): Pick<Attore, "luce" | "lume"> {
+  const [dx, dz] = [l.x - x, l.z - z];
+  const d = Math.hypot(dx, dz) || 1;
+  const [c, s] = [Math.cos(o.giro), Math.sin(o.giro)];
+  /** quanto il fuoco le sta a destra, e quanto dalla nostra parte */
+  const lato = (dx * c - dz * s) / d;
+  const qua = (dx * s + dz * c) / d;
+  const e = arriva(l, x, z);
+  const tinte = [-80, -48, -16, 16, 48, 80].map((g) => {
+    const n = (g * Math.PI) / 180;
+    // un corpo tondo: a sinistra guarda a sinistra, in mezzo guarda noi
+    const prende = clamp((lato * Math.sin(n) + qua * Math.cos(n) + 0.7) / 1.6);
+    return `rgb(${tinge(l, e * prende).map((v) => Math.round(255 * clamp(v))).join(",")})`;
+  });
+  return { luce: { lato, filo: { colore: l.filo, forza: clamp(e * 1.5) * lerp(1, 0.45, clamp(qua)) } }, lume: { da, a, tinte } };
+}
+
 export interface RegiaGiro extends Omit<Regia, "camera" | "luce" | "luogo" | "attori"> {
   attori(i: Istante): AttoreSet[];
   obiettivo(i: Istante): Obiettivo;
   massi?: readonly Masso[];
+  /** il luogo in volume; se non c'è, il prato della prova */
+  luogo?: string;
+  lume?(i: Istante): Lume;
   luce(i: Istante): Luce;
   sole: Quadro3D["sole"];
   sfoca?(i: Istante): number;
 }
 
-export function proietta({ obiettivo, sole, sfoca, massi = [], ...r }: RegiaGiro): Regia {
+/** Chi è alle spalle della camera, o ci sta contro, non si vede. La sua ombra a terra sì. */
+const davantiA = (a: AttoreSet, d: number): boolean => d > LARGO[a.chi] + 120;
+
+export function proietta({ obiettivo, sole, sfoca, massi = [], luogo = "giro_prova", lume, ...r }: RegiaGiro): Regia {
   const zoom = (o: Obiettivo) => o.lente / o.lontana;
   return {
     ...r,
-    luogo: "giro_prova",
+    luogo,
     camera: (i) => ({ x: 960, y: 540, z: zoom(obiettivo(i)) }),
     luce(i) {
       const o = obiettivo(i);
@@ -112,20 +144,30 @@ export function proietta({ obiettivo, sole, sfoca, massi = [], ...r }: RegiaGiro
       const o = obiettivo(i);
       const V = vista(o);
       const Z = zoom(o);
+      const fuoco = lume?.(i);
+      const largo = (a: AttoreSet): [number, number] => {
+        const X = catene(a, i.q).flat().map(([x, y, z, q]) => [V(x, y, z).x, q * V(x, y, z).k]);
+        return [Math.min(...X.map(([x, q]) => x - q)), Math.max(...X.map(([x, q]) => x + q))];
+      };
       return r
         .attori(i)
         .map((a) => ({ a, v: V(a.x, a.quota ?? 0, a.y) }))
+        .filter(({ a, v }) => davantiA(a, v.d))
         .sort((p, q) => q.v.d - p.v.d)
-        .map(({ a: { quota = 0, mano = 1, ...a }, v }) => {
+        .map(({ a: intero, v }) => {
+          const { quota = 0, mano = 1, ...a } = intero;
           const s = SCALA[a.chi] * (a.scala ?? 1);
           const occhio: Occhio = { lontana: v.d / s, alto: (o.alta - quota) / s, lato: -(v.x - 960) / v.k / s, mano };
-          return { ...a, x: 960 + (v.x - 960) / Z, y: 540 + (v.y - 540) / Z, scala: ((a.scala ?? 1) * v.k) / Z, posa: giraPosa(a.posa, o.giro, occhio) };
+          return { ...a, ...(fuoco ? alLume(fuoco, o, a.x, a.y, ...largo(intero)) : {}), x: 960 + (v.x - 960) / Z, y: 540 + (v.y - 540) / Z, scala: ((a.scala ?? 1) * v.k) / Z, posa: giraPosa(a.posa, o.giro, occhio) };
         });
     },
     cose(i): Cosa[] {
       const o = obiettivo(i);
       const V = vista(o);
+      const visti = r.attori(i).filter((a) => davantiA(a, V(a.x, 0, a.y).d)).length;
       const dati: Quadro3D = {
+        luogo,
+        lume: lume?.(i),
         o,
         sole,
         massi,
@@ -140,7 +182,7 @@ export function proietta({ obiettivo, sole, sfoca, massi = [], ...r }: RegiaGiro
       return [
         { tipo: "giro_dietro", piano: "dietro", dati },
         // quello che sta fra una figura e l'altra, e poi quello davanti a tutte
-        ...dati.corpi.map((_, n): Cosa => ({ tipo: "giro_davanti", piano: "tra", dopo: n, dati: { ...dati, strato: n + 1 } })),
+        ...dati.corpi.map((_, n): Cosa => ({ tipo: "giro_davanti", piano: "tra", dopo: Math.min(n, visti - 1), dati: { ...dati, strato: n + 1 } })),
         ...(r.cose?.(i) ?? []),
       ];
     },
