@@ -51,11 +51,11 @@ export function tempi(ep: Episodio, id: string): Tempi {
   };
 }
 
-/** La regia com'è, più il peso, i volti e i colori del film (se la scena non ne vuole altri). Le battute senza ripresa stanno dove dice il copione. */
+/** La regia com'è, più il peso, le zampe sul terreno, i volti e i colori del film (se la scena non ne vuole altri). Le battute senza ripresa stanno dove dice il copione. */
 export function gira(T: Tempi, regia: Omit<Regia, "luce"> & Partial<Pick<Regia, "luce">>, recitazione?: Recitazione): Regia {
   const piene = (i: Istante): Battuta[] => T.battute.map((b) => (i.battute.some((v) => v.testo === b.testo) ? i.battute.find((v) => v.testo === b.testo)! : b));
   const conTutte = recita(
-    { peso: true, meteo: () => ({ vento: 0.3 }), fondale: fondaleFilm(T.ep, T.id), ...regia, luce: regia.luce ?? ((i) => luceFilm(T.ep, T.id, i.t / i.durata)) },
+    { peso: true, terreno: true, meteo: () => ({ vento: 0.3 }), fondale: fondaleFilm(T.ep, T.id), ...regia, luce: regia.luce ?? ((i) => luceFilm(T.ep, T.id, i.t / i.durata)) },
     recitazione,
   );
   return { ...conTutte, attori: (i) => conTutte.attori({ ...i, battute: piene(i) }) };
@@ -86,6 +86,11 @@ export const uccello = (i: Istante, chi: string, x: number, y: number, posa: Pos
 export const zoccoli = (m: { d: number; vivo: number }, yaw: number, falcata: number, scala = 1) => ({
   yaw, testaYaw: yaw * 0.95, passo: passoDi(m.d / (Math.abs(Math.sin(yaw)) * scala), falcata), ampiezza: m.vivo,
 });
+/** Chi ha gli zoccoli e si volta sul posto fa tre passetti, da `da` a `a`; finisce dove comincia il primo passo di `zoccoli`. */
+export const siVolta = (t: number, da: number, a: number) => {
+  const u = Math.min(1, Math.max(0, (t - da) / (a - da)));
+  return { passo: (u - 1) * Math.PI * 6 + 0.001, ampiezza: 0.45 * Math.min(1, 3 * Math.sin(Math.PI * u)) };
+};
 /** Un passo che c'era già e non finisce: `v` px al secondo. */
 export const sempre = (t: number, v: number) => ({ d: v * (t + 4), vivo: 1 });
 /** Rocco che cammina da prima della scena e non si ferma: dove sta e la posa. Va di profilo (`verso` 1 = a destra), 160 px al secondo. */

@@ -20,6 +20,8 @@ export const TERRA = 1350;
 export const VANO = { x: 3000, w: 1160, cima: 300, base: 1190 } as const;
 /** Il banco del registro: qui sta Tacca con lo stilo. Il piano di pietra è a `y`. */
 export const REGISTRO = { x: 2080, y: 1010, w: 460 } as const;
+/** La pietra dei due blocchi che lo reggono. */
+const SCURA = ["#565059", "#7d7473"] as const;
 export const PALO = { x: 3960, cima: 470, y: 1270 } as const;
 /** Dove cade la riga di luce sulla pietra, a TERRA. */
 export const rigaDiLuce = (piena: number): number => lerp(VANO.x + VANO.w / 2 + 700, VANO.x - VANO.w / 2 - 700, piena);
@@ -70,15 +72,30 @@ export const luogo: Luogo = {
         c.fillRect(bx - bw / 2 - 10, 1262, bw + 50, 22);
         for (const d of [-1, 1]) {
           const a = bx + d * bw * 0.34 - 46;
-          c.fillStyle = t(GRIGIA[0]);
-          c.fillRect(a, by + 40, 92, 230);
-          for (let i = 0; i < 90; i++) pennellata(c, a + 16 + r() * 60, by + 50 + r() * 210, 50, 14, 0, t(mix(GRIGIA[0], GRIGIA[2], 0.2 + r() * 0.5)), r, 0.5);
+          // blocchi scuri e a filo, col contorno: devono staccare dal muro
+          c.save();
+          c.beginPath();
+          c.rect(a, by + 40, 92, 230);
+          c.fillStyle = t(SCURA[0]);
+          c.fill();
+          c.clip();
+          for (let i = 0; i < 90; i++) pennellata(c, a + 16 + r() * 60, by + 50 + r() * 210, 50, 14, 0, t(mix(SCURA[0], SCURA[1], r())), r, 0.5);
+          c.fillStyle = "rgba(30,28,40,.36)";
+          c.fillRect(a, by + 40, 92, 34);
+          c.fillRect(a + 66, by + 40, 26, 230);
+          c.restore();
+          c.strokeStyle = t("#37333a");
+          c.lineWidth = 4;
+          c.strokeRect(a, by + 40, 92, 230);
         }
         c.fillStyle = t(GRIGIA[1]);
         c.fillRect(bx - bw / 2, by, bw, 52);
         for (let i = 0; i < 100; i++) pennellata(c, bx + (r() - 0.5) * (bw - 60), by + 6 + r() * 40, 60, 9, 0, t(mix(GRIGIA[0], GRIGIA[2], 0.35 + r() * 0.5)), r, 0.5);
         c.fillStyle = t("#f0ede3");
         c.fillRect(bx - bw / 2, by, bw, 9);
+        c.strokeStyle = t("#37333a");
+        c.lineWidth = 4;
+        c.strokeRect(bx - bw / 2, by, bw, 52);
         for (let i = 0; i < 4; i++) {
           c.fillStyle = t("#8d7c60");
           c.fillRect(bx - 190 + i * 74, by - 11, 62, 13);
