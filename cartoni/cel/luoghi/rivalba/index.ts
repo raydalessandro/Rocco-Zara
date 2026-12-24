@@ -47,6 +47,11 @@ export const luogo: Luogo = {
     for (const m of M) if (Math.abs(x - m.x) < m.w * 0.48) return cima(m, x) + 12;
     return ACQUA;
   },
+  // davanti alle assi c'è l'acqua: lì non cade ombra
+  orlo(x) {
+    const i = x < PASSERELLE[0].a ? 0 : x > PASSERELLE[1].da ? 1 : -1;
+    return i < 0 ? H : PIANO + 56 + GIU[i](x);
+  },
   // le passerelle, i sette massi, e in mezzo l'acqua: la zampa si posa dove il masso è ancora in piano
   tratti: [{ da: -1e5, a: PASSERELLE[0].a - 20 }, ...M.map((m) => ({ da: m.x - m.w * 0.42, a: m.x + m.w * 0.42 })), { da: PASSERELLE[1].da + 20, a: 1e5 }],
   strati: [

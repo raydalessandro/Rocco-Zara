@@ -274,6 +274,7 @@ export function creaMolo(o: { id: string; stato: "intero" | "rotto" | "nuovo" | 
     terra: (x) => (x < MOLO.riva ? 1240 : x < fine ? MOLO.piedi + GIU(x) : MOLO.piedi),
     // la banchina di pietra, poi le assi: tutte, o la prima campata sola. In `vuoto` le assi le mette l'inserto `crollo`, e ci si cammina
     tratti: [{ da: -1e5, a: MOLO.riva }, { da: MOLO.riva, a: fine - 12 }],
+    orlo: (x) => (x < MOLO.riva ? 1306 : MOLO.y + (x < fine ? GIU(x) : 0)),
     strati: [...dietroLaConca({ w: MW, h: MH, seme: 9, citta: CITTA }), conca],
     aria,
   };

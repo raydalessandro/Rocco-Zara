@@ -102,6 +102,7 @@ Ogni luogo dice già di che cosa è fatto, punto per punto; chi non dice niente 
 `terra(x)` è la quota dipinta davvero, in pixel del mondo, sulla linea dove si cammina. `tratti` dice dove una zampa si può posare: tra un tratto e l'altro c'è il vuoto. È la stessa geometria per il peso e per la camera a 360 gradi, che ci aggiunge solo la profondità.
 
 * Senza `tratti` il terreno è tutto buono. Li hanno `rivalba` (passerelle e sassi), `vespro_molo` e `rivalba_molo` (assi, un sasso, la riva), i `conca_molo*` (banchina e assi; in `rotto` resta la prima campata), `forterocca_piazza` (i due gradini della pedana), `canalone` (gli orli e il gradino).
+* `orlo(x)` (facoltativo) è il bordo davanti: oltre, l'ombra non cade. Lo hanno i moli e le passerelle di `rivalba`.
 * Le passerelle non sono tirate col righello: cedono qualche pixel tra un palo e l'altro. Chi ne dipinge una nuova passa la stessa `assiVive(…)` a `passerella({ giu })` e alla `terra`.
 * `rive_basse`: la `terra` è la cima dell'argine, che nel varco scende al fondo. Chi è nell'acqua vuole `appoggia: false`, come chi sta in barca.
 * `forterocca_piazza`: la `terra` non ha profondità. Chi attraversa la piazza davanti alla pedana ci salirebbe sopra: `appoggia: false`, oppure una strada che non le passa davanti.

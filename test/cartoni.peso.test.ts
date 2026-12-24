@@ -7,7 +7,7 @@ import { luogo as rivalba } from "../cartoni/cel/luoghi/rivalba/index";
 import { passoZara } from "../cartoni/cel/cast/zara/posa";
 import type { Appoggi, Attore, Regia } from "../cartoni/cel/motore/contratti";
 import { LUCI } from "../cartoni/cel/motore/luci";
-import { type Terreno, conPeso, malferme, scivolate } from "../cartoni/cel/motore/peso";
+import { type Terreno, conPeso, malferme, scivolate, sporgenze } from "../cartoni/cel/motore/peso";
 import { DISEGNI, fotogrammaA } from "../cartoni/cel/motore/ripresa";
 import { affonda } from "../cartoni/cel/motore/terreno";
 
@@ -65,6 +65,25 @@ describe("cartoni — il peso", () => {
     expect(aTerra({ finoA: 980 })).toBe(false);
     expect(aTerra({ y: 500, appoggia: true })).toBe(true);
     expect(aTerra({ appoggia: false })).toBe(false);
+  });
+
+  it("chi viene avanti sul suolo resta a terra per tutta la strada; nell'acqua profonda e in alto no", () => {
+    const pesi = (y: (t: number) => number, posa = {}) =>
+      conPeso({ ...cammina(1), attori: (i): Attore[] => [{ chi: "tizio", x: i.t * 200, y: y(i.t), posa: { passo: 1, ...posa } }] }, S, T, 0, N).map((f) => f.peso!.figure[0].aTerra);
+    // si avvicina a noi camminando: nessun fotogramma perde l'ombra
+    expect(pesi((t) => 1130 + 30 * t).every(Boolean)).toBe(true);
+    expect(pesi(() => 1200, { acqua: 90 }).some(Boolean)).toBe(false);
+    expect(pesi(() => 800).some(Boolean)).toBe(false);
+    expect(pesi(() => 1400).some(Boolean)).toBe(false);
+  });
+
+  it("dove il suolo ha un bordo, la prova dice chi ci mette una zampa oltre", () => {
+    const r = cammina(1);
+    const oltre = (y: number) => sporgenze(conPeso(r, S, T, 0, N), r, { ...T, orlo: { piano: () => y } });
+    expect(oltre(1040)).toEqual([]);
+    expect(oltre(960).every((v) => v.chi === "tizio" && v.px > 8)).toBe(true);
+    expect(oltre(960).length).toBeGreaterThan(0);
+    expect(sporgenze(conPeso(r, S, T, 0, N), r, T)).toEqual([]);
   });
 
   it("in salita le zampe seguono il terreno", () => {
