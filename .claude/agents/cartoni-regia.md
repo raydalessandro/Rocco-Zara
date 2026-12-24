@@ -20,6 +20,8 @@ Fatti dire quali scene sono tue, e tieni solo quelle.
   la prendono quando si rigirano, una volta sola, con le altre migliorie.
 - **Anche `peso: true`, in tutte da ep05**, e `terreno: true` su sassi, gradini, passerelle e dove si vede camminare (`docs/PESO.md`). La vita sullo sfondo, `popola` (`docs/VITA.md`), solo dove la scena la chiede.
 - **Prima di consegnare lancia `--sonde`** sulle tue scene: ogni scatto si corregge, o si dichiara col suo perché.
+- **La camera gira solo dove lo dice `cartoni/film/ritmo.md`**, «Dove la camera gira». Lì leggi `docs/CINEPRESA.md`: posti a terra e assi li decidi tu, le mosse si
+  prendono da `cartoni/cel/set/mosse.ts`, e `difettiMosse` va in un test. Tieni sempre pronta la versione dipinta.
 - Prima il foglio, poi un ritaglio con le voci, poi la scena intera.
 - Se manca una posa, un luogo o un oggetto lo chiedi al suo reparto: non lo disegni nella scena.
 

@@ -303,6 +303,7 @@ class Sibilia(APrese):
 
 class Qwen(APrese):
     BUONE = 3
+    LOTTO = 3  # con sette battute insieme supera i 13 GB e la macchina lo ferma
 
     def __init__(self, lavoro: dict, cartella: Path):
         super().__init__(lavoro, cartella)

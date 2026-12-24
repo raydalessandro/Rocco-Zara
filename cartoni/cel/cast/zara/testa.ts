@@ -67,15 +67,15 @@ const RIGHE: readonly Striscia[] = [
   [[[80, 38], [88, 24], [90, 14]], 10],
   [[[90, 2], [88, -12], [79, -28]], 10],
   [[[49, -7], [53, -17]], 6],
-  // dietro: fasce che scendono sulla nuca
-  [[[-120, 46], [-150, 52], [172, 50], [150, 40]].map(([a, b]) => [a > 100 ? a - 360 : a, b]), 13],
-  [[[-116, 14], [-146, 22], [-178, 20]], 12],
-  [[[128, 22], [150, 12], [172, 4]], 12],
-  [[[-128, -14], [-158, -8], [-186, -14]], 11],
-  [[[-206, -4], [-226, -10], [-240, -4]], 10],
-  [[[-112, 32], [-128, 34], [-140, 30]], 9],
-  [[[-214, -32], [-190, -36], [-172, -32]], 10],
-  [[[116, 66], [118, 44], [122, 34]], 9],
+  // dietro: strisce che salgono verso il filo della nuca, come sulla schiena. Orizzontali parevano palpebre e bocca
+  [[[-104, 10], [-128, 32], [-158, 48]], 11, [0.1, 0.5]],
+  [[[-102, -16], [-130, 6], [-162, 22]], 12, [0.1, 0.5]],
+  [[[-112, -38], [-138, -20], [-166, -4]], 10, [0.1, 0.5]],
+  [[[104, 30], [126, 48], [152, 62]], 9, [0.1, 0.5]],
+  [[[102, 2], [128, 22], [159, 37]], 12, [0.1, 0.5]],
+  [[[108, -22], [134, -6], [163, 9]], 11, [0.1, 0.5]],
+  [[[118, -46], [142, -34], [166, -20]], 9, [0.1, 0.5]],
+  [[[181, 72], [178, 54], [180, 38]], 9, [0.2, 0.6]],
 ];
 
 function righe(H: Terna, S: readonly Striscia[]): Toppa {
@@ -259,13 +259,10 @@ export function testa(pn: Penna, { H }: Capo, posa: PosaZara, K: Colori, t: numb
             tratto(c, P, 9 * s, K.crema, [1, 0]);
           }
         } else {
-          if (!nasce) area(c, giro(0.78, -14, -26), K.manto);
-          // l'ocello: bianco netto, il segno delle tigri viste da dietro
-          area(
-            c,
-            [0, 1, 2, 3, 4, 5, 6, 7].map((i) => A(Math.cos((i / 8) * TAU) * 14, 24 + Math.sin((i / 8) * TAU) * 12, -15)),
-            K.bianco,
-          );
+          // la base è del manto, scuro solo l'orlo: tutto nero col tondo bianco pareva un occhio
+          area(c, giro(0.86, -14, -21), K.manto);
+          // l'ocello: bianco netto, il segno delle tigri viste da dietro. Basso e largo, a macchia
+          area(c, [[-19, 22], [-8, 29], [7, 30], [19, 23], [9, 16], [-9, 15]].map(([u, v]) => A(u, v, -15)), K.bianco);
         }
       },
     };

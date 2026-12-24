@@ -58,7 +58,7 @@ export const LUI = (posa: PosaMercante, t: number): RazzaZoccoli => {
       const { pn, V, CORPO, R, pezzi } = b;
       const s = V.s;
       // la campanella muta: al collo, con la bocca vuota
-      pezzi.push({ z: 75, fai: () => {
+      pezzi.push({ z: b.diSpalle ? 0.2 : V.verso([0, 0, 1]) < -0.9 ? -1 : 75, fai: () => {
         const giro = giroCollo(b, 0.8, 1.03);
         if (giro.length > 3) {
           tratto(pn.c, giro, 5 * s + pn.w * 1.4, INK, [0.8, 0.8]);
@@ -89,8 +89,9 @@ export const LUI = (posa: PosaMercante, t: number): RazzaZoccoli => {
       pezzi.push({ z: -10, fai: () => lato(-vicino) }, { z: 71, fai: () => {
         pn.c.save();
         pn.c.clip(CORPO.sagoma(V).p);
-        zona(V, CORPO, 0.18, 0.5, () => -1.7, () => 1.7, 14, 14).colora(pn.c, "#7a3f30");
-        zona(V, CORPO, 0.2, 0.48, () => -1.62, () => 1.62, 14, 14).colora(pn.c, "#a5674a");
+        const coperta = Math.abs(V.verso([0, 0, 1])) < 0.93; // di fronte e di spalle la coprono il petto e la groppa
+        if (coperta) zona(V, CORPO, 0.18, 0.5, () => -1.7, () => 1.7, 14, 14).colora(pn.c, "#7a3f30");
+        if (coperta) zona(V, CORPO, 0.2, 0.48, () => -1.62, () => 1.62, 14, 14).colora(pn.c, "#a5674a");
         pn.c.restore();
         lato(vicino);
       } });

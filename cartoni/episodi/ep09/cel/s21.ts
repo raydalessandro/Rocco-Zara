@@ -24,12 +24,12 @@ function attori(i: Istante): Attore[] {
   if (i.taglio.n > 2) return [];
   const u = t - PASSANO;
   const z = sempre(u, 150);
-  const m = marcia(u, 8, 2750, 1370);
+  const m = marcia(u, 8, 2470, 1370);
   return [
-    bestia(i, "mercante", 3560 + 150 * u, 1330, { ...zoccoli(z, 1.2, FALCATA_MERCANTE), carico: 1 }),
-    bestia(i, "mulo", 3080 + 150 * u, 1310, { ...zoccoli(z, 1.2, FALCATA_MULO), seme: 1, basto: 1 }),
+    bestia(i, "mercante", 4900 + 150 * u, 1330, { ...zoccoli(z, 1.2, FALCATA_MERCANTE), carico: 1 }),
+    bestia(i, "mulo", 3330 + 150 * u, 1310, { ...zoccoli(z, 1.2, FALCATA_MULO), seme: 1, basto: 1 }),
     rocco(i, m.x, m.y, { ...m.posa, sorriso: 0.25 }, { scala: m.scala }),
-    zara(i, 2180 + 150 * u, 1420, { ...alPasso(z, 1.2), testaPitch: -0.08, sorriso: 0.2 }),
+    zara(i, 1820 + 150 * u, 1420, { ...alPasso(z, 1.2), testaPitch: -0.08, sorriso: 0.2 }),
   ];
 }
 export const regia: Regia = popola(gira(T, {

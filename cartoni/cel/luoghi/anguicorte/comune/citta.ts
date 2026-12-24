@@ -21,7 +21,10 @@ export const gelata = (l: NomeLuce): number => (eNotte(l) ? 0.6 : l === "albaLav
 export const muraglia = (c: C, l: NomeLuce, o: Omit<Muro, "vecchio">): void => muro(c, l, { tinta: [...GRIGIA], gelo: gelata(l) * 0.8, ...o, vecchio: 0.03 });
 
 /** Il selciato: lastre tutte uguali, file dritte fino in fondo. `liscio` 0…1: dove i passi l'hanno consumato. */
-export function selciato(c: C, l: NomeLuce, o: { da: number; a: number; alto: Quota; fondo: number; seme: number; prima?: number; ultima?: number; gelo?: number; tinta?: readonly [string, string, string]; liscio?(x: number, y: number): number }): void {
+export function selciato(c: C, l: NomeLuce, o: { da: number; a: number; alto: Quota; fondo: number; seme: number; prima?: number; ultima?: number; gelo?: number; tinta?: readonly [string, string, string]; liscio?(x: number, y: number): number; perde?: number; tiene?: P }): void {
+  // `perde`: negli ultimi tot px le lastre si diradano, e sotto resta quello che c'è già dipinto; `tiene`: la lastra sotto quel punto resta
+  const rada = o.perde ?? 0;
+  const s0 = dado(o.seme + 1);
   const t = tono(l);
   const r = dado(o.seme);
   const T = o.tinta ?? GRIGIA;
@@ -34,7 +37,7 @@ export function selciato(c: C, l: NomeLuce, o: { da: number; a: number; alto: Qu
   c.lineTo(o.a, o.fondo);
   c.closePath();
   c.fillStyle = t(mix(T[0], "#3a3b44", 0.4));
-  c.fill();
+  if (!rada) c.fill();
   c.clip();
   let s = 0;
   const [p, u] = [o.prima ?? 18, o.ultima ?? 96];
@@ -45,6 +48,10 @@ export function selciato(c: C, l: NomeLuce, o: { da: number; a: number; alto: Qu
     for (let x = o.da - w * (j % 2 ? 0.5 : 0); x < o.a; x += w) {
       const cx = x + w / 2;
       const y = o.alto(clamp(cx, o.da, o.a)) + s;
+      // l'ultima lastra di ogni fila è intera: mai un taglio dritto
+      const q = o.tiene;
+      const resta = q && q[0] >= x && q[0] < x + w && q[1] >= y && q[1] < y + h;
+      if (rada && !resta && (x + w > o.a || s0() < clamp((x + w - o.a + rada) / rada) ** 1.6)) continue;
       // ogni lastra segue la salita
       const inclina = (o.alto(clamp(x + w, o.da, o.a)) - o.alto(clamp(x, o.da, o.a))) / w;
       c.save();
@@ -53,6 +60,10 @@ export function selciato(c: C, l: NomeLuce, o: { da: number; a: number; alto: Qu
       const k = 0.42 + r() * 0.16 + L * 0.26;
       const col = mix(k < 0.5 ? mix(T[0], T[1], k * 2) : mix(T[1], T[2], k * 2 - 1), ANTICA[1], L * 0.3);
       const m = 1.2 + h * 0.03;
+      if (rada) {
+        c.fillStyle = t(mix(T[0], "#3a3b44", 0.4));
+        c.fillRect(x - 1, y - 1, w + 2, h + 2);
+      }
       c.fillStyle = t(col);
       c.fillRect(x + m, y + m, w - 2 * m, h - 2 * m);
       const n = Math.min(16, 3 + Math.round((w * h) / 1500));

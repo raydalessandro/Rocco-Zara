@@ -25,7 +25,7 @@ export const regia = gira("s11", {
     const x = X0 - 90 + c.dx;
     // scende dall'argine nell'acqua: la zampa cerca il fondo
     const scende = liscio(rampa(2790 - x, 0, 330));
-    return [{ chi: "rocco", x, scala: c.scala, y: lerp(argine(2700) + 6, pelo(PIENA) + 130, scende), posa: { ...R, ...c.posa, testaYaw: -1, testaPitch: 0.2 + (c.posa.testaPitch ?? 0), pena: 0.1 } }];
+    return [{ chi: "rocco", x, scala: c.scala, appoggia: false, y: lerp(argine(2700) + 6, pelo(PIENA) + 130, scende), posa: { ...R, ...c.posa, testaYaw: -1, testaPitch: 0.2 + (c.posa.testaPitch ?? 0), pena: 0.1 } }];
   },
   cose: (i) => [
     { tipo: "spruzzi", piano: "dietro", dati: { x: 1880, y: pelo(PIENA) - 14, largo: 700, alto: 130, forza: 1, seme: 5 } },

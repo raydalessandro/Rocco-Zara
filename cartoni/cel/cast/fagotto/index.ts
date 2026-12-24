@@ -47,7 +47,8 @@ function orecchio(b: Banco, d: number, giu: number): void {
   // i pennelli in cima alle orecchie
   const pennello = () => { for (const [x, l] of [[-3, 17], [1, 23], [5, 15]]) tratto(pn.c, [Q(x * 0.6, 28), Q(x, 28 + l * 0.6), Q(x * 1.8 + d * 2, 30 + l)], 6 * s, K.scuro, [0.9, 0]); };
   if (!dentro) pennello();
-  pezzo(pn, new Forma().poli(giro(1, 0)), { base: dentro ? K.pelo : K.scuro, w, ink: K.ink, luce: [2.4 * s, -3 * s], deco: (c) => {
+  // di profilo resta lo spessore, non un ago
+  pezzo(pn, new Forma().poli(giro(1, 0)).gusci([[...Q(0, -4).slice(0, 2), 8.5 * s], [...Q(0, 25).slice(0, 2), 4.5 * s]]), { base: dentro ? K.pelo : K.scuro, w, ink: K.ink, luce: [2.4 * s, -3 * s], deco: (c) => {
     if (!dentro) return;
     c.fillStyle = "#e0a98c";
     c.beginPath();

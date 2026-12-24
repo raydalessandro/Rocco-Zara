@@ -25,9 +25,9 @@ function attori(i: Istante): Attore[] {
   const pt = puntoA(MEZZA.x - 260 + 60 * passa - LEI.x, MEZZA.y + 40 - 40 * passa - LEI.y, 0.95);
   const guarda = rampa(t, SCOSTA, SCOSTA + 1);
   return [
-    rocco(i, 2960 + (r.dx - F.dx) / F.scala, 1470 + (r.dy - F.dy) / F.scala, { ...r.posa, testaYaw: 1.05, testaPitch: 0.06 + (r.posa.testaPitch ?? 0), gx: 0.4, pup: 0.55 + 0.1 * guarda, pena: 0.3 }, { scala: r.scala / F.scala }),
+    rocco(i, 2670 + (r.dx - F.dx) / F.scala, 1470 + (r.dy - F.dy) / F.scala, { ...r.posa, testaYaw: 1.05, testaPitch: 0.06 + (r.posa.testaPitch ?? 0), gx: 0.4, pup: 0.55 + 0.1 * guarda, pena: 0.3 }, { scala: r.scala / F.scala }),
     ...(i.taglio.n === 1 ? [] : [zolla(i, LEI.x - 900 + m.d, LEI.y, { ...(m.vivo > 0 ? zoccoli(m, 0.95, FALCATA_ZOLLA) : { yaw: 0.95 }), testaYaw: 0.95, collo: -0.35, testaPitch: 0.16, gx: 0.3, gy: 0.35, chiuso: 0.12, ...(mostra > 0 ? { proboscide: pt, proboscideSu: mostra, riccio: 0.4 } : {}) })]),
-    zara(i, 2500 + z.d, 1560, { ...(z.vivo > 0 ? alPasso(z, 1.2) : { inPiedi: 1, ampiezza: 0, yaw: 1.15, testaYaw: 1 }), testaPitch: -0.05, gx: 0.35, pup: 0.6 + 0.12 * guarda }),
+    zara(i, 2390 + z.d, 1560, { ...(z.vivo > 0 ? alPasso(z, 1.2) : { inPiedi: 1, ampiezza: 0, yaw: 1.15, testaYaw: 1 }), testaPitch: -0.05, gx: 0.35, pup: 0.6 + 0.12 * guarda }),
   ];
 }
 export const regia: Regia = popola(gira(T, {
@@ -35,9 +35,9 @@ export const regia: Regia = popola(gira(T, {
   mondoDa: 173,
   tagli: [{ fino: ARRIVA + 0.5 }, { fino: T.su(1, "murata") + 0.4, primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [
-    { da: [3350, 900, 0.64], a: [3700, 890, 0.62], morbida: true },
+    { da: [3350, 900, 0.64], a: [3640, 890, 0.62], morbida: true },
     { da: [MEZZA.x - 40, MEZZA.y - 80, 1.9], a: [MEZZA.x, MEZZA.y - 60, 2.5], morbida: true },
-    { da: [3900, 880, 0.64], a: [3900, 870, 0.62], morbida: true },
+    { da: [3780, 880, 0.63], a: [3780, 870, 0.62], morbida: true },
   ]), i.mondo),
   meteo: () => ({ vento: 0.05, nebbia: 0.1 }),
   attori,

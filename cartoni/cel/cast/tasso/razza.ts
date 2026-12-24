@@ -73,7 +73,7 @@ export function razzaTasso(K: { pelo: string; schiena: string; nero: string; bia
       larghe: 3,
       scala: 0.92,
       su: [[0, -14, 24], [0, -32, 16]],
-      orecchio: (b, d, giu) => orecchioTondo(b, d, giu, [40, -32, -20, 12.5], K.nero, K.bianco),
+      orecchio: (b, d, giu) => orecchioTondo(b, d, giu, [40, -32, -20, 12.5], K.nero, K.bianco, true),
       sagoma(F, { pro }) {
         for (const d of [-1, 1]) for (const [a, y, l] of [[56, 20, 11], [50, 36, 10]]) F.poli(ciuffo(pro, [d * a * 0.92, y, -4], [d, 0.15, 0], [-d * 0.15, 0.85, 0], 10, l * spettina));
         if (!K.impeccabile) F.poli(ciuffo(pro, [2, -50, -4], [0, -1, 0], [0.4, -0.1, -0.6], 8, 13));

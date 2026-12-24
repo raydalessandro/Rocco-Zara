@@ -5,7 +5,7 @@ import { appoggi as rocco } from "../cartoni/cel/cast/rocco/appoggi";
 import { appoggi as zara } from "../cartoni/cel/cast/zara/appoggi";
 import { luogo as rivalba } from "../cartoni/cel/luoghi/rivalba/index";
 import { passoZara } from "../cartoni/cel/cast/zara/posa";
-import type { Appoggi, Attore, Regia } from "../cartoni/cel/motore/contratti";
+import type { Appoggi, Attore, Fotogramma, Regia } from "../cartoni/cel/motore/contratti";
 import { LUCI } from "../cartoni/cel/motore/luci";
 import { type Terreno, conPeso, malferme, scivolate, sporgenze } from "../cartoni/cel/motore/peso";
 import { DISEGNI, fotogrammaA } from "../cartoni/cel/motore/ripresa";
@@ -139,6 +139,23 @@ describe("cartoni — le zampe sul terreno", () => {
     ff.forEach((f, k) => expect(f.attori[0].x).toBeCloseTo(1000 + (V * k) / DISEGNI, 6));
     // il corpo non vola: da un disegno all'altro sale e scende di poco
     ff.slice(1).forEach((f, k) => expect(Math.abs(f.attori[0].y - ff[k].attori[0].y)).toBeLessThan(20));
+  });
+
+  it("chi si volta e torna indietro nello stesso taglio riporta le zampe sotto di sé", () => {
+    const yaw = (t: number) => 1.2 - 2.4 * Math.min(1, Math.max(0, (t - 2.5) / 0.6));
+    const via = (t: number) => V * Math.min(t, 2.5) - V * Math.max(0, t - 3.1);
+    const fatta = (t: number) => V * Math.min(t, 2.5) + V * Math.max(0, t - 3.1);
+    const r: Regia = {
+      ...strada(true),
+      attori: ({ t }): Attore[] => [{ chi: "zara", x: 700 + via(t), y: 1000, posa: { inPiedi: 1, yaw: yaw(t), passo: passoZara(fatta(t) / Math.sin(1.2)) + 0.01 } as Attore["posa"] }],
+    };
+    const piano: Terreno = { ...T2, terra: { rivalba: () => 1000 }, tratti: {} };
+    const centro = (f: Fotogramma) => {
+      const L = f.peso!.figure[0].appoggi!.filter((q) => q.zampa);
+      return L.reduce((m, q) => m + q.x, 0) / L.length - f.attori[0].x;
+    };
+    const libere = conPeso({ ...r, terreno: false }, R, piano, 0, fine);
+    conPeso(r, R, piano, 0, fine).forEach((f, k) => expect(Math.abs(centro(f) - centro(libere[k]))).toBeLessThan(45));
   });
 
   it("la prova si accorge di una zampa tolta dal suo posto", () => {

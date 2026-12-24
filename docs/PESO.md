@@ -27,6 +27,7 @@ ogni volta che si vede camminare; senza, è spento e i fotogrammi restano identi
   vuoto). Senza `tratti` si posa dappertutto. Una scala ha un tratto per pedata, accostati. L'esempio è `luoghi/rivalba/index.ts`.
 - **Un pupazzo** partecipa se i suoi `appoggi` dicono `alta` (quanto la suola sta sopra il suo posto) e se applica `posa.piante`, lo
   scarto di ogni zampa nel corpo: di lato, in giù, in avanti. Oggi: Rocco, Zara, lince, Cervara, le famiglie di orso e montanaro.
+- **Chi si volta e torna indietro** può farlo nello stesso taglio: oltre 0,3 radianti di `yaw` il motore gli fa rimettere le zampe sotto di sé.
 - **Un salto vero** resta della regia: `appoggia: false` per la durata del volo, e lì il motore non tocca niente.
 - **Per provarlo** su una scena com'è: `--terreno` su `gira.ts`, anche con `--sonde`.
 

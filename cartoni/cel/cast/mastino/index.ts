@@ -84,13 +84,18 @@ export function razza(seme: number): Razza {
         pezzo(pn, F, { base: NERO, w, ink: INK, luce: [3 * s, -3 * s] });
       },
       dipingi(c, b) {
-        const { H, pro, vede } = b;
+        const { H, h, pro, vede } = b;
         if (vede([0, 0, 1]) > -0.15) {
           // la maschera nera, piena sul muso, fin sotto gli occhi
           c.fillStyle = NERO;
           c.beginPath();
           curva([[0, -12, 58], [18, -4, 54], [34, 6, 42], [48, 24, 26], [44, 52, 20], [0, 58, 50], [-44, 52, 20], [-48, 24, 26], [-34, 6, 42], [-18, -4, 54]].map(pro), 6, true).forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])));
           c.fill();
+        }
+        // e il muso è nero anche di fianco: è un volume, non una macchia davanti
+        if (vede([0, 0, 1]) > -0.6) {
+          c.fillStyle = NERO;
+          c.fill(new Forma().gusci([h(0, 13, 52, 26), h(0, 34, 38, 25)]).p);
         }
         // le rughe della fronte
         TESTA.righe(H, [[[[-5, 40], [-8, 52], [-5, 64]], 2.6], [[[5, 40], [8, 52], [5, 64]], 2.6], [[[-22, 38], [-26, 48], [-22, 58]], 2.4], [[[22, 38], [26, 48], [22, 58]], 2.4]]).colora(c, mix(pelo, INK, 0.5));
