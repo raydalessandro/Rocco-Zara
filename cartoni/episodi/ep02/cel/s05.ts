@@ -6,6 +6,7 @@ import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { att, ciglia, dormeZara, ombraDi, quando } from "./vespro";
 
@@ -17,7 +18,7 @@ const lui = (i: Istante) => {
   return { ...a, testaYaw: 0.72, testaPitch: lerp(0.2, 0.4, g), gx: 0.4, gy: 0.5, sorriso: 0.2, chiuso: Math.max(ciglia(i, "rocco", [2.2, 3.9]), 0.72 * g), orecchie: [lerp(a.orecchie[0], b.orecchie![0], 0.6 * g), lerp(a.orecchie[1], b.orecchie![1], 0.6 * g)] as [number, number] };
 };
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_tana",
     fondale: fondaleFilm("ep02", "s05"),
@@ -40,4 +41,5 @@ export const regia: Regia = recita(
       { chi: "rocco", gesto: "tenerezza", su: "raggomitolata", dopo: 0.2 },
     ],
   },
-);
+// il fumo nei boschi no: di notte, accanto al muso di Rocco, pare il suo fiato
+), { quanto: 0.3, senza: ["fumo"] });

@@ -6,10 +6,11 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Regia } from "../../../cel/motore/contratti";
 import { ondeggia } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { att, dormeZara, luceLago, ombraDi } from "./vespro";
 
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   luogo: "vespro_tana",
   fondale: fondaleFilm("ep02", "s06"),
   peso: true,
@@ -43,4 +44,5 @@ export const regia: Regia = recita({
     return [...(i.taglio.n > 2 ? [att("rocco", { x: FUORI.x, y: 1260 }, { ...dorme(i.mondo, 0.85), fiato: 0 })] : []), att("zara", { x: TANA.bocca.x, y: 1252 }, { ...z, orecchie: [0.3 + sente, 0.35], sorriso: i.taglio.n === 4 ? 0.35 : 0.15 })];
   },
   ombre: (i) => [...(i.taglio.n > 2 ? ombraSotto(FUORI.x, 1260, 0.85) : []), ombraDi(TANA.bocca.x, 1252, 240)],
-});
+// il fumo nei boschi no: di notte, accanto al muso di Rocco, pare il suo fiato
+}), { quanto: 0.5, senza: ["fumo"] });
