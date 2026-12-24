@@ -41,7 +41,7 @@ export const regia: Regia = popola(recita(
     ...FILM("s08"),
     luogo: "canalone",
     mondoDa: 215,
-    tagli: [{ fino: 8.55, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 8.06, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [1960, 862, 0.63], a: [2000, 862, 0.63], morbida: true }, { da: [2230, 860, 0.7], a: [2300, 850, 0.75], morbida: true }]), i.mondo),
     meteo: () => ({ vento: 0.45 }),
     attori,

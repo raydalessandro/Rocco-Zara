@@ -29,7 +29,7 @@ export const regia: Regia = recita(
     ...FILM("s16"),
     luogo: "pietre_incise",
     mondoDa: 391,
-    tagli: [{ fino: 8.6, primoPiano: true }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 7.77, primoPiano: true }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [1250, 1010, 1.5], a: [1240, 1000, 1.85], morbida: true }, { da: [1780, 910, 0.74], a: [1780, 910, 0.74] }]), i.mondo),
     meteo: (i) => ({ vento: i.taglio.n ? 0.1 : 0.35 }),
     attori,

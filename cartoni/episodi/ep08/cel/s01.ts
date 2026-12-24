@@ -30,7 +30,7 @@ export const regia: Regia = popola(recita(
     ...FILM("s01"),
     luogo: "forterocca_dentro",
     mondoDa: 10,
-    tagli: [{ fino: 9.35, primoPiano: true }, { fino: 99, primoPiano: false, sfuma: 0.8 }],
+    tagli: [{ fino: 8.47, primoPiano: true }, { fino: 99, primoPiano: false, sfuma: 0.8 }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2330, 1200, 2.1], a: [2320, 1000, 1.25], morbida: true }, { da: [2420, 960, 0.7], a: [2420, 940, 0.66] }]), i.mondo),
     meteo: () => ({ vento: 0.2 }),
     attori,

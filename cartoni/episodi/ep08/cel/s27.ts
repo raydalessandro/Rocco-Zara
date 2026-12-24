@@ -39,7 +39,7 @@ export const regia: Regia = popola(recita(
     luogo: "pietre_incise_lastra",
     mondoDa: 570,
     // i cerchi stanno nello stesso posto del quadro, di qua e di là dalla dissolvenza
-    tagli: [{ fino: 6.95, primoPiano: false }, { fino: 9.3, primoPiano: true, sfuma: 0.8 }, { fino: 13.15, primoPiano: true, luogo: "coppelle", fondale: "notteLuna", sfuma: 1.3 }, { fino: 99, primoPiano: false, sfuma: 0.8 }],
+    tagli: [{ fino: 6.48, primoPiano: false }, { fino: 8.3, primoPiano: true, sfuma: 0.8 }, { fino: 11.94, primoPiano: true, luogo: "coppelle", fondale: "notteLuna", sfuma: 1.3 }, { fino: 99, primoPiano: false, sfuma: 0.8 }],
     camera: (i) =>
       respiro(
         perTaglio(i, [

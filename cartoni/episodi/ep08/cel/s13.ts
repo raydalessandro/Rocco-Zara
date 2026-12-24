@@ -29,7 +29,7 @@ export const regia: Regia = popola(recita(
     luce: (i) => mescolaLuce(luceFilm("ep08", "s13", i.t / i.durata), LUCI.albaFredda, 0.4),
     luogo: "pietre_incise_lastra",
     mondoDa: 335,
-    tagli: [{ fino: 3.7, primoPiano: true }, { fino: 99, primoPiano: false, sfuma: 0.5 }],
+    tagli: [{ fino: 3.77, primoPiano: true }, { fino: 99, primoPiano: false, sfuma: 0.5 }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2260, 1380, 1.35], a: [2250, 1375, 1.42] }, { da: [2440, 880, 0.88], a: [2440, 870, 0.93] }]), i.mondo),
     meteo: () => ({ vento: 0.08 }),
     attori,

@@ -59,7 +59,7 @@ export const regia: Regia = popola(recita(
     ...FILM("s05"),
     luogo: "forterocca_piazza",
     mondoDa: 130,
-    tagli: [{ fino: 8.25, primoPiano: false }, { fino: 14.15, primoPiano: false }, { fino: 19.65, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 7.43, primoPiano: false }, { fino: 12.68, primoPiano: false }, { fino: 17.99, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(
         perTaglio(i, [

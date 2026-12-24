@@ -34,7 +34,7 @@ export const regia: Regia = popola(recita(
     ...FILM("s10"),
     luogo: "fuochi_alti",
     mondoDa: 260,
-    tagli: [{ fino: 8.25, primoPiano: false }, { fino: 14.45, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 7.34, primoPiano: false }, { fino: 12.65, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2560, 900, 0.68], a: [2500, 960, 0.82], morbida: true }, { da: [2360, 1080, 1.2], a: [2380, 1080, 1.26] }, { da: [2480, 1070, 1.12], a: [2580, 1080, 1.3], morbida: true }]), i.mondo),
     // il fuoco cala mentre lui racconta
     meteo: (i) => ({ vento: 0.15, piena: 0.75 * liscio(rampa(i.t, dice(i, "Il giovane cominciò"), i.durata)) }),

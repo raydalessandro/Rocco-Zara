@@ -44,7 +44,7 @@ export const regia: Regia = popola(recita(
     ...FILM("s02"),
     luogo: "forterocca_piazza",
     mondoDa: 40,
-    tagli: [{ fino: 13.95, primoPiano: false }, { fino: 16.9, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 12.76, primoPiano: false }, { fino: 15.83, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2500, 850, 0.64], a: [2560, 880, 0.78], morbida: true }, { da: [3800, 980, 0.92], a: [3790, 980, 0.95] }, { da: [2560, 880, 0.98], a: [2560, 870, 1.05] }]), i.mondo),
     meteo: () => ({ vento: 0.3 }),
     attori,

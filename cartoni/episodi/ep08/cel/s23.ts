@@ -33,7 +33,7 @@ export const regia: Regia = popola(recita(
     ...FILM("s23"),
     luogo: "pietre_incise_lastra",
     mondoDa: 496,
-    tagli: [{ fino: 5.1, primoPiano: false }, { fino: 6.3, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 4.86, primoPiano: false }, { fino: 5.75, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2080, 1060, 1.25], a: [2090, 1050, 1.35], morbida: true }, { da: [2760, 860, 0.95], a: [2750, 860, 0.97] }, { da: [2440, 870, 0.8], a: [2430, 870, 0.88], morbida: true }]), i.mondo),
     meteo: () => ({ vento: 0.1 }),
     attori,

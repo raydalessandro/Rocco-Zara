@@ -22,7 +22,7 @@ export const regia: Regia = popola(recita(
     ...FILM("s06"),
     luogo: "salita_pietre",
     mondoDa: 160,
-    tagli: [{ fino: 6.95, primoPiano: false }, { fino: 99, primoPiano: true, sfuma: 0.8 }],
+    tagli: [{ fino: 6.24, primoPiano: false }, { fino: 99, primoPiano: true, sfuma: 0.8 }],
     camera: (i) => respiro(perTaglio(i, [{ da: [1700, 876, 0.62], a: [1960, 876, 0.62] }, { da: [TAPPE.sole.x - 430, 930, 1.05], a: [TAPPE.sole.x - 420, 860, 1.4], morbida: true }]), i.mondo),
     meteo: () => ({ vento: 0.3 }),
     attori,

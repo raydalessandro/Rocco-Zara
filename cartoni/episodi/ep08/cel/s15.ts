@@ -49,7 +49,7 @@ export const regia: Regia = popola(recita(
     ...FILM("s15"),
     luogo: "pietre_incise",
     mondoDa: 370,
-    tagli: [{ fino: 7.65, primoPiano: false }, { fino: 13.35, primoPiano: false }, { fino: 17.35, primoPiano: false }, { fino: 99, primoPiano: false }],
+    tagli: [{ fino: 6.81, primoPiano: false }, { fino: 11.25, primoPiano: false }, { fino: 14.58, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(
         perTaglio(i, [
