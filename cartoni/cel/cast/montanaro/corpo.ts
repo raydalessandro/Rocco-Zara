@@ -283,7 +283,7 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
 
   // ---- la coda
   const dond = Math.sin(t * 1.3) * 5 + cammina * Math.sin(passo) * 5;
-  const ritta = K.coda === "corta" ? [[0, Y - 8, -1.6 * L, 9], [0, Y + 6, -1.76 * L, 7], [0, Y + 20, -1.8 * L, 3]] : K.coda === "ciuffo" ? [[0, Y - 6, -1.62 * L, 10], [0, Y + 6, -1.74 * L, 11], [0, Y + 16, -1.74 * L, 5]] : [[0, Y - 8 * g, -1.62 * L, 9 * g], [dond * 0.4, Y + 22 * g, -1.86 * L, 8 * g], [dond, Y + 60 * g, -1.9 * L, 13 * g], [dond * 1.3, Y + 92 * g, -1.88 * L, 4 * g]];
+  const ritta = K.coda === "corta" ? [[0, Y - 8, -1.6 * L, 9], [0, Y + 6, -1.76 * L, 7], [0, Y + 20, -1.8 * L, 3]] : K.coda === "ciuffo" ? [[0, Y - 6, -1.62 * L, 10], [0, Y + 6, -1.74 * L, 11], [0, Y + 16, -1.74 * L, 5]] : [[0, Y - 8 * g, -1.62 * L, 9 * g], [dond * 0.4, Y + 22 * g, -1.86 * L, 5.5 * g], [dond, Y + 60 * g, -1.9 * L, 10.5 * g], [dond * 1.3, Y + 92 * g, -1.88 * L, 4 * g]];
   // da seduto la lunga si posa: a terra, distesa dal lato che si vede; e comunque mai sotto terra
   const seduta = K.coda === "lunga" ? liscio(accucciato) : 0;
   const stesa = [ritta[0], [vicina * 9 * g, -giu - 24 * g, -1.98 * L, 8 * g], [vicina * 30 * g, -giu - 9 * g, -2.08 * L, 10 * g], [vicina * (58 * g + dond * 0.3), -giu - 5 * g, -1.9 * L, 4 * g]];

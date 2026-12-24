@@ -7,9 +7,8 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, dado, lerp, mix } from "../../motore/numeri";
-import { trattoInVista } from "../lontra/attacchi";
 import { ciuffo, sfera, zona } from "../zara/pelle";
-import { type Banco, type RazzaZoccoli, falcata, zoccoli } from "../montanaro/corpo";
+import { type Banco, type RazzaZoccoli, falcata, giroCollo, zoccoli } from "../montanaro/corpo";
 import type { PosaZoccoli } from "../montanaro/posa";
 
 export interface PosaMulo extends PosaZoccoli {
@@ -65,21 +64,23 @@ export function basto(b: Banco, cimaFerma = -217, da = -46, a = 30): void {
   // proprio di fronte o di spalle i due lati fanno un arco solo, davanti o dietro al corpo
   const verso = V.verso([0, 0, 1]);
   pezzi.push({ z: -10, fai: () => (verso > 0.93 && lato(vicino), verso > -0.93 && lato(-vicino)) });
+  const fianco = Math.abs(verso) < 0.93;
+  // il sottopancia sta sulla pelle del tronco, prima delle zampe: la spalla e la coscia lo coprono, e gira sotto la pancia
+  if (fianco) pezzi.push({ z: 0.05, fai: () => {
+    const { c } = pn;
+    const giro = giroCollo(b, 0.36, 1.03);
+    if (giro.length < 3) return;
+    c.save();
+    c.clip(CORPO.sagoma(V).p);
+    c.lineCap = "butt";
+    tratto(c, giro, 7 * s + pn.w * 1.6, INK, [1, 1]);
+    tratto(c, giro, 7 * s, "#6a4a30", [1, 1]);
+    c.restore();
+  } });
   pezzi.push({ z: 72, fai: () => {
-    // la coperta e il sottopancia, sulla pelle; di fronte e di spalle il petto e la groppa li coprono
-    const fianco = Math.abs(verso) < 0.93;
+    // la coperta, sulla pelle; di fronte e di spalle il petto e la groppa la coprono
     if (verso >= 0.93) return;
     const { c } = pn;
-    const striscia = (u: number, a0: number, a1: number, l: number, col: string, orlo: number) => {
-      const pez = trattoInVista(V, CORPO.C, [...Array(57)].map((_, i) => lerp(a0, a1, i / 28)).filter((a) => V.verso(CORPO.fuori(u, a)) > 0.06).map((a) => CORPO.pelle(u, a, 1.03)));
-      if (pez.length < 3) return;
-      tratto(c, pez, l * s + orlo, INK, [1, 1]);
-      tratto(c, pez, l * s, col, [1, 1]);
-    };
-    c.save();
-    c.lineCap = "butt";
-    if (fianco) striscia(0.36, -Math.PI, Math.PI, 7, "#6a4a30", pn.w * 1.6);
-    c.restore();
     c.save();
     c.clip(CORPO.sagoma(V).p);
     if (fianco) zona(V, CORPO, 0.2, 0.52, () => -1.4, () => 1.4, 14, 14).colora(c, INK);
@@ -96,7 +97,7 @@ export function basto(b: Banco, cimaFerma = -217, da = -46, a = 30): void {
 function criniera(b: Banco, storta: boolean, col: string): void {
   const { V, CORPO, pn, pezzi } = b;
   const r = dado(storta ? 5 : 9);
-  pezzi.push({ z: b.diSpalle ? 0.2 : V.verso([0, 0, 1]) > 0 ? 55 : V.verso([0, 0, 1]) < -0.9 ? -1 : 95, fai: () => {
+  pezzi.push({ z: b.diSpalle ? 0.2 : V.verso([0, 0, 1]) > 0 ? 55 : V.verso([0, 0, 1]) < -0.9 ? -1 : 71, fai: () => {
     const F = new Forma();
     for (let i = 0; i < 13; i++) {
       const u = lerp(0.68, 1, i / 12);

@@ -325,6 +325,8 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
   });
   // occhi e sopracciglia: prima quello lontano
   const su = (d: number) => 20 * (d < 0 ? ciglio[0] : ciglio[1]);
+  // a testa china il capo interno, che sporge di più, scenderebbe da solo: un cipiglio che nessuno ha chiesto
+  const china = clamp(H.gira([0, 0, 1])[1]);
   // un sopracciglio che scende si porta dietro la palpebra
   const chiusoDi = (d: number) => Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.02));
   for (const d of lati) {
@@ -351,7 +353,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       });
       const f = affiora(H.gira([d * 0.7, -0.3, 0.6])[2], 0.02, 0.3);
       if (f > 0)
-        linea([[d * 42, -52 - pena * 16 - su(d) * 0.8, 88], [d * 64, lerp(-61, -57, pena) - su(d), 73], [d * 88, -46 + pena * 8 - su(d) * 0.7, 46]], 2 * f, INK, [0.2, 0]);
+        linea([[d * 42, -52 - pena * 16 - su(d) * 0.8 - 30 * china, 88], [d * 64, lerp(-61, -57, pena) - su(d) - 24 * china, 73], [d * 88, -46 + pena * 8 - su(d) * 0.7, 46]], 2 * f, INK, [0.2, 0]);
     };
     const n = H.gira([d * 0.66, 0, 0.75])[2];
     const f = viso > 0 ? cambio(n, 0.04, 0.24, 0.12, posa.occhio) : cambio(n, 0.12, 0.34, 0.2, posa.occhio);

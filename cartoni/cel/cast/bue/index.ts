@@ -18,17 +18,22 @@ const INK = "#2d251f";
 
 function giogo(b: Banco): void {
   const { pn, V, R, pezzi, posa } = b;
+  const cosY = V.verso([0, 0, 1]);
   if ((posa as PosaBue).giogo === 0) return;
   // il legno sul garrese, e l'arco che passa sotto il collo
   const s = V.s;
   const P = (a: number, y: number, z: number, r: number) => sfera(V, R([a, y, z, r]));
   pezzi.push({ z: 74, fai: () => {
     const su = [P(-48, -196, 84, 7), P(-22, -206, 86, 9), P(22, -206, 86, 9), P(48, -196, 84, 7)];
-    for (const d of [-1, 1]) {
-      if (V.verso([d, 0, 0.6]) < -0.1) continue;
-      const Q = [P(d * 38, -196, 85, 4), P(d * 48, -158, 88, 4), P(d * 34, -122, 92, 4)];
-      tratto(pn.c, Q, 7 * s + pn.w * 1.6, INK, [0.9, 0.9]);
-      tratto(pn.c, Q, 7 * s, "#6e4d31", [0.9, 0.9]);
+    // l'arco scende dai due lati e si chiude sotto il petto: dal lato che non si vede ci pensa il corpo
+    const arco = (d: number) => [P(d * 42, -196, 85, 4), P(d * 52, -160, 92, 4), P(d * 44, -122, 98, 4), P(d * 22, -101, 98, 4), P(0, -96, 97, 4)];
+    const Q = [-1, 1].filter((d) => V.verso([d, 0, 0.6]) > -0.1).map(arco);
+    if (Q.length && cosY > -0.75) {
+      const giro = Q.length > 1 ? [...Q[0], ...Q[1].reverse().slice(1)] : Q[0];
+      // da un lato solo si assottiglia: gira sotto il petto
+      const via = Q.length > 1 ? 0.9 : 0.12;
+      tratto(pn.c, giro, 7 * s + pn.w * 1.6, INK, [0.9, via]);
+      tratto(pn.c, giro, 7 * s, "#6e4d31", [0.9, via]);
     }
     pezzo(pn, new Forma().arto(su), { base: "#8a6440", w: pn.w, ink: INK, luce: [3 * s, -4 * s], deco: (c) => tratto(c, su, pn.w * 0.8, "rgba(60,38,22,.5)", [0.2, 0.2]) });
   } });

@@ -36,37 +36,32 @@ class Traccia {
   addPath(altra: Traccia) { this.p.push(...altra.p); }
   closePath() {}
 }
-/** Una tela che non dipinge: tiene i contorni a inchiostro e tutto quello che si traccia. */
-function tela() {
-  const segni: number[] = [];
-  const contorni: number[] = [];
-  const canvas = { width: 1920, height: 1080 };
-  const m = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
-  const base: Record<string, unknown> = {
-    canvas,
-    globalAlpha: 1,
-    getTransform: () => m,
-    createLinearGradient: () => ({ addColorStop() {} }),
-    createRadialGradient: () => ({ addColorStop() {} }),
-    stroke: (f?: Traccia) => f && (segni.push(...f.p), contorni.push(...f.p)),
-    fill: (f?: Traccia | string) => f instanceof Traccia && segni.push(...f.p),
-    ellipse: (x: number, y: number, a: number, b: number) => segni.push(x, y, a, b),
-    lineTo: (x: number, y: number) => segni.push(x, y),
-  };
-  const c = new Proxy(base, { get: (o, k: string) => (k in o ? o[k] : () => {}), set: (o, k: string, v) => ((o[k] = v), true) });
-  return { c, segni, contorni };
-}
+/** Il disegno in corso: tutto quello che si traccia, e i contorni a inchiostro. */
+let ora = { segni: [] as number[], contorni: [] as number[] };
+const canvas = { width: 1920, height: 1080 };
+const m = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+const base: Record<string, unknown> = {
+  canvas,
+  globalAlpha: 1,
+  getTransform: () => m,
+  createLinearGradient: () => ({ addColorStop() {} }),
+  createRadialGradient: () => ({ addColorStop() {} }),
+  stroke: (f?: Traccia) => f && (ora.segni.push(...f.p), ora.contorni.push(...f.p)),
+  fill: (f?: Traccia | string) => f instanceof Traccia && ora.segni.push(...f.p),
+  ellipse: (x: number, y: number, a: number, b: number) => ora.segni.push(x, y, a, b),
+  lineTo: (x: number, y: number) => ora.segni.push(x, y),
+};
+/** La tela che non dipinge. È una sola, anche per le tele di servizio: il motore se le tiene da un disegno all'altro. */
+const finta = new Proxy(base, { get: (o, k: string) => (k in o ? o[k] : () => {}), set: (o, k: string, v) => ((o[k] = v), true) });
 
 const pupazzi: Record<string, Pupazzo> = {};
 const nomi = readdirSync(join(CEL, "cast"));
-function disegna(chi: string, posa: PosaBase): { segni: number[]; contorni: number[] } {
-  const T = tela();
-  // le tele di servizio finiscono tutte qui sopra
-  vi.stubGlobal("document", { createElement: () => ({ width: 1, height: 1, getContext: () => T.c }) });
-  vi.stubGlobal("OffscreenCanvas", class { width = 1; height = 1; getContext() { return T.c; } });
-  const pn = { c: T.c, maschera: T.c, luce: LUCI.giorno, w: 3 } as unknown as Penna;
+function disegna(chi: string, posa: PosaBase): typeof ora {
+  ora = { segni: [], contorni: [] };
+  base.globalAlpha = 1;
+  const pn = { c: finta, maschera: finta, luce: LUCI.giorno, w: 3 } as unknown as Penna;
   pupazzi[chi].disegna(pn, { x: 0, y: 0, s: pupazzi[chi].scala, t: 1 }, posa);
-  return T;
+  return ora;
 }
 /** Una posa dai otto lati, disegnata una volta sola. */
 const fatte = new Map<string, ReturnType<typeof disegna>[]>();
@@ -81,6 +76,8 @@ const giri = (posa: PosaBase): PosaBase[] => GIRI.map((yaw) => ({ yaw, testaYaw:
 beforeAll(async () => {
   vi.stubGlobal("Path2D", Traccia);
   vi.stubGlobal("DOMMatrix", class {});
+  vi.stubGlobal("document", { createElement: () => ({ width: 1, height: 1, getContext: () => finta }) });
+  vi.stubGlobal("OffscreenCanvas", class { width = 1; height = 1; getContext() { return finta; } });
   for (const n of nomi) pupazzi[n] = ((await import(pathToFileURL(join(CEL, "cast", n, "index.ts")).href)) as { pupazzo: Pupazzo }).pupazzo;
 });
 afterAll(() => vi.unstubAllGlobals());
@@ -128,7 +125,7 @@ describe("le schede dei personaggi", { timeout: 60_000 }, () => {
 
   it("chi è cambiato è stato riguardato", () => {
     const firme: Record<string, string> = existsSync(FIRME) ? JSON.parse(readFileSync(FIRME, "utf8")) : {};
-    const ora = Object.fromEntries(
+    const adesso = Object.fromEntries(
       Object.keys(SCHEDE).filter((chi) => !SENZA_FIRMA.includes(chi)).map((chi) => {
         const h = createHash("sha1");
         for (const [nome, posa] of Object.entries(SCHEDE[chi].pose)) for (const { segni } of lati(chi, posa)) h.update(nome + firma(segni));
@@ -137,11 +134,11 @@ describe("le schede dei personaggi", { timeout: 60_000 }, () => {
     );
     const visti = (process.env.VISTI ?? "").split(",").filter(Boolean);
     if (visti.length) {
-      const nuove = Object.fromEntries(Object.keys(ora).sort().map((chi) => [chi, visti.includes(chi) ? ora[chi] : firme[chi]]).filter(([, f]) => f));
+      const nuove = Object.fromEntries(Object.keys(adesso).sort().map((chi) => [chi, visti.includes(chi) ? adesso[chi] : firme[chi]]).filter(([, f]) => f));
       writeFileSync(FIRME, JSON.stringify(nuove, null, 2) + "\n");
       Object.assign(firme, nuove);
     }
-    const daGuardare = Object.keys(ora).filter((chi) => ora[chi] !== firme[chi]);
+    const daGuardare = Object.keys(adesso).filter((chi) => adesso[chi] !== firme[chi]);
     expect(daGuardare, "questi disegni sono cambiati: guarda i loro fogli (cartoni/cel/schede/prova.ts), poi firma con VISTI=nome,nome npx vitest run test/cartoni.schede.test.ts").toEqual([]);
   });
 });
