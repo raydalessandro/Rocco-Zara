@@ -15,6 +15,8 @@
 | 05 | 27 | 6′29″ | la Leonessa, il tasso, l'orso, i caprioli, le voci, i brani di Suno a tagli, la grammatica delle inquadrature, i volti, il peso | Forterocca e la Conca, il molo che si siede e si rifà | circa 40′, più 5 di montaggio | circa un'ora di regia e montaggio; 1 giro di correzioni |
 | 07 | 30 | 6′40″ | Rocco, Zara, tasso, ricci, orso, gli altri animali, l'Argine e i suoi punti, brani, rumori | le pose di Rocco nella breccia (gancio, brina, pietra), la corda tesa, lo specchio fra s13 e s16 | circa 30′, più 6 di montaggio | circa 5 ore di regia insieme a ep08, prima delle voci; all'arrivo delle voci un solo giro di riallineo |
 | 08 | 29 | 7′02″ | Rocco, Zara, la Leonessa, l'orso col doppio passo, tasso, ricci, caprioli, il falco, la piazza e la porta di Forterocca | il Montanaro, le Pietre Incise, la salita in fila (`cel/fila.ts`), il cerchio attorno alla lastra (`cel/cerchio.ts`), il nodo delle creste | non ancora girato intero: entra nel render unico del film | circa 5 ore di regia insieme a ep07, prima delle voci; all'arrivo delle voci un solo giro di riallineo, più 1 di correzioni sui fogli |
+| 11 | 20 | 5′20″ | l'Anguicorte, Rocco, Zara, i tempi sulle parole, i colori del film, i brani a tagli | Aspide e la fila delle scaglie, il mulo e lo stilo, un silenzio intero senza musica | circa 27′, più 4 di montaggio | regia sui tempi stimati, poi un giro sulle voci |
+| 12 | 23 | 6′26″ | Rocco, Zara, il falco, i tempi sulle parole, i colori del film, i brani a tagli, terreno e vita dei luoghi | il Mastino che carica (`cel/duello.ts`), il cerchio dall'alto, il bianco della terza carica, il Gran Fiume | non ancora girato intero: entra nel render unico del film | regia sui tempi stimati, poi un giro sulle voci; 1 giro di correzioni della critica |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
 
@@ -56,3 +58,7 @@ Che cosa resta e che cosa si rifà per un altro film: `docs/METODO_CARTONI.md`, 
   oppure si sceglie un altro animale.
 - **Dopo aver preso il main si rigira, poi si monta, e in mezzo non si riprende il main.** Basta un attacco di zampa cambiato e le scene con
   quell'animale si rifanno.
+- **I titoli di coda sono una scena a parte**, `solo: "episodio"`. Se stanno in fondo all'ultima scena, nella versione film spariscono le righe
+  ma resta il nero vuoto: in ep11 erano sei secondi (ep11).
+- **All'arrivo delle voci si rileggono i silenzi e i tagli corti.** Le pause pensate sui tempi stimati si restringono, e un taglio può scendere
+  sotto il secondo: un elenco delle durate lo mostra prima del render (ep11, ep12).

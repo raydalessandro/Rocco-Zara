@@ -249,7 +249,7 @@ const MAPPA: Record<string, Riga[]> = {
     ["s13", "s15", "già contati", ["#f0e2ae", "#948a94", "#8a3c34"], "la polvere del litigio", 4, "stretto", "anguicorte_varco", "tardoPomeriggio", LIMONE, APERTA],
     ["s16", "s18", "il basto lo portiamo noi", ["#f2d69a", "#a9bccb", "#8a8378"], "il basto su Rocco", 3, "largo", "anguicorte_lontana", "tardoPomeriggio", APERTA],
     ["s19", "s19", "l'ultimo inchino", ["#c86e64", "#6a5670", "#ffd08a"], "il mulo contro il sole", 4, "largo", "anguicorte", "tramonto", INVERNO_ROSSO],
-    ["s20", "s20", "la lista", ["#5a5470", "#403a54", "#e8d890"], "una scaglia in più", 2, "largo", "anguicorte_ombra", "albaFredda", TANA],
+    ["s20", "s21", "la lista", ["#5a5470", "#403a54", "#e8d890"], "una scaglia in più", 2, "largo", "anguicorte_ombra", "albaFredda", TANA],
   ],
   // quasi due colori soli, neve e cielo; poi il sole basso, il grigio, il fiume
   ep12: [
