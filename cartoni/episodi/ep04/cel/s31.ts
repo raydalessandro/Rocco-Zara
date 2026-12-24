@@ -1,13 +1,14 @@
 // s31 · Seconda (p.19): la fila torna sui massi lucidi. Zara, Cervara, e dietro tutti. La marmotta fischia: esce solo fiato.
 import { VEDETTA } from "../../../cel/luoghi/altura";
+import { luogo as rivalba } from "../../../cel/luoghi/rivalba";
 import { passoZara } from "../../../cel/cast/zara/posa";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { batti, rampa } from "../../../cel/motore/numeri";
-import { gira, type Attore, pausa, portatrice, quando, scena, sullaFila, zaraFerma } from "./comune";
+import { gira, type Attore, pausa, portatrice, quando, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s31");
 const [testa, finita] = b;
-const SECONDA = quando(testa, "E Cervara") - 0.25;
+const SECONDA = quando(testa, "E Cervara") - 0.3;
 const TUTTI = quando(testa, "col passo") + 0.3;
 const MARMOTTA = pausa(testa, finita);
 /** Quando ci prova (due volte), e non esce niente. */
@@ -35,8 +36,7 @@ export const regia = gira("s31", {
     }
     const d = V * t;
     const xz = X0 - d;
-    const { y, volo, piega } = sullaFila(xz);
-    const zara: Attore = { chi: "zara", x: xz, y: y + 4, appoggia: volo === 0, posa: { ...zaraFerma(i, -1, [2.2, 7.8]), yaw: -1.1, testaYaw: -0.95, testaPitch: 0.02 - 0.08 * volo, schiaccia: 0.25 * piega, leggero: 1, passo: passoZara(d / 0.89, 0, 1) + 0.01, coda: 0.2, sorriso: 0.35 } };
+    const zara: Attore = { chi: "zara", x: xz, y: rivalba.terra(xz) + 4, posa: { ...zaraFerma(i, -1, [2.2, 7.8]), yaw: -1.1, testaYaw: -0.95, testaPitch: 0.02, leggero: 1, passo: passoZara(d / 0.89, 0, 1) + 0.01, coda: 0.2, sorriso: 0.35 } };
     const c = portatrice(i, xz + 600, X0 + 600, { seme: 0, sorriso: 0.2 }, -1);
     const cervara: Attore = { ...c, chi: "cervara" };
     const gli = DIETRO.map(([, seme], k) => portatrice(i, xz + 1060 + 430 * k, X0 + 1060 + 430 * k, { seme }, -1));

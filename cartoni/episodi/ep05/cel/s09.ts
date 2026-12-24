@@ -4,11 +4,12 @@ import { respiro } from "../../../cel/motore/camera";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { clamp, dado, lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
-import { alla, capocorda, muto, rocco, zara } from "./comune";
+import { SUL_MOLO, alla, capocorda, muto, rocco, zara } from "./comune";
 
-const Y = MOLO.piedi + 20;
-const PILA = { x: 2120, y: Y + 24 };
+const Y = MOLO.piedi + 10;
+const PILA = { x: 2120, y: Y + 14 };
 const STACCO = 5.05;
 const W = 150;
 /** La pila: tre, due, una. */
@@ -24,14 +25,14 @@ function attori(i: Istante): Attore[] {
     return [
       zara(i, 3420, Y, { yaw: -0.6, testaYaw: -0.7, testaPitch: -0.05, orecchie: [0.3 * k.dopo, 0.3 * k.dopo] }),
       capocorda(i, 1560, Y + 10, { yaw: 0.7, testaYaw: lerp(0.7, 0.3, k.dopo), sorpresa: k.da + 0.6 * k.dopo }),
-      rocco(i, 2700, Y + 20, { spinta: 0.9 * k.da, yaw: -1.1, testaYaw: -1.05, collo: 34 * k.carica + 40 * k.da, testaPitch: 0.14 + 0.16 * k.carica - 0.05 * k.da, scossa: 26 * k.carica - 46 * k.da, gy: 0.4, sorriso: lerp(0.45, -0.1, k.dopo), orecchie: [0.6 * k.dopo, 0.6 * k.dopo], pena: 0.6 * k.dopo }),
+      rocco(i, 2700, SUL_MOLO, { spinta: 0.9 * k.da, yaw: -1.1, testaYaw: -1.05, collo: 34 * k.carica + 40 * k.da, testaPitch: 0.14 + 0.16 * k.carica - 0.05 * k.da, scossa: 26 * k.carica - 46 * k.da, gy: 0.4, sorriso: lerp(0.45, -0.1, k.dopo), orecchie: [0.6 * k.dopo, 0.6 * k.dopo], pena: 0.6 * k.dopo }),
     ];
   }
   const k = colpo(t, lancio(i));
   return [
     // allunga il collo per prenderla; poi guarda i suoi zoccoli, e non c'è niente
     muto(i, 1900, Y, { seme: 2, yaw: 0.8, testaYaw: lerp(0.8, 0.45, k.dopo), testaPitch: lerp(-0.1, 0.5, k.dopo), gy: 0.8 * k.dopo, sorpresa: k.da + 0.5 * k.dopo, collo: lerp(0.3, -0.2, k.dopo) }),
-    rocco(i, 2900, Y + 20, { spinta: 0.7 * k.da, yaw: -1.1, testaYaw: -1, collo: 30 * k.carica, testaPitch: 0.16 + 0.12 * k.carica - 0.3 * k.da, scossa: 20 * k.carica - 40 * k.da, sorriso: lerp(0.3, -0.15, k.dopo), pena: 0.7 * k.dopo, orecchie: [0.7 * k.dopo, 0.7 * k.dopo] }),
+    rocco(i, 2900, SUL_MOLO, { spinta: 0.7 * k.da, yaw: -1.1, testaYaw: -1, collo: 30 * k.carica, testaPitch: 0.16 + 0.12 * k.carica - 0.3 * k.da, scossa: 20 * k.carica - 40 * k.da, sorriso: lerp(0.3, -0.15, k.dopo), pena: 0.7 * k.dopo, orecchie: [0.7 * k.dopo, 0.7 * k.dopo] }),
   ];
 }
 function cose(i: Istante): Cosa[] {
@@ -61,7 +62,7 @@ function cose(i: Istante): Cosa[] {
     return { tipo: "cestino", piano: "davanti", dati: { x: x - m * Math.sin(gira), y: y - m + m * Math.cos(gira), w: W, gira, piena: "niente", seme: 90 + k } };
   });
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "conca_molo",
     fondale: "giorno",
@@ -76,4 +77,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "rocco", gesto: "imbarazzo", su: "Un quarto di me", dopo: 0.2 }] },
-);
+));
