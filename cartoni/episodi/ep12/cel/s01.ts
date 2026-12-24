@@ -26,6 +26,7 @@ export const regia: Regia = popola(recita(
     cielo: 2,
     mondoDa: 800,
     peso: true,
+    terreno: true,
     tagli: [{ fino: LONTANO, primoPiano: false }, { fino: UNO, primoPiano: false, sfuma: 1.2 }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [
       { da: [5480, 900, 0.64], a: [5560, 900, 0.7], morbida: true },

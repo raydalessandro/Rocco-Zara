@@ -5,6 +5,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { bufalo, cammino, davanti, mastino, mulo, rocco, zara } from "./comune";
 import { tempi } from "./tempi";
 
@@ -46,13 +47,14 @@ function attori(i: Istante): Attore[] {
   ];
 }
 const cose = (i: Istante): Cosa[] => (i.t < CADE ? [] : [davanti("basto", { x: X + 34, y: Y + 26, scala: S * 1.15, giu: rampa(i.t, CADE, CADE + 0.42) })]);
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_lontana",
     fondale: fondaleFilm("ep11", "s17"),
     cielo: 1,
     mondoDa: 660,
     peso: true,
+    terreno: true,
     tagli: [
       { fino: GIU, primoPiano: false },
       { fino: DRITTO, primoPiano: false, sfuma: 1 },
@@ -73,4 +75,4 @@ export const regia: Regia = recita(
     cose,
   },
   { vita: { mulo: 0.4, bufalo: 0.4 } },
-);
+));

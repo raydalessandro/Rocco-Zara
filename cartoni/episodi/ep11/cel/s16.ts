@@ -6,6 +6,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { alPasso, cammino, davanti, mercante, rocco, va, zara } from "./comune";
 import { tempi } from "./tempi";
 
@@ -38,13 +39,14 @@ function cose(i: Istante): Cosa[] {
   // il passo del Mercante dondola: il segno dondola col fagotto
   return FAGOTTI.map((f) => davanti("firme", { x: x + f.dx, y: TERRA - 10 + f.dy, scala: 0.62, che: "piani", fatto: 1 }));
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_lontana",
     fondale: fondaleFilm("ep11", "s16"),
     cielo: 1,
     mondoDa: 645,
     peso: true,
+    terreno: true,
     tagli: [{ fino: ROCCO, fuoco: "figure", primoPiano: false }, { fino: LARGO, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => {
       const d = passo(i.t);
@@ -62,4 +64,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "rocco", gesto: "malinconia", su: "lo portiamo noi", dopo: 0.8, forza: 0.7 }] },
-);
+), { quanto: 0.25 });

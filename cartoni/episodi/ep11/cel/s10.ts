@@ -7,6 +7,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { bufalo, limone, mercante, rocco, zara } from "./comune";
 import { tempi } from "./tempi";
 
@@ -36,13 +37,14 @@ function attori(i: Istante): Attore[] {
 }
 const T0 = testaDi("rocco", R, TERRA + 20, { dx: 430 });
 const Q = quadro("diffidenza", [T0], { verso: 1, testa: 0.44, stringe: 1.07 });
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_mercato_grande",
     fondale: fondaleFilm("ep11", "s10"),
     cielo: 3,
     mondoDa: 555,
     peso: true,
+    terreno: true,
     tagli: [{ fino: ROCCO, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [3270, 880, 0.72], a: [3270, 875, 0.75], morbida: true }, Q]), i.mondo),
     luce: (i) => limone("s10", i.t / i.durata),
@@ -50,4 +52,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "zara", gesto: "dubbio", su: "in faccia nessuno", dopo: 0.3 }], vita: { mercante: 0.6 } },
-);
+), { quanto: 0.6 });

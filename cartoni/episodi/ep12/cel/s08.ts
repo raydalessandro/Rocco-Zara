@@ -37,6 +37,7 @@ export const regia: Regia = recita(
     cielo: 2,
     mondoDa: 965,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 99, primoPiano: false }],
     // al bianco la camera non si muove: la neve trema, e basta
     camera: (i) => scossa(respiro({ x: RX + 300, y: 930, z: 0.76 }, i.mondo), i.t, URTO, 14),

@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { bissa, limone, mastino, va, vaETorna } from "./comune";
 import { tempi } from "./tempi";
 
@@ -28,13 +29,14 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_mercato_grande",
     fondale: fondaleFilm("ep11", "s08"),
     cielo: 3,
     mondoDa: 526,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 99, primoPiano: false }],
     // la camera non si muove: è lui che non si volta. Alla fine appena più vicino a lui
     camera: (i) => respiro(camTra([X + 90, 740, 1.55], [X + 20, 740, 1.75], rampa(i.t, VIA + 0.6, i.durata), true), i.mondo),
@@ -43,4 +45,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: { mastino: 0.15, bissa: 1 } },
-);
+), { quanto: 0.2 });

@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { rocco, zara } from "./duello";
 import { tempi } from "../../ep11/cel/tempi";
@@ -20,13 +21,14 @@ function attori(i: Istante): Attore[] {
     zara(i, 3390, TERRA + 125, { dorme: 1, yaw: -0.8, testaYaw: -0.7, coda: 0, gonfia: 0, resp: Math.sin(t * 1.5 + 1) }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "gran_fiume",
     fondale: fondaleFilm("ep12", "s22"),
     cielo: 5,
     mondoDa: 1240,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 99, primoPiano: false }],
     // ci si allontana appena
     camera: (i) => respiro(camTra([3380, 1090, 0.98], [3340, 1000, 0.78], i.t / i.durata, true), i.mondo),
@@ -35,4 +37,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: 0.2 },
-);
+), { quanto: 0.4 });

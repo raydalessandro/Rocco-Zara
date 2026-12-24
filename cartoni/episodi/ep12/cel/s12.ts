@@ -36,6 +36,7 @@ export const regia: Regia = recita(
     cielo: 4,
     mondoDa: 1045,
     peso: true,
+    terreno: true,
     tagli: [{ fino: LUI, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [
       { da: [4700, 1000, 1.0], a: [4500, 1000, 1.05], morbida: true },

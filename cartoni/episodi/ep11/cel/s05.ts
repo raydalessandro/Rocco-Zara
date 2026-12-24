@@ -8,6 +8,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { bue, davanti, limone, mulo, rocco } from "./comune";
 import { tempi } from "./tempi";
 
@@ -47,13 +48,14 @@ function cose(i: Istante): Cosa[] {
 }
 const VICINO = [X + SACCO.dx - 20, 1330 + SACCO.dy, 3.6] as const;
 const Q = quadro("meraviglia", [testaDi("rocco", 2600, AL_MERCATO)], { verso: -1, testa: 0.42, stringe: 1.08 });
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_varco",
     fondale: fondaleFilm("ep11", "s05"),
     cielo: 3,
     mondoDa: 475,
     peso: true,
+    terreno: true,
     tagli: [
       { fino: PRIMO, primoPiano: false },
       { fino: ALTRO, fuoco: "figure", primoPiano: false },
@@ -78,4 +80,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "rocco", gesto: "capisce", su: "quello che porta", dopo: 0.2 }], vita: { mulo: 0.6 } },
-);
+));

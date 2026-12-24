@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { cammino, gira, mulo } from "./comune";
 import { tempi } from "./tempi";
 
@@ -21,13 +22,14 @@ function attori(i: Istante): Attore[] {
   const m = cammino("mulo", t, VA, T.durata - VA + 6, -1500);
   return [mulo(i, X + m.dx, TERRA, { basto: 0, yaw: lerp(1.1, -1.2, volta), testaYaw: lerp(1.05, -1.2, rampa(t, SI_VOLTA - 0.1, SI_VOLTA + 1.1)), testaPitch: -0.02, collo: 0.25 * volta, inchino: giu, orecchie: [0.05, 0.05], ...gira(t, SI_VOLTA + 0.1, SI_VOLTA + 1.5, m.posa) })];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte",
     fondale: fondaleFilm("ep11", "s19"),
     cielo: 4,
     mondoDa: 710,
     peso: true,
+    terreno: true,
     tagli: [{ fino: VICINO, primoPiano: false }, { fino: SI_VOLTA, primoPiano: false, sfuma: 1 }, { fino: 99, primoPiano: false, sfuma: 0.8 }],
     camera: (i) => respiro(perTaglio(i, [
       { da: [2820, 890, 0.64], a: [2820, 890, 0.66], morbida: true },
@@ -40,4 +42,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: 0.4 },
-);
+), { quanto: 0.4 });

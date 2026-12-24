@@ -6,6 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { rocco, vaETorna, zara } from "./duello";
 import { tempi } from "../../ep11/cel/tempi";
@@ -36,13 +37,14 @@ function attori(i: Istante): Attore[] {
   ];
 }
 const Q = quadro("tenerezza", [testaDi("zara", Z.x, Z.y)], { verso: 1, testa: 0.34 });
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "valico",
     fondale: fondaleFilm("ep12", "s03"),
     cielo: 2,
     mondoDa: 845,
     peso: true,
+    terreno: true,
     tagli: [{ fino: ASPETTA, primoPiano: false }, { fino: GUARDA, primoPiano: false }, { fino: PASSI, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     // lei non la si lascia mai: è lui che va
     camera: (i) => respiro(perTaglio(i, [
@@ -56,4 +58,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "zara", gesto: "tenerezza", su: "Guardarlo andare", dopo: 1.2 }] },
-);
+));

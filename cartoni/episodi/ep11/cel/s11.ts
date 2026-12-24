@@ -7,6 +7,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { LUCI } from "../../../cel/motore/luci";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { artiglio, cammino, limone, mulo, rocco } from "./comune";
 import { tempi } from "./tempi";
 
@@ -33,13 +34,14 @@ function attori(i: Istante): Attore[] {
   const su = rampa(t, ALZA, ALZA + 0.55);
   return [mulo(i, MULO.x, MULO.y, { yaw: 0.35, testaYaw: 0.08, testaPitch: lerp(0.42, 0.02, su), gy: lerp(0.8, 0, su), gx: 0.1 * su, triste: 0.7 * su, pup: lerp(0.44, 0.54, su), orecchie: [lerp(0.25, 0.08, su), lerp(0.25, 0.08, su)] })];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_varco",
     fondale: fondaleFilm("ep11", "s11"),
     cielo: 3,
     mondoDa: 570,
     peso: true,
+    terreno: true,
     tagli: [
       { fino: NOTTE, fuoco: "figure", primoPiano: false },
       { fino: LUI, primoPiano: false, luogo: "argine", fondale: "notteLuna", sfuma: 0.45 },
@@ -57,4 +59,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "mulo", gesto: "capisce", su: "gli occhi", dopo: 0.5 }], vita: { mulo: 0.6 } },
-);
+));

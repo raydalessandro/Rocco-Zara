@@ -66,6 +66,7 @@ export const regia: Regia = recita(
     cielo: 3,
     mondoDa: 626,
     peso: true,
+    terreno: true,
     tagli: [
       { fino: SCUSA, primoPiano: false },
       { fino: DOPO, fuoco: "figure", primoPiano: false },

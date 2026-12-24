@@ -5,6 +5,7 @@ import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { bissa, davanti, limone, mastino, mercante, mulo, rocco, zara } from "./comune";
 import { tempi } from "./tempi";
 
@@ -47,13 +48,14 @@ function cose(i: Istante): Cosa[] {
   return [segno(0, a), segno(1, b), davanti("stilo", { x: x - 60 * via, y: lerp(TERRA + FAGOTTI[0].dy, TERRA + FAGOTTI[1].dy, v) + p.dy - 26 * Math.sin(Math.PI * v) + 70 * via - 60 * (1 - rampa(t, PRIMO - 0.3, PRIMO + 0.1)), angolo: -0.6, scala: 0.8 })];
 }
 const STRETTO = PRIMO - 0.35;
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_varco",
     fondale: fondaleFilm("ep11", "s14"),
     cielo: 3,
     mondoDa: 612,
     peso: true,
+    terreno: true,
     tagli: [
       { fino: STRETTO, fuoco: "figure", primoPiano: false },
       { fino: LUI, fuoco: "figure", primoPiano: false },
@@ -72,4 +74,4 @@ export const regia: Regia = recita(
     cose,
   },
   { gesti: [{ chi: "zara", gesto: "sollievo", su: "Lo fece", dopo: 0.8, forza: 0.35 }], vita: { mulo: 0.4 } },
-);
+));

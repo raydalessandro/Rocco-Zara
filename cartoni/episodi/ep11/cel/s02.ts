@@ -36,6 +36,7 @@ export const regia: Regia = recita(
     fondale: fondaleFilm("ep11", "s02"),
     mondoDa: 424,
     peso: true,
+    terreno: true,
     tagli: [
       { fino: ALTO, primoPiano: false },
       { fino: LEI, primoPiano: false, luogo: "anguicorte_alto", sfuma: 0.8 },

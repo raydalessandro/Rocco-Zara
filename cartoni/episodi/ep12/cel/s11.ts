@@ -21,7 +21,7 @@ function attori(i: Istante): Attore[] {
   if (n === 3) return [zara(i, FUORI.x, FUORI.y, { yaw: 0.75, testaYaw: 0.7, testaPitch: -0.08, resp: 0, orecchie: [0.05, 0.05], sorriso: -0.25, pup: 0.62, coda: 0 })];
   const m = cammino("mastino", t, -1, FIATI - 0.5, 420);
   const volta = rampa(t, FIATI - 1.6, FIATI - 0.1);
-  const cane = n === 0 ? lui(i, MX - 400 + m.dx, Y, { yaw: lerp(1.1, -0.9, volta), testaYaw: lerp(1, -1, volta), testaPitch: 0.06, ...gira(t, FIATI - 1.6, FIATI - 0.1, m.posa, 12.6) }) : lui(i, MX, Y, { resp: 1.4 * Math.sin(t * 2.4) });
+  const cane = n === 0 ? lui(i, MX - 400 + m.dx, Y, { yaw: lerp(1.1, -0.9, volta), testaYaw: lerp(1, -1, volta), testaPitch: 0.06, ...gira(t, FIATI - 1.6, FIATI - 0.1, m.posa) }) : lui(i, MX, Y, { resp: 1.4 * Math.sin(t * 2.4) });
   return [cane, rocco(i, RX - 60, Y, { ...ASPETTA, testaYaw: 0.75, testaPitch: 0.18, resp: 1.4 * Math.sin(t * 2.4) })];
 }
 function cose(i: Istante): Cosa[] {
@@ -38,6 +38,7 @@ export const regia: Regia = recita(
     cielo: 4,
     mondoDa: 1030,
     peso: true,
+    terreno: true,
     tagli: [{ fino: FIATI, primoPiano: false }, { fino: ALTO, primoPiano: false }, { fino: LEI, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [
       { da: [4000, 940, 0.68], a: [4000, 940, 0.68] },

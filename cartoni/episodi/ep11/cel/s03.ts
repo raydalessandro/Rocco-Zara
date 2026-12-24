@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { cammino, gira, limone, mastino, mulo } from "./comune";
 import { tempi } from "./tempi";
 
@@ -33,13 +34,14 @@ function attori(i: Istante): Attore[] {
     mastino(i, 3690 + arriva.dx + via.dx, TERRA + 60, { seme: 1, yaw: lerp(-1.25, 1.25, giro), testaYaw: lerp(-1.2, 1.2, giro), testaPitch: -0.08, ...gira(t, BASTA, BASTA + 0.8, t < BASTA ? arriva.posa : via.posa) }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_varco",
     fondale: fondaleFilm("ep11", "s03"),
     cielo: 3,
     mondoDa: 440,
     peso: true,
+    terreno: true,
     tagli: [{ fino: VICINO, primoPiano: false }, { fino: DAVANTI, fuoco: "figure", primoPiano: false, sfuma: 0.8 }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [
       { da: [2620, 920, 0.62], a: [2500, 920, 0.65], morbida: true },
@@ -51,4 +53,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: 0.7 },
-);
+), { quanto: 0.6 });

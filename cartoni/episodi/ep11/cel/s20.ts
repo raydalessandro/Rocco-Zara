@@ -19,6 +19,7 @@ export const regia: Regia = recita(
     cielo: 3,
     mondoDa: 740,
     peso: true,
+    terreno: true,
     tagli: [{ fino: STRETTO, primoPiano: false }, { fino: 99, primoPiano: false, sfuma: 1 }],
     camera: (i) => respiro(perTaglio(i, [{ da: CAMPO, a: CAMPO }, { da: VICINO, a: VICINO }]), i.mondo),
     luce: (i) => luceFilm("ep11", "s20", i.t / i.durata),

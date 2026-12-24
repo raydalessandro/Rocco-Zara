@@ -21,6 +21,7 @@ export const regia: Regia = popola(recita(
     cielo: 5,
     mondoDa: 1205,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 99, primoPiano: false }],
     // dalle canne all'acqua, piano; poi si resta
     camera: (i) => {

@@ -6,6 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { alPasso, mercante, rocco, va, vaETorna, zara } from "./comune";
 import { tempi } from "./tempi";
 
@@ -39,13 +40,14 @@ function attori(i: Istante): Attore[] {
     zara(i, 3660 + z.d, TERRA + 70, { ...alPasso(z, 1.2), orecchie: [0.05, 0.05] }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_lontana",
     fondale: fondaleFilm("ep11", "s18"),
     cielo: 1,
     mondoDa: 690,
     peso: true,
+    terreno: true,
     tagli: [
       { fino: T.quando("Il tuo silenzio") - 0.35, primoPiano: false },
       { fino: LUI, fuoco: "figure", primoPiano: false },
@@ -64,4 +66,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "mercante", gesto: "malinconia", su: "pagato meglio", dopo: 0.8 }] },
-);
+), { quanto: 0.25 });

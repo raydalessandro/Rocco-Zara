@@ -11,6 +11,7 @@ export const regia: Regia = {
   cielo: 3,
   mondoDa: 754,
   peso: true,
+  terreno: true,
   tagli: [{ fino: 99, primoPiano: false }],
   camera: () => ({ x: VICINO[0], y: VICINO[1], z: VICINO[2] }),
   luce: () => luceFilm("ep11", "s20", 1),

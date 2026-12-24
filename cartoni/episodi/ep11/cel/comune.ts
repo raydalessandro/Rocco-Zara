@@ -13,7 +13,7 @@ import type { PosaSerpe } from "../../../cel/cast/biscia/corpo";
 import { LUCE_GELO } from "../../../cel/luoghi/forterocca/comune/fuochi";
 import type { Attore, Cosa, Istante, Luce } from "../../../cel/motore/contratti";
 import { luceFilm } from "../../../film/colori";
-import { batti, clamp, ondeggia, rampa } from "../../../cel/motore/numeri";
+import { batti, clamp, ondeggia, rampa, TAU } from "../../../cel/motore/numeri";
 import { va } from "../../ep03/cel/comune";
 
 export { alPasso, rocco, va, zara } from "../../ep03/cel/comune";
@@ -70,11 +70,11 @@ export function scatti(chi: keyof typeof FALCATE, t: number, da: number, ogni: n
 }
 /**
  * Chi si volta da fermo lo fa a passetti: le zampe si staccano invece di scivolare in tondo. Da `a` a `b`; se intanto
- * comincia a camminare, vince la camminata (`cammina`).
+ * comincia a camminare, vince la camminata (`cammina`). `quanti` sono i giri di passo.
  */
 export function gira(t: number, a: number, b: number, cammina: { passo: number; ampiezza: number }, quanti = 2): { passo: number; ampiezza: number } {
   const forza = 0.45 * vaETorna(t, a, a + 0.2, b - 0.2, b);
-  return cammina.ampiezza > 0.02 || forza === 0 ? cammina : { passo: quanti * clamp((t - a) / (b - a)), ampiezza: forza };
+  return cammina.ampiezza > 0.02 || forza === 0 ? cammina : { passo: quanti * TAU * clamp((t - a) / (b - a)), ampiezza: forza };
 }
 /** Sale fra a e b, resta, scende fra c e d. */
 export const vaETorna = (t: number, a: number, b: number, c: number, d: number): number => rampa(t, a, b) * (1 - rampa(t, c, d));

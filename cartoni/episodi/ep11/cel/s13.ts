@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { artiglio, bissa, bue, bufalo, cammino, corte, limone, mastino, mercante, mulo, va } from "./comune";
 import { POSTI } from "./s04";
 import { tempi } from "./tempi";
@@ -43,13 +44,14 @@ function attori(i: Istante): Attore[] {
     mastino(i, 3360 - 1150 + corsa.dx, 1450, { seme: 2, yaw: 1.15, testaYaw: 1.05, ...corsa.posa, rabbia: 0.3 }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "anguicorte_mercato_grande",
     fondale: fondaleFilm("ep11", "s13"),
     cielo: 3,
     mondoDa: 600,
     peso: true,
+    terreno: true,
     tagli: [{ fino: LARGA, primoPiano: false }, { fino: FALCO, primoPiano: false }, { fino: TUTTE, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [
       { da: [LEI - 60, TERRA - 190, 1.5], a: [LEI, TERRA - 190, 1.6], morbida: true },
@@ -62,4 +64,4 @@ export const regia: Regia = recita(
     attori,
   },
   { vita: { biscia: 0.2 } },
-);
+));

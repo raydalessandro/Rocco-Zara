@@ -38,6 +38,7 @@ export const regia: Regia = recita(
     cielo: 4,
     mondoDa: 1006,
     peso: true,
+    terreno: true,
     tagli: [{ fino: PASSO, primoPiano: false }, { fino: LEI, primoPiano: false }, { fino: 99, primoPiano: false }],
     // come s08, più vicino e più basso
     camera: (i) => scossa(respiro(perTaglio(i, [
