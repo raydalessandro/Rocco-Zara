@@ -89,3 +89,5 @@ Corrette nelle regie, ancora da rigirare a grandezza piena nella rigenerazione u
 - **s14 (I2)**: l'indomani Zara si ferma un passo prima: il suo muso e quello di Rocco non si toccano più.
 - **s21 (I3)**: sull'involto c'è solo Zara, senza Rocco e la gazza tagliati dai bordi; il lago comincia senza la gazza.
 - **s23, s24 (O8)**: Zara tiene l'involto e la tracolla anche mentre la corda è sulla pietra, come in s07.
+- **s21, s22 (S6)**: Zara sta un poco più a sinistra, il muso di Rocco non le tocca l'orecchio. In s21 via l'ombra delle zampe
+  di Rocco, che cadeva sulle canne davanti; resta la sua ombra a terra. La gazza che resiste è inquadrata un poco più a sinistra.

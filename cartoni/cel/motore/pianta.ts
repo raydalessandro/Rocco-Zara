@@ -20,8 +20,13 @@ export interface Posata {
   peso: PesoFigura;
 }
 
-/** Oltre questa distanza dal terreno del luogo non è a terra: come in peso.ts. */
+/** Più in alto di così sul terreno del luogo non è a terra: sta su un ramo, in barca, in volo. */
 const VICINO = 150;
+/** Più avanti di così non è a terra: il suolo viene verso di noi per un bel pezzo, l'acqua profonda no. */
+const DAVANTI = 330;
+/** Sta sul terreno chi ha la y a `scarto` px da quella del luogo (sopra è meno di zero)? */
+export const vicino = (scarto: number, posa: object): boolean =>
+  scarto > -VICINO && scarto < ((posa as { acqua?: number }).acqua ? VICINO : DAVANTI);
 /** Da quanto carico in su una zampa regge. */
 const REGGE = 0.95;
 /** Quanto una zampa può restare indietro o avanti rispetto al suo passo (unità del pupazzo): oltre, fa un passetto. */
@@ -114,7 +119,7 @@ export function posata(ff: readonly Fotogramma[], attori: readonly Attore[], T: 
   const scarti = attori.map((a) => a.y - terra(posto(a.x, tratti)));
   /** quanto più avanti o più indietro del terreno del luogo sta (la profondità): sempre quella */
   const davanti = mediana(scarti);
-  if (Math.abs(davanti) >= VICINO && !attori[0].appoggia) return undefined;
+  if (!vicino(davanti, attori[0].posa) && !attori[0].appoggia) return undefined;
 
   const scala = attori.map((a) => p.scala * (a.scala ?? 1));
   const metti = (a: Attore, piante: PosaBase["piante"]): Attore => ({ ...a, posa: { ...a.posa, piante } });

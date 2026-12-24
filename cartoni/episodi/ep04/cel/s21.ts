@@ -1,10 +1,11 @@
 // s21 · Zara andò (p.15): davanti, di pietra in pietra, senza un suono. Dietro, la fila si muove di nuovo, tutta.
+import { luogo as rivalba } from "../../../cel/luoghi/rivalba";
 import { passoZara } from "../../../cel/cast/zara/posa";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante } from "../../../cel/motore/contratti";
 import { mescolaLuce, LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { gira, type Attore, portatrice, quando, scena, sullaFila, zaraFerma } from "./comune";
+import { gira, type Attore, portatrice, quando, scena, zaraFerma } from "./comune";
 
 const { durata, b } = scena("s21");
 const [ando, dietro] = b;
@@ -16,8 +17,7 @@ const X0 = 1620;
 const strada = (t: number) => V * Math.max(0, t - ando.da - 0.1) * rampa(t, ando.da - 0.4, ando.da + 1.2);
 
 function zara(i: Istante, x: number, percorsa: number): Attore {
-  const { y, volo, piega } = sullaFila(x);
-  return { chi: "zara", x, y: y + 4, appoggia: volo === 0, posa: { ...zaraFerma(i, 1, [ando.a + 1.2, 6.8]), yaw: 1.1, testaYaw: 1, testaPitch: 0.1 - 0.12 * volo, schiaccia: 0.25 * piega, leggero: 1, passo: passoZara(percorsa / 0.89, 0, 1) + 0.01, coda: 0.45, orecchie: [-0.12, -0.12], pup: 0.5 } };
+  return { chi: "zara", x, y: rivalba.terra(x) + 4, posa: { ...zaraFerma(i, 1, [ando.a + 1.2, 6.8]), yaw: 1.1, testaYaw: 1, testaPitch: 0.1, leggero: 1, passo: passoZara(percorsa / 0.89, 0, 1) + 0.01, coda: 0.45, orecchie: [-0.12, -0.12], pup: 0.5 } };
 }
 
 export const regia = gira("s21", {
@@ -48,8 +48,7 @@ export const regia = gira("s21", {
     // l'ultimo: la piccola col fratellino. Il peso, poi la zampa
     const d = 118 * (t - ULTIMO);
     const x = 4000 + d;
-    const { y } = sullaFila(x);
     const p = portatrice(i, x, 4000, { seme: 8, porta: "cucciolo" });
-    return [{ ...p, y, scala: 0.6, posa: { ...p.posa, piccola: 1, corsa: 0, leggero: 1, passo: passoZara(d / 0.91 / 0.6, 0, 1) + 0.01, sorriso: 0.5 } }];
+    return [{ ...p, scala: 0.6, posa: { ...p.posa, piccola: 1, corsa: 0, leggero: 1, passo: passoZara(d / 0.91 / 0.6, 0, 1) + 0.01, sorriso: 0.5 } }];
   },
 }, { luce: (film, i) => mescolaLuce(film, LUCI.albaFredda, 0.3 * rampa(i.t, ULTIMO - 2, durata)) });
