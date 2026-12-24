@@ -38,7 +38,7 @@ export const AL_CIELO = verso(POSE.cornoAlCielo);
 export function carica(t: number, { da, urto, x0 = MX + 950, x1 = URTO_X }: { da: number; urto: number; x0?: number; x1?: number }): { x: number; posa: PosaMastino; u: number } {
   const u = clamp((t - da) / (urto - da));
   const d = Math.pow(u, 1.55) * (x0 - x1);
-  return { x: x0 - d, u, posa: { carica: rampa(t, da - 0.9, da - 0.1), passo: u > 0 && u < 1 ? passoDi(d, FALCATA_MASTINO * 1.7) : 0, ampiezza: clamp(u * 6), rabbia: 0.5 } };
+  return { x: x0 - d, u, posa: { carica: rampa(t, da - 0.9, da - 0.1), passo: u > 0 && u < 1 ? passoDi(d, FALCATA_MASTINO * 0.85) : 0, ampiezza: clamp(u * 6), rabbia: 0.5 } };
 }
 /** Il bianco dell'urto: copre tutto e poi si apre piano. */
 export const bianco = (t: number, da: number, tiene: number, apre: number, forza = 0.96) => ({
