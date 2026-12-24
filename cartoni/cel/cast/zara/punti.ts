@@ -6,7 +6,7 @@ import { scheletro } from "./scheletro";
 
 export const punti: Punti<PosaZara> = ({ x, y, s, t }, posa) => {
   const O = scheletro(posa, t);
-  const V = vista(x, y, s, posa.yaw ?? 0.62);
+  const V = vista(x, y, s, posa.yaw ?? 0.62, posa.occhio);
   const q = (p: readonly number[]): readonly [number, number] => {
     const [a, b] = V.pro([p[0], p[1], p[2]]);
     return [a, b];

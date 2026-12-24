@@ -1,0 +1,172 @@
+{
+ "voce": "sibilia",
+ "stato": "definitiva",
+ "impronta": "e1bf9f8a",
+ "clip": {
+  "s01/0/0": {
+   "testo": "Il mercato dell'Orlo suonava prima di vedersi: richiami corti, sacche trascinate.",
+   "durata": 4.56,
+   "file": "s01-0-0.ogg"
+  },
+  "s02/0/0": {
+   "testo": "Una gazza e un ratto facevano finta di niente così forte che si vedeva da lontano.",
+   "durata": 4.08,
+   "file": "s02-0-0.ogg"
+  },
+  "s04/0/0": {
+   "testo": "Lo scambio doveva avvenire al banco delle castagne. Dall'altra parte c'era una biscia, con l'aria di chi non compra mai castagne.",
+   "durata": 6.96,
+   "file": "s04-0-0.ogg"
+  },
+  "s05/1/0": {
+   "testo": "La slitta prese la pietra sbagliata al momento giusto.",
+   "durata": 3.04,
+   "file": "s05-1-0.ogg"
+  },
+  "s06/0/0": {
+   "testo": "Tre sacche identiche rotolarono tra i banchi. Una prese il sole e mandò un lampo.",
+   "durata": 4.48,
+   "file": "s06-0-0.ogg"
+  },
+  "s07/1/0": {
+   "testo": "Cècca mollò la sua sacca e si buttò sul lampo.",
+   "durata": 2.72,
+   "file": "s07-1-0.ogg"
+  },
+  "s07/2/0": {
+   "testo": "E Sòrcio, da professionista, si sedette fiero sulla refurtiva. Quella sbagliata.",
+   "durata": 4.48,
+   "file": "s07-2-0.ogg"
+  },
+  "s08/0/0": {
+   "testo": "Sulle creste funziona così: ogni rumore torna.",
+   "durata": 3.12,
+   "file": "s08-0-0.ogg"
+  },
+  "s08/1/0": {
+   "testo": "Lo sanno gli stambecchi, che non si voltano mai al primo colpo, e lo imparano i forestieri, che si voltano due volte.",
+   "durata": 6.24,
+   "file": "s08-1-0.ogg"
+  },
+  "s08/2/0": {
+   "testo": "Rocco si voltò due volte.",
+   "durata": 1.6,
+   "file": "s08-2-0.ogg"
+  },
+  "s10/0/0": {
+   "testo": "Nessuno lo ringraziò. Nessuno lo sgridò nemmeno, che era peggio.",
+   "durata": 4.16,
+   "file": "s10-0-0.ogg"
+  },
+  "s10/1/0": {
+   "testo": "Rocco lo guardò, e gli venne da tenerlo d'occhio. Non per sospetto. Per compagnia.",
+   "durata": 3.92,
+   "file": "s10-1-0.ogg"
+  },
+  "s11/0/0": {
+   "testo": "Da sopra, il mercato era un gioco di sacche.",
+   "durata": 2.24,
+   "file": "s11-0-0.ogg"
+  },
+  "s11/1/0": {
+   "testo": "La terza, quella vera, era finita sotto il banco grande, a due passi dall'ombra di Rocco.",
+   "durata": 5.52,
+   "file": "s11-1-0.ogg"
+  },
+  "s11/2/0": {
+   "testo": "Il come si era trovato da solo.",
+   "durata": 1.6,
+   "file": "s11-2-0.ogg"
+  },
+  "s12/1/0": {
+   "testo": "Rocco fece l'unica cosa che sapeva fare senza rompere niente: restò dov'era, grande.",
+   "durata": 4.8,
+   "file": "s12-1-0.ogg"
+  },
+  "s14/1/0": {
+   "testo": "Strillò lo scoiattolo, che non sapeva cosa.",
+   "durata": 2.96,
+   "file": "s14-1-0.ogg"
+  },
+  "s15/0/0": {
+   "testo": "Dentro, avvolta stretta, c'era la scaglia del fuoco dei Laghi.",
+   "durata": 3.36,
+   "file": "s15-0-0.ogg"
+  },
+  "s15/1/0": {
+   "testo": "Il mercato fece il silenzio dei mercati, che dura poco e pesa tanto.",
+   "durata": 3.417,
+   "file": "s15-1-0.ogg"
+  },
+  "s16/0/0": {
+   "testo": "E Cècca e Sòrcio, dall'altro lato della piazza, cominciarono a camminare all'indietro con naturalezza.",
+   "durata": 5.263,
+   "file": "s16-0-0.ogg"
+  },
+  "s17/0/0": {
+   "testo": "Due forestieri potevano dire molte cose, e non ne dissero quasi nessuna.",
+   "durata": 3.55,
+   "file": "s17-0-0.ogg"
+  },
+  "s18/0/0": {
+   "testo": "Sòrcio non era arrivato lontano.",
+   "durata": 1.92,
+   "file": "s18-0-0.ogg"
+  },
+  "s18/1/0": {
+   "testo": "Lo trovarono in fila con la merce, immobile, il cordoncino del conto tra i denti.",
+   "durata": 4.48,
+   "file": "s18-1-0.ogg"
+  },
+  "s19/0/0": {
+   "testo": "Lo sbatterono fuori dal mercato con la dignità che restava, cioè poca.",
+   "durata": 3.6,
+   "file": "s19-0-0.ogg"
+  },
+  "s20/0/0": {
+   "testo": "La piazza festeggiò come festeggiano le creste: un evviva corto, e poi l'eco che lo riporta, raddoppiato.",
+   "durata": 5.84,
+   "file": "s20-0-0.ogg"
+  },
+  "s20/1/0": {
+   "testo": "Così ogni gioia, quassù, viene applaudita due volte, la seconda dall'acqua.",
+   "durata": 3.918,
+   "file": "s20-1-0.ogg"
+  },
+  "s21/0/0": {
+   "testo": "La Leonessa guardò i forestieri, la sacca, lo scoiattolo. Poi si annodò un nodino piccolo sul cordone, di quelli che si fanno per ricordare.",
+   "durata": 8.16,
+   "file": "s21-0-0.ogg"
+  },
+  "s21/1/0": {
+   "testo": "Non disse niente. Ma il nodo restò.",
+   "durata": 1.92,
+   "file": "s21-1-0.ogg"
+  },
+  "s22/1/0": {
+   "testo": "Era la prima volta, in tutta la sua vita di aiutante, che qualcuno lo festeggiava.",
+   "durata": 4.16,
+   "file": "s22-1-0.ogg"
+  },
+  "s22/2/0": {
+   "testo": "Non capiva cosa avesse fatto di giusto. Nessuno glielo spiegò, perché certe gioie funzionano solo intere.",
+   "durata": 5.76,
+   "file": "s22-2-0.ogg"
+  },
+  "s22/3/0": {
+   "testo": "Lo scoiattolo smise di chiedere, e si godette l'eco.",
+   "durata": 2.8,
+   "file": "s22-3-0.ogg"
+  },
+  "s23/0/0": {
+   "testo": "Il pegno partì l'indomani all'alba: la scaglia tornava a casa.",
+   "durata": 3.2,
+   "file": "s23-0-0.ogg"
+  },
+  "s24/2/0": {
+   "testo": "Il momento alto durò fin lì.",
+   "durata": 1.76,
+   "file": "s24-2-0.ogg"
+  }
+ }
+}
