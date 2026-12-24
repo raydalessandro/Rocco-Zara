@@ -12,6 +12,7 @@ Ogni luogo deve sembrare un posto dove si può tornare.
 - Un luogo ha `misura`, `terra(x)`, strati per parallasse e, se serve, quello che si muove davanti alle zampe. I
   fondali sono dipinti e più quieti delle figure: il posto dei personaggi resta libero e leggibile.
 - Ogni luogo dipinge le ore che servono (`dipingi(luce)`): una notte non è un giorno scurito.
+- **Un luogo in volume** si fa solo per le scene in cui la camera gira (`docs/CINEPRESA.md`, «Quando no»). Deve somigliare a quello dipinto accanto: si mettono vicini due fermi.
 - Il meteo è fisico: la pioggia bagna, il vento muove tutto dalla stessa parte.
 - Un inserto prende solo dati, compreso il suo tempo (`u`, secondi dall'evento). I macro sono disegnati per la
   distanza da cui si guardano.
