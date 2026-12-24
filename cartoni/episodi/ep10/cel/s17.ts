@@ -16,9 +16,9 @@ function attori(i: Istante): Attore[] {
   const m = va(t, -1, 9, 3300);
   return [
     zolla(i, 3750, 1290, { yaw: -0.95, testaYaw: -0.85, collo: -0.5, testaPitch: 0.26, chiuso: 0.45, gx: -0.3, gy: 0.6 }),
-    rocco(i, 2700, 1360, { yaw: 0.95, testaYaw: 0.9, testaPitch: 0.26, gy: 0.5, chiuso: 0.12, sorriso: 0.1 }),
+    rocco(i, 2540, 1360, { yaw: 0.95, testaYaw: 0.9, testaPitch: 0.26, gy: 0.5, chiuso: 0.12, sorriso: 0.1 }),
     // il muso a terra, annusa e gira
-    zara(i, 1650 + m.d, CERCHIO.y + 150, { ...alPasso(m, 1.2), testaPitch: 0.34, gy: 0.6, gx: 0.3, pup: 0.55, orecchie: [-0.15, -0.15] }),
+    zara(i, 1530 + m.d, CERCHIO.y + 150, { ...alPasso(m, 1.2), testaPitch: 0.34, gy: 0.6, gx: 0.3, pup: 0.55, orecchie: [-0.15, -0.15] }),
   ];
 }
 export const regia: Regia = gira(T, {
