@@ -83,7 +83,9 @@ export interface Razza {
     /** dalla nuca al centro della testa, a terra e da ritto */
     su: readonly [P, P];
     /** l'orecchio: dove, quanto grande; `giu` 0…1 */
-    orecchio(b: Banco, d: number, giu: number): void;
+    orecchio(b: Banco, d: number, giu: number, quanto?: number): void;
+    /** sul set, passando davanti al cranio l'orecchio cresce dalla punta (`quanto` 0…1) invece di sfumare */
+    cresce?: boolean;
     sagoma?(F: Forma, b: Banco): void;
     dipingi(c: CanvasRenderingContext2D, b: Banco): void;
     /** bocca e naso: quota, profondità, larghezza */
@@ -398,7 +400,7 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
     z: diSpalle ? 0.2 : vede([0, 0, 1]) < -0.35 && (k < 0.5 || collo < -0.3 || china > 0.5) ? -80 : k > 0.5 && dove.some((p) => V.pro(p)[1] < H.pro([0, 40, 0])[1] && fondo(p) > 0) ? 58 : 90,
     fai: () => {
       const T = M.testa;
-      const orecchio = (d: number, su = pn) => T.orecchio(su === pn ? B : { ...B, pn: su }, d, orecchie[d < 0 ? 0 : 1] + 0.35 * triste);
+      const orecchio = (d: number, su = pn, quanto = 1) => T.orecchio(su === pn ? B : { ...B, pn: su }, d, orecchie[d < 0 ? 0 : 1] + 0.35 * triste, quanto);
       const avanti = (d: number) => passa(cambio(vede([d * 0.9, -0.2, -0.4]), 0.08, 0.32, 0.2, set));
       for (const d of [lon, -lon]) if (avanti(d).dietro) orecchio(d);
       const S = T.cranio.sfere;
@@ -448,7 +450,11 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
       };
       if (muso.dietro) musetto();
       pezzo(pn, F, { ...base, luce: [9 * NS, -10 * NS], deco: (c) => T.dipingi(c, B) });
-      for (const d of [lon, -lon]) velo(pn, avanti(d).sopra, (su) => orecchio(d, su));
+      for (const d of [lon, -lon]) {
+        const { sopra } = avanti(d);
+        if (!(set && T.cresce)) velo(pn, sopra, (su) => orecchio(d, su));
+        else if (sopra > 0) orecchio(d, pn, sopra);
+      }
       if (!oltre) velo(pn, muso.sopra, musetto);
       else if (vede([-lon * 0.7, 0, 0.7]) > 0.2) tratto(c, labbro(-lon).slice(1), w * 1.3, M.ink, [0.1, 0.1]);
       // gli occhi
