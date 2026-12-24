@@ -6,10 +6,10 @@ import type { Fotogramma, Luogo, NomeLuce, Penna } from "../../motore/contratti"
 import { contesto, tela } from "../../motore/inchiostro";
 import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../motore/numeri";
 import { pennellata, sfuma } from "../../motore/pittura";
-import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
-import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
-import { aria, cieloVivo } from "../soglia/comune/tempesta";
-import { tempoAria } from "../soglia/comune/vento";
+import { dipingiCielo, dipingiNuvole } from "../../attrezzi/mondo/cieli";
+import { TAVOLOZZE, tono } from "../../attrezzi/mondo/tavolozza";
+import { aria, cieloVivo } from "../../attrezzi/mondo/tempesta";
+import { tempoAria } from "../../attrezzi/mondo/vento";
 
 const W = 3400;
 const H = 1900;

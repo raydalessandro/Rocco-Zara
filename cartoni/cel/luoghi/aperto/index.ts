@@ -2,11 +2,11 @@
 
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { nebbia } from "../soglia/comune/lago";
-import { profilo } from "../soglia/comune/natura";
-import { prateria } from "../soglia/comune/prateria";
-import { erbaTranne } from "../soglia/comune/suolo";
-import { aria } from "../soglia/comune/tempesta";
+import { nebbia } from "../../attrezzi/mondo/lago";
+import { profilo } from "../../attrezzi/mondo/natura";
+import { prateria } from "../../attrezzi/mondo/prateria";
+import { erbaTranne } from "../../attrezzi/mondo/suolo";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { massoTondo } from "../vespro/comune/sassi";
 import { montagna } from "../forterocca/comune/monti";
 import { VERDI_CONCA } from "../forterocca/comune/strada";

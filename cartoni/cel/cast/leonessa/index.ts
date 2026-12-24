@@ -7,8 +7,8 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { tratto } from "../../motore/inchiostro";
 import { type P, curva, mix } from "../../motore/numeri";
-import { inVista } from "../lontra/attacchi";
-import type { Tubo, Vista } from "../zara/pelle";
+import { inVista } from "../../attrezzi/corpo/attacchi";
+import type { Tubo, Vista } from "../../attrezzi/corpo/pelle";
 import { type MantoFelino, felino } from "./corpo";
 import { type PosaFelino, SCALE } from "./posa";
 

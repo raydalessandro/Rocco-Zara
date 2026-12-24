@@ -1,7 +1,7 @@
 // Una soglia minore da vicino: il frammento murato, e la nuvola che piove all'insù (ep10 s12).
 import type { Luogo } from "../../motore/contratti";
 import { LATO, quadro } from "../anguicorte/comune/capovolta";
-import { aria } from "../soglia/comune/tempesta";
+import { aria } from "../../attrezzi/mondo/tempesta";
 
 export { LATO } from "../anguicorte/comune/capovolta";
 export const luogo: Luogo = {

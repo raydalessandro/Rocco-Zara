@@ -10,9 +10,9 @@ import { OR, PH, PW, type Oggetto, type Pianta, type Volume, ciuffo } from "../.
 import { chiarore, faville, fiamma } from "../forterocca/comune/fuochi";
 import { carico } from "../aperto/comune/carichi";
 import { PRIMAVERA, verde } from "../aperto/comune/distesa";
-import { dipingiNuvole } from "../soglia/comune/cieli";
-import { foschia } from "../soglia/comune/natura";
-import { TAVOLOZZE } from "../soglia/comune/tavolozza";
+import { dipingiNuvole } from "../../attrezzi/mondo/cieli";
+import { foschia } from "../../attrezzi/mondo/natura";
+import { TAVOLOZZE } from "../../attrezzi/mondo/tavolozza";
 import { luna } from "../vespro/comune/acqua";
 import { massoTondo } from "../vespro/comune/sassi";
 

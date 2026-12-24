@@ -7,9 +7,9 @@
 import type { Penna, Posto } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
-import { attacca, coda as codaDi, esce, oltreIlDorso, voltaOcchio } from "./attacchi";
+import { attacca, coda as codaDi, esce, oltreIlDorso, voltaOcchio } from "../../attrezzi/corpo/attacchi";
 import { Cranio, dueOssa } from "../lince/cranio";
-import { Tubo, ciuffo, sfera, vista, zona } from "../zara/pelle";
+import { Tubo, ciuffo, sfera, vista, zona } from "../../attrezzi/corpo/pelle";
 import { piede } from "../zara/scheletro";
 import { RIPOSO } from "./gesti";
 import type { PosaLontra } from "./posa";

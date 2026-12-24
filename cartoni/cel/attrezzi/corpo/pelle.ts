@@ -1,4 +1,4 @@
-// cartoni/cel/cast/zara/pelle.ts — la pelle sopra le ossa: tubi, strisce, ciuffi, attacchi.
+// cartoni/cel/attrezzi/corpo/pelle.ts — la pelle sopra le ossa: tubi, strisce, ciuffi, attacchi.
 //
 // Un tubo è una catena di sfere con una pelle che si può indicare per posto (u lungo il
 // corpo, a attorno). Le strisce sono pezzi di quella pelle: seguono il corpo in ogni posa,

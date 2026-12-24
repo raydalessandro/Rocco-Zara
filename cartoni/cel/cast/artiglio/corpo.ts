@@ -4,7 +4,7 @@ import type { Penna, Posto } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, type Terna, clamp, lerp, mix, palla, terna } from "../../motore/numeri";
 import { alaAperta } from "../cecca/ali";
-import { voltaOcchio } from "../lontra/attacchi";
+import { voltaOcchio } from "../../attrezzi/corpo/attacchi";
 import type { PosaUccello } from "./posa";
 
 export interface Livrea {

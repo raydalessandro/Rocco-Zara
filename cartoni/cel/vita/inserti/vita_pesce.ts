@@ -1,8 +1,8 @@
 // Un pesce che salta, lontano, e i cerchi che restano (docs/VITA.md). `u`: secondi dal salto.
-import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
-import { tratto } from "../motore/inchiostro";
-import { cerchi } from "../luoghi/soglia/comune/figurina";
-import { lontano } from "../vita/tinte";
+import type { Fotogramma, Inserto, Penna } from "../../motore/contratti";
+import { tratto } from "../../motore/inchiostro";
+import { cerchi } from "../../attrezzi/mondo/figurina";
+import { lontano } from "../tinte";
 
 export interface DatiVitaPesce {
   x: number;

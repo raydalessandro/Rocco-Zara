@@ -6,7 +6,7 @@
 import type { Inserto, Penna } from "../../motore/contratti";
 import { Forma, pezzo, segui, tratto } from "../../motore/inchiostro";
 import { type P, clamp, dado, lerp } from "../../motore/numeri";
-import { vista } from "../../cast/zara/pelle";
+import { vista } from "../../attrezzi/corpo/pelle";
 import { BRENTA, type DatiBarca, FETTE, type Lato, MEZZA, POPPA, orlo, remo, scafoDi, sullaBarca } from "./bordo";
 
 const LEGNO = { fuori: "#94683f", chiaro: "#c79a64", dentro: "#5d4130", fondo: "#77543a", remo: "#a8865c", ink: "#33221a", corda: "#b59a68" };

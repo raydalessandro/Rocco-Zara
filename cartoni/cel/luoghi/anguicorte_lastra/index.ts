@@ -1,7 +1,7 @@
 // La lastra del palazzo da vicino: liscia come acqua ferma (ep10 s18). I segni li fa uscire l'inserto `capovolta`.
 import type { Luogo } from "../../motore/contratti";
 import { LATO, quadro } from "../anguicorte/comune/capovolta";
-import { aria } from "../soglia/comune/tempesta";
+import { aria } from "../../attrezzi/mondo/tempesta";
 
 export { LATO } from "../anguicorte/comune/capovolta";
 export const luogo: Luogo = {

@@ -3,12 +3,12 @@
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { clamp } from "../../motore/numeri";
-import { ciuffi } from "../soglia/comune/ciuffi";
-import { nebbia } from "../soglia/comune/lago";
-import { alPiede, stendiErba } from "../soglia/comune/natura";
-import { colorePrato, prateria } from "../soglia/comune/prateria";
-import { erbaTranne } from "../soglia/comune/suolo";
-import { aria } from "../soglia/comune/tempesta";
+import { ciuffi } from "../../attrezzi/mondo/ciuffi";
+import { nebbia } from "../../attrezzi/mondo/lago";
+import { alPiede, stendiErba } from "../../attrezzi/mondo/natura";
+import { colorePrato, prateria } from "../../attrezzi/mondo/prateria";
+import { erbaTranne } from "../../attrezzi/mondo/suolo";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { type MassoTondo, massoTondo } from "../vespro/comune/sassi";
 import { type Citta, citta, cittaViva } from "./comune/citta";
 import { abetaia, fondoDeiMonti } from "./comune/monti";

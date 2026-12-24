@@ -1,9 +1,9 @@
 // L'airone cenerino fermo nell'acqua bassa (docs/VITA.md): sta, gira piano il collo, ogni tanto lo abbassa a guardare.
-import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
-import { tratto } from "../motore/inchiostro";
-import { lerp, rampa } from "../motore/numeri";
-import { tempoAria } from "../luoghi/soglia/comune/vento";
-import { lontano } from "../vita/tinte";
+import type { Fotogramma, Inserto, Penna } from "../../motore/contratti";
+import { tratto } from "../../motore/inchiostro";
+import { lerp, rampa } from "../../motore/numeri";
+import { tempoAria } from "../../attrezzi/mondo/vento";
+import { lontano } from "../tinte";
 
 export interface DatiVitaAirone {
   x: number;

@@ -2,8 +2,8 @@
 
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { acquaViva, nebbia } from "../soglia/comune/lago";
-import { aria } from "../soglia/comune/tempesta";
+import { acquaViva, nebbia } from "../../attrezzi/mondo/lago";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { sciaDiLuna } from "../vespro/comune/acqua";
 import { acquaVicina, fondoDelLago } from "../vespro/comune/base";
 

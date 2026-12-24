@@ -2,8 +2,8 @@
 // base del filo ci sfuma dentro), sta dietro e davanti alle zampe secondo dove è
 // piantata, si corica nel vento e si schiaccia sotto chi ci cammina.
 
-import type { Fotogramma, Penna } from "../../../motore/contratti";
-import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
+import type { Fotogramma, Penna } from "../../motore/contratti";
+import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../motore/numeri";
 import type { ColorePrato, Quota } from "./natura";
 import { piega, raffica, tempoAria } from "./vento";
 

@@ -8,7 +8,7 @@ import { type P, curva, dado, mix } from "../../motore/numeri";
 import { Cranio } from "../lince/cranio";
 import { type Banco, type Razza, baffi, orecchioTondo, tozzo } from "../orso/corpo";
 import type { PosaTozzo } from "../orso/posa";
-import { dritto, strisce, zona } from "../zara/pelle";
+import { dritto, strisce, zona } from "../../attrezzi/corpo/pelle";
 
 export interface PosaRiccio extends PosaTozzo {
   /** 1 = il capocorda, con le caviglie di legno sugli aculei */

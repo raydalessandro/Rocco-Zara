@@ -5,14 +5,14 @@ import type { Fotogramma, Luogo, NomeLuce, Penna } from "../../motore/contratti"
 import { contesto, tela } from "../../motore/inchiostro";
 import { clamp, dado, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { nebbia } from "../soglia/comune/lago";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { nebbia } from "../../attrezzi/mondo/lago";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { trave } from "../vespro/comune/legni";
 import { type Banco, banco } from "../forterocca/comune/banchi";
 import { INVERNO, distesa } from "../aperto/comune/distesa";
 import { crepa, frammento, gelata, muraglia, palazzo, profiloDiCitta, selciato } from "../anguicorte/comune/citta";
-import { fumo } from "../anguicorte/comune/fumo";
+import { fumo } from "../../attrezzi/mondo/fumo";
 
 const W = 6400;
 const H = 1800;

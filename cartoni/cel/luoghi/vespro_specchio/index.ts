@@ -5,11 +5,11 @@ import type { Fotogramma, Luogo, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { TAU, clamp, dado, lerp, mix } from "../../motore/numeri";
 import { pennellata, sfuma } from "../../motore/pittura";
-import { type Canneto, canneto, folto } from "../soglia/comune/canne";
-import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
-import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
-import { tempoAria } from "../soglia/comune/vento";
+import { type Canneto, canneto, folto } from "../../attrezzi/mondo/canne";
+import { dipingiCielo, dipingiNuvole } from "../../attrezzi/mondo/cieli";
+import { TAVOLOZZE, tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
+import { tempoAria } from "../../attrezzi/mondo/vento";
 import { acquaVespro } from "../vespro/comune/acqua";
 
 const W = 3600;

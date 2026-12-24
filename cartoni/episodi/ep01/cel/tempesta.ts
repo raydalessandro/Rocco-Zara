@@ -4,7 +4,7 @@
 import { ombraSotto } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import type { PosaZara } from "../../../cel/cast/zara/posa";
-import { conLampo, lampo } from "../../../cel/luoghi/soglia/comune/tempesta";
+import { conLampo, lampo } from "../../../cel/attrezzi/mondo/tempesta";
 import type { Attore, Istante, Luce, OmbraATerra } from "../../../cel/motore/contratti";
 import { LUCI } from "../../../cel/motore/luci";
 import { ondeggia } from "../../../cel/motore/numeri";

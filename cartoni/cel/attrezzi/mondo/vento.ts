@@ -1,7 +1,7 @@
-// Il vento della Soglia: lo stesso soffio muove erba, canne, acqua e pioggia.
+// Il vento: lo stesso soffio muove erba, canne, acqua e pioggia, in tutti i luoghi.
 
-import type { Fotogramma } from "../../../motore/contratti";
-import { clamp } from "../../../motore/numeri";
+import type { Fotogramma } from "../../motore/contratti";
+import { clamp } from "../../motore/numeri";
 
 /** Il tempo dell'aria a passo di disegno (12 al secondo), come i personaggi. */
 export const tempoAria = (f: Fotogramma): number => f.mondo - f.t + f.q;

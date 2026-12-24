@@ -5,8 +5,8 @@ import type { Luogo, NomeLuce } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { dado, mix, rgba } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { TAVOLOZZE, tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { gelata, muraglia, palazzo, selciato } from "../anguicorte/comune/citta";
 import { INVERNO, distesa } from "../aperto/comune/distesa";
 

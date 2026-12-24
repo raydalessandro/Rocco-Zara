@@ -11,9 +11,9 @@ import { pennellata } from "../../motore/pittura";
 import { OR, PH, PW, type Pianta, type Volume } from "../../set/mondo";
 import { montagna } from "../forterocca/comune/monti";
 import { fiocchi } from "../neve_antica/comune/neve";
-import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
-import { foschia } from "../soglia/comune/natura";
-import { tono } from "../soglia/comune/tavolozza";
+import { dipingiCielo, dipingiNuvole } from "../../attrezzi/mondo/cieli";
+import { foschia } from "../../attrezzi/mondo/natura";
+import { tono } from "../../attrezzi/mondo/tavolozza";
 import { CERCHIO } from "../valico";
 import { roccia } from "../valico/comune/roccia";
 

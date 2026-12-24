@@ -4,10 +4,10 @@ import type { Fotogramma, Luogo, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { type P, curva, dado, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { crepa, gelata, muraglia, selciato } from "../anguicorte/comune/citta";
-import { fumo } from "../anguicorte/comune/fumo";
+import { fumo } from "../../attrezzi/mondo/fumo";
 
 const W = 4000;
 const H = 1800;

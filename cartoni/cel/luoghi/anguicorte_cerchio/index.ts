@@ -4,7 +4,7 @@
 import type { Fotogramma, Luogo, NomeLuce, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, dado, liscio } from "../../motore/numeri";
-import { aria } from "../soglia/comune/tempesta";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { GRIGIA, crepa, gelata } from "../anguicorte/comune/citta";
 import { lastricato } from "../anguicorte/comune/lastre";
 

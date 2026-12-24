@@ -3,7 +3,7 @@
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
 import { type P, TAU, clamp, dado, lerp } from "../motore/numeri";
-import { cerchi } from "../luoghi/soglia/comune/figurina";
+import { cerchi } from "../attrezzi/mondo/figurina";
 
 export interface DatiSassetto {
   x0: number;

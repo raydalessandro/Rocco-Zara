@@ -4,8 +4,8 @@ import type { NomeLuce } from "../../../motore/contratti";
 import { contesto, tela } from "../../../motore/inchiostro";
 import { type P, TAU, clamp, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { type Quota, foschia, legno, profilo, sotto } from "../../soglia/comune/natura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
+import { type Quota, foschia, legno, profilo, sotto } from "../../../attrezzi/mondo/natura";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
 import { stendiAcqua, rimanda, rompi } from "./acqua";
 
 type C = CanvasRenderingContext2D;

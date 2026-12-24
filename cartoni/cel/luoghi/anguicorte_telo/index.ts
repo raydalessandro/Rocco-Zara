@@ -5,8 +5,8 @@ import type { Fotogramma, Luogo, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { clamp, dado, mix, rgba } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { dipingiCielo } from "../soglia/comune/cieli";
-import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
+import { dipingiCielo } from "../../attrezzi/mondo/cieli";
+import { TAVOLOZZE, tono } from "../../attrezzi/mondo/tavolozza";
 import { palazzo, profiloDiCitta, selciato } from "../anguicorte/comune/citta";
 
 const W = 3800;

@@ -8,8 +8,8 @@ import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostr
 import { type P, TAU, type Terna, clamp, lerp, liscio, mix, palla, terna } from "../../motore/numeri";
 import { affiora, cambio, daOcchio, passa, ternaNelSet, velo } from "../../motore/passaggio";
 import { dueOssa } from "../lince/cranio";
-import { coda as codaDi, inVista, oltreIlDorso, voltaOcchio } from "../lontra/attacchi";
-import { Tubo, type Vista, pezzoNascente, sfera, vista, zona } from "../zara/pelle";
+import { coda as codaDi, inVista, oltreIlDorso, voltaOcchio } from "../../attrezzi/corpo/attacchi";
+import { Tubo, type Vista, pezzoNascente, sfera, vista, zona } from "../../attrezzi/corpo/pelle";
 import type { PosaZoccoli } from "./posa";
 
 export interface RazzaZoccoli {

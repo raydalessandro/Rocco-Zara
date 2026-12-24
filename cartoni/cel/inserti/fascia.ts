@@ -4,7 +4,7 @@
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
 import { type P, TAU, clamp, lerp, liscio } from "../motore/numeri";
-import { ombretta } from "../luoghi/soglia/comune/figurina";
+import { ombretta } from "../attrezzi/mondo/figurina";
 
 export interface DatiFascia {
   x: number;

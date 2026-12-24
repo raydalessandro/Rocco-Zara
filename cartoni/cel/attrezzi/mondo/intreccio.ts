@@ -1,7 +1,7 @@
-// cartoni/cel/luoghi/soglia/comune/intreccio.ts — il nodo semplice, quello vero: un filo che passa sopra e
+// cartoni/cel/attrezzi/mondo/intreccio.ts — il nodo semplice, quello vero: un filo che passa sopra e
 // sotto sé stesso tre volte. Dice dove passa la corda, un pezzo alla volta, da quello che sta sotto a quello sopra.
 
-import { type P, clamp, lerp, liscio } from "../../../motore/numeri";
+import { type P, clamp, lerp, liscio } from "../../motore/numeri";
 
 export interface Intreccio {
   x: number;

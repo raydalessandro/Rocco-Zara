@@ -9,7 +9,7 @@ import { Forma, pezzo, tratto } from "../../motore/inchiostro";
 import { TAU, dado, palla } from "../../motore/numeri";
 import { type RazzaZoccoli, falcata, giroCollo, zoccoli } from "../montanaro/corpo";
 import type { PosaZoccoli } from "../montanaro/posa";
-import { sfera, zona } from "../zara/pelle";
+import { sfera, zona } from "../../attrezzi/corpo/pelle";
 
 export interface PosaMercante extends PosaZoccoli {
   mastica?: number;

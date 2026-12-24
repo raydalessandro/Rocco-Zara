@@ -4,7 +4,7 @@
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { clamp, dado } from "../../motore/numeri";
-import { aria } from "../soglia/comune/tempesta";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { type Banco, banco, cesta, rotolo } from "../forterocca/comune/banchi";
 import type { Citta } from "../forterocca/comune/citta";
 import { acquaDiConca, dietroLaConca, specchio } from "../forterocca/comune/conche";

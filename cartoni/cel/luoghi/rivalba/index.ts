@@ -3,8 +3,8 @@
 
 import type { Fotogramma, Luogo, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { acquaViva, nebbia } from "../soglia/comune/lago";
-import { aria } from "../soglia/comune/tempesta";
+import { acquaViva, nebbia } from "../../attrezzi/mondo/lago";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { conRiflesso, rompi, sciaDiLuna } from "../vespro/comune/acqua";
 import { acquaVicina, fondoDelLago } from "../vespro/comune/base";
 import { citta, colleDelleCoppelle } from "../vespro/comune/citta";

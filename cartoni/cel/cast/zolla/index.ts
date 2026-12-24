@@ -7,10 +7,10 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, type Terna, clamp, curva, curva3, dado, lerp, palla } from "../../motore/numeri";
-import { voltaOcchio } from "../lontra/attacchi";
+import { voltaOcchio } from "../../attrezzi/corpo/attacchi";
 import { type Banco, type RazzaZoccoli, falcata, zoccoli } from "../montanaro/corpo";
 import type { PosaZoccoli, Punto } from "../montanaro/posa";
-import { pezzoNascente } from "../zara/pelle";
+import { pezzoNascente } from "../../attrezzi/corpo/pelle";
 
 export interface PosaZolla extends PosaZoccoli {
   proboscide?: Punto;

@@ -1,7 +1,7 @@
 // Dove Zara tocca terra: le quattro zampe, e quello del corpo e della coda che ci si posa. Puro.
 import type { Appoggi } from "../../motore/contratti";
 import { clamp } from "../../motore/numeri";
-import { vista } from "./pelle";
+import { vista } from "../../attrezzi/corpo/pelle";
 import type { PosaZara } from "./posa";
 import { scheletro } from "./scheletro";
 

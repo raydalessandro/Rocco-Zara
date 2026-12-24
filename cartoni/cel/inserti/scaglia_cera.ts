@@ -4,7 +4,7 @@
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
 import { type P, clamp, curva, dado, lerp } from "../motore/numeri";
-import { foglio } from "../luoghi/soglia/comune/girata";
+import { foglio } from "../attrezzi/mondo/girata";
 import { stilo } from "./stilo";
 
 export interface DatiScagliaCera {

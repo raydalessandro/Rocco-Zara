@@ -4,12 +4,12 @@
 
 import type { Fotogramma, Luogo, NomeLuce, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { ciuffi } from "../soglia/comune/ciuffi";
-import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
+import { ciuffi } from "../../attrezzi/mondo/ciuffi";
+import { dipingiCielo, dipingiNuvole } from "../../attrezzi/mondo/cieli";
 import { dipingiLontano, lontanoVivo } from "../soglia/comune/lontano";
-import { type Masso, alPiede, stendiErba, masso, sottoI } from "../soglia/comune/natura";
-import { type Verdi, colorePrato, prateria } from "../soglia/comune/prateria";
-import { aria, cieloVivo } from "../soglia/comune/tempesta";
+import { type Masso, alPiede, stendiErba, masso, sottoI } from "../../attrezzi/mondo/natura";
+import { type Verdi, colorePrato, prateria } from "../../attrezzi/mondo/prateria";
+import { aria, cieloVivo } from "../../attrezzi/mondo/tempesta";
 
 const W = 5200;
 const H = 1900;

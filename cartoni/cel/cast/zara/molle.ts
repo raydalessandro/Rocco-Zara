@@ -1,6 +1,6 @@
 // Le parti molli di Zara: la coda, dall'attacco alla punta. Puro.
 import type { Molle } from "../../motore/contratti";
-import { vista } from "./pelle";
+import { vista } from "../../attrezzi/corpo/pelle";
 import type { PosaZara } from "./posa";
 import { scheletro } from "./scheletro";
 

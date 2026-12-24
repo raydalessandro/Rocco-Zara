@@ -1,6 +1,6 @@
 // La corrente che batte contro qualcosa di grosso (ep04): lingue d'acqua che salgono, ricadono, e le gocce.
 // Va nel piano "dietro" se l'acqua arriva da dietro la figura, "davanti" se le arriva addosso da qui.
-import { TAVOLOZZE } from "../luoghi/soglia/comune/tavolozza";
+import { TAVOLOZZE } from "../attrezzi/mondo/tavolozza";
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { Forma, tratto } from "../motore/inchiostro";
 import { type P, clamp, curva, dado, mix, rgba } from "../motore/numeri";

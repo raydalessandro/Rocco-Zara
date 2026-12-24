@@ -2,7 +2,7 @@
 // Anguicorte: aria tiepida nel freddo, non brilla. (x, y) è da dove esce; `forza` 0…1 lo fa cominciare piano.
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { clamp } from "../motore/numeri";
-import { fumo } from "../luoghi/anguicorte/comune/fumo";
+import { fumo } from "../attrezzi/mondo/fumo";
 
 export interface DatiFiloFumo {
   x: number;

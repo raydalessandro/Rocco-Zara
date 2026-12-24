@@ -4,7 +4,7 @@
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
 import { type P, curva, dado, lerp, mix } from "../motore/numeri";
-import { type Foglio, foglio } from "../luoghi/soglia/comune/girata";
+import { type Foglio, foglio } from "../attrezzi/mondo/girata";
 
 export type ChiAlto = "rocco" | "zara" | "zolla" | "cecca" | "biscia" | "gente";
 export interface DatiDallalto {

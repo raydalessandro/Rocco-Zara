@@ -1,7 +1,7 @@
 // Dove tocca terra una lince: le ossa sono di Zara, le misure quelle di lince/corpo.ts. Puro.
 import type { Appoggi } from "../../motore/contratti";
 import { clamp } from "../../motore/numeri";
-import { vista } from "../zara/pelle";
+import { vista } from "../../attrezzi/corpo/pelle";
 import { scheletro } from "../zara/scheletro";
 import type { PosaLince } from "./posa";
 

@@ -5,10 +5,10 @@ import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { type P, curva, dado, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { nebbia } from "../soglia/comune/lago";
-import { profilo } from "../soglia/comune/natura";
-import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { nebbia } from "../../attrezzi/mondo/lago";
+import { profilo } from "../../attrezzi/mondo/natura";
+import { TAVOLOZZE, tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { pianoDiRoccia } from "../orlo/comune/cresta";
 import { fondoDelMare } from "../orlo/comune/mare";
 

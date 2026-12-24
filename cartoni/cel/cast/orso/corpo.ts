@@ -10,8 +10,8 @@ import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostr
 import { type P, TAU, type Terna, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
 import { affiora as sale, cambio, daOcchio, passa, ternaNelSet, velo } from "../../motore/passaggio";
 import { Cranio, dueOssa } from "../lince/cranio";
-import { attacca, coda, esce, oltreIlDorso, spallaInVista, voltaOcchio } from "../lontra/attacchi";
-import { Tubo, type Vista, pezzoNascente, sfera, vista } from "../zara/pelle";
+import { attacca, coda, esce, oltreIlDorso, spallaInVista, voltaOcchio } from "../../attrezzi/corpo/attacchi";
+import { Tubo, type Vista, pezzoNascente, sfera, vista } from "../../attrezzi/corpo/pelle";
 import { piede } from "../zara/scheletro";
 import type { PosaTozzo } from "./posa";
 

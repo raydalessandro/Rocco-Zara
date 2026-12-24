@@ -3,7 +3,7 @@
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma } from "../motore/inchiostro";
 import { clamp } from "../motore/numeri";
-import { intreccio } from "../luoghi/soglia/comune/intreccio";
+import { intreccio } from "../attrezzi/mondo/intreccio";
 import { nodo, treccia } from "./corda";
 
 export interface DatiNodoPiatto {

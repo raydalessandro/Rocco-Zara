@@ -3,10 +3,10 @@
 import type { Fotogramma, NomeLuce, Penna } from "../../../motore/contratti";
 import { contesto, pennino, tela } from "../../../motore/inchiostro";
 import { type P, TAU, clamp, curva, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
-import { TAVOLOZZE, tono } from "./tavolozza";
-import { type Specchio, acquaViva, bordo, nebbia } from "./lago";
-import { acqua, bosco, cresta, foschia, pianura } from "./natura";
-import { tempoAria } from "./vento";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { type Specchio, acquaViva, bordo, nebbia } from "../../../attrezzi/mondo/lago";
+import { acqua, bosco, cresta, foschia, pianura } from "../../../attrezzi/mondo/natura";
+import { tempoAria } from "../../../attrezzi/mondo/vento";
 
 /** La riva dove l'acqua tocca l'Aperto, dall'orizzonte a qui (x relativa, y sotto l'orizzonte). */
 const RIVA: P[] = [[0, 0], [-90, 22], [-175, 44], [-115, 78], [-210, 112], [-320, 150], [-280, 205], [-380, 260], [-450, 430]];

@@ -4,8 +4,8 @@
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, tratto } from "../motore/inchiostro";
 import { type P, clamp, curva, lerp, liscio } from "../motore/numeri";
-import { ombretta } from "../luoghi/soglia/comune/figurina";
-import { intreccio } from "../luoghi/soglia/comune/intreccio";
+import { ombretta } from "../attrezzi/mondo/figurina";
+import { intreccio } from "../attrezzi/mondo/intreccio";
 import { type Fibra, treccia } from "./corda";
 
 export interface DatiNodoVecchio {

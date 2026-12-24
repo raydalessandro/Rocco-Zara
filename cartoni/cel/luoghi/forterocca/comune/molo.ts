@@ -6,8 +6,8 @@ import type { Fotogramma, Luogo, NomeLuce, Penna, Strato } from "../../../motore
 import { contesto, tela } from "../../../motore/inchiostro";
 import { type P, TAU, clamp, dado, lerp, liscio, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { aria } from "../../soglia/comune/tempesta";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { aria } from "../../../attrezzi/mondo/tempesta";
 import { assiVive, palo, passerella, trave } from "../../vespro/comune/legni";
 import { cesta, rotolo } from "./banchi";
 import type { Citta } from "./citta";

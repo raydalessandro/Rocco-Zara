@@ -1,7 +1,7 @@
-// cartoni/cel/luoghi/soglia/comune/suolo.ts — di che cosa è fatto il terreno, detto una volta per tutti i
+// cartoni/cel/attrezzi/mondo/suolo.ts — di che cosa è fatto il terreno, detto una volta per tutti i
 // luoghi. Lo sentono le zampe quando la regia chiede `peso` (docs/PESO.md).
 
-import type { Suolo } from "../../../motore/contratti";
+import type { Suolo } from "../../motore/contratti";
 
 export const DURO: Suolo = { tipo: "duro" };
 export const ERBA: Suolo = { tipo: "erba" };

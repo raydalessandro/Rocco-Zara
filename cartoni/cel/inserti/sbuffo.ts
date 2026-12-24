@@ -2,7 +2,7 @@
 // dall'urto, `grande` 1 per Rocco che frena. `verso` -1 o 1: da che parte vola; 0 tutt'attorno. Dura tre secondi.
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { TAU, clamp, dado, lerp } from "../motore/numeri";
-import { tono } from "../luoghi/soglia/comune/tavolozza";
+import { tono } from "../attrezzi/mondo/tavolozza";
 
 export interface DatiSbuffo {
   x: number;

@@ -3,7 +3,7 @@
 
 import type { NomeLuce } from "../../../motore/contratti";
 import { TAU } from "../../../motore/numeri";
-import { tono } from "../../soglia/comune/tavolozza";
+import { tono } from "../../../attrezzi/mondo/tavolozza";
 
 /** Centro (−1…1), raggio in frazione di `a`, quante conche; raggio 0 = una sola, grande, in mezzo. */
 export type Cerchio = readonly [number, number, number, number];

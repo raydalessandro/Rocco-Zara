@@ -1,8 +1,8 @@
 // Le farfalle sul prato (docs/VITA.md): volano a scatti da un fiore all'altro, e ogni tanto si posano.
-import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
-import { TAU, dado, lerp, rampa } from "../motore/numeri";
-import { tempoAria } from "../luoghi/soglia/comune/vento";
-import { lontano } from "../vita/tinte";
+import type { Fotogramma, Inserto, Penna } from "../../motore/contratti";
+import { TAU, dado, lerp, rampa } from "../../motore/numeri";
+import { tempoAria } from "../../attrezzi/mondo/vento";
+import { lontano } from "../tinte";
 
 export interface DatiVitaFarfalle {
   quante: number;

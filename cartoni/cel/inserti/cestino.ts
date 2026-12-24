@@ -2,8 +2,8 @@
 // (x, y) è il centro del fondo, e lì attorno gira. L'ombra la mette chi la posa.
 import type { Fotogramma, Inserto, NomeLuce, Penna } from "../motore/contratti";
 import { cesta, rotolo } from "../luoghi/forterocca/comune/banchi";
-import { figurina } from "../luoghi/soglia/comune/figurina";
-import { tono } from "../luoghi/soglia/comune/tavolozza";
+import { figurina } from "../attrezzi/mondo/figurina";
+import { tono } from "../attrezzi/mondo/tavolozza";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
 import { type P, TAU, clamp, dado, lerp, mix } from "../motore/numeri";
 

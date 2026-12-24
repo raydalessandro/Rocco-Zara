@@ -6,8 +6,8 @@ import type { Penna, PosaBase, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, lerp, liscio, mix, palla, terna } from "../../motore/numeri";
 import { dueOssa } from "../lince/cranio";
-import { coda, oltreIlDorso, voltaOcchio } from "../lontra/attacchi";
-import { Tubo, pezzoNascente, sfera, vista, zona } from "../zara/pelle";
+import { coda, oltreIlDorso, voltaOcchio } from "../../attrezzi/corpo/attacchi";
+import { Tubo, pezzoNascente, sfera, vista, zona } from "../../attrezzi/corpo/pelle";
 
 export interface PosaCamoscio extends PosaBase {
   /** 0 fermo sulle quattro zampe … 1 in balzo */

@@ -4,7 +4,7 @@
 import type { NomeLuce } from "../../../motore/contratti";
 import { type P, TAU, clamp, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { tono } from "../../soglia/comune/tavolozza";
+import { tono } from "../../../attrezzi/mondo/tavolozza";
 
 type C = CanvasRenderingContext2D;
 type Tre = readonly [string, string, string];

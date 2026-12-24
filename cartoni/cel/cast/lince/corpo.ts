@@ -6,11 +6,11 @@
 import type { Penna, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, dado, lerp, mix, palla, terna } from "../../motore/numeri";
-import { type Striscia, Tubo, type Vista, ciuffo, dritto, pezzoNascente, sfera, strisce, vista, zona } from "../zara/pelle";
+import { type Striscia, Tubo, type Vista, ciuffo, dritto, pezzoNascente, sfera, strisce, vista, zona } from "../../attrezzi/corpo/pelle";
 import { type Zampa, scheletro } from "../zara/scheletro";
 import { carico } from "./carico";
 import { Cranio, dueOssa } from "./cranio";
-import { coda as codaDi, oltreIlDorso, voltaOcchio } from "../lontra/attacchi";
+import { coda as codaDi, oltreIlDorso, voltaOcchio } from "../../attrezzi/corpo/attacchi";
 import type { PosaLince } from "./posa";
 
 export interface Manto {

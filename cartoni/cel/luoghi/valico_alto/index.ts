@@ -5,7 +5,7 @@ import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { type P, clamp, curva, dado, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { tono } from "../soglia/comune/tavolozza";
+import { tono } from "../../attrezzi/mondo/tavolozza";
 import { roccia } from "../valico/comune/roccia";
 import { fiocchi, neve } from "../neve_antica/comune/neve";
 

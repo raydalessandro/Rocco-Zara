@@ -4,7 +4,7 @@
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
 import { type P, TAU, clamp, curva, dado, lerp, mix } from "../motore/numeri";
-import { foglio } from "../luoghi/soglia/comune/girata";
+import { foglio } from "../attrezzi/mondo/girata";
 
 export interface DatiScaglia {
   x: number;

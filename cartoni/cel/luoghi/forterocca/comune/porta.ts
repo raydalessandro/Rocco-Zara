@@ -5,10 +5,10 @@ import type { Fotogramma, Luogo, NomeLuce, Penna, Strato } from "../../../motore
 import { contesto, tela } from "../../../motore/inchiostro";
 import { clamp, dado, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { nebbia } from "../../soglia/comune/lago";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { aria } from "../../soglia/comune/tempesta";
-import { tempoAria } from "../../soglia/comune/vento";
+import { nebbia } from "../../../attrezzi/mondo/lago";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { aria } from "../../../attrezzi/mondo/tempesta";
+import { tempoAria } from "../../../attrezzi/mondo/vento";
 import { abetaia, fondoDeiMonti } from "./monti";
 import { CALCE, OCRA, blocco, casa, cordoncino, lastrico, muro, torre } from "./pietra";
 import { sterrato } from "./strada";

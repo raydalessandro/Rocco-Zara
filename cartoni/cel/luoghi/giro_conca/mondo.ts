@@ -8,10 +8,10 @@ import { contesto, tela } from "../../motore/inchiostro";
 import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
 import { OR, type Oggetto, PH, PW, type Pianta, type Volume, ciuffo } from "../../set/mondo";
-import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
+import { dipingiCielo, dipingiNuvole } from "../../attrezzi/mondo/cieli";
 import { dipingiLontano } from "../soglia/comune/lontano";
-import { type Masso, masso } from "../soglia/comune/natura";
-import { TAVOLOZZE } from "../soglia/comune/tavolozza";
+import { type Masso, masso } from "../../attrezzi/mondo/natura";
+import { TAVOLOZZE } from "../../attrezzi/mondo/tavolozza";
 import { VERDI, riparo } from "../soglia_conca";
 
 const LUCE: NomeLuce = "giorno";

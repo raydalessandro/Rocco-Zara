@@ -3,9 +3,9 @@
 
 import type { Luogo } from "../../../motore/contratti";
 import { contesto, tela } from "../../../motore/inchiostro";
-import { DURO, NEVE } from "../../soglia/comune/suolo";
-import { aria } from "../../soglia/comune/tempesta";
-import { nebbia } from "../../soglia/comune/lago";
+import { DURO, NEVE } from "../../../attrezzi/mondo/suolo";
+import { aria } from "../../../attrezzi/mondo/tempesta";
+import { nebbia } from "../../../attrezzi/mondo/lago";
 import { massoTondo } from "../../vespro/comune/sassi";
 import { BRECCIA, type Diga, acquaDiBreccia, dipingiDiga } from "./diga";
 import { abetaia, fondoDeiMonti } from "../../forterocca/comune/monti";

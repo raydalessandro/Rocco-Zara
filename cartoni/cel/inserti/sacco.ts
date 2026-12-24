@@ -4,8 +4,8 @@
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
 import { TAU, clamp, curva, dado, lerp, liscio } from "../motore/numeri";
-import { ombretta } from "../luoghi/soglia/comune/figurina";
-import { foglio } from "../luoghi/soglia/comune/girata";
+import { ombretta } from "../attrezzi/mondo/figurina";
+import { foglio } from "../attrezzi/mondo/girata";
 import { OMBRA } from "../luoghi/orlo_piombo";
 import { castagna } from "./castagne";
 import { fogliaSecca, soloScaglia } from "./scaglia";

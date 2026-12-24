@@ -3,7 +3,7 @@
 import type { NomeLuce } from "../../../motore/contratti";
 import { TAU, clamp, curva, dado, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
 
 export interface Lastra {
   x: number;

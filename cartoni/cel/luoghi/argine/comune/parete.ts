@@ -4,9 +4,9 @@
 import type { Luogo, NomeLuce, Penna, Fotogramma } from "../../../motore/contratti";
 import { contesto, pennino, tela } from "../../../motore/inchiostro";
 import { type P, clamp, curva, dado, mix } from "../../../motore/numeri";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { aria } from "../../soglia/comune/tempesta";
-import { tempoAria } from "../../soglia/comune/vento";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { aria } from "../../../attrezzi/mondo/tempesta";
+import { tempoAria } from "../../../attrezzi/mondo/vento";
 import { chiarore } from "../../forterocca/comune/fuochi";
 import { CALCE, blocco, cordoncino, eNotte, muro } from "../../forterocca/comune/pietra";
 import { neve } from "../../neve_antica/comune/neve";

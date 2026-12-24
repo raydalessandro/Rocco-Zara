@@ -1,6 +1,6 @@
 // I punti di Zara che le sonde tengono d'occhio: nuca, groppa, punta della coda, zampe. Puro.
 import type { Punti } from "../../motore/contratti";
-import { vista } from "./pelle";
+import { vista } from "../../attrezzi/corpo/pelle";
 import type { PosaZara } from "./posa";
 import { scheletro } from "./scheletro";
 

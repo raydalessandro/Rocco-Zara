@@ -3,7 +3,7 @@
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { clamp, dado } from "../motore/numeri";
 import { CALCE, PIETRA, blocco } from "../luoghi/forterocca/comune/pietra";
-import { figurina, ombretta } from "../luoghi/soglia/comune/figurina";
+import { figurina, ombretta } from "../attrezzi/mondo/figurina";
 
 export interface DatiMucchio {
   x: number;

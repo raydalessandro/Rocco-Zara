@@ -5,8 +5,8 @@ import type { Luogo, NomeLuce } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { TAU, dado, lerp, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { pianoDiRoccia } from "../orlo/comune/cresta";
 
 const W = 3600;

@@ -3,10 +3,10 @@
 
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { nebbia } from "../soglia/comune/lago";
-import { profilo } from "../soglia/comune/natura";
-import { NEVE } from "../soglia/comune/suolo";
-import { aria } from "../soglia/comune/tempesta";
+import { nebbia } from "../../attrezzi/mondo/lago";
+import { profilo } from "../../attrezzi/mondo/natura";
+import { NEVE } from "../../attrezzi/mondo/suolo";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { fondoDeiMonti, montagna } from "../forterocca/comune/monti";
 import { torre } from "../forterocca/comune/pietra";
 import { neve } from "../neve_antica/comune/neve";

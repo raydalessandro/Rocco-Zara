@@ -1,7 +1,7 @@
-// cartoni/cel/luoghi/soglia/comune/girata.ts — un piccolo foglio che si sposta, si gira e si ingrandisce: i
+// cartoni/cel/attrezzi/mondo/girata.ts — un piccolo foglio che si sposta, si gira e si ingrandisce: i
 // punti si dicono dritti e qui diventano punti del mondo. Così l'ombra a inchiostro cade sempre dallo stesso lato.
 
-import { type P, TAU } from "../../../motore/numeri";
+import { type P, TAU } from "../../motore/numeri";
 
 export interface Foglio {
   s: number;

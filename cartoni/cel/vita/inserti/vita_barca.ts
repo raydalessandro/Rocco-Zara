@@ -1,9 +1,9 @@
 // Una lontra in barca, lontana, che cala e tira su la rete (docs/VITA.md). La barca di Brénta da vicino è `barca`.
-import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
-import { tratto } from "../motore/inchiostro";
-import { tempoAria } from "../luoghi/soglia/comune/vento";
-import { TAVOLOZZE } from "../luoghi/soglia/comune/tavolozza";
-import { lontano } from "../vita/tinte";
+import type { Fotogramma, Inserto, Penna } from "../../motore/contratti";
+import { tratto } from "../../motore/inchiostro";
+import { tempoAria } from "../../attrezzi/mondo/vento";
+import { TAVOLOZZE } from "../../attrezzi/mondo/tavolozza";
+import { lontano } from "../tinte";
 
 export interface DatiVitaBarca {
   x: number;
