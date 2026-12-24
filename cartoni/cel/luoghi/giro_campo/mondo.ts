@@ -53,7 +53,7 @@ function dipingiOrizzonte(): HTMLCanvasElement {
   foschia(c, NOTTE, PW, OR + 6, 110, 150);
   // dove il cielo tocca la terra c'è aria, non una riga
   const a = c.createLinearGradient(0, OR - 60, 0, OR + 110);
-  for (const [q, v] of [[0, 0], [0.38, 0.42], [1, 0]]) a.addColorStop(q, rgba(T.foschia.colore, v));
+  for (const [q, v] of [[0, 0], [0.38, 0.68], [1, 0]]) a.addColorStop(q, rgba(T.foschia.colore, v));
   c.fillStyle = a;
   c.fillRect(0, OR - 60, PW, 170);
   const g = c.createLinearGradient(0, 0, 0, OR);

@@ -9,7 +9,7 @@
 
 import type { Fotogramma } from "../motore/contratti";
 import { Forma, contesto, pennino, tela } from "../motore/inchiostro";
-import { TAU, clamp, curva, dado, lerp, mix, rgba } from "../motore/numeri";
+import { TAU, clamp, curva, dado, lerp, liscio, mix, rgba } from "../motore/numeri";
 import { pennellata } from "../motore/pittura";
 import { type Obiettivo, orizzonte, vista } from "./camera";
 import { type Lume, arriva, tinge } from "./lume";
@@ -394,6 +394,8 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
       const zv = o.lontana - d;
       const passo = (d / o.lente) * q;
       const lungo = (passo * d) / o.alta; // di quanto si allunga in profondità
+      // all'orizzonte la terra si scioglie nel dipinto, che lì sotto continua: niente riga
+      const velato = 255 * liscio(clamp(y / 90));
       const aria = 1 - Math.exp(-Math.max(0, d - 1800) / 9000);
       for (let i = 0; i < w; i++) {
         const sx = (i + 0.5) * q;
@@ -404,15 +406,19 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
         const v = clamp((2600 - Math.max(Math.abs(x), Math.abs(z))) / 500);
         const ok = v > 0 && prende(vicino, x, z, p, A);
         if ((!ok || v < 1) && !prende(lontano, clamp(x, -16900, 16900), clamp(z, -16900, 16900), p, B)) continue;
-        const b = Math.min(255, (inStriscia(direzione(o, sx)) * 256) | 0) * 4;
+        // il colore dell'aria laggiù, fra un campione e l'altro: preso a gradini farebbe strisce in piedi
+        const bu = inStriscia(direzione(o, sx)) * 256 + 255.5;
+        const b = ((bu | 0) % 256) * 4;
+        const b2 = (((bu | 0) + 1) % 256) * 4;
+        const bv = bu % 1;
         const e = (j * w + i) * 4;
         const acceso = lume && buio ? arriva(lume, x, z) * (1 - (0.92 * buio[e + 3]) / 255) : 0;
         for (let n = 0; n < 3; n++) {
           let col = ok ? (v < 1 ? lerp(B[n], A[n], v) : A[n]) : B[n];
           if (lume) col *= lume.buio[n] + lume.caldo[n] * acceso;
-          D[e + n] = lerp(col, base[b + n], aria);
+          D[e + n] = lerp(col, lerp(base[b + n], base[b2 + n], bv), aria);
         }
-        D[e + 3] = 255;
+        D[e + 3] = velato;
       }
     }
     t.putImageData(I, 0, 0);
