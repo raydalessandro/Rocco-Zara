@@ -112,13 +112,13 @@ export function razza(seme: number): Razza {
   };
 }
 export const FALCATA_MASTINO = (92 / 0.62) * 2.95;
+/** La posa del corpo che c'è sotto. La fronte sempre alta: solo per la carica va giù. */
+export const corpoDi = (posa: PosaMastino): PosaTozzo => {
+  const k = posa.carica ?? 0;
+  return { ritta: 0, ...posa, collo: lerp(posa.collo ?? 0.15, -0.55, k), testaPitch: (posa.testaPitch ?? -0.04) + 0.18 * k, rabbia: Math.max(posa.rabbia ?? 0.2, 0.7 * k) };
+};
 export const pupazzo: Pupazzo<PosaMastino> = {
   id: "mastino",
   scala: 2.95,
-  disegna: (pn: Penna, p: Posto, posa: PosaMastino) => {
-    const seme = posa.seme ?? 0;
-    const k = posa.carica ?? 0;
-    // la fronte sempre alta: solo per la carica va giù
-    tozzo(pn, { ...p, s: p.s * (seme ? 0.72 : 1) }, { ritta: 0, ...posa, collo: lerp(posa.collo ?? 0.15, -0.55, k), testaPitch: (posa.testaPitch ?? -0.04) + 0.18 * k, rabbia: Math.max(posa.rabbia ?? 0.2, 0.7 * k) }, razza(seme));
-  },
+  disegna: (pn: Penna, p: Posto, posa: PosaMastino) => tozzo(pn, { ...p, s: p.s * (posa.seme ? 0.72 : 1) }, corpoDi(posa), razza(posa.seme ?? 0)),
 };

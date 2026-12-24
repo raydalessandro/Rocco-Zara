@@ -8,6 +8,7 @@
 import type { Appoggio, Penna, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, type Terna, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
+import { affiora as sale, cambio, daOcchio, passa, ternaNelSet, velo } from "../../motore/passaggio";
 import { Cranio, dueOssa } from "../lince/cranio";
 import { attacca, coda, esce, oltreIlDorso, spallaInVista, voltaOcchio } from "../lontra/attacchi";
 import { Tubo, type Vista, pezzoNascente, sfera, vista } from "../zara/pelle";
@@ -125,6 +126,20 @@ function dovePosa(posa: PosaTozzo, M: Razza): Record<"davanti" | "dietro", numbe
     }),
   };
 }
+/** Il corpo a quattro zampe in catene di palle [x, y, z, raggio], per chi ne vuole l'ombra: la schiena, la testa col muso, le zampe. */
+export function ossaTozzo(posa: PosaTozzo, M: Razza): number[][][] {
+  const { collo = 0, testaYaw = 0, yaw = 0 } = posa;
+  const alto = Math.abs(M.quattro[4][1]);
+  const T = M.quattro.map((q, i) => [q[0], q[1] - (i >= 5 ? collo * alto * (i - 4) * (collo > 0 ? 0.1 : 0.17) : 0), q[2], q[3]]);
+  const [n, a, k] = [T[6], testaYaw - yaw, M.testa.scala];
+  const testa = M.testa.cranio.sfere.slice(0, 5).map(([x, y, z, r]) => [n[0] + (x * Math.cos(a) + (z + 22) * Math.sin(a)) * k, n[1] + (y - 20) * k, n[2] + (-x * Math.sin(a) + (z + 22) * Math.cos(a)) * k, r * k]);
+  const P = dovePosa({ ...posa, ritta: 0 }, M);
+  return [T, testa, ...(["davanti", "dietro"] as const).flatMap((quali) => P[quali].map((p, i) => {
+    const [A, v] = [M[quali], T[quali === "davanti" ? 4 : 1]];
+    const da = [v[0] + LATI[i] * A.attacco[0][0], v[1] + A.attacco[0][1], v[2] + A.attacco[0][2]];
+    return [[...da, A.r[0]], [...da.map((q, j) => lerp(q, p[j], 0.5)), A.r[1]], [...p.slice(0, 3), A.r[3]]];
+  }))];
+}
 /** Dove tocca terra un tozzo: le zampe che posano, e il sedere da ritto. Per gli `appoggi.ts`. */
 export function appoggiTozzo({ x, y, s }: Posto, posa: PosaTozzo, M: Razza): Appoggio[] {
   const V = vista(x, y, s, posa.yaw ?? 0.6);
@@ -155,12 +170,16 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
   const k = clamp(posa.ritta ?? 1);
   const va = passo ? clamp(ampiezza) : 0;
   const fase = passo / TAU;
-  const V = vista(x, y, s, yaw);
+  // sul set la camera sta in un punto vero: gli angoli che contano sono quelli da cui la si vede, e niente cambia posto di colpo
+  const { occhio: set } = posa;
+  const V = vista(x, y, s, yaw, set);
+  const scarto = daOcchio(set).yaw;
+  const testaVista = testaYaw + scarto;
   const pelo = mix(M.pelo, "#40352c", 0.3 * bagnato);
   const zampePelo = mix(M.zampe ?? M.pelo, "#40352c", 0.3 * bagnato);
   const base: Pezzo = { base: pelo, w, ink: M.ink, ombra: "rgb(180,154,160)" };
-  const cosY = Math.cos(yaw);
-  const sinY = Math.sin(yaw);
+  const cosY = Math.cos(yaw + scarto);
+  const sinY = Math.sin(yaw + scarto);
 
   // ---- la schiena
   const ossa = M.ritta.map((q, i) => {
@@ -189,7 +208,8 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
   const NS = s * M.testa.scala;
   const o = { yaw: testaYaw, pitch: testaPitch + 0.12 * triste, roll: testaRoll, s: NS };
   const su = terna([0, 0, 0], o).gira(M.testa.su[0].map((v, j) => lerp(v, M.testa.su[1][j], k)));
-  const H = terna([nuca[0] + su[0] * NS, nuca[1] + su[1] * NS, nuca[2] + su[2] * NS], o);
+  const girata = terna([0, 0, 0], { yaw }).gira(ossa[6]);
+  const H = set ? ternaNelSet(set, { x, y, s }, su.map((v, j) => girata[j] + v * M.testa.scala), o, M.testa.scala) : terna([nuca[0] + su[0] * NS, nuca[1] + su[1] * NS, nuca[2] + su[2] * NS], o);
   const h = (a: number, b: number, z: number, r: number) => palla(H, [a, b, z], r);
   const pro = (p: P) => H.pro(p);
   const vede = (p: P) => H.gira(p)[2];
@@ -222,7 +242,7 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
     const avanti = r * (1.42 - 0.3 * q * q);
     return [p[0] + n[0] * avanti + (n[2] / lato) * q * r, p[1] + n[1] * avanti + r * 0.3 * (1 - Math.abs(n[1])), p[2] + n[2] * avanti - (n[0] / lato) * q * r];
   };
-  const unghiate = (p: P, n: readonly number[], r: number, quale: number) => {
+  const unghiate = (c: CanvasRenderingContext2D, p: P, n: readonly number[], r: number, quale: number) => {
     if (V.verso([n[0], n[1] * 0.4, n[2]]) < -0.25) return;
     for (const [j, q] of [-0.62, 0, 0.62].entries()) {
       const a = dito(p, n, r, q);
@@ -264,8 +284,11 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
     const R = A.r;
     // sta davanti al tronco? conta il lato; da ritto, conta dov'è la mano
     const lato = -d * sinY + cosY * (dav ? 0.7 : -0.5);
-    const vicina = k > 0.5 ? (dav ? Math.max(fondo(p), fondo(g)) > -6 : cosY > -0.15 || lato > 0.4) : lato > 0.02;
+    /** quanto sta dalla nostra parte del tronco, 0…1: sul set ci passa in qualche grado */
+    const qua = set && k <= 0.5 ? cambio(lato, -0.06, 0.1, 0.02, set) : 1;
+    const vicina = set && k <= 0.5 ? qua > 0 : k > 0.5 ? (dav ? Math.max(fondo(p), fondo(g)) > -6 : cosY > -0.15 || lato > 0.4) : lato > 0.02;
     const col = vicina ? pelo : mix(pelo, "#1f1712", 0.24);
+    const sotto = mix(pelo, "#1f1712", 0.24 * (1 - qua));
     const calza = M.zampe ? (vicina ? zampePelo : mix(zampePelo, "#1f1712", 0.24)) : null;
     const ultima = [0, 1, 2].map((j) => lerp(g[j], p[j], 0.82));
     const spina = Array.from({ length: 19 }, (_, j) => (j < 9 ? [...a, R[0]].map((v, m) => lerp(v, [...g, R[1]][m], j / 9)) : [...g, R[1]].map((v, m) => lerp(v, [...ultima, R[2]][m], (j - 9) / 9))));
@@ -273,12 +296,13 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
     // la zampa davanti piantata a terra è una colonna del petto: affiora sempre dalla pelle
     const affiora = attacco.nasce || (dav && p[1] > -40);
     if (vicina && affiora) spalle.push([...a, R[0]]);
-    const fai = (nasce: boolean) => () => {
+    const fai = (nasce: boolean, su = pn) => () => {
+      const pn = su;
       const F = new Forma().catena([sfera(V, [...a, R[0]]), sfera(V, [...g, R[1]]), sfera(V, [...ultima, R[2]])]);
       zampone(F, p, nd, R[3]);
       const pezzoZampa: Pezzo = {
         ...base,
-        base: col,
+        base: nasce ? col : vicina ? sotto : col,
         luce: [R[1] * 0.32 * s, -R[1] * 0.36 * s],
         deco: (c) => {
           if (calza) {
@@ -312,7 +336,7 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
         const u = [(via[0] - q[0]) / l, (via[1] - q[1]) / l];
         pezzoNascente(pn, F, pezzoZampa, [q[0] - u[0] * R[0] * 0.5 * s, q[1] - u[1] * R[0] * 0.5 * s], [q[0] + u[0] * R[0] * 0.95 * s, q[1] + u[1] * R[0] * 0.95 * s]);
       } else pezzo(pn, F, pezzoZampa);
-      unghiate(p, nd, R[3], dav ? i : -1);
+      unghiate(pn.c, p, nd, R[3], dav ? i : -1);
     };
     const z = fondo(p) * 0.05;
     if (vicina) {
@@ -320,7 +344,7 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
       pezzi.push({ z: -40 + z, fai: fai(false) });
       // una zampa che lavora sul petto passa davanti a tutto quello che c'è sulle spalle
       const lavora = dav && k > 0.5 && !!mani?.[i] && p[1] < ossa[4][1] + ossa[4][3];
-      pezzi.push({ z: (dav ? (lavora ? 76 : 60) : 30) + z, fai: fai(true) });
+      pezzi.push({ z: (dav ? (lavora ? 76 : 60) : 30) + z, fai: () => velo(pn, qua, (su) => fai(true, su)()) });
     } else pezzi.push({ z: -60 + z, fai: fai(false) });
   };
   for (const i of [0, 1]) {
@@ -351,7 +375,7 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
           c.globalCompositeOperation = "multiply";
           c.fillStyle = "rgba(160,130,126,.55)";
           // di spalle la testa non fa ombra sulla schiena
-          c.globalAlpha = clamp(Math.cos(testaYaw) + 0.6);
+          c.globalAlpha = clamp(Math.cos(testaVista) + 0.6);
           c.beginPath();
           const q = H.pro([0, 0, 0]);
           const R = 58 * NS;
@@ -362,21 +386,21 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
       });
   };
   pezzi.push({ z: 0, fai: () => tronco() });
-  const diSpalle = vede([0, 0, 1]) < -0.35 && cosY < 0 && k < 0.5 && collo > -0.3 && china <= 0.5;
+  const diSpalle = !set && vede([0, 0, 1]) < -0.35 && cosY < 0 && k < 0.5 && collo > -0.3 && china <= 0.5;
   let sagomaTesta: Forma | null = null;
   if (diSpalle) pezzi.push({ z: 0.3, fai: () => oltreIlDorso(pn, sagomaTesta, (su) => tronco(0.58, su)) });
   // quello che porta passa sotto le zampe davanti, ma sopra le spalle
   if (M.addosso) pezzi.push({ z: 45, fai: () => M.addosso!(B, false) }, { z: diSpalle ? 0.1 : 70, fai: () => M.addosso!(B, true) });
 
   // ---- la testa
-  const lon = Math.sin(testaYaw) < 0 ? -1 : 1;
+  const lon = Math.sin(testaVista) < 0 ? -1 : 1;
   pezzi.push({
     z: diSpalle ? 0.2 : vede([0, 0, 1]) < -0.35 && (k < 0.5 || collo < -0.3 || china > 0.5) ? -80 : k > 0.5 && dove.some((p) => V.pro(p)[1] < H.pro([0, 40, 0])[1] && fondo(p) > 0) ? 58 : 90,
     fai: () => {
       const T = M.testa;
-      const orecchio = (d: number) => T.orecchio(B, d, orecchie[d < 0 ? 0 : 1] + 0.35 * triste);
-      const dietro = (d: number) => vede([d * 0.9, -0.2, -0.4]) <= 0.2;
-      for (const d of [lon, -lon]) if (dietro(d)) orecchio(d);
+      const orecchio = (d: number, su = pn) => T.orecchio(su === pn ? B : { ...B, pn: su }, d, orecchie[d < 0 ? 0 : 1] + 0.35 * triste);
+      const avanti = (d: number) => passa(cambio(vede([d * 0.9, -0.2, -0.4]), 0.08, 0.32, 0.2, set));
+      for (const d of [lon, -lon]) if (avanti(d).dietro) orecchio(d);
       const S = T.cranio.sfere;
       const F = new Forma();
       const sf = (Q: readonly P[]) => F.gusci(Q.map(([a, b, z, r]) => h(a, b, z, r)));
@@ -386,11 +410,14 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
       T.sagoma?.(F, B);
       sagomaTesta = F;
       // oltre il profilo il naso e la bocca spuntano da dietro il muso: prima loro, poi la testa
-      const oltre = vede([0, 0, 1]) < -0.05;
+      const muso = passa(set ? sale(vede([0, 0, 1]), -0.12, 0.06) : vede([0, 0, 1]) < -0.05 ? 0 : 1);
+      const oltre = !muso.sopra;
       const { y: by, z: bz, l } = T.bocca;
       const sor = sorriso - 0.75 * triste;
       const labbro = (d: number) => [[0, by, bz], [d * l * 0.3, by + 5, bz - 2], [d * l * 0.68, by + 4, bz - 11], [d * l * 1.06, by - 2 - sor * 9, bz - 25]].map(pro);
-      const musetto = () => {
+      const musetto = (su = pn) => {
+        const pn = su;
+        const { c } = pn;
         if (bocca > 0.05) {
           const m = bocca * l * 0.68;
           pezzo(pn, new Forma().poli(curva([[-l * 0.62, by + 2, bz - 12], [0, by + 1, bz], [l * 0.62, by + 2, bz - 12], [l * 0.4, by + 4 + m, bz - 14], [-l * 0.4, by + 4 + m, bz - 14]].map(pro), 6, true)), {
@@ -419,10 +446,10 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
           },
         });
       };
-      if (oltre) musetto();
+      if (muso.dietro) musetto();
       pezzo(pn, F, { ...base, luce: [9 * NS, -10 * NS], deco: (c) => T.dipingi(c, B) });
-      for (const d of [lon, -lon]) if (!dietro(d)) orecchio(d);
-      if (!oltre) musetto();
+      for (const d of [lon, -lon]) velo(pn, avanti(d).sopra, (su) => orecchio(d, su));
+      if (!oltre) velo(pn, muso.sopra, musetto);
       else if (vede([-lon * 0.7, 0, 0.7]) > 0.2) tratto(c, labbro(-lon).slice(1), w * 1.3, M.ink, [0.1, 0.1]);
       // gli occhi
       const O = T.occhio;

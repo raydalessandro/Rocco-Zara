@@ -12,6 +12,8 @@ import { scheletro as ossaRocco } from "../cast/rocco/scheletro";
 import type { PosaRocco } from "../cast/rocco/posa";
 import { scheletro as ossaZara } from "../cast/zara/scheletro";
 import type { PosaZara } from "../cast/zara/posa";
+import { type PosaMastino, corpoDi, razza as razzaMastino } from "../cast/mastino";
+import { ossaTozzo } from "../cast/orso/corpo";
 import { type Obiettivo, angolo, vista } from "./camera";
 import { type Lume, arriva, tinge } from "./lume";
 
@@ -51,8 +53,8 @@ export interface AttoreSet extends Attore {
   mano?: 1 | -1;
 }
 
-export const SCALA: Record<string, number> = { rocco: 1.65, zara: 1.5, bufalo: 3 };
-const LARGO: Record<string, number> = { rocco: 350, zara: 235, bufalo: 380 };
+export const SCALA: Record<string, number> = { rocco: 1.65, zara: 1.5, bufalo: 3, mastino: 2.95 };
+const LARGO: Record<string, number> = { rocco: 350, zara: 235, bufalo: 380, mastino: 400 };
 
 /** Le catene di palle di un corpo, già nel mondo. */
 function catene(a: AttoreSet, t: number): Palla[][] {
@@ -72,6 +74,7 @@ function catene(a: AttoreSet, t: number): Palla[][] {
     ];
   }
   if (a.chi === "bufalo") return ossaZoccoli(a.posa, razzaBufalo(a.posa), t).map((L) => L.map((q) => metti(q, q[3])));
+  if (a.chi === "mastino") return ossaTozzo(corpoDi(a.posa as PosaMastino), razzaMastino(0)).map((L) => L.map((q) => metti(q, q[3])));
   const S = ossaZara(a.posa as PosaZara, t);
   const m = (q: readonly number[]) => metti(q, q[3]);
   const testa = metti([S.nuca[0], S.nuca[1] - 50, S.nuca[2] + 18], 76);
