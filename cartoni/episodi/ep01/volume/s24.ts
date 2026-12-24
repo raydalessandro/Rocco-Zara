@@ -26,7 +26,7 @@ export const regia: Regia = sulSet("s24", {
   mondoDa: 357.3,
   tagli: [{ fino: PARLA }, { fino: TACE }, { fino: 99 }],
   obiettivo: (i) => MOSSE[i.taglio.n].a(i.taglio.n === 1 ? clamp((i.t - PARLA) / (TACE - 0.4 - PARLA)) : 0),
-  sfoca: (i) => [3, 3, 1][i.taglio.n],
+  sfoca: (i) => [6, 3, 1][i.taglio.n],
   attori,
 }, [
   { chi: "rocco", gesto: "esita", su: "il più lungo", dopo: -0.5 },

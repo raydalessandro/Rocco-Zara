@@ -15,7 +15,7 @@ function attori(i: Istante): Attore[] {
   const [lui, lei] = aStrati(q);
   return [zara(lei.posa as PosaZara), rocco(lui.posa as PosaRocco)];
 }
-const LUI = DUE.spalla("quiete", 1, { testa: 0.42, stringe: 1, fuori: 58, sopra: 40, alto: 0.43, posto: 0.57 }).a(0);
+const LUI = DUE.spalla("quiete", 1, { testa: 0.42, stringe: 1, fuori: 65, sopra: 40, alto: 0.43, posto: 0.57 }).a(0);
 const set = sulSet("s23", { mondoDa: 350, tagli: dipinta.tagli, obiettivo: () => LUI, sfoca: () => 2.5, attori }, [
   { chi: "zara", gesto: "allerta", su: "il resto", dopo: 0.3, forza: 0.6 },
 ]);

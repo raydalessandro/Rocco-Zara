@@ -83,7 +83,7 @@ function semina(): Pianta[] {
   const c = contesto(casa);
   c.translate(-150, -390);
   riparo(c, LUCE);
-  P.push({ x: RIPARO.x, z: RIPARO.z, h: 860, img: casa, molle: 0, fase: 0, giu: 40 });
+  P.push({ x: RIPARO.x, z: RIPARO.z, h: 860, img: casa, molle: 0, fase: 0, giu: 40, sfuma: 200 });
   const sasso = (x: number, z: number, m: Pick<Masso, "w" | "h" | "seme">) => {
     const k = tela(m.w * 2.3, m.h * 1.5);
     masso(contesto(k), LUCE, { x: m.w * 1.15, y: m.h * 1.38, ...m });
