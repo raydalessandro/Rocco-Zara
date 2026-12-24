@@ -24,17 +24,29 @@ Episodi fatti (prima versione):
   bambino che ascolta — il copione cita anche l'adattamento approvato da Ray,
   `episodi/ep01/adattamento.md`, e dice di più della prosa).
 - **ep02 — Il regno senza riflesso** (`episodi/ep02/`): 28 scene sul testo adattato
-  (`episodi/ep02/adattamento.md`), 7′00″ con le voci — il Lago del Vespro, Brénta la barcaiola,
+  (`episodi/ep02/adattamento.md`), 7′02″ con le voci — il Lago del Vespro, Brénta la barcaiola,
   le linci, il Custode, e la ninna-nanna della Prima Tigre cantata.
 - **ep03 — Lo specchio** (`episodi/ep03/`): 32 scene sul testo adattato
   (`episodi/ep03/adattamento.md`), 7′11″ con le voci — Rivalba sull'acqua coi Massi del
   Consiglio, Cervara la lince giovane (lo specchio di Zara), il camoscio dell'Altura,
   la notte alle Coppelle, i due riflessi.
 - **ep04 — Il primo nodo** (`episodi/ep04/`): 33 scene sul testo adattato
-  (`episodi/ep04/adattamento.md`), 6′50″ con le voci — la piena la sera del rito, il varco alle
+  (`episodi/ep04/adattamento.md`), 7′22″ con le voci — la piena la sera del rito, il varco alle
   rive basse e Rocco che ci si mette di traverso, le staffette sui massi, Cervara che fa
   un passo di lato, il coro delle rane che tace e riprende quando il nodo chiude, il
   nodino vecchio sulla pietra. Chiude la prima puntata (i Laghi del Vespro).
+
+Girati direttamente coi disegni nuovi (le scene in `episodi/<ep>/cel/`); la durata è quella dei copioni con le voci vere
+(24/12/2026), e può cambiare di qualche secondo mentre si gira:
+
+- **ep05 — Il regno dei giuramenti** (`episodi/ep05/`): 27 scene, 6′29″ con le voci — Forterocca e le conche: Rocco rompe il molo e lo ripara, e resta fermo mezza giornata.
+- **ep06 — L'equivoco che rotola** (`episodi/ep06/`): 25 scene, 5′20″ con le voci — il mercato dell'Orlo e la farsa delle tre sacche, fino a «TROVATA!» con l'eco.
+- **ep07 — La breccia** (`episodi/ep07/`): 30 scene, 6′40″ con le voci — l'argine nel primo gelo, e il corno storto che lo tiene.
+- **ep08 — Le Pietre Incise** (`episodi/ep08/`): 29 scene, 7′02″ con le voci — il litigio, la pace e il secondo nodo. Chiude la seconda puntata (la Conca Ruggente).
+- **ep09 — La terra del tributo** (`episodi/ep09/`): 21 scene, 6′09″ con le voci — Rocco torna a casa: la carovana, il guado, il fuoco con Sodo.
+- **ep10 — Il Luogo sepolto** (`episodi/ep10/`): 21 scene, 6′19″ con le voci — Anguicorte e il cerchio consumato: qui non si annoda, si ricorda.
+- **ep11 — La corte della Serpe** (`episodi/ep11/`): 21 scene, 5′20″ con le voci — la fila, lo stilo fermo e il mulo che firma il falso.
+- **ep12 — A viso aperto** (`episodi/ep12/`): 23 scene, 6′26″ con le voci — tre cariche nella neve e il corno non usato. Chiude la terza puntata (il Gran Ducato) e il primo film.
 
 ## La serie
 
