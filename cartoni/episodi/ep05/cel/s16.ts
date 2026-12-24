@@ -41,6 +41,7 @@ export const regia: Regia = popola(recita(
     cielo: 1,
     mondoDa: 460,
     peso: true,
+    terreno: true,
     tagli: [{ fino: VICINI, primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(i.taglio.n === 0 ? { x: 1400, y: 890, z: 0.7 } : camTra([1050, 880, 0.92], [870, 850, 1.24], 0.35 * rampa(i.t, VICINI, 15) + 0.65 * raddrizza(i)), i.mondo),
     luce: (i) => luceFilm("ep05", "s16", i.t / i.durata),

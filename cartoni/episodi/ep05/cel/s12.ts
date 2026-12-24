@@ -9,7 +9,7 @@ import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { SUL_MOLO, alla, detta, muto, quadro, rocco, roccoVa, testa, zara } from "./comune";
 
-const Y = MOLO.piedi + 24;
+const Y = MOLO.piedi + 8;
 const R = { x: 3910, y: SUL_MOLO };
 /** I tre stanno di là dal palo: così il corno di Rocco arriva al palo, e non in faccia a loro. */
 const X = MAESTRO.x - 140;
@@ -44,6 +44,7 @@ export const regia: Regia = popola(recita(
     cielo: 7,
     mondoDa: 360,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 2.55, primoPiano: false }, { fino: 5.1, primoPiano: false }, { fino: 7.45, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(

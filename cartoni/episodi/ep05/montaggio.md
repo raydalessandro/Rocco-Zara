@@ -34,6 +34,7 @@ cammina segue il bordo già costruito. I rumori sono in `suoni` di ogni scena e 
 - **s15, s16**: Rocco più a destra, il corno non tocca il bordo; s15 ha due inquadrature; in s16 Zara entra da fuori, lungo la banchina, e
   passa dietro di lui (prima camminava sull'acqua, già in quadro durante la dissolvenza).
 - **s22**: la nocca con gli occhi di Rocco in quadro. **s26**: Zara non tiene più gli occhi socchiusi.
+- **Zampe**: `terreno: true` in ogni scena con peso (`docs/PESO.md`); in s12 e s20 ricci e caprioli poggiano al centro delle assi.
 - La vita dietro le scene (`popola`), con le quantità decise per tutto il film; spenta in s14, s17, s22 e s26.
 
 ## Consuntivo
