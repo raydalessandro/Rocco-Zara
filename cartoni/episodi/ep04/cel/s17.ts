@@ -40,7 +40,7 @@ export const regia = gira("s17", {
     if (i.taglio.n === 0) return [];
     if (i.taglio.n === 1) {
       const posa: PosaRocco = { ...POSE.sommerso, bagnato: 0.4, acqua: POSE.sommerso.acqua + 5 * ondeggia(i.mondo * 0.9, 5), corrente: -0.25, spinta: -0.3, resp: Math.sin(i.mondo * 1.2) * 1.3, chiuso: Math.max(0.25, batti(t, [quasi.da + 1.4])) };
-      return [{ chi: "rocco", x: VARCO.x, y: nellAcqua(pelo(PIENA), posa), posa }];
+      return [{ chi: "rocco", x: VARCO.x, y: nellAcqua(pelo(PIENA), posa), appoggia: false, posa }];
     }
     const k = liscio(rampa(t, SUI_MASSI - 1.5, durata - 1));
     return FERME.map((f) => {

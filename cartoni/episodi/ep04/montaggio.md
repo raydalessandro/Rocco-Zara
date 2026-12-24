@@ -66,4 +66,4 @@ Dalla critica del film: s14 finisce prima che si veda il bordo dell'acqua (L2), 
 
 Inquadrature: restano quelle di prima; la grammatica di `docs/INQUADRATURE.md` le conferma dove le ho confrontate (s07, s18, s20, s23).
 
-`--sonde` segnala zampe che scivolano nei giri sul posto (s03, s12) e nelle scene dove le zampe sono sott'acqua (s11, s13, s23): guardate, non si vedono.
+`--sonde` segnala zampe che scivolano nei giri sul posto (s03, s12) e in s11, dove le zampe entrano nell'acqua: guardate, non si vedono. Quando Rocco è già dentro l'acqua (s13, s14, s17, s23) ha `appoggia: false`, così l'ombra non si accende e si spegne.
