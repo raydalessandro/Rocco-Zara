@@ -23,7 +23,7 @@ function attori(i: Istante): Attore[] {
     return [artiglio(i, 3300 + g.x, lerp(560, 480, i.taglio.u) + g.y, { ...g.posa, bocca: i.bocca("artiglio") }, { appoggia: false, scala: 0.8 })];
   }
   if (n === 1) return [{ chi: "ratto", x: 1700, y: 1330, posa: { conta: 1, chiuso: rampa(t, LEI - 0.45, LEI - 0.05) } as Attore["posa"], scala: 0.95, appoggia: false }];
-  const z = va(t, LEI - 0.3, 3.2, 560);
+  const z = va(t, LEI - 0.3, 3.2, 430);
   const giu = rampa(t, LEI + 2.7, LEI + 3.9);
   return [
     rocco(i, R, TERRA + 30, { yaw: -0.95, testaYaw: lerp(-0.85, -0.7, giu), testaPitch: lerp(0.08, 0.26, giu), gx: -0.3 * giu, gy: 0.4 * giu, sorriso: 0.2 * giu, orecchie: [0.1, 0.1] }),
