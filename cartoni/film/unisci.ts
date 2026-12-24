@@ -1,6 +1,6 @@
 // cartoni/film/unisci.ts — il film intero: gli episodi, coi passaggi della mappa, e una coda sola.
 //
-//   npx tsx cartoni/film/unisci.ts --da /mnt/project-files --uscita film.mp4 [--larghezza 1280] [--coda coda.mp4] [--parziale]
+//   npx tsx cartoni/film/unisci.ts --da /mnt/project-files --uscita film.mp4 [--larghezza 1280] [--coda coda.mp4] [--parziale] [--tieni cartella]
 //
 // Prende da ogni episodio la versione film (`gira.ts --episodio epNN --monta --film`: niente titoli né coda), cercata in
 // <da>/epNN-intero/epNN_film.mp4 oppure in cartoni/out/cel/epNN/. A differenza di render/monta.ts --film, che accosta i
@@ -10,10 +10,12 @@
 //   dissolvenza   tre secondi: si tolgono i neri dei due capi e l'ultima immagine resta ferma sotto
 //
 // Gli episodi si aprono con quasi sei secondi senza voce (nell'episodio da solo c'è il titolo), quindi nessun passaggio copre una parola.
+// Con --tieni i pezzi già fatti restano nella cartella: si uniscono gli episodi man mano che arrivano, e si rifà solo quello che cambia.
 // Il volume di ogni episodio si misura e si porta alla stessa misura. Serve ffmpeg.
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { titoloDallaProsa } from "../motore/serie";
 
@@ -49,11 +51,24 @@ function volume(f: string): number {
   return Number(m[1]);
 }
 
+/** Quanto è chiaro un fotogramma (16 è il nero). */
+function chiaro(f: string, n: number): number {
+  const r = execFileSync("ffmpeg", ["-v", "error", "-ss", sec(n), "-i", f, "-frames:v", "1", "-vf", "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"], { encoding: "utf8" });
+  const m = r.match(/YAVG=([\d.]+)/);
+  if (!m) throw new Error(`${f}: non si riesce a leggere il fotogramma ${n}`);
+  return Number(m[1]) - 16;
+}
+/** Vero se l'episodio finisce già sfumando: può arrivare anche senza i neri di `gira.ts`. L'ultimo fotogramma tiene ancora un trentesimo di luce. */
+const sfumaGia = (f: string, n: number) => chiaro(f, n - 1) < 0.1 * chiaro(f, n - FINE - 2);
+
 interface Pezzo {
   id: string;
   file: string;
   n: number;
   db: number;
+  /** Se i neri ai due capi ci sono già. */
+  capo: boolean;
+  fine: boolean;
 }
 
 /** Un gruppo di episodi legati da dissolvenze (di solito uno solo): video muto, audio a parte, durata esatta. */
@@ -64,8 +79,8 @@ function gruppo(pezzi: Pezzo[], primo: boolean, larga: number, base: string): { 
   pezzi.forEach((p, i) => {
     const entra = i > 0;
     const esce = i < pezzi.length - 1;
-    const da = entra ? CAPO : 0;
-    const a = p.n - (esce ? FINE : 0);
+    const da = entra && p.capo ? CAPO : 0;
+    const a = p.n - (esce && p.fine ? FINE : 0);
     const corpo = a - da;
     const dalNero = !entra && !primo;
     const testa = dalNero ? SILENZIO : 0;
@@ -73,6 +88,7 @@ function gruppo(pezzi: Pezzo[], primo: boolean, larga: number, base: string): { 
     // prima il passo fisso, poi i tagli: con `fps` in fondo a volte cade l'ultimo fotogramma
     const v = [`fps=${FPS}`, `settb=1/${FPS}`, `trim=start_frame=${da}:end_frame=${a}`, "setpts=PTS-STARTPTS", `scale=${larga}:-2:flags=lanczos`, "setsar=1", "format=yuv420p"];
     if (dalNero) v.push(`fade=t=in:start_frame=${BUIO}:nb_frames=${APRE}`, `tpad=start=${testa}:start_mode=add:color=black`);
+    if (!esce && !p.fine) v.push(`fade=t=out:start_frame=${testa + corpo - FINE}:nb_frames=${FINE}`);
     if (coda) v.push(`tpad=stop=${coda}:stop_mode=clone`);
     f.push(`[${i}:v]${v.join(",")}[v${i}]`);
     const lunga = corpo + testa + coda;
@@ -92,16 +108,21 @@ function gruppo(pezzi: Pezzo[], primo: boolean, larga: number, base: string): { 
     }
   });
   const u = pezzi.length - 1;
-  const video = `${base}.mp4`;
-  const audio = `${base}.wav`;
+  // il nome dice da che cosa viene: se file e passaggi non cambiano, il pezzo già fatto si riusa
+  const impronta = createHash("sha1").update(JSON.stringify([f, pezzi.map((p) => [p.file, statSync(p.file).size, statSync(p.file).mtimeMs])])).digest("hex").slice(0, 12);
+  const video = `${base}_${impronta}.mp4`;
+  const audio = `${base}_${impronta}.wav`;
+  if (existsSync(video) && existsSync(audio) && fotogrammi(video) === durata) return { video, audio, n: durata, inizi };
+  const mezzo = `${base}_a-meta.mp4`; // solo a lavoro finito prende il suo nome
   ffmpeg(
     ...pezzi.flatMap((p) => ["-i", p.file]),
     "-filter_complex", f.join(";"),
-    "-map", u ? `[vm${u}]` : "[v0]", "-c:v", "libx264", "-crf", "19", "-preset", "faster", "-pix_fmt", "yuv420p", "-r", `${FPS}`, "-video_track_timescale", "12288", video,
+    "-map", u ? `[vm${u}]` : "[v0]", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", `${FPS}`, "-video_track_timescale", "12288", mezzo,
     "-map", u ? `[am${u}]` : "[a0]", "-c:a", "pcm_s16le", "-ar", "48000", audio,
   );
-  const n = fotogrammi(video);
+  const n = fotogrammi(mezzo);
   if (n !== durata) throw new Error(`${pezzi.map((p) => p.id).join("+")}: usciti ${n} fotogrammi invece di ${durata}`);
+  renameSync(mezzo, video);
   return { video, audio, n, inizi };
 }
 
@@ -114,7 +135,9 @@ function main(): void {
   const mancano = EPISODI.filter((id) => !dove(id));
   if (!ci.length || (mancano.length && !process.argv.includes("--parziale"))) throw new Error(`mancano ${mancano.join(", ")} (con --parziale si uniscono gli altri)`);
   mkdirSync(dirname(uscita), { recursive: true });
-  const tmp = mkdtempSync(join(dirname(uscita), ".film-"));
+  const tieni = arg("tieni");
+  if (tieni) mkdirSync(tieni, { recursive: true });
+  const tmp = tieni ? resolve(tieni) : mkdtempSync(join(dirname(uscita), ".film-"));
   try {
     const pezzi: Pezzo[] = ci.map((id) => {
       const file = dove(id)!;
@@ -122,7 +145,10 @@ function main(): void {
       // più di 3 dB non è una differenza di missaggio: è un file sbagliato
       if (Math.abs(VOLUME - lufs) > 3) throw new Error(`${id}: il volume è ${lufs} LUFS, troppo lontano da ${VOLUME}`);
       console.log(`${id}: ${(fotogrammi(file) / FPS).toFixed(1)}s, ${lufs} LUFS`);
-      return { id, file, n: fotogrammi(file), db: VOLUME - lufs };
+      const n = fotogrammi(file);
+      const pezzo = { id, file, n, db: VOLUME - lufs, capo: chiaro(file, 0) < 2, fine: sfumaGia(file, n) };
+      if (!pezzo.fine) console.log(`${id}: finisce senza nero, lo metto io`);
+      return pezzo;
     });
     const gruppi: Pezzo[][] = [];
     for (const p of pezzi) {
@@ -131,11 +157,11 @@ function main(): void {
       else gruppi.push([p]);
     }
     const coda = arg("coda");
-    if (coda) gruppi.push([{ id: "coda", file: resolve(coda), n: fotogrammi(coda), db: 0 }]);
+    if (coda) gruppi.push([{ id: "coda", file: resolve(coda), n: fotogrammi(coda), db: 0, capo: true, fine: true }]);
     let t = 0;
     const capitoli: string[] = [];
     const fatti = gruppi.map((g, i) => {
-      const r = gruppo(g, i === 0, larga, join(tmp, `${i}`));
+      const r = gruppo(g, i === 0, larga, join(tmp, g.map((p) => p.id).join("-")));
       g.forEach((p, k) => capitoli.push(`${Math.round(((t + r.inizi[k]) / FPS) * 1000)}|${p.id === "coda" ? "Titoli di coda" : titolo(p.id)}`));
       console.log(`${g.map((p) => p.id).join(" + ")} → ${(r.n / FPS).toFixed(1)}s`);
       t += r.n;
@@ -158,7 +184,7 @@ function main(): void {
     );
     console.log(`${ci.length} episodi, ${Math.floor(t / FPS / 60)}′${String(Math.round((t / FPS) % 60)).padStart(2, "0")}″ → ${uscita}`);
   } finally {
-    rmSync(tmp, { recursive: true, force: true });
+    if (!tieni) rmSync(tmp, { recursive: true, force: true });
   }
 }
 const titolo = (id: string) => titoloDallaProsa(readFileSync(join(RADICE, "saga/prosa", `${id}.md`), "utf8")) ?? id;

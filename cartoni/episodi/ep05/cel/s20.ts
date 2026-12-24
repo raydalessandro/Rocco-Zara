@@ -9,6 +9,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { mescolaLuce } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { alla, capocorda, muto, riccio, rocco } from "./comune";
 
@@ -51,7 +52,7 @@ function attori(i: Istante): Attore[] {
     rocco(i, R.x + 60 * (1 - arriva), R.y, { ...TIENE, collo: lerp(-8, TIENE.collo, arriva), chiuso: 0.25 * g, fiato: 0, resp: 0.5 * Math.sin(t * 1.1) }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "conca_molo_vuoto",
     fondale: "giorno",
@@ -66,4 +67,4 @@ export const regia: Regia = recita(
     cose: (i) => [{ tipo: "crollo", piano: "dietro", dati: { u: 0, nuovo: true, fatti: fatti(i.t, i.durata) } }],
   },
   {},
-);
+));

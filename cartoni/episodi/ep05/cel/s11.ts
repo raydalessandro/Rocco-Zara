@@ -4,12 +4,13 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
-import { alla, daLeonessa, detta, leonessa, muto, quadro, riccio, rocco, testa, va } from "./comune";
+import { SUL_MOLO, alla, daLeonessa, detta, leonessa, muto, quadro, riccio, rocco, testa, va } from "./comune";
 
-const Y = MOLO.piedi + 24;
+const Y = MOLO.piedi + 10;
 const L = { x: 2020, y: Y + 6 };
-const R = { x: 2960, y: Y + 16 };
+const R = { x: 3070, y: SUL_MOLO };
 const FERMA = 4.9;
 const T = testa("leonessa", L.x, L.y);
 const Q = [
@@ -40,7 +41,7 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "conca_molo",
     fondale: "giorno",
@@ -54,4 +55,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "leonessa", gesto: "dubbio", su: "Abbiamo pesi", dopo: 0.2, forza: 0.6 }] },
-);
+), { quanto: 0.35 });
