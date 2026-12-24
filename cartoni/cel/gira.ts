@@ -113,6 +113,11 @@ async function regiaDi(ep: string, s: Scena): Promise<Regia | null> {
 }
 
 // ---------------------------------------------------------------- i disegni --
+/** Il file di un luogo: della storia, o uno di prova (`prove/luoghi/`), che è del motore e vale per tutte. */
+const delLuogo = (id: string, file: string): string => {
+  const [suo, diProva] = [join(STORIA, "cel/luoghi", id, file), join(RADICE, "cartoni/cel/prove/luoghi", id, file)];
+  return !existsSync(suo) && existsSync(diProva) ? diProva : suo;
+};
 /** Impacchetta solo i pupazzi, i luoghi e gli inserti che questi fotogrammi usano. */
 async function disegni(tutti: Fotogramma[]): Promise<string> {
   // in una dissolvenza si disegna anche il taglio che esce
@@ -125,21 +130,21 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
   const mondi = nomi(suoi.flatMap((c) => (c.dati ? [(c.dati as Quadro3D).luogo] : [])));
   const gruppi = [
     { campo: "cast", export: "pupazzo", nomi: nomi(ff.flatMap((f) => f.attori.map((a) => a.chi))), dove: (n: string) => [`cast/${n}/index.ts`] },
-    { campo: "luoghi", export: "luogo", nomi: nomi(ff.map((f) => f.luogo)), dove: (n: string) => [`luoghi/${n}/index.ts`] },
+    { campo: "luoghi", export: "luogo", nomi: nomi(ff.map((f) => f.luogo)), dove: (n: string) => [`luoghi/${n}/index.ts`], comune: (n: string) => `cartoni/cel/prove/luoghi/${n}/index.ts` },
     { campo: "inserti", export: "inserto", nomi: nomi(cose.map((c) => c.tipo).filter((t) => !delSet(t))), dove: (n: string) => [`inserti/${n}.ts`, `inserti/${n}/index.ts`], comune: (n: string) => `cartoni/cel/vita/inserti/${n}.ts` },
   ];
   let testa = `import { monta } from "./motore/cinepresa";\n`;
   if (suoi.length) {
     testa += `import { fondo } from "./set/fondo";\n`;
     mondi.forEach((m, i) => {
-      const f = join(STORIA, "cel/luoghi", m, "mondo.ts");
+      const f = delLuogo(m, "mondo.ts");
       if (!existsSync(f)) throw new Error(`manca ${relative(RADICE, f)}: «${m}» non è un luogo in volume`);
       testa += `import { mondo as mondo${i} } from ${JSON.stringify(f)};\n`;
     });
   }
   const campi = gruppi.map((g) => {
     const voci = g.nomi.map((n, i) => {
-      // prima quello della storia; la vita dietro le scene la disegna il motore, per tutte
+      // prima quello della storia; la vita dietro le scene e i luoghi di prova sono del motore, per tutte
       const f = [...g.dove(n).map((p) => join(STORIA, "cel", p)), ...(g.comune ? [join(RADICE, g.comune(n))] : [])].find(existsSync);
       if (!f) throw new Error(`manca ${relative(RADICE, join(STORIA, "cel", g.dove(n)[0]))} (serve a disegnare «${n}»)`);
       testa += `import { ${g.export} as ${g.campo}${i} } from ${JSON.stringify(f)};\n`;
@@ -176,7 +181,7 @@ async function terreno(ff: Fotogramma[]): Promise<Terreno> {
     T.piedi[chi] = { appoggi, scala: pupazzo.scala };
   }
   for (const l of new Set(tutti.map((f) => f.luogo))) {
-    const { luogo } = await carica<{ luogo: Luogo }>(`cel/luoghi/${l}/index.ts`);
+    const { luogo } = (await import(pathToFileURL(delLuogo(l, "index.ts")).href)) as { luogo: Luogo };
     T.terra[l] = (x) => luogo.terra(x);
     T.tratti[l] = luogo.tratti;
     T.orlo[l] = luogo.orlo && ((x) => luogo.orlo!(x));
@@ -487,7 +492,9 @@ async function main(): Promise<void> {
     const f = resolve(fileProva);
     const { prova } = (await import(pathToFileURL(f).href)) as { prova?: Prova };
     if (!prova) throw new Error(`${fileProva} non esporta «prova»`);
-    const nome = relative(join(STORIA, "cel"), f).replace(/\.ts$/, "").replace(/[\\/]+/g, "_");
+    // una prova del motore si chiama allo stesso modo in ogni storia
+    const casa = [join(STORIA, "cel"), join(RADICE, "cartoni/cel")].find((d) => f.startsWith(`${d}/`)) ?? RADICE;
+    const nome = relative(casa, f).replace(/\.ts$/, "").replace(/[\\/]+/g, "_");
     const n = Math.round(prova.durata * FPS);
     const s: Scena = { id: nome, titolo: nome, inizio: 0, durata: prova.durata, primo: 0, fotogrammi: n, coda: 0, entrata: { tipo: "stacco", fotogrammi: 0 }, voci: [] };
     const cartella = join(FUORI, "prove");
@@ -496,6 +503,7 @@ async function main(): Promise<void> {
     if (flag("sonde")) return sonda(s, prova.regia);
     if (await assaggio(nome, s, prova.regia, cartella)) return;
     const ff = await daDipingere(prova.regia, s);
+    if (flag("controlla")) return console.log(`${nome}  ${n} fotogrammi  ${impronta(await disegni(ff), JSON.stringify(dati(ff)))}`);
     await video(ff, await disegni(ff), join(cartella, `${nome}.mp4`));
     console.log(`${nome} → ${relative(RADICE, join(cartella, `${nome}.mp4`))}`);
     return;

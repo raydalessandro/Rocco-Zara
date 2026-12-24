@@ -1,15 +1,15 @@
-// cartoni/cel/luoghi/giro_prova/mondo.ts — un prato che si può guardare da ogni parte (il motore è in set/mondo.ts).
+// cartoni/cel/prove/luoghi/giro_prova/mondo.ts — un prato che si può guardare da ogni parte (il motore è in set/mondo.ts).
 //
 // L'orizzonte: monti e lago da un lato, l'Aperto dall'altro, il bosco dietro. Il terreno: prato d'acqua, prato d'oro, il sentiero.
 
-import type { NomeLuce } from "../../motore/contratti";
-import { contesto, tela } from "../../motore/inchiostro";
-import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../motore/numeri";
-import { pennellata, sfuma } from "../../motore/pittura";
-import { OR, PH, PW, type Pianta, type Volume, ciuffo } from "../../set/mondo";
-import { dipingiNuvole } from "../../attrezzi/mondo/cieli";
-import { albero, bosco, cresta, foschia, masso } from "../../attrezzi/mondo/natura";
-import { TAVOLOZZE } from "../../attrezzi/mondo/tavolozza";
+import type { NomeLuce } from "../../../motore/contratti";
+import { contesto, tela } from "../../../motore/inchiostro";
+import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
+import { pennellata, sfuma } from "../../../motore/pittura";
+import { OR, PH, PW, type Pianta, type Volume, ciuffo } from "../../../set/mondo";
+import { dipingiNuvole } from "../../../attrezzi/mondo/cieli";
+import { albero, bosco, cresta, foschia, masso } from "../../../attrezzi/mondo/natura";
+import { TAVOLOZZE } from "../../../attrezzi/mondo/tavolozza";
 
 const LUCE: NomeLuce = "giorno";
 const T = TAVOLOZZE[LUCE];

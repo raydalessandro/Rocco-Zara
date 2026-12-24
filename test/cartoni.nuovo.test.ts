@@ -18,7 +18,7 @@ afterAll(() => rmSync(lavoro, { recursive: true, force: true }));
 
 /** Un attrezzo dei cartoni, su un'altra storia. */
 function attrezzo(storia: string, file: string, ...a: string[]): { esito: number | null; detto: string } {
-  const r = spawnSync(process.execPath, [join(RADICE, "node_modules/tsx/dist/cli.mjs"), join("cartoni", file), "--storia", storia, ...a], { cwd: RADICE, encoding: "utf8" });
+  const r = spawnSync(process.execPath, [join(RADICE, "node_modules/tsx/dist/cli.mjs"), join("cartoni", file), "--storia", storia, ...a], { cwd: RADICE, encoding: "utf8", env: { ...process.env, CHI: "palla" } });
   return { esito: r.status, detto: r.stdout + r.stderr };
 }
 
@@ -30,6 +30,14 @@ describe("cartoni — un film nuovo con gli stessi motori", { timeout: 60_000 },
     expect(detto).toMatch(/ep01 s02 {2}\d+ fotogrammi/);
     // questa è sul set: la camera gira attorno alla palla
     expect(detto).toMatch(/ep01 s03 {2}\d+ fotogrammi/);
+  });
+
+  it("i suoi personaggi salgono sul foglio delle schede e sul banco del set", () => {
+    for (const prova of ["test/film_finto/cel/schede/prova.ts", "test/film_finto/cel/schede/moto.ts", "cartoni/cel/prove/giro/banco.ts"]) {
+      const { esito, detto } = attrezzo(FINTO, "cel/gira.ts", "--prova", prova, "--controlla");
+      expect(esito, detto).toBe(0);
+      expect(detto).toMatch(/\d+ fotogrammi/);
+    }
   });
 
   it("si sente: la musica e i suoni, senza brani né voci registrate", () => {
