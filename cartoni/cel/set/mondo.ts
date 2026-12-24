@@ -98,6 +98,8 @@ export interface Pianta {
   fase: number;
   /** di quanti pixel dell'immagine sta sotto terra (3) */
   giu?: number;
+  /** da quanto dietro la prima figura va fuori fuoco col fondo (700): meno, per una parete che le sta alle spalle */
+  sfuma?: number;
 }
 
 /** Un ciuffo d'erba, dipinto una volta. */
@@ -499,14 +501,15 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
       const su = orizzonte(o);
       const V = vista(o);
       const P = visibili(Q).filter((p) => p.strato === 0);
-      const fondo = Math.min(...Q.corpi.map((q) => V(q.x, 0, q.z).d)) + 700;
+      const prima = Math.min(...Q.corpi.map((q) => V(q.x, 0, q.z).d));
+      const oltre = (p: Posata) => p.d > prima + (p.p.sfuma ?? 700);
       const lontane = (B: C) => {
         B.fillStyle = M.base;
         B.fillRect(0, 0, 1920, 1080);
         cielo(B, o, su);
         suolo(B, Q, su);
         M.lontano?.(B, { V, Q }, f);
-        for (const p of P) if (p.d > fondo) pianta(B, p, f, Q);
+        for (const p of P) if (oltre(p)) pianta(B, p, f, Q);
       };
       aSchermo(c, () => {
         if (Q.sfoca > 0.2) {
@@ -518,7 +521,7 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
           c.filter = "none";
         } else lontane(c);
         ombre(c, Q);
-        strato(c, Q, f, P.filter((p) => p.d <= fondo));
+        strato(c, Q, f, P.filter((p) => !oltre(p)));
       });
     },
     davanti(c, Q, f) {

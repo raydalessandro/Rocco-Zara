@@ -31,7 +31,7 @@ export const ASCIUTTO: readonly P[] = [[742, 590], [900, 574], [1290, 568], [133
 /** L'orlo del tetto, da cui gocciola. */
 const ORLO: readonly P[] = [[1176, 582], [1203, 583], [1229, 581], [1248, 580], [1266, 577], [1279, 571]];
 
-const VERDI: Verdi = { ombra: "#5f8248", sole: "#a9a84c", fondo: "#476a3a", secco: "#c9bd66", punta: "#ecec9c" };
+export const VERDI: Verdi = { ombra: "#5f8248", sole: "#a9a84c", fondo: "#476a3a", secco: "#c9bd66", punta: "#ecec9c" };
 const VERDI_ORLO: Verdi = { ombra: "#6a8a50", sole: "#b4ae56", fondo: "#5a7c44", secco: "#cfc070", punta: "#ecec9c" };
 const sullaPietra = (x: number, y: number) => ((x - PIETRA.x) / (PIETRA.a + 26)) ** 2 + ((y - PIETRA.y - 14) / (PIETRA.b + 26)) ** 2 < 1;
 /** Dove l'erba non cresce. */
@@ -117,6 +117,20 @@ const MASSO: Masso = {
   x: 700, y: TERRA + 22, w: 520, h: 780, seme: 58, muschio: 0.8,
   sagoma: [[-1, 0], [-1.02, 0.26], [-0.92, 0.55], [-0.7, 0.72], [-0.5, 0.9], [-0.1, 0.99], [0.3, 1], [0.62, 0.95], [0.9, 0.93], [1.08, 0.88], [1.13, 0.835], [1.04, 0.806], [0.8, 0.808], [0.5, 0.816], [0.24, 0.8], [0.1, 0.72], [0.05, 0.5], [-0.01, 0.26], [0.03, 0]],
 };
+/** Il riparo intero: la parete in ombra, e davanti il masso che si sporge. */
+export function riparo(c: CanvasRenderingContext2D, l: NomeLuce, bagnato = 0): void {
+  const fondo = contesto(tela(700, 740));
+  fondo.translate(-560, -500);
+  masso(fondo, l, { ...FONDO, muschio: 0 });
+  fondo.globalCompositeOperation = "source-atop";
+  const g = fondo.createLinearGradient(0, 560, 0, 1200);
+  g.addColorStop(0, "rgba(30,32,48,.76)");
+  g.addColorStop(1, "rgba(34,36,52,.46)");
+  fondo.fillStyle = g;
+  fondo.fillRect(560, 500, 700, 740);
+  c.drawImage(fondo.canvas, 560, 500);
+  masso(c, l, { ...MASSO, bagnato });
+}
 const PIEDI: Masso[] = [
   { x: 330, y: TERRA + 34, w: 150, h: 130, seme: 62 },
   { x: 520, y: TERRA + 52, w: 78, h: 52, seme: 63 },
@@ -164,17 +178,7 @@ export const luogo: Luogo = {
           const y = TERRA + 6 + (r() + r() - 1) * 34;
           pennellata(c, x, y, 40 + r() * 50, 8 + r() * 6, (r() - 0.5) * 0.2, tono(l)(mix("#6d5c48", bagnato > 0.7 ? "#4a4540" : "#8f7c5e", r())), r, 0.5);
         }
-        const fondo = contesto(tela(700, 740));
-        fondo.translate(-560, -500);
-        masso(fondo, l, { ...FONDO, muschio: 0 });
-        fondo.globalCompositeOperation = "source-atop";
-        const g = fondo.createLinearGradient(0, 560, 0, 1200);
-        g.addColorStop(0, "rgba(30,32,48,.76)");
-        g.addColorStop(1, "rgba(34,36,52,.46)");
-        fondo.fillStyle = g;
-        fondo.fillRect(560, 500, 700, 740);
-        c.drawImage(fondo.canvas, 560, 500);
-        masso(c, l, { ...MASSO, bagnato });
+        riparo(c, l, bagnato);
         for (const m of PIEDI) {
           masso(c, l, { ...m, bagnato });
           alPiede(c, m, colore, 40);

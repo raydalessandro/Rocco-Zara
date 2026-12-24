@@ -8,7 +8,7 @@ import { luceDi, rigira } from "./rigiro";
 
 const TAVOLA = { x: 1600, y: 850 } as const;
 
-function attori(i: Istante): Attore[] {
+export function attori(i: Istante): Attore[] {
   if (!i.taglio.n) return [];
   const [, , poi, resto] = i.battute;
   const R = roccoSta(i, [6.9]);
