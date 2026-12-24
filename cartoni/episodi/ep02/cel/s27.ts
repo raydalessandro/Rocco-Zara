@@ -5,6 +5,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Cosa, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { terra } from "./approdo";
 import { att, luceLago, ombraDi, quando, zaraSta } from "./vespro";
@@ -16,7 +17,7 @@ const YAW = 0.95;
 /** Quanto va veloce, al passo. */
 const VA = 150;
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_approdo",
     fondale: fondaleFilm("ep02", "s27"),
@@ -52,4 +53,4 @@ export const regia: Regia = recita(
       { chi: "zara", gesto: "tenerezza", su: "uno che rispondeva", dopo: 0.2 },
     ],
   },
-);
+));

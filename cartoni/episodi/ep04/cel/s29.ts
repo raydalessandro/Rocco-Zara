@@ -54,5 +54,5 @@ export const regia = gira("s29", {
       zara,
     ];
   },
-  cose: (i) => (i.taglio.n === 2 ? [{ tipo: "canne", piano: "dietro", dati: { da: 1440, a: 2320, y: 1232, quante: 40, seme: 41, alte: 520 } }] : []),
+  cose: (i) => (i.taglio.n === 2 ? [{ tipo: "canne", piano: "dietro", dati: { da: 1440, a: 2320, y: 1232, quante: 40, seme: 41, alte: 520, acqua: true } }] : []),
 }, { gesti: [{ chi: "zara", gesto: "allerta", su: "riprese", dopo: 0.3 }, { chi: "zara", gesto: "tenerezza", su: "il sì del lago", dopo: 0.4 }, { chi: "rocco", gesto: "sollievo", su: "il sì del lago", dopo: 0.8 }] });

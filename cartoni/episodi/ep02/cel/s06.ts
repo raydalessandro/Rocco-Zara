@@ -40,7 +40,7 @@ export const regia: Regia = recita({
     const z = dormeZara(i, 1);
     // un orecchio si muove, come se la sentisse
     const sente = Math.max(0, ondeggia(i.mondo * 0.7, 5)) * 0.25;
-    return [...(i.taglio.n > 2 ? [att("rocco", { x: FUORI.x, y: 1260 }, dorme(i.mondo, 0.85))] : []), att("zara", { x: TANA.bocca.x, y: 1252 }, { ...z, orecchie: [0.3 + sente, 0.35], sorriso: i.taglio.n === 4 ? 0.35 : 0.15 })];
+    return [...(i.taglio.n > 2 ? [att("rocco", { x: FUORI.x, y: 1260 }, { ...dorme(i.mondo, 0.85), fiato: 0 })] : []), att("zara", { x: TANA.bocca.x, y: 1252 }, { ...z, orecchie: [0.3 + sente, 0.35], sorriso: i.taglio.n === 4 ? 0.35 : 0.15 })];
   },
   ombre: (i) => [...(i.taglio.n > 2 ? ombraSotto(FUORI.x, 1260, 0.85) : []), ombraDi(TANA.bocca.x, 1252, 240)],
 });

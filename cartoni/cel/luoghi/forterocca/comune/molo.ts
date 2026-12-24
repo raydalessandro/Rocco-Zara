@@ -8,7 +8,7 @@ import { type P, TAU, clamp, dado, lerp, liscio, mix } from "../../../motore/num
 import { pennellata } from "../../../motore/pittura";
 import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
 import { aria } from "../../soglia/comune/tempesta";
-import { palo, passerella, trave } from "../../vespro/comune/legni";
+import { assiVive, palo, passerella, trave } from "../../vespro/comune/legni";
 import { cesta, rotolo } from "./banchi";
 import type { Citta } from "./citta";
 import { acquaDiConca, dietroLaConca, specchio } from "./conche";
@@ -64,6 +64,7 @@ export function fusto(c: C, l: NomeLuce, x: number, cima: number, piede: number,
 }
 const N = 9;
 const L = (MOLO.a - MOLO.da) / N;
+const GIU = assiVive(MOLO.da, MOLO.a, L * 0.5, 2511);
 export const PEZZI: readonly Pezzo[] = (() => {
   const r = dado(2501);
   const out: Pezzo[] = [];
@@ -95,7 +96,7 @@ export const PEZZI: readonly Pezzo[] = (() => {
     out.push({
       x: a - 30, y: MOLO.y - 110, w: L + 60, h: MOLO.acqua - MOLO.y + 130, px: (a + b) / 2, py: MOLO.y,
       dx: resta ? 0 : (r() - 0.5) * 70 + (i > 5 ? 60 : -20), dy: resta ? 0 : 130 + r() * 50, giro: resta ? 0.02 : (r() < 0.5 ? -1 : 1) * (0.1 + r() * 0.3), linea: MOLO.acqua + (r() - 0.4) * 34, quando: 0.12 + m * 0.62,
-      dipingi: (c, l) => passerella(c, l, { da: a, a: b + 0.5, y: MOLO.y, acqua: MOLO.acqua, seme: 2511 + i, fondo: 86, passo: L * 0.5 }),
+      dipingi: (c, l) => passerella(c, l, { da: a, a: b + 0.5, y: MOLO.y, acqua: MOLO.acqua, seme: 2511 + i, fondo: 86, passo: L * 0.5, giu: GIU }),
     });
   }
   // il palo maestro: l'ultimo, si corica verso la banchina
@@ -215,6 +216,7 @@ const BOCCHE: readonly Salto[] = [
 ];
 
 export function creaMolo(o: { id: string; stato: "intero" | "rotto" | "nuovo" | "vuoto" }): Luogo {
+  const fine = o.stato === "rotto" ? MOLO.da + L : MOLO.a;
   const S = specchio({ w: MW, or: 1212, fondo: 1800, seme: 2581 });
   const conca: Strato = {
     id: "conca",
@@ -269,7 +271,10 @@ export function creaMolo(o: { id: string; stato: "intero" | "rotto" | "nuovo" | 
   return {
     id: o.id,
     misura: { w: MW, h: MH, cx: 2700, cy: 900, z0: 0.66, zMin: 0.61 },
-    terra: (x) => (x < MOLO.riva ? 1240 : MOLO.piedi),
+    terra: (x) => (x < MOLO.riva ? 1240 : x < fine ? MOLO.piedi + GIU(x) : MOLO.piedi),
+    // la banchina di pietra, poi le assi: tutte, o la prima campata sola. In `vuoto` le assi le mette l'inserto `crollo`, e ci si cammina
+    tratti: [{ da: -1e5, a: MOLO.riva }, { da: MOLO.riva, a: fine - 12 }],
+    orlo: (x) => (x < MOLO.riva ? 1306 : MOLO.y + (x < fine ? GIU(x) : 0)),
     strati: [...dietroLaConca({ w: MW, h: MH, seme: 9, citta: CITTA }), conca],
     aria,
   };

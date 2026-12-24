@@ -4,6 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { FALCATA_BUFALO } from "../../../cel/cast/bufalo";
 import { china } from "../../../cel/cast/rocco/moto";
+import { popola } from "../../../cel/vita";
 import { EP09 } from "../copione";
 import { gira, rocco, tempi, va, zara, zoccoli } from "./comune";
 import { colonna } from "./s10";
@@ -25,7 +26,7 @@ function attori(i: Istante): Attore[] {
     ...(i.taglio.n === 0 ? [] : [zara(i, RIVA.zara, RIVA.y + 20, { yaw: 1.05, testaYaw: 0.95, testaPitch: -0.14, gx: 0.25, gy: -0.25, orecchie: [0.25 * capito, 0.25 * capito], sorriso: -0.15 * capito })]),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "gran_guado",
   mondoDa: 350,
   cielo: 2,
@@ -36,4 +37,4 @@ export const regia: Regia = gira(T, {
     { da: [6150, 900, 0.68], a: [6150, 900, 0.68] },
   ]), i.mondo),
   attori,
-}, { vita: { rocco: 0.25 } });
+}, { vita: { rocco: 0.25 } }), { quanto: 0.4 });

@@ -67,7 +67,7 @@ export const regia = gira("s13", {
       orecchie: [lerp(0.05, 0.6, messo), lerp(0.05, 0.6, messo) + 0.12 * ondeggia(i.mondo * 3, 2)],
       chiuso: Math.max(0.12 * messo, 0.85 * urto, batti(t, [RESTA + 1.6, LARGO + 1.2])),
     };
-    return [{ chi: "rocco", x: X + c.dx - tot + 26 * urto, y: nellAcqua(pelo(piena(t)), posa), posa }];
+    return [{ chi: "rocco", x: X + c.dx - tot + 26 * urto, y: nellAcqua(pelo(piena(t)), posa), appoggia: false, posa }];
   },
   cose(i) {
     const prima = 1 - rampa(i.q, COLPO - 0.4, COLPO);

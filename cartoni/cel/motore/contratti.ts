@@ -53,6 +53,17 @@ export interface PosaBase {
   tira?: readonly (readonly number[])[];
   /** di quanto ogni zampa si sposta per stare dov'è posata (unità del pupazzo, nel corpo: di lato, in giù, in avanti): lo scrive pianta.ts, mai la regia */
   piante?: Readonly<Record<string, readonly [lato: number, giu: number, avanti: number]>>;
+  /** da dove lo guarda la camera del set (`cartoni/cel/set`): lo scrive il set, mai la regia. Senza: la vista di sempre */
+  occhio?: Occhio;
+}
+
+/** La camera vista da un pupazzo, in unità sue: quanto è lontana, quanto è alta da dove poggia, quanto è spostata di lato (a schermo). */
+export interface Occhio {
+  lontana: number;
+  alto: number;
+  lato: number;
+  /** la zampa davanti che fa i gesti: 1 la sua sinistra, −1 la sua destra. Non cambia mentre la camera gira */
+  mano: 1 | -1;
 }
 
 /** Un personaggio in scena. `x`, `y` = dove poggia, nel mondo del luogo. */
@@ -145,7 +156,9 @@ export interface Riflesso {
 export interface Cosa<Dati = unknown> {
   tipo: string;
   /** dove si disegna rispetto ai personaggi (default "davanti") */
-  piano?: "lontano" | "dietro" | "davanti";
+  piano?: "lontano" | "dietro" | "tra" | "davanti";
+  /** solo per piano "tra": subito dopo l'attore con questo indice, quindi dietro a quelli che vengono poi */
+  dopo?: number;
   /** parallasse, solo per piano "lontano": 0 = cielo, 1 = piano dei personaggi */
   p?: number;
   dati: Dati;
@@ -180,8 +193,8 @@ export interface Luce {
   tinta: { alto: string; mezzo: string; basso: string; forza: number };
   /** quanto colore resta nel quadro, dopo tinta e alone: 1 (o niente) tutto, 0 grigio. Il chiaro e lo scuro non cambiano */
   satura?: number;
-  /** il chiarore del sole basso, a schermo */
-  alone: { x: number; y: number; raggio: number; colore: string; forza: number };
+  /** il chiarore del sole basso, a schermo. Sta dietro alle figure: `addosso` è quanto ne arriva su di loro (0…1, se non c'è un quarto) */
+  alone: { x: number; y: number; raggio: number; colore: string; forza: number; addosso?: number };
   /**
    * l'ombra portata a terra (solo con `peso`): `lunga` quanto è alta la figura per uno, `forza` 0…1, `morbida` 0…1.
    * Cade dalla parte opposta a `lato`, verso di noi
@@ -243,6 +256,11 @@ export interface Luogo {
    * da sinistra a destra. Tra l'uno e l'altro è vuoto. Senza: si posa dappertutto
    */
   tratti?: readonly { da: number; a: number }[];
+  /**
+   * fin dove il suolo viene avanti, verso di noi, dove davanti c'è un bordo (un molo, una terrazza): la y oltre la quale
+   * non si posa più niente. Oltre non cade nessuna ombra, e `--sonde` dice chi ci mette una zampa. Senza: non finisce
+   */
+  orlo?(x: number): number;
   /** di che cosa è fatto lì dove si cammina (default: duro). Lo sentono le zampe, con `peso` */
   suolo?: Suolo | ((x: number, y: number) => Suolo);
   strati: readonly Strato[];

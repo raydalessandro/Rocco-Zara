@@ -9,6 +9,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { type Salto, salta } from "../../../cel/motore/salto";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { POSTI, att, brentaSta, ciglia, frase, luceLago, ombraDi, ormeggio, quando, zaraSta } from "./vespro";
 
@@ -93,7 +94,7 @@ function lei(i: Istante): Attore {
   );
 }
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_molo",
     fondale: fondaleFilm("ep02", "s12"),
@@ -155,4 +156,4 @@ export const regia: Regia = recita(
       { chi: "rocco", gesto: "sollievo", su: "reggere", dopo: 0.4 },
     ],
   },
-);
+));

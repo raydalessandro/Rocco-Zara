@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { Attore, Istante, PosaBase, Regia } from "../cartoni/cel/motore/contratti";
 import { LUCI } from "../cartoni/cel/motore/luci";
+import { palpebra } from "../cartoni/cel/motore/inchiostro";
 import { rampa } from "../cartoni/cel/motore/numeri";
 import { FPS, type Scena, difetti, fotogrammaA } from "../cartoni/cel/motore/ripresa";
 import { type Nota, quando, recita } from "../cartoni/cel/recitazione";
@@ -97,6 +98,17 @@ describe("cel · la recitazione", () => {
       for (const s of [0.004, g.dura - 0.004]) for (const v of Object.values(gesto(n, s)!)) expect(Math.abs(v), nome).toBeLessThan(0.08);
       for (let s = 0.05; s < g.dura; s += 0.05) expect(Math.abs(gesto(n, s)!.testaPitch ?? 0), nome).toBeLessThan(0.16);
     }
+  });
+
+  it("un occhio socchiuso tenuto non è cattivo: la palpebra resta ad arco e scende di fuori, con la rabbia no", () => {
+    for (const c of [0.35, 0.45, 0.55, 0.65]) {
+      expect(palpebra(-1, c) - palpebra(0, c), `naso ${c}`).toBeGreaterThan(0.1);
+      expect(palpebra(1, c), `fuori ${c}`).toBeGreaterThan(palpebra(-1, c));
+      expect(palpebra(1, c, 0.7), `rabbia ${c}`).toBeLessThan(palpebra(-1, c, 0.7));
+    }
+    const chiusa: Regia = { ...BASE, attori: (i) => BASE.attori(i).map((a) => ({ ...a, posa: { ...a.posa, chiuso: 0.45 } })) };
+    const nota: Nota = { chi: "tizio", gesto: "tenerezza", su: "Ciao" };
+    for (const t of tempi) expect(di(recita(chiusa, { gesti: [nota] }), "tizio", t).strizza ?? 0).toBeLessThan(0.3);
   });
 });
 
