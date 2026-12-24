@@ -20,18 +20,17 @@ function attori(i: Istante): Attore[] {
   const { t } = i;
   const largo = i.taglio.n === 0;
   // il graduato arriva, passa in rassegna, e se ne va senza rispondere
-  const arriva = cammino("guardia", t, DAVANTI - 2.4, 3, -900);
+  const arriva = cammino("guardia", t, DAVANTI - 2.4, 3, -1000);
   const via = cammino("guardia", t, BASTA + 0.5, 5, 1400);
   const giro = rampa(t, BASTA, BASTA + 0.8);
   const giu = rampa(t, INCHINO, INCHINO + 1.3) * (1 - rampa(t, BASTA - 0.4, BASTA + 0.9));
-  const torna = rampa(t, BASTA + 1, BASTA + 2);
-  // di spalle finché non s'inchina: il muso ancora non si vede
-  const volta = rampa(t, DAVANTI - 0.1, DAVANTI + 0.05) * (1 - torna * 0.75);
+  // chino sul registro finché non s'inchina, poi di nuovo: il muso basso, mai di spalle (la criniera da dietro non regge)
+  const volta = rampa(t, DAVANTI - 0.1, DAVANTI + 0.05) * (1 - rampa(t, BASTA + 1, BASTA + 2));
   return [
-    mastino(i, 3180, 1262, { seme: 3, ritta: 1, yaw: 0.1, testaYaw: -0.1 }),
-    ...(largo ? [mastino(i, 3470, 1262, { seme: 2, ritta: 1, yaw: -0.2, testaYaw: -0.2 })] : []),
-    mulo(i, X, 1330, { yaw: lerp(2.7, 1.15, volta), testaYaw: lerp(2.85, 1.1, volta), testaPitch: lerp(0.35, 0.1, volta) + 0.25 * torna, inchino: giu, gy: 0.4, orecchie: [0.1, 0.1] }),
-    mastino(i, 3690 + arriva.dx + via.dx, TERRA + 60, { seme: 1, yaw: lerp(-1.25, 1.25, giro), testaYaw: lerp(-1.2, 1.2, giro), testaPitch: -0.08, ...gira(t, BASTA, BASTA + 0.8, t < BASTA ? arriva.posa : via.posa) }),
+    mastino(i, largo ? 2930 : 3060, 1262, { seme: 3, ritta: 1, yaw: 0.1, testaYaw: -0.1 }),
+    ...(largo ? [mastino(i, 3290, 1262, { seme: 2, ritta: 1, yaw: -0.2, testaYaw: -0.2 })] : []),
+    mulo(i, X, 1330, { yaw: lerp(0.95, 1.15, volta), testaYaw: lerp(0.8, 1.1, volta), testaPitch: lerp(0.42, 0.1, volta), inchino: giu, gy: lerp(0.7, 0.4, volta), orecchie: [0.1, 0.1] }),
+    mastino(i, 3790 + arriva.dx + via.dx, TERRA + 60, { seme: 1, yaw: lerp(-1.25, 1.25, giro), testaYaw: lerp(-1.2, 1.2, giro), testaPitch: -0.08, ...gira(t, BASTA, BASTA + 0.8, t < BASTA ? arriva.posa : via.posa) }),
   ];
 }
 export const regia: Regia = popola(recita(

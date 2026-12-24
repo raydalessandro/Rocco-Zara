@@ -27,11 +27,11 @@ function attori(i: Istante): Attore[] {
   return [
     mastino(i, 3330, 1262, { seme: 2, ritta: 1, yaw: -0.2, testaYaw: 0.2 }),
     mulo(i, 1840, 1300, { yaw: 1.05, testaYaw: 0.9, testaPitch: 0.35, gy: 0.5 }),
-    ...(n < 2 ? [bue(i, X[n] - 1010 + b.dx, 1310, { seme: 1, yaw: -1.2, testaYaw: -1.2, testaPitch: 0.15, ...b.posa })] : []),
+    ...(n < 2 ? [bue(i, X[n] - (n ? 770 : 1130) + b.dx, 1310, { seme: 1, yaw: -1.2, testaYaw: -1.2, testaPitch: 0.15, ...b.posa })] : []),
     rocco(i, X[n] + r.dx, TERRA + r.dy, {
       ...r.posa, yaw: YAW, testaYaw: -1.1, testaPitch: lerp(0.36, 0.2, guarda) + (r.posa.testaPitch ?? 0), collo: 36, gy: lerp(0.45, 0, guarda), gx: -0.35 * guarda, sorriso: -0.25, pena: 0.6, orecchie: [0.4, 0.4],
     }, { scala: r.scala }),
-    zara(i, X[n] - 420 - z.d, TERRA + 60, { ...alPasso(z, -1.15), testaPitch: 0.1, orecchie: [0.35, 0.35], sorriso: -0.15, collo: -0.1 }),
+    zara(i, X[n] - 640 - z.d, TERRA + 60, { ...alPasso(z, -1.15), testaPitch: 0.1, orecchie: [0.35, 0.35], sorriso: -0.15, collo: -0.1 }),
   ];
 }
 export const regia: Regia = recita(
@@ -46,7 +46,7 @@ export const regia: Regia = recita(
     camera: (i) => respiro(perTaglio(i, [
       { da: [3320, 910, 0.61], a: [3320, 910, 0.61] },
       { da: [2950, 900, 0.7], a: [2950, 900, 0.7] },
-      { da: [3080, 770, 1.35], a: [3040, 760, 1.55], morbida: true },
+      { da: [2960, 790, 1.2], a: [2930, 780, 1.35], morbida: true },
     ]), i.mondo),
     luce: (i) => limone("s09", i.t / i.durata),
     meteo: () => ({ vento: 0.12, piena: 0.3 }),

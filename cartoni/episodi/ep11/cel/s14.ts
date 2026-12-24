@@ -22,8 +22,8 @@ function attori(i: Istante): Attore[] {
   const { t } = i;
   const n = i.taglio.n;
   if (n === 0) return [
-    mastino(i, 3230, 1240, { seme: 2, yaw: 1.1, testaYaw: 1.2, rabbia: 0.4 }), mastino(i, 3560, 1250, { seme: 1, yaw: -1.1, testaYaw: -1.1, rabbia: 0.4 }),
-    bissa(i, 3390, 1262, { yaw: 1, testaPitch: -0.3, alzata: 1, rabbia: 0.7 }, { scala: 1.3 }),
+    mastino(i, 3640, 1250, { seme: 1, yaw: -1.1, testaYaw: -1.1, rabbia: 0.4 }),
+    bissa(i, 3170, 1262, { yaw: 1, testaPitch: -0.3, alzata: 1, rabbia: 0.7 }, { scala: 1.3 }),
     mulo(i, 1560, 1310, { yaw: 1.1, testaYaw: 1.05, testaPitch: lerp(0.25, 0.32, rampa(t, SCENDE, PRIMO)), gy: 0.3 }),
     mercante(i, M, TERRA, { yaw: -1.1, testaYaw: 0.9, testaPitch: -0.1 }),
   ];
@@ -31,7 +31,7 @@ function attori(i: Istante): Attore[] {
   if (n === 2) return [mulo(i, 1560, 1310, { yaw: 0.6, testaYaw: 0.45, testaPitch: 0.34, gy: 0.65, triste: 0.6, orecchie: [0.15, 0.15] })];
   return [
     rocco(i, 3560, TERRA + 20, { yaw: -0.95, testaYaw: -0.8, testaPitch: 0.1, gx: -0.4, pup: 0.6, pena: 0.6, sorriso: 0, orecchie: [0.05, 0.05] }),
-    zara(i, 3010, TERRA + 60, { yaw: -0.5, testaYaw: lerp(-0.7, 0.75, rampa(t, LORO + 0.6, LORO + 1.2)), testaPitch: -0.12, gy: -0.3, orecchie: [0, 0], sorriso: 0.12 }),
+    zara(i, 2880, TERRA + 60, { yaw: -0.5, testaYaw: lerp(-0.7, 0.75, rampa(t, LORO + 0.6, LORO + 1.2)), testaPitch: -0.12, gy: -0.3, orecchie: [0, 0], sorriso: 0.12 }),
   ];
 }
 function cose(i: Istante): Cosa[] {
@@ -66,7 +66,7 @@ export const regia: Regia = popola(recita(
       { da: [2470, 880, 0.69], a: [2430, 870, 0.74], morbida: true },
       { da: [M + 95, TERRA - 480, 2.7], a: [M + 95, TERRA - 474, 2.95], morbida: true },
       { da: [1700, 860, 1.7], a: [1700, 850, 1.85], morbida: true },
-      { da: [3190, 890, 1.0], a: [3190, 890, 1.05], morbida: true },
+      { da: [3150, 890, 0.98], a: [3150, 890, 1.03], morbida: true },
     ]), i.mondo),
     luce: (i) => limone("s14", i.t / i.durata),
     meteo: () => ({ vento: 0.12, piena: 0.62 }),

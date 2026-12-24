@@ -29,10 +29,10 @@ function attori(i: Istante): Attore[] {
     const m = Math.sin(t * 5);
     return [
       artiglio(i, PALO.x, PALO.cima, { yaw: -0.9, testaYaw: -0.95, testaPitch: 0.25, ali: 0.75 + 0.15 * m, colpo: 0.3 * m, rabbia: 0.7, bocca: Math.max(0, Math.sin(t * 11)) * 0.7 }),
-      mastino(i, 2080, 1255, { seme: 1, yaw: 1.1, testaYaw: 1.1, testaPitch: -0.12, rabbia: 0.4 }),
-      bissa(i, 2440, 1262, { yaw: 1.05, testaYaw: 1, testaPitch: -0.38, alzata: 1, rabbia: 0.8, coda: 0.5, bocca: Math.max(0, Math.sin(t * 9 + 2)) * 0.8 }, { scala: 1.7 }),
-      rocco(i, 3650 + r.dx, TERRA + 30 + r.dy, { ...r.posa, testaYaw: -1.1, testaPitch: 0.42 + (r.posa.testaPitch ?? 0), collo: 45, chiuso: 0.15, orecchie: [0.55, 0.55], pena: 0.6, sorriso: -0.2 }, { scala: r.scala }),
-      zara(i, 3180 - z.d, TERRA + 100, { ...alPasso(z, -1.15), acquattata: 0.25, collo: -0.25, orecchie: [0.45, 0.45], sorriso: -0.15 }),
+      mastino(i, 2030, 1255, { seme: 1, yaw: 1.1, testaYaw: 1.1, testaPitch: -0.12, rabbia: 0.4 }),
+      bissa(i, 2400, 1262, { yaw: 1.05, testaYaw: 1, testaPitch: -0.38, alzata: 1, rabbia: 0.8, coda: 0.5, bocca: Math.max(0, Math.sin(t * 9 + 2)) * 0.8 }, { scala: 1.7 }),
+      rocco(i, 4000 + r.dx, TERRA + 30 + r.dy, { ...r.posa, testaYaw: -1.1, testaPitch: 0.42 + (r.posa.testaPitch ?? 0), collo: 45, chiuso: 0.15, orecchie: [0.55, 0.55], pena: 0.6, sorriso: -0.2 }, { scala: r.scala }),
+      zara(i, 3260 - z.d, TERRA + 100, { ...alPasso(z, -1.15), acquattata: 0.25, collo: -0.25, orecchie: [0.45, 0.45], sorriso: -0.15 }),
     ];
   }
   if (n === 1 || n === 2) {
@@ -43,7 +43,7 @@ function attori(i: Istante): Attore[] {
     const b = cammino("bue", t, DOPO - 0.5, 1.8, -420);
     return [
       mulo(i, 1560, 1310, { yaw: 1.05, testaYaw: 0.9 + 0.12 * conta, testaPitch: 0.36 - 0.12 * conta, gy: 0.65, triste: 0.5 * sente, orecchie: [0.15 - 0.35 * sente, 0.15] }),
-      ...(n === 2 ? [bue(i, 2900 + b.dx, 1330, { seme: 1, yaw: -1.15, testaYaw: -1.1, testaPitch: 0.2, ...b.posa })] : []),
+      ...(n === 2 ? [bue(i, 3060 + b.dx, 1330, { seme: 1, yaw: -1.15, testaYaw: -1.1, testaPitch: 0.2, ...b.posa })] : []),
       ...(n === 1 ? [rocco(i, 2620 + p.dx, TERRA + 40 + p.dy, { ...p.posa, yaw: -0.95, testaYaw: -1.05, testaPitch: 0.3 + (p.posa.testaPitch ?? 0), collo: 30, gx: -0.3, gy: 0.15, pena: 0.85, sorriso: -0.1, orecchie: [0.4, 0.4] })] : []),
     ];
   }

@@ -27,7 +27,7 @@ function attori(i: Istante): Attore[] {
   const lui = (occhi = 0) => mulo(i, MULO.x, MULO.y, { yaw: 0.35, testaYaw: 0.08, testaPitch: 0.36, gy: lerp(0.35, 0, occhi), pup: 0.5, triste: 0.8, orecchie: [0.2, 0.2], testaRoll: 0, resp: 0.8 * Math.sin(t * 1.3) });
   const loro = [
     rocco(i, 3650, TERRA + 10, { yaw: -1.05, testaYaw: -0.95, testaPitch: 0.16, pena: 0.6, sorriso: -0.25, pup: 0.5, orecchie: [0.25, 0.25] }),
-    zara(i, 3130, TERRA + 60, { yaw: -0.85, testaYaw: -0.9, testaPitch: -0.12, gy: -0.15, orecchie: [0.25, 0.25], sorriso: -0.2, coda: 0 }),
+    zara(i, 2970, TERRA + 60, { yaw: -0.85, testaYaw: -0.9, testaPitch: -0.12, gy: -0.15, orecchie: [0.25, 0.25], sorriso: -0.2, coda: 0 }),
   ];
   if (n === 0 || n === 7) return [mulo(i, 1700, 1300, { yaw: 1.05, testaYaw: 0.95, testaPitch: 0.22, resp: 0.8 * Math.sin(t * 1.3) }), mercante(i, 4660, 1320, { yaw: -1.1, testaYaw: -0.7, testaPitch: 0.12 }), artiglio(i, PALO.x, PALO.cima, { yaw: -0.7, testaYaw: -0.9, testaPitch: 0.25, ali: 0.6 }), ...loro];
   if (n === 2) return loro;
@@ -64,7 +64,7 @@ export const regia: Regia = recita(
     camera: (i) => perTaglio(i, [
       { da: [2990, 900, 0.62], a: [2990, 900, 0.62] },
       { da: [MULO.x + 110, MULO.y - 330, 2.6], a: [MULO.x + 110, MULO.y - 330, 2.6] },
-      { da: [3260, 890, 0.95], a: [3260, 890, 0.95] },
+      { da: [3200, 890, 0.95], a: [3200, 890, 0.95] },
       { da: [PALO.x - 20, 400, 1.9], a: [PALO.x - 20, 400, 1.9] },
       { da: [1735, 920, 2.6], a: [1735, 920, 2.6] },
       { da: [MULO.x + 95, MULO.y - 480, 2.6], a: [MULO.x + 95, MULO.y - 480, 2.6] },

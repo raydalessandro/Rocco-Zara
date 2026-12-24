@@ -6,7 +6,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
 import { popola } from "../../../cel/vita";
-import { bufalo, cammino, davanti, mastino, mulo, rocco, zara } from "./comune";
+import { bufalo, cammino, gira, davanti, mastino, mulo, rocco, zara } from "./comune";
 import { tempi } from "./tempi";
 
 const T = tempi("ep11", "s17");
@@ -23,14 +23,15 @@ function laggiu(i: Istante): Attore[] {
   const { t } = i;
   const piccolo = { scala: S, appoggia: true, bordo: 0.5 };
   const inizio = T.quando("abbassarono") - 0.2;
-  const guardia = cammino("guardia", t, CADE + 0.9, 4, -190);
+  const guardia = cammino("guardia", t, CADE + 1.1, 4, -190);
+  const volta = rampa(t, CADE + 0.4, CADE + 1.3);
   return [
     ...BUFALI.map((b, k) => {
       const giu = rampa(t, inizio + k * 0.75, inizio + 1.2 + k * 0.75);
       const v = b.x > 0 ? -1 : 1;
       return bufalo(i, X + b.x, Y - 12 + (k % 2) * 6, { seme: b.seme, yaw: 1.05 * v, testaYaw: 1 * v, collo: lerp(0.2, -0.75, giu), testaPitch: 0.4 * giu, gy: 0.5 * giu }, piccolo);
     }),
-    ...(i.taglio.n > 2 ? [] : [mastino(i, X + 165 + (t > CADE + 0.9 ? -guardia.dx : 0), Y + 14, { seme: 1, yaw: t > CADE + 0.9 ? 1.1 : -1.1, testaYaw: t > CADE + 0.9 ? 1.1 : -1.05, ...(t > CADE + 0.9 ? guardia.posa : {}) }, piccolo)]),
+    ...(i.taglio.n > 2 ? [] : [mastino(i, X + 165 - guardia.dx, Y + 14, { seme: 1, yaw: lerp(-1.1, 1.1, volta), testaYaw: lerp(-1.05, 1.1, volta), ...gira(t, CADE + 0.4, CADE + 1.3, guardia.posa) }, piccolo)]),
     mulo(i, X, Y, { basto: t < CADE ? 1 : 0, yaw: -0.7, testaYaw: -0.55, testaPitch: lerp(0.12, -0.06, rampa(t, DRITTO, DRITTO + 1.4)), collo: 0.35 * rampa(t, DRITTO, DRITTO + 1.4), orecchie: [0, 0], resp: 1.2 * Math.sin(t * 1.4) }, piccolo),
   ];
 }

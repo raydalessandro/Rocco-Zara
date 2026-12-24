@@ -28,8 +28,8 @@ function attori(i: Istante): Attore[] {
   }
   if (n === 2) return [rocco(i, 2700, TERRA, { yaw: -0.55, testaYaw: -0.12, testaPitch: 0.1, gx: -0.15, gy: -0.1, pup: 0.56, sorriso: 0.1, pena: 0.5, orecchie: [0, 0] })];
   if (n === 3) {
-    const apre = rampa(t, FALCO + 0.25, FALCO + 0.9);
-    return [artiglio(i, PALO.x, PALO.cima, { yaw: -0.6, testaYaw: -0.75, testaPitch: 0.15, ali: lerp(0.3, 1, apre), colpo: 0.35 * apre, giu: 0.3 * apre })];
+    const apre = rampa(t, FALCO + 0.25, FALCO + 1.1);
+    return [artiglio(i, PALO.x, PALO.cima, { yaw: -0.6, testaYaw: -0.75, testaPitch: 0.15, ali: lerp(0.44, 1, apre), colpo: lerp(-0.6, 0.35, apre), giu: 0.3 * apre })];
   }
   const su = rampa(t, ALZA, ALZA + 0.55);
   return [mulo(i, MULO.x, MULO.y, { yaw: 0.35, testaYaw: 0.08, testaPitch: lerp(0.42, 0.02, su), gy: lerp(0.8, 0, su), gx: 0.1 * su, triste: 0.7 * su, pup: lerp(0.44, 0.54, su), orecchie: [lerp(0.25, 0.08, su), lerp(0.25, 0.08, su)] })];
