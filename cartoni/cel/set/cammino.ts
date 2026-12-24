@@ -4,6 +4,7 @@
 // resta nel punto del mondo in cui si è posata finché non si stacca: anche in curva, e mentre la camera gira.
 
 import { type P, TAU, clamp, lerp, liscio } from "../motore/numeri";
+import type { Andatura } from "./corpo";
 
 export interface Dove {
   x: number;
@@ -55,26 +56,6 @@ export function strada(punti: readonly P[]): Strada {
     },
   };
 }
-
-/** Come cammina un corpo, in unità sue: quanto avanza in un ciclo, quanto del ciclo una zampa sta a terra, e per ognuna quando tocca e dove sta da ferma [lato, avanti]. */
-export interface Andatura {
-  falcata: number;
-  appoggio: number;
-  zampe: Record<string, { tocca: number; ferma: readonly [number, number] }>;
-}
-/** Le andature dei protagonisti, lette dai loro scheletri. */
-export const ANDATURE = {
-  rocco: {
-    falcata: 146 / 0.78,
-    appoggio: 0.78,
-    zampe: { ds: { tocca: 0, ferma: [66, -156] }, as: { tocca: 0.25, ferma: [68, 62] }, dd: { tocca: 0.5, ferma: [-66, -156] }, ad: { tocca: 0.75, ferma: [-68, 62] } },
-  },
-  zara: {
-    falcata: 85 / 0.62,
-    appoggio: 0.62,
-    zampe: { dd: { tocca: 0, ferma: [-20.8, -86] }, ad: { tocca: 0.25, ferma: [-18.4, 60] }, ds: { tocca: 0.5, ferma: [20.8, -86] }, as: { tocca: 0.75, ferma: [18.4, 60] } },
-  },
-} as const satisfies Record<string, Andatura>;
 
 /** La fase del passo (radianti) dopo `s` pixel di strada, per un corpo di scala `scala`. */
 export const fase = (A: Andatura, s: number, scala: number): number => (s / (A.falcata * scala)) * TAU;

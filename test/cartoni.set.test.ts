@@ -1,18 +1,20 @@
 // test/cartoni.set.test.ts — il set: camera, strade, zampe piantate, mosse (bozza: la prende in carico la corsia testing).
 
 import { describe, expect, it } from "vitest";
+import { set as diRocco } from "../cartoni/cel/cast/rocco/set";
+import { set as diZara } from "../cartoni/cel/cast/zara/set";
 import { scheletro as ossaRocco } from "../cartoni/cel/cast/rocco/scheletro";
 import { scheletro as ossaZara } from "../cartoni/cel/cast/zara/scheletro";
 import { vistoDa } from "../cartoni/cel/motore/passaggio";
 import { angolo, daPosto, posto, vista } from "../cartoni/cel/set/camera";
-import { ANDATURE, fase, piante, strada } from "../cartoni/cel/set/cammino";
+import { fase, piante, strada } from "../cartoni/cel/set/cammino";
 import { campo, difettiMosse, giroLento, linea, panoramica, soggetto } from "../cartoni/cel/set/mosse";
-import { SCALA } from "../cartoni/cel/set/proietta";
 import { difetti } from "../cartoni/cel/prove/giro/set";
 
+const CHI = { rocco: diRocco, zara: diZara };
 const G = Math.PI / 180;
-const Z = soggetto("zara", [-500, 0], { corpo: 90 * G });
-const R = soggetto("rocco", [600, 100], { corpo: -90 * G });
+const Z = soggetto(diZara, [-500, 0], { corpo: 90 * G });
+const R = soggetto(diRocco, [600, 100], { corpo: -90 * G });
 const L = linea(Z, R);
 
 describe("cel · il set", () => {
@@ -48,7 +50,7 @@ describe("cel · il set", () => {
 
   for (const chi of ["rocco", "zara"] as const)
     it(`${chi} cammina in curva e in salita: chi regge resta nel suo punto del mondo`, () => {
-      const [A, s] = [ANDATURE[chi], SCALA[chi]];
+      const [A, s] = [CHI[chi].andatura, CHI[chi].scala];
       const via = strada([[0, 0], [500, 200], [800, 700], [700, 1300]]);
       const quota = (x: number, z: number) => 0.06 * x + 20 * Math.sin(z / 200);
       const prima: Record<string, { ciclo: number; w: number[] }> = {};

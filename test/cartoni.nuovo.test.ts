@@ -28,6 +28,8 @@ describe("cartoni — un film nuovo con gli stessi motori", { timeout: 60_000 },
     expect(esito, detto).toBe(0);
     expect(detto).toMatch(/ep01 s01 {2}\d+ fotogrammi/);
     expect(detto).toMatch(/ep01 s02 {2}\d+ fotogrammi/);
+    // questa è sul set: la camera gira attorno alla palla
+    expect(detto).toMatch(/ep01 s03 {2}\d+ fotogrammi/);
   });
 
   it("si sente: la musica e i suoni, senza brani né voci registrate", () => {

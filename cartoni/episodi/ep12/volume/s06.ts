@@ -1,6 +1,7 @@
 // s06 sul set · Tre cariche (p.6): un movimento solo, all'inizio. La camera gira piano attorno ai due che si misurano.
 // Poi l'uso, a voce bassa, e i tre sguardi fermi: il peso, il fiato, la fronte. Il fiato e la fronte
 // stanno nello stesso quadro: le due parole sono a mezzo secondo l'una dall'altra. Il corno resta fuori dalla fila.
+import { set as diRocco } from "../../../cel/cast/rocco/set";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { campo, giroLento, soggetto } from "../../../cel/set/mosse";
@@ -29,7 +30,7 @@ function attori(i: Istante): Attore[] {
   return i.taglio.n > 2 ? [io] : [io, cane];
 }
 const DUE = fra();
-const SOLO = soggetto("rocco", ROCCO, { corpo: VERSO_LUI });
+const SOLO = soggetto(diRocco, ROCCO, { corpo: VERSO_LUI });
 const MOSSE = [
   giroLento(DUE.campo("diffidenza", { tra: 0.4, testa: 0.3, sopra: 40, alto: 0.44, lente: 1800, stringe: 1, fuori: -7 }), 22),
   DUE.controcampo("diffidenza", 1, { testa: 0.46, stringe: 1, fuori: 44, posto: 0.36, alto: 0.42 }),

@@ -5,6 +5,8 @@
 // Rocco arriva camminando in curva; Zara si alza, gli va incontro di lato e salta su un masso; la camera scende,
 // accompagna, sta dietro la spalla, poi gira piano e sale. Le parole e le voci sono di ep01 (s17 e s24).
 
+import { set as diRocco } from "../../cast/rocco/set";
+import { set as diZara } from "../../cast/zara/set";
 import type { PosaRocco } from "../../cast/rocco/posa";
 import type { PosaZara } from "../../cast/zara/posa";
 import { posaSalto } from "../../cast/zara/salto";
@@ -15,9 +17,9 @@ import { type Voce, boccaDi } from "../../motore/ripresa";
 import { salta } from "../../motore/salto";
 import { recita } from "../../recitazione";
 import { angolo, verso } from "../../set/camera";
-import { ANDATURE, fase, piante, strada } from "../../set/cammino";
+import { fase, piante, strada } from "../../set/cammino";
 import { type Montata, campo, carrello, difettiMosse, giroLento, gru, linea, passaA, segui, soggetto } from "../../set/mosse";
-import { type AttoreSet, type Masso, SCALA, proietta } from "../../set/proietta";
+import { type AttoreSet, type Masso, proietta } from "../../set/proietta";
 import { tra } from "../pose";
 import tempi from "./set.json";
 
@@ -31,7 +33,7 @@ const MASSO: Masso = { x: 520, z: -70, r: 215, h: 150, seme: 6 };
 
 /** Rocco: una curva larga, dal fondo fino accanto al masso. Si ferma con tutte le zampe a terra. */
 const VIA_R = strada([[-1500, -1050], [-1180, -480], [-900, -90], [-500, 20]]);
-const PASSO_R = ANDATURE.rocco.falcata * SCALA.rocco;
+const PASSO_R = diRocco.andatura.falcata * diRocco.scala;
 const FINE_R = (Math.floor(VIA_R.lunga / (PASSO_R / 4)) / 4 + 0.012) * PASSO_R;
 const ARRIVA_R = 13.4;
 const stradaR = (t: number) => {
@@ -65,8 +67,8 @@ function rocco({ t, bocca }: Istante): AttoreSet {
     yaw,
     testaYaw: lerp(lerp(yaw, a, 0.85 * guarda), yaw - 38 * G, lago),
     testaPitch: lerp(0.16, lerp(0.05, -0.08, rampa(t, 12.6, 13.6)), guarda) - 0.02 * lago,
-    passo: fase(ANDATURE.rocco, s, SCALA.rocco) || 1e-3,
-    piante: piante(ANDATURE.rocco, VIA_R, s, SCALA.rocco),
+    passo: fase(diRocco.andatura, s, diRocco.scala) || 1e-3,
+    piante: piante(diRocco.andatura, VIA_R, s, diRocco.scala),
     bocca: bocca("rocco"),
     sorriso: 0.22 + 0.4 * contento,
     pup: 0.54,
@@ -111,13 +113,13 @@ function zara({ t, bocca }: Istante): AttoreSet {
     resp: Math.sin(t * 2.3 + 1),
   };
   const s = stradaZ(t);
-  const P = piante(ANDATURE.zara, VIA_Z, s, SCALA.zara);
+  const P = piante(diZara.andatura, VIA_Z, s, diZara.scala);
   const cammina: PosaZara = {
     ...viso,
     yaw: corpo,
     inPiedi: alza * (1 - siede),
     ampiezza: va,
-    passo: fase(ANDATURE.zara, s, SCALA.zara) + 1e-3,
+    passo: fase(diZara.andatura, s, diZara.scala) + 1e-3,
     piante: Object.fromEntries(Object.entries(P).map(([k, v]) => [k, v.map((q) => q * va) as [number, number, number]])),
     collo: 0.15 + 0.35 * fiera,
     coda: 0.5 * alza * (1 - siede),
@@ -142,11 +144,11 @@ const D = [0, ...T, tempi.durata];
 const a = (n: number, u: number) => lerp(D[n], D[n + 1], u);
 const inVia = (t: number) => {
   const q = VIA_R.a(stradaR(t));
-  return soggetto("rocco", [q.x, q.z], { corpo: q.yaw });
+  return soggetto(diRocco, [q.x, q.z], { corpo: q.yaw });
 };
-const LEI0 = soggetto("zara", [1170, 600], { corpo: -72 * G });
-const Z = soggetto("zara", SU, { quota: MASSO.h, corpo: A_LUI });
-const R = soggetto("rocco", [ORA_R.x, ORA_R.z], { corpo: ORA_R.yaw });
+const LEI0 = soggetto(diZara, [1170, 600], { corpo: -72 * G });
+const Z = soggetto(diZara, SU, { quota: MASSO.h, corpo: A_LUI });
+const R = soggetto(diRocco, [ORA_R.x, ORA_R.z], { corpo: ORA_R.yaw });
 const L = linea(R, Z);
 const partenza = VIA_Z.a(0);
 
@@ -168,6 +170,7 @@ export const MOSSE: Montata[] = [
 export const difetti = (): string[] => difettiMosse(MOSSE.slice(2), L.due);
 
 const girata = proietta({
+  corpi: { rocco: diRocco, zara: diZara },
   ...mondo,
   attori: (i) => mondo.attori(i) as AttoreSet[],
   obiettivo: (i) => MOSSE[i.taglio.n].mossa.a(i.taglio.u),

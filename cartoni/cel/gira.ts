@@ -51,6 +51,7 @@ import { colpi } from "./motore/passi";
 import { type Terreno, conPeso, malferme, scivolate, sporgenze } from "./motore/peso";
 import { FPS, type Scena, difetti, fotogrammi, scene } from "./motore/ripresa";
 import { type Corpi, scatti } from "./motore/sonde";
+import type { Quadro3D } from "./set/proietta";
 import { Lavoratore, type Lavoro, accosta, copia, ffmpeg, giraTutte, inFila, lancia, leggiImpronta, quantiLavoratori, scriviImpronta, spartisci, uguale } from "./officina";
 
 const FUORI = join(USCITA, "cel");
@@ -117,12 +118,25 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
   // in una dissolvenza si disegna anche il taglio che esce
   const ff = tutti.flatMap((f) => (f.uscente ? [f, f.uscente.quadro] : [f]));
   const nomi = (x: Iterable<string>) => [...new Set(x)].sort();
+  const cose = ff.flatMap((f) => f.cose);
+  // il set a 360 gradi è del motore: gli si passano i luoghi in volume che servono (luoghi/<id>/mondo.ts)
+  const delSet = (tipo: string) => tipo === "giro_dietro" || tipo === "giro_davanti";
+  const suoi = cose.filter((c) => delSet(c.tipo));
+  const mondi = nomi(suoi.flatMap((c) => (c.dati ? [(c.dati as Quadro3D).luogo] : [])));
   const gruppi = [
     { campo: "cast", export: "pupazzo", nomi: nomi(ff.flatMap((f) => f.attori.map((a) => a.chi))), dove: (n: string) => [`cast/${n}/index.ts`] },
     { campo: "luoghi", export: "luogo", nomi: nomi(ff.map((f) => f.luogo)), dove: (n: string) => [`luoghi/${n}/index.ts`] },
-    { campo: "inserti", export: "inserto", nomi: nomi(ff.flatMap((f) => f.cose.map((c) => c.tipo))), dove: (n: string) => [`inserti/${n}.ts`, `inserti/${n}/index.ts`] },
+    { campo: "inserti", export: "inserto", nomi: nomi(cose.map((c) => c.tipo).filter((t) => !delSet(t))), dove: (n: string) => [`inserti/${n}.ts`, `inserti/${n}/index.ts`] },
   ];
   let testa = `import { monta } from "./motore/cinepresa";\n`;
+  if (suoi.length) {
+    testa += `import { fondo } from "./set/fondo";\n`;
+    mondi.forEach((m, i) => {
+      const f = join(STORIA, "cel/luoghi", m, "mondo.ts");
+      if (!existsSync(f)) throw new Error(`manca ${relative(RADICE, f)}: «${m}» non è un luogo in volume`);
+      testa += `import { mondo as mondo${i} } from ${JSON.stringify(f)};\n`;
+    });
+  }
   const campi = gruppi.map((g) => {
     const voci = g.nomi.map((n, i) => {
       const f = g.dove(n).map((p) => join(STORIA, "cel", p)).find(existsSync);
@@ -130,6 +144,7 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
       testa += `import { ${g.export} as ${g.campo}${i} } from ${JSON.stringify(f)};\n`;
       return `${JSON.stringify(n)}: ${g.campo}${i}`;
     });
+    if (g.campo === "inserti" && suoi.length) voci.push(`...fondo({ ${mondi.map((m, i) => `${JSON.stringify(m)}: mondo${i}`).join(", ")} })`);
     return `${g.campo}: { ${voci.join(", ")} }`;
   });
   const titoli = ff.some((f) => f.titoli);

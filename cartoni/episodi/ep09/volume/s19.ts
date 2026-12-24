@@ -1,5 +1,6 @@
 // s19 sul set · Con qualcosa (p.15): Rocco lo dice, e la camera sta ferma. Sodo guarda le corde. Poi, mentre torna nel
 // buio, la camera sale: resta il suo posto vuoto accanto alle braci, e lassù si sta fermi fino all'alba.
+import { set as diRocco } from "../../../cel/cast/rocco/set";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { FALCATA_BUFALO } from "../../../cel/cast/bufalo";
@@ -13,7 +14,7 @@ import { ROCCO, SODO, ZARA, sodoTesta, sulSet } from "./comune";
 
 const T = tempi(EP09, "s19");
 /** Rocco è in piedi, Sodo a terra. */
-const DUE = linea(soggetto("rocco", ROCCO, { corpo: 1.3 }), sodoTesta(1));
+const DUE = linea(soggetto(diRocco, ROCCO, { corpo: 1.3 }), sodoTesta(1));
 const VOLTA = T.su(3, "e tornò") - 0.9;
 /** Verso il buio, e verso il terzo carico, quello delle corde. */
 const [QUI, VIA, CARICO] = [-1.5, 1.45, Math.atan2(1800 - SODO[0], 600 - SODO[1])];

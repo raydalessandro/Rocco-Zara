@@ -6,6 +6,8 @@
 // la camera si sposta. Il video esce muto: le voci e la musica le mette sotto suono.py, che legge gli stessi tempi.
 
 import battute from "../../../episodi/ep01/voce/battute.json";
+import { set as diRocco } from "../../cast/rocco/set";
+import { set as diZara } from "../../cast/zara/set";
 import type { PosaRocco } from "../../cast/rocco/posa";
 import type { PosaZara } from "../../cast/zara/posa";
 import type { Attore, Istante, Prova, Regia } from "../../motore/contratti";
@@ -129,6 +131,7 @@ const MOSSE: readonly [Obiettivo, Obiettivo][] = [
 ];
 
 const girata = proietta({
+  corpi: { rocco: diRocco, zara: diZara },
   ...mondo,
   obiettivo(i) {
     const [a, b] = MOSSE[i.taglio.n];
