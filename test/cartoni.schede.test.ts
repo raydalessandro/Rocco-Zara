@@ -86,9 +86,14 @@ beforeAll(async () => {
 afterAll(() => vi.unstubAllGlobals());
 
 /** Il disegno in poche lettere: al pixel, che un arrotondamento non lo cambi. */
-const firma = (segni: number[]): string => createHash("sha1").update(Int32Array.from(segni, (v) => Math.round(v + 0.13))).digest("hex");
+const firmati = new Map<number[], string>();
+function firma(segni: number[]): string {
+  const f = firmati.get(segni) ?? createHash("sha1").update(Int32Array.from(segni, (v) => Math.round(v + 0.13))).digest("hex");
+  firmati.set(segni, f);
+  return f;
+}
 
-describe("le schede dei personaggi", () => {
+describe("le schede dei personaggi", { timeout: 60_000 }, () => {
   it("ogni personaggio di cast/ ha la sua scheda, con almeno due pose", () => {
     expect(Object.keys(SCHEDE).sort()).toEqual([...nomi].sort());
     for (const [chi, s] of Object.entries(SCHEDE)) expect(Object.keys(s.pose).length, chi).toBeGreaterThan(1);

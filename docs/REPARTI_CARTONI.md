@@ -14,7 +14,7 @@
 | Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,pianta,terreno}.ts`, `cartoni/cel/prove/{peso,terreno}.ts`, `docs/PESO.md` (come le figure stanno per terra) |
 | Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
-| | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |
+| | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi; `cartoni/cel/schede/` (la scheda da guardare di ogni personaggio) |
 | Luoghi | `cartoni-luoghi` | `cartoni/cel/luoghi/`, `cartoni/cel/inserti/` tranne `vita_*.ts` (paesaggi, meteo, oggetti, macro) |
 | Vita | `cartoni-vita` | `cartoni/cel/vita/`, `cartoni/cel/inserti/vita_*.ts`, `docs/VITA.md` (chi abita i luoghi, dietro la scena) |
 | Voci e suono | `cartoni-voci` | `cartoni/voce/`, `cartoni/audio/` (tranne i tre file della musica), `cartoni/cast/voci.ts`, `cartoni/render/{narra.ts,suona.ts,ascolta.py,leggi_voce.py}`, e di ogni episodio `voce/` |

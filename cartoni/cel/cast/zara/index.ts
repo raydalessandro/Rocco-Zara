@@ -119,8 +119,11 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
         zona(V, CODA, 0.05, 0.8, () => 2.5, () => 3.78, 24, 6).colora(c, K.crema);
         const anelli: Striscia[] = [];
         // fitti, e mai alla stessa distanza
-        for (const [u, l] of [[0.1, 7], [0.195, 8], [0.29, 7], [0.375, 9], [0.47, 8], [0.555, 9], [0.645, 9], [0.725, 9]])
+        for (const [u, l] of [[0.1, 7], [0.195, 8], [0.29, 7], [0.375, 9], [0.47, 8], [0.555, 9], [0.645, 9], [0.725, 9]]) {
+          // raggomitolata, dove la coda affiora ci sono già le strisce della coscia: i suoi anelli cominciano dopo
+          if (nasce && dorme > 0.5 && u * nC < da + 6) continue;
           for (const k of [-1, 1]) anelli.push([[[u, 0], [u + 0.012 * k, k * 1.3], [u, k * 2.9]], l, [1, 0.25]]);
+        }
         strisce(V, CODA, anelli).colora(c, K.striscia);
         zona(V, CODA, 0.81, 1, () => 0, () => TAU, 8, 14).colora(c, K.striscia, 2);
         const p = sfera(V, CODA.C[nC]);
@@ -210,6 +213,9 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   const sopra = zampe.filter(davantiAlTronco);
 
   // ---------------------------------------------------------------- il tronco
+  // di spalle, se la testa è bassa, il corpo le sta davanti: si disegna prima
+  const bassa = (posa.dorme ?? 0) > 0.5 || (posa.sporge ?? 0) > 0.5 || (posa.collo ?? 0) < -0.4;
+  const testaDietro = bassa && nuca[2] - V.pro(O.tronco[2])[2] < -52 * s;
   const tronco = () => {
     const F = CORPO.sagoma(V);
     const pelo = 1 - bagnato * 0.8;
@@ -243,6 +249,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
           tratto(c, [[u + 0.012, a - 0.2], [u - 0.02, a], [u + 0.008, a + 0.18]].map(([p, q]) => V.pro(CORPO.pelle(p, q, 1.01))), ow * 0.8, "rgba(130,92,58,.55)");
         }
         // l'ombra della testa sul collo
+        if (testaDietro) return;
         c.save();
         c.globalCompositeOperation = "multiply";
         c.fillStyle = "rgba(168,128,122,.55)";
@@ -324,9 +331,6 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   };
 
   // ------------------------------------------------------------ in che ordine
-  // di spalle, se la testa è bassa, il corpo le sta davanti: si disegna prima
-  const bassa = (posa.dorme ?? 0) > 0.5 || (posa.sporge ?? 0) > 0.5 || (posa.collo ?? 0) < -0.4;
-  const testaDietro = bassa && nuca[2] - V.pro(O.tronco[2])[2] < -52 * s;
   if (testaDietro) testa(pn, T, posa, K, t);
   coda(0, nC, false);
   for (const z of dietro) zampa(z, "lontana");
