@@ -1,0 +1,263 @@
+{
+ "voci": {
+  "elefantessa": {
+   "voce": "dora-elefantessa",
+   "stato": "provino",
+   "impronta": "e9a7ec11"
+  },
+  "artiglio": {
+   "voce": "michael-artiglio",
+   "stato": "provino",
+   "impronta": "4e0af5fd"
+  },
+  "guardia": {
+   "voce": "echo-guardia",
+   "stato": "provino",
+   "impronta": "7c9d2451"
+  },
+  "rocco": {
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
+  },
+  "zara": {
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
+  }
+ },
+ "clip": {
+  "s03/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "I Laghi hanno le loro pietre,",
+   "durata": 1.549,
+   "file": "s03-1-0.ogg",
+   "bocca": "058888875688887778778788786057642022310"
+  },
+  "s03/2/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "La Conca le sue. E il nostro? Il nostro dov'è?",
+   "durata": 3.665,
+   "file": "s03-2-0.ogg",
+   "bocca": "27885058888647877655444321210000000000047666777887554046761000000000688888887542787588675310"
+  },
+  "s06/0/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "Qui sotto c'era—",
+   "durata": 1.621,
+   "file": "s06-0-0.ogg",
+   "bocca": "00788744448883006874156278888577766554200"
+  },
+  "s06/2/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "Appoggia.",
+   "durata": 1.197,
+   "file": "s06-2-0.ogg",
+   "bocca": "077300008888876555567766654000"
+  },
+  "s06/4/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "La pietra ricorda,",
+   "durata": 1.796,
+   "file": "s06-4-0.ogg",
+   "bocca": "068850037888702678858721368888766357766553000"
+  },
+  "s06/5/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "Tu ancora no.",
+   "durata": 1.337,
+   "file": "s06-5-0.ogg",
+   "bocca": "0667887786044888678777776766542000"
+  },
+  "s08/0/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "C'era il cerchio. C'erano le conche. C'era l'acqua che—",
+   "durata": 4.264,
+   "file": "s08-0-0.ogg",
+   "bocca": "03548888788887405647888550004777502552788578788777730337878777402465431000055388858877885000077400146654300"
+  },
+  "s09/0/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Due forestieri. Grande e piccola. Registrato l'ingresso a nord—",
+   "durata": 4.616,
+   "file": "s09-0-0.ogg",
+   "bocca": "14688863686867027788886453100004788888788820378200367554200000000078667775078887137767787778767666766778887543322100"
+  },
+  "s09/1/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "—chi ha visto, riferisca. Per ordine.",
+   "durata": 2.375,
+   "file": "s09-1-0.ogg",
+   "bocca": "108886687660287575258677766502665300004887778887644666543100"
+  },
+  "s10/0/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Registrata?",
+   "durata": 1.217,
+   "file": "s10-0-0.ogg",
+   "bocca": "2668875567755107677774056532100"
+  },
+  "s10/1/0": {
+   "chi": "guardia",
+   "voce": "echo-guardia",
+   "testo": "È la matta. Parla alle pietre.",
+   "durata": 2.018,
+   "file": "s10-1-0.ogg",
+   "bocca": "178888888888600067650477756777777602377664034443200"
+  },
+  "s10/2/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Non registrato,",
+   "durata": 1.391,
+   "file": "s10-2-0.ogg",
+   "bocca": "57888868885567766207788876004654420"
+  },
+  "s11/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Perché lo fai? Con noi. Perché—",
+   "durata": 3.64,
+   "file": "s11-0-0.ogg",
+   "bocca": "5873688853366553000000000000000000000000778766766555430000000000000000000000751457776554430"
+  },
+  "s11/1/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "Prima portavo pietre. Per loro. Su, ai palazzi. Le più vecchie, le più belle—",
+   "durata": 5.698,
+   "file": "s11-1-0.ogg",
+   "bocca": "06688888500784301888558730017887501356640037735778888566530245554777888770057777887400355435544456730147743888501217767720227642887766555544300"
+  },
+  "s11/2/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "La schiena si ricorda cosa ha portato.",
+   "durata": 3.16,
+   "file": "s11-2-0.ogg",
+   "bocca": "06886555026888888876444785772036888664786104378886578850067640017777510235544200"
+  },
+  "s12/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Una nuvola,",
+   "durata": 0.67,
+   "file": "s12-1-0.ogg",
+   "bocca": "06888888856665530"
+  },
+  "s12/2/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Che piove all'insù.",
+   "durata": 1.264,
+   "file": "s12-2-0.ogg",
+   "bocca": "35400000468888757665666566655310"
+  },
+  "s12/3/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "Appunto,",
+   "durata": 1.197,
+   "file": "s12-3-0.ogg",
+   "bocca": "088300027888888636688777655100"
+  },
+  "s12/4/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "A testa in giù, perché nessuno li leggesse. Ma la pietra non sa stare zitta.",
+   "durata": 6.29,
+   "file": "s12-4-0.ogg",
+   "bocca": "08710288865203888887455688876006864037777765445777776786788752366888752343336554300000000000068888881004788860268877777645378745300788757754245665100004543300"
+  },
+  "s14/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Qui,",
+   "durata": 0.281,
+   "file": "s14-1-0.ogg",
+   "bocca": "57874100"
+  },
+  "s14/3/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "Qui sotto c'era,",
+   "durata": 1.617,
+   "file": "s14-3-0.ogg",
+   "bocca": "01788644448883006874155278888757766554200"
+  },
+  "s17/0/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Ci sarà un—",
+   "durata": 0.91,
+   "file": "s17-0-0.ogg",
+   "bocca": "03468532776777888888860"
+  },
+  "s17/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Qui non si annoda,",
+   "durata": 0.89,
+   "file": "s17-1-0.ogg",
+   "bocca": "06888876446545443202100"
+  },
+  "s17/2/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Si ricorda.",
+   "durata": 0.752,
+   "file": "s17-2-0.ogg",
+   "bocca": "0466888837776435650"
+  },
+  "s19/0/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "Il centro era lì. Sette passi dal—",
+   "durata": 3.092,
+   "file": "s19-0-0.ogg",
+   "bocca": "078760376488888725788867887768776542024447872001773006886343437645877765444300"
+  },
+  "s19/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Finché non si potrà,",
+   "durata": 1.205,
+   "file": "s19-2-0.ogg",
+   "bocca": "0048883366788885256056045543100"
+  },
+  "s19/3/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Grazie.",
+   "durata": 0.699,
+   "file": "s19-3-0.ogg",
+   "bocca": "368887631333564300"
+  },
+  "s20/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Allora il nostro c'era,",
+   "durata": 1.453,
+   "file": "s20-0-0.ogg",
+   "bocca": "1778887887677777644413453154655333300"
+  },
+  "s20/1/0": {
+   "chi": "elefantessa",
+   "voce": "dora-elefantessa",
+   "testo": "C'è,",
+   "durata": 0.81,
+   "file": "s20-1-0.ogg",
+   "bocca": "023554888877664100000"
+  }
+ }
+}
