@@ -20,7 +20,7 @@ function attori(i: Istante): Attore[] {
   return [
     muto(i, F.x - 640 + a.d, 1262, { ...aPasso(a, 1.9, FALCATA_GIURATO), testaYaw: 2.3, seme: 1 }),
     muto(i, F.x + 610 - b.d, 1268, { ...aPasso(b, -2, FALCATA_GIURATO), testaYaw: -2.4, seme: 2 }),
-    riccio(i, F.x - 540, 1350, { seme: 4, yaw: -2.2, testaYaw: -2.4 }),
+    riccio(i, F.x - 215, 1330, { seme: 4, yaw: -2.2, testaYaw: -2.4 }),
     // il ciuffo non sta giù
     fagotto(i, F.x, F.y, { ritta: 1, yaw: 0.35, testaYaw: lerp(0.2 + 0.5 * Math.sin(t * 0.8), 0.1, su), testaPitch: 0.1 + 0.15 * su, ciuffo: lerp(0.5, -0.1, su), coda: 0.15, mani: [[lerp(-14, -10, su), lerp(-70, -196, su), 36], [14, -68, 40]], triste: 0.45, sorriso: -0.15 }),
     rocco(i, R.x + (i.taglio.n === 0 ? 460 : 0), R.y, { testaYaw: -0.8, testaPitch: lerp(0.18, 0.28, guarda), gx: -0.5, gy: 0.5, sorriso: lerp(0, 0.4, compagnia), pena: 0.35 * (1 - compagnia), pup: 0.58 }),
@@ -38,7 +38,7 @@ export const regia: Regia = popola(recita(
     camera: (i) => respiro(perTaglio(i, [{ da: [F.x - 190, 1150, 1.6], a: [F.x - 190, 1140, 1.48], morbida: true }, { da: [2700, 940, 0.92], a: [2690, 950, 0.98], morbida: true }]), i.mondo),
     meteo: () => ({ vento: 0.25 }),
     attori,
-    cose: (): Cosa[] => [{ tipo: "slitta", piano: "dietro", dati: { x: 1470, y: 1350, scala: 0.8, carico: 1 } }],
+    cose: (): Cosa[] => [{ tipo: "slitta", piano: "davanti", dati: { x: 1470, y: 1350, scala: 0.8, carico: 1 } }],
   },
   { gesti: [{ chi: "rocco", gesto: "tenerezza", su: "Per compagnia", dopo: 0.2 }] },
 ));
