@@ -201,7 +201,7 @@ export async function giraTutte(lavori: readonly Lavoro[], larga: number, quanti
   const coda = [...lavori];
   const aperte: Aperta[] = [];
   const attese = new Set<Promise<unknown>>();
-  const inizio = Date.now();
+  const inizio = process.uptime();
   let [scene, girati, restano] = [0, 0, lavori.reduce((s, x) => s + x.peso, 0)];
   const aspetta = async <T>(p: Promise<T>): Promise<T> => {
     const q = p.catch(() => {});
@@ -218,7 +218,7 @@ export async function giraTutte(lavori: readonly Lavoro[], larga: number, quanti
     try {
       if (e) throw e;
       await x.fatta?.(r);
-      const min = (Date.now() - inizio) / 60000;
+      const min = (process.uptime() - inizio) / 60;
       const quando = girati && scene < lavori.length ? `, mancano circa ${Math.max(1, Math.round((min / girati) * restano))}′` : "";
       dillo(`${x.nome}: ${r ? `${r.ff.length} fotogrammi` : "già girata, uguale"} · ${scene}/${lavori.length}${quando}`);
     } catch (e) {

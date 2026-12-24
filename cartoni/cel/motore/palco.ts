@@ -10,6 +10,7 @@
 import type { Appoggio, Attore, Camera, Fotogramma, Inserto, Luce, Luogo, OmbraATerra, Penna, PesoFigura, Pupazzo, Riflesso, Strato, Suolo, TitoloInQuadro } from "./contratti";
 import { FONT } from "../../motore/didascalie";
 import { contesto, tela } from "./inchiostro";
+import { ADDOSSO } from "./luci";
 import { TAU, clamp, dado, lerp, mix, rgba } from "./numeri";
 import { Colori, affonda, coloreOmbra, contatto, orma, perColore, piediDallaSagoma, portata, sotto, sottoIlCorpo } from "./terreno";
 
@@ -21,6 +22,8 @@ const SCHIACCIA = 0.9;
 const OMBRE = { w: 640, h: 360 };
 /** la sagoma di una figura per la sua ombra: vede il doppio del quadro, così chi è a metà fuori ha l'ombra intera */
 const SAGOMA = { w: 720, h: 405, largo: 2 };
+/** l'alone della luce si fa a metà misura: è tutto sfumato */
+const ALONE = { w: 960, h: 540 };
 const DURO: Suolo = { tipo: "duro" };
 
 /** Una figura a terra, pronta da posare: la sua sagoma e dove tocca. */
@@ -66,6 +69,8 @@ export class Palco {
   /** la maschera delle sagome, della loro misura: i pupazzi si fidano che le due tele siano uguali */
   private mascherina?: CanvasRenderingContext2D;
   private readonly tinte = new Map<Dipinto, Colori>();
+  /** l'alone, e la sagoma di tutte le figure del quadro: si fanno solo se la luce ha un alone */
+  private alone?: { velo: CanvasRenderingContext2D; figure: CanvasRenderingContext2D };
   /** il quadro che esce in una dissolvenza: si fa solo se serve */
   private uscente?: CanvasRenderingContext2D;
   private readonly dipinti = new Map<string, Dipinto[]>();
@@ -503,6 +508,7 @@ export class Palco {
       X.drawImage(R.canvas, 0, 0);
     }
     X.restore();
+    if (f.luce.alone.forza > 0) this.alone?.figure.drawImage(F.canvas, 0, 0, ALONE.w, ALONE.h);
   }
 
   private penna(c: CanvasRenderingContext2D, luce: Luce, w: number): Penna {
@@ -596,6 +602,10 @@ export class Palco {
     X.restore();
 
     this.cose(f, L, w, "dietro");
+    if (f.luce.alone.forza > 0) {
+      this.alone ??= { velo: contesto(tela(ALONE.w, ALONE.h)), figure: contesto(tela(ALONE.w, ALONE.h)) };
+      this.alone.figure.clearRect(0, 0, ALONE.w, ALONE.h);
+    }
     f.attori.forEach((a, n) => {
       if (a.riflesso?.solo) return;
       const p = f.peso?.figure[n];
@@ -724,13 +734,22 @@ export class Palco {
       X.fillRect(0, 0, W, H);
     }
     if (alone.forza > 0) {
-      const h = X.createRadialGradient(alone.x, alone.y, 20, alone.x, alone.y, alone.raggio);
+      const { velo: V, figure } = this.alone!;
+      V.setTransform(ALONE.w / W, 0, 0, ALONE.h / H, 0, 0);
+      const h = V.createRadialGradient(alone.x, alone.y, 20, alone.x, alone.y, alone.raggio);
       h.addColorStop(0, rgba(alone.colore, 1));
       h.addColorStop(1, rgba(alone.colore, 0));
+      V.globalCompositeOperation = "copy";
+      V.fillStyle = h;
+      V.fillRect(0, 0, W, H);
+      // la luce sta dietro alle figure: addosso ne arriva poca, se no sbiadiscono nel cielo
+      V.globalCompositeOperation = "destination-out";
+      V.globalAlpha = 1 - clamp(alone.addosso ?? ADDOSSO);
+      V.drawImage(figure.canvas, 0, 0, W, H);
+      V.globalAlpha = 1;
       X.globalCompositeOperation = "screen";
       X.globalAlpha = clamp(alone.forza);
-      X.fillStyle = h;
-      X.fillRect(0, 0, W, H);
+      X.drawImage(V.canvas, 0, 0, W, H);
     }
     if (satura < 1) {
       X.globalCompositeOperation = "saturation";
