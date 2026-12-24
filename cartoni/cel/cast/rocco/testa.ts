@@ -6,6 +6,8 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, curva3, lerp, mix, ondeggia, palla } from "../../motore/numeri";
+import { voltaOcchio } from "../lontra/attacchi";
+import { affiora, cambio, passa, velo } from "../../motore/passaggio";
 import { ANCORE, type Colori, FANGO, INK, OMBRA, PIEGA } from "./colori";
 import { cigliaGelate, pietra } from "./inverno";
 import type { PosaRocco } from "./posa";
@@ -50,7 +52,8 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
   const linea = (P: readonly P[], k: number, col: string, punta?: P) => tratto(c, P.map((q) => H.pro(q)), w * k, col, punta);
 
   // ---------------------------------------------------------------- orecchie
-  const orecchio = (d: number, giu: number) => {
+  const orecchio = (pn: Penna, d: number, giu: number) => {
+    const { c } = pn;
     const a = d * (0.5 + giu * 1.05);
     const su = norma([Math.sin(a), -Math.cos(a), -0.16 - 0.3 * giu]);
     const avanti = [d * 0.42, giu * 0.25, 1];
@@ -131,13 +134,13 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
     }
   };
   // da davanti le orecchie spuntano da dietro il cranio; di lato e di spalle quella vicina gli sta sopra
-  const davanti = (d: number) => H.gira([d * 0.75, 0, -0.4])[2] > 0.02;
+  const davanti = (d: number) => passa(cambio(H.gira([d * 0.75, 0, -0.4])[2], 0.01, 0.05, 0.02, posa.occhio));
   const quanto = (d: number) => (d < 0 ? orecchie[0] : orecchie[1]);
   const lati = [-1, 1].sort((a, b) => H.gira([a, 0, 0])[2] - H.gira([b, 0, 0])[2]);
-  for (const d of lati) if (!davanti(d)) orecchio(d, quanto(d));
+  for (const d of lati) if (davanti(d).dietro) orecchio(pn, d, quanto(d));
 
   // ------------------------------------------------------------------- corno
-  const corno = () => {
+  const corno = (pn: Penna) => {
     const F = new Forma().arto(CORNO.map(([x, y, z, r]) => h(x, y, z, r)));
     pezzo(pn, F, {
       base: C.corno,
@@ -163,8 +166,8 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       },
     });
   };
-  const cornoDietro = H.gira([0, -0.1, 1])[2] < -0.05;
-  if (cornoDietro) corno();
+  const cornoDavanti = passa(cambio(H.gira([0, -0.1, 1])[2], -0.1, 0, -0.05, posa.occhio));
+  if (cornoDavanti.dietro) corno(pn);
 
   // ------------------------------------------------------------ cranio e muso
   const mas = bocca * 20;
@@ -191,26 +194,30 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
         c.fillRect(p[0] - r, p[1] - r, 2 * r, 2 * r);
       };
       const chiaro = [1, 3, 5].map((i) => parseInt(C.chiaro.slice(i, i + 2), 16)).join(",");
-      if (H.gira([0, 0, 1])[2] > -0.2) alone(H.pro([0, 74, 128]), 88 * s, chiaro, 1);
+      const muso = affiora(H.gira([0, 0, 1])[2], -0.35, 0.1);
+      if (muso > 0) alone(H.pro([0, 74, 128]), 88 * s, chiaro, muso);
       C.addosso?.(c);
       for (const d of [-1, 1]) {
         const n = H.gira([d * 0.75, 0, 0.65])[2];
-        if (n > 0.1) alone(H.pro([d * 76, 38, 62]), 36 * s, "206,112,88", 0.32 * clamp(n * 2) * (1 - 0.4 * bagnato) * (1 - 0.8 * infangato));
-        if (n < 0.1) continue;
+        const f = affiora(n, 0.04, 0.4);
+        if (f <= 0) continue;
+        alone(H.pro([d * 76, 38, 62]), 36 * s, "206,112,88", 0.32 * clamp(n * 2) * (1 - 0.4 * bagnato) * (1 - 0.8 * infangato));
         // sotto l'occhio, la guancia, il lato del muso
-        linea([[d * 54, 34, 94], [d * 74, 36, 72], [d * 90, 24, 44]], 0.9, PIEGA);
-        linea([[d * 98, -24, 14], [d * 105, 18, 8], [d * 92, 58, 12]], 1, PIEGA);
-        linea([[d * 62, 12, 96], [d * 58, 30, 112], [d * 62, 48, 118]], 0.7, PIEGA);
+        linea([[d * 54, 34, 94], [d * 74, 36, 72], [d * 90, 24, 44]], 0.9 * f, PIEGA);
+        linea([[d * 98, -24, 14], [d * 105, 18, 8], [d * 92, 58, 12]], f, PIEGA);
+        linea([[d * 62, 12, 96], [d * 58, 30, 112], [d * 62, 48, 118]], 0.7 * f, PIEGA);
       }
-      if (H.gira([0, -0.4, 1])[2] > 0.1) {
-        linea([[-30, -62, 78], [0, -57, 88], [30, -62, 78]], 0.8, PIEGA);
-        linea([[-22, -76, 68], [0, -72, 76], [22, -76, 68]], 0.6, PIEGA);
+      const fronte = affiora(H.gira([0, -0.4, 1])[2], 0.05, 0.45);
+      if (fronte > 0) {
+        linea([[-30, -62, 78], [0, -57, 88], [30, -62, 78]], 0.8 * fronte, PIEGA);
+        linea([[-22, -76, 68], [0, -72, 76], [22, -76, 68]], 0.6 * fronte, PIEGA);
         // il corno di dietro: appena un bozzo sotto la pelle
-        linea([[-15, -18, 98], [-9, -31, 100], [3, -35, 100], [14, -28, 100], [17, -17, 99]], 1.1, PIEGA);
+        linea([[-15, -25, 98], [-6, -33, 100], [4, -34, 100], [15, -26, 99]], fronte, PIEGA);
         // la pelle che fa l'orlo al corno
-        linea([[-31, 26, 140], [-19, 9, 141], [2, 2, 142], [23, 10, 141], [32, 26, 140]], 1, PIEGA);
+        linea([[-31, 26, 140], [-19, 9, 141], [2, 2, 142], [23, 10, 141], [32, 26, 140]], fronte, PIEGA);
       }
-      if (H.gira([0, 0, 1])[2] < -0.2) linea([[-34, 2, -88], [0, 14, -99], [34, 2, -88]], 1, PIEGA);
+      const nuca = affiora(-H.gira([0, 0, 1])[2], 0.1, 0.6);
+      if (nuca > 0) linea([[-34, 2, -88], [0, 14, -99], [34, 2, -88]], nuca, PIEGA);
       if (bagnato > 0) {
         const col = `rgba(232,240,250,${0.55 * bagnato})`;
         const L = pn.luce.lato < 0 ? -1 : 1;
@@ -232,18 +239,21 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
   };
   for (const d of [-1, 1]) {
     const n = H.gira([d * 0.45, -0.05, 0.9])[2];
-    if (n < 0.08) continue;
+    const f = affiora(n, 0, 0.3);
+    if (f <= 0) continue;
     dentro(() => {
       const q = H.pro([d * 37, 56, 153]);
       const giro = Math.atan2(H.gira([1, 0, 0])[1], H.gira([1, 0, 0])[0]);
       c.fillStyle = INK;
       c.beginPath();
-      c.ellipse(q[0], q[1], 10.5 * (1 + 0.3 * naso) * q[3] * Math.max(0.35, n), 7.5 * (1 + 0.35 * naso) * q[3], giro + d * 0.45, 0, TAU);
+      c.ellipse(q[0], q[1], 10.5 * (1 + 0.3 * naso) * q[3] * Math.max(0.35, n) * f, 7.5 * (1 + 0.35 * naso) * q[3] * f, giro + d * 0.45, 0, TAU);
       c.fill();
-      linea([[d * 27, 48, 160], [d * 39, 43 - 4 * naso, 154], [d * 50, 50, 144]], 0.9, PIEGA);
+      linea([[d * 27, 48, 160], [d * 39, 43 - 4 * naso, 154], [d * 50, 50, 144]], 0.9 * f, PIEGA);
     });
   }
-  if (viso > -0.45) {
+  velo(pn, cambio(viso, -0.5, -0.2, -0.45, posa.occhio), (pn) => {
+    const { c } = pn;
+    const linea = (P: readonly P[], k: number, col: string, punta?: P) => tratto(c, P.map((q) => H.pro(q)), w * k, col, punta);
     // aprendo la bocca gli angoli scendono con la mandibola
     const angolo = 74 - sorriso * 13 + mas * 0.45;
     const M = [
@@ -308,18 +318,26 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       c.restore();
     }
     if (su.length > 1) linea(su, 1.6, INK, [0.1, 0.1]);
-    for (const d of [-1, 1])
-      if (H.gira([d, 0, 0.3])[2] > 0.25) linea([[d * 62, angolo - 9, 92], [d * 70, angolo + 1, 88], [d * 68, angolo + 11, 90]], 1.1, INK);
-  }
+    for (const d of [-1, 1]) {
+      const f = affiora(H.gira([d, 0, 0.3])[2], 0.12, 0.4);
+      if (f > 0) linea([[d * 62, angolo - 9, 92], [d * 70, angolo + 1, 88], [d * 68, angolo + 11, 90]], 1.1 * f, INK);
+    }
+  });
   // occhi e sopracciglia: prima quello lontano
   const su = (d: number) => 20 * (d < 0 ? ciglio[0] : ciglio[1]);
+  // a testa china il capo interno, che sporge di più, scenderebbe da solo: un cipiglio che nessuno ha chiesto
+  const china = clamp(H.gira([0, 0, 1])[1]);
   // un sopracciglio che scende si porta dietro la palpebra
   const chiusoDi = (d: number) => Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.02));
   for (const d of lati) {
-    const fai = () => {
-      const a = 0.72;
+    const fai = (pn: Penna) => {
+      const { c } = pn;
+      const linea = (P: readonly P[], k: number, col: string, punta?: P) => tratto(c, P.map((q) => H.pro(q)), w * k, col, punta);
+      // di tre quarti l'occhio lontano resta un po' voltato verso di noi: di taglio sarebbe una scheggia
+      const via = H.gira([d, 0, 0])[2];
+      const a = lerp(0.72, 0.36, viso > 0 ? clamp((-via - 0.25) / 0.35) : 0);
       occhio(pn, H, [d * 67, -8, 74], [Math.cos(a) * 25, 0, -d * Math.sin(a) * 25], [0, 28, 4], {
-        chiuso: chiusoDi(d),
+        chiuso: Math.max(chiusoDi(d), voltaOcchio((q) => H.gira(q)[2], d, a, 0.52)),
         gx,
         gy,
         iride: "#80664a",
@@ -333,15 +351,17 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
         irr: 0.93,
         sotto: Math.max(felice * 0.5, strizza),
       });
-      if (H.gira([d * 0.7, -0.3, 0.6])[2] > 0.05)
-        linea([[d * 42, -52 - pena * 16 - su(d) * 0.8, 88], [d * 64, lerp(-61, -57, pena) - su(d), 73], [d * 88, -46 + pena * 8 - su(d) * 0.7, 46]], 2, INK, [0.2, 0]);
+      const f = affiora(H.gira([d * 0.7, -0.3, 0.6])[2], 0.02, 0.3);
+      if (f > 0)
+        linea([[d * 42, -52 - pena * 16 - su(d) * 0.8 - 30 * china, 88], [d * 64, lerp(-61, -57, pena) - su(d) - 24 * china, 73], [d * 88, -46 + pena * 8 - su(d) * 0.7, 46]], 2 * f, INK, [0.2, 0]);
     };
     const n = H.gira([d * 0.66, 0, 0.75])[2];
-    if (n < 0.28) continue;
-    if (H.gira([d, 0, 0])[2] < 0 || n < 0.5) dentro(fai);
-    else fai();
+    const f = viso > 0 ? cambio(n, 0.04, 0.24, 0.12, posa.occhio) : cambio(n, 0.12, 0.34, 0.2, posa.occhio);
+    if (f <= 0) continue;
+    if (H.gira([d, 0, 0])[2] < 0 || n < 0.5) dentro(() => velo(pn, f, fai));
+    else velo(pn, f, fai);
   }
   if (brina > 0) dentro(() => cigliaGelate(pn, H, brina, chiusoDi, pena, su));
-  if (!cornoDietro) corno();
-  for (const d of lati) if (davanti(d)) orecchio(d, quanto(d));
+  velo(pn, cornoDavanti.sopra, corno);
+  for (const d of lati) velo(pn, davanti(d).sopra, (pn) => orecchio(pn, d, quanto(d)));
 }

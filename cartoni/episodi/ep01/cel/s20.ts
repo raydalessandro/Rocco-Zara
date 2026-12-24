@@ -2,6 +2,7 @@
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { dopoAttesa } from "../attese";
 import { CONCA, att, ombre, roccoSta, zaraSta } from "./tempesta";
 import { luceDi, rigira } from "./rigiro";
@@ -53,7 +54,7 @@ function cose(i: Istante): Cosa[] {
   return [{ tipo: "pietra", piano: "dietro", dati: { ...TAVOLA, acqua: 1, bagnata: 0.8, vapore: 0.5, brina: 0 } }];
 }
 
-export const regia: Regia = rigira(dopoAttesa("s20", {
+export const regia: Regia = popola(rigira(dopoAttesa("s20", {
   luogo: "soglia_conca",
   fondale: "albaLavata",
   cielo: 6,
@@ -76,4 +77,4 @@ export const regia: Regia = rigira(dopoAttesa("s20", {
   ombre: (i) => (i.taglio.n === MACRO ? [] : ombre(LUI, CONCA, LEI)),
 }), [
   { chi: "zara", gesto: "tenerezza", su: "Si lascia", dopo: 0.3 },
-]);
+]), { quanto: 0.5 });

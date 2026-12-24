@@ -33,6 +33,8 @@ const REGGE = 0.95;
 const ALLUNGO = 46;
 /** Quanto lontano dal suo posto a riposo può reggere, avanti o indietro (unità): prima si stacca, o tocca dopo. */
 const ARRIVA = 58;
+/** Fin quanto può girare il corpo (radianti) perché la falcata sia ancora quella: oltre, si è voltato. */
+const VOLTA = 0.3;
 /** Quanti disegni dura un passetto, e quanto si alza (unità). */
 const PASSETTO = 7;
 const ALZA = 13;
@@ -135,13 +137,17 @@ export function posata(ff: readonly Fotogramma[], attori: readonly Attore[], T: 
   /** l'altezza del terreno per questa figura, in x */
   const suolo = (x: number) => terra(x) + davanti;
   const verso = Math.sign(attori[n - 1].x - attori[0].x);
+  const guarda = attori.map((a) => a.posa.yaw ?? 0.6);
   const fila = nomi.map((z, i) => {
     const q = tutti.map((L, k) => L.find((v) => v.zampa === z) ?? tutti[Math.max(0, k - 1)].find((v) => v.zampa === z)!);
     const s = scala[0];
     const passi: Passo[] = [];
     const riposo = q.map((v, k) => v.x - attori[k].x);
-    const [lungi, vicini] = [Math.max(...riposo), Math.min(...riposo)];
-    const centro = (lungi + vicini) / 2;
+    // il centro della sua falcata, per come guarda in quel disegno: chi si volta porta le zampe dall'altra parte
+    const centri = riposo.map((_, k) => {
+      const L = riposo.filter((_, j) => Math.abs(guarda[j] - guarda[k]) < VOLTA);
+      return (Math.max(...L) + Math.min(...L)) / 2;
+    });
     // in diagonale: due zampe vanno prima, le altre due dopo
     for (const [da, a] of reggono(q, ALLUNGO * s, z === nomi[0] || z === nomi[3] ? 0.55 : 1)) {
       const dentro = q.slice(da, a + 1);
@@ -149,10 +155,14 @@ export function posata(ff: readonly Fotogramma[], attori: readonly Attore[], T: 
       // dove sarebbe a metà del suo appoggio; se poi si ferma lì, dove resta
       let x = posto(mediana(dentro.map((v) => v.x)), tratti, dentro[0].r * 0.55);
       const u = passi[passi.length - 1];
-      if (u && verso && (x - u.x) * verso < 0 && Math.abs(scarto[0] - scarto[scarto.length - 1]) > 1) x = u.x;
+      // camminando non si posa all'indietro; chi si è voltato, invece, rimette le zampe sotto di sé
+      const strada = u ? attori[a].x - attori[u.da].x : 0;
+      const va = Math.abs(strada) > 2 ? Math.sign(strada) : verso;
+      const voltato = u && Math.abs(guarda[a] - guarda[u.a]) > VOLTA;
+      if (u && !voltato && (x - u.x) * va < 0 && Math.abs(scarto[0] - scarto[scarto.length - 1]) > 1) x = u.x;
       const piano = mediana(dentro.map((v, j) => v.y - attori[da + j].y));
       // la gamba non si allunga come un elastico: se il punto è lontano, tocca dopo o si stacca prima
-      const tesa = (k: number) => Math.abs(x - attori[k].x - centro) > ARRIVA * s;
+      const tesa = (k: number) => Math.abs(x - attori[k].x - centri[k]) > ARRIVA * s;
       let [i0, i1] = [da, a];
       if (passi.length) while (i1 - i0 > 4 && tesa(i0)) i0++;
       if (a < n - 1) while (i1 - i0 > 4 && tesa(i1)) i1--;

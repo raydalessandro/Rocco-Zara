@@ -3,6 +3,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { CONTO, SEGNO } from "../../../cel/luoghi/abbeveratoio";
+import { popola } from "../../../cel/vita";
 import { EP09 } from "../copione";
 import { alPasso, gira, marcia, rocco, sempre, tempi, zara } from "./comune";
 
@@ -18,7 +19,7 @@ function attori(i: Istante): Attore[] {
     zara(i, 180 + z.d, 1530, { ...alPasso(z, 1.25), testaPitch: -0.1, gx: 0.3, gy: -0.3, orecchie: [0.3, 0.3], sorriso: -0.15 }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "abbeveratoio",
   mondoDa: 236,
   cielo: 3,
@@ -28,4 +29,4 @@ export const regia: Regia = gira(T, {
     { da: [2080, 900, 0.8], a: [2450, 890, 0.84], morbida: true },
   ]), i.mondo),
   attori,
-}, { vita: { rocco: 0.5 } });
+}, { vita: { rocco: 0.5 } }), { quanto: 0.35 });

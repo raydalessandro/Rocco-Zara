@@ -798,7 +798,7 @@ const SCENE: Inquadratura[] = [
       { da: 48.2, a: 50.6, pagina: 3, testo: "Zara non la cantò." },
       { da: 50.8, a: 55.5, pagina: 3, testo: "La pensò soltanto, fino in fondo — e il fondo era il sonno." },
     ],
-    ambiente: { vento: 0.05, lago: 0.25, notte: 1 },
+    ambiente: { vento: 0.12, lago: 0.25, notte: 1 },
     ...quadri([q06, [[0, 0]]]),
   },
   {
@@ -810,7 +810,7 @@ const SCENE: Inquadratura[] = [
     didascalie: [
       { da: 1.5, a: 7.2, pagina: 3, testo: "Rocco, fuori, dormiva da fermo. Era il suo modo di dormire, dovunque." },
     ],
-    ambiente: { vento: 0.05, lago: 0.2, notte: 1 },
+    ambiente: { vento: 0.12, lago: 0.2, notte: 1 },
     ...quadri([q07, [[0, 0], [8.2, 8.2]]]),
   },
   {
@@ -868,7 +868,7 @@ const SCENE: Inquadratura[] = [
       { da: 14.3, a: 18.5, pagina: 7, testo: "Vero due volte: così si dice, lì, delle cose che l'acqua conferma." },
       { da: 18.8, a: 22.9, pagina: 7, testo: "Il riflesso di Zara, per ora, era vero una volta sola." },
     ],
-    ambiente: { vento: 0.05, lago: 0.35 },
+    ambiente: { vento: 0.12, lago: 0.35 },
     ...quadri([q14, [[0, 0], [0.7, 3.8], [9.7, 12]]], [q15, [[9.7, 0], [14.6, 6.4], [24.9, 13]]]),
   },
   {
@@ -934,7 +934,7 @@ const SCENE: Inquadratura[] = [
       { da: 0.4, a: 5.9, pagina: 10, testo: "E poi, a metà del lago e a metà d'una frase, Brénta tirò i remi in barca." },
       { da: 6.2, a: 9.4, pagina: 10, testo: "Il silenzio salì dall'acqua tutto insieme." },
     ],
-    ambiente: { vento: 0.02, lago: 0.15 },
+    ambiente: { vento: 0.15, lago: 0.15 },
     ...quadri([q21, [[0, 0], [12.4, 9]]]),
   },
   {
@@ -946,7 +946,7 @@ const SCENE: Inquadratura[] = [
       { da: 0.4, a: 2.6, pagina: 11, testo: "«Cosa portate?»", chi: "brenta" },
       { da: 3.6, a: 7.7, pagina: 11, testo: "Zara sentì le zampe dire via. Ma via, lì, non esisteva." },
     ],
-    ambiente: { vento: 0.02, lago: 0.12 },
+    ambiente: { vento: 0.15, lago: 0.12 },
     ...quadri([q22, [[0, 0], [3.9, 3.6], [10.9, 8]]]),
   },
   {
@@ -958,7 +958,7 @@ const SCENE: Inquadratura[] = [
       { da: 0.4, a: 6.9, pagina: 11, testo: "Aprì l'involto, adagio, e tirò fuori la corda di suo fratello. Davanti a un'estranea, per la prima volta." },
       { da: 7.7, a: 9.9, pagina: 11, testo: "La posò sul legno, tra loro." },
     ],
-    ambiente: { vento: 0.02, lago: 0.1 },
+    ambiente: { vento: 0.15, lago: 0.1 },
     ...quadri([q23, [[0, 0], [8, 8.7], [11.9, 11.3]]]),
   },
   {
@@ -970,7 +970,7 @@ const SCENE: Inquadratura[] = [
       { da: 0.4, a: 3.2, pagina: 12, testo: "Brénta guardò la corda a lungo." },
       { da: 4.6, a: 8.3, pagina: 12, testo: "Poi guardò Zara. Non le strisce, non la taglia: lei." },
     ],
-    ambiente: { vento: 0.02, lago: 0.1 },
+    ambiente: { vento: 0.15, lago: 0.1 },
     ...quadri([q24, [[0, 0], [4.9, 4], [10.5, 10]]]),
   },
   {
@@ -984,7 +984,7 @@ const SCENE: Inquadratura[] = [
       { da: 7.1, a: 10.6, pagina: 12, testo: "Qualcuno, adesso, guardava cosa portava." },
       { da: 10.9, a: 15.9, pagina: 12, testo: "E la solitudine, che non aveva fatto rumore arrivando, se ne andò facendone un po'." },
     ],
-    ambiente: { vento: 0.03, lago: 0.15 },
+    ambiente: { vento: 0.15, lago: 0.15 },
     ...quadri([q25, [[0, 0], [10.5, 6.5], [17.2, 11]]]),
   },
   {
@@ -997,7 +997,7 @@ const SCENE: Inquadratura[] = [
       { da: 3.5, a: 7.7, pagina: 13, testo: "«L'ho visto salire a bordo. La zampa ci va da sola.»", chi: "brenta" },
       { da: 8.5, a: 13.4, pagina: 13, testo: "Poi diede un colpetto secco all'ultimo nodo di Toraki. Il nodo non si mosse." },
     ],
-    ambiente: { vento: 0.02, lago: 0.1 },
+    ambiente: { vento: 0.15, lago: 0.1 },
     ...quadri([q26, [[0, 0], [3.8, 3.8], [7.3, 8.4]]], [q27, [[7.3, 0], [14.4, 6]]]),
   },
   {
@@ -1012,7 +1012,7 @@ const SCENE: Inquadratura[] = [
       { da: 14.1, a: 16.3, pagina: 13, testo: "«Il vostro tiene,»", chi: "brenta" },
       { da: 16.6, a: 18.2, pagina: 13, testo: "«Grazie,»", chi: "zara" },
     ],
-    ambiente: { vento: 0.02, lago: 0.1 },
+    ambiente: { vento: 0.15, lago: 0.1 },
     ...quadri([q28, [[0, 0], [8, 6.4], [14.2, 12]]], [q29, [[14.2, 0], [16.9, 4], [19.8, 7]]]),
   },
   {

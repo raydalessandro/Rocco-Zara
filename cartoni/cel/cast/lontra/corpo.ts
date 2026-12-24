@@ -7,7 +7,7 @@
 import type { Penna, Posto } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
-import { attacca, esce } from "./attacchi";
+import { attacca, coda as codaDi, esce, oltreIlDorso, voltaOcchio } from "./attacchi";
 import { Cranio, dueOssa } from "../lince/cranio";
 import { Tubo, ciuffo, sfera, vista, zona } from "../zara/pelle";
 import { piede } from "../zara/scheletro";
@@ -80,18 +80,18 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
   const o0 = { base: pelo, w, ink: INK, ombra: "rgb(168,146,158)" };
 
   // ---- la schiena: dalla groppa alla nuca; chinandosi gira attorno ai fianchi
+  /** il giro attorno ai fianchi di chi si china */
+  const inchina = (p: P, a: number): number[] => {
+    const [dy, dz] = [p[1] + 50, p[2] + 16];
+    return [p[0], -50 + dy * Math.cos(a) + dz * Math.sin(a), -16 - dy * Math.sin(a) + dz * Math.cos(a), ...p.slice(3)];
+  };
   const ossa = RITTA.map((q, i) => {
-    const p = q.map((v, j) => lerp(QUATTRO[i][j], v, k));
+    let p = q.map((v, j) => lerp(QUATTRO[i][j], v, k));
     const u = i / 6;
     if (nuota) p[1] += Math.sin(t * 2.4 - i * 0.6) * 2.5;
     p[0] += Math.sin(TAU * fase - u * 4) * 7 * va;
     p[1] += Math.cos(2 * TAU * fase - u * 3) * 3 * va;
-    if (i >= 2 && china) {
-      const a = china * lerp(0.6, 1, u);
-      const [dy, dz] = [p[1] + 50, p[2] + 16];
-      p[1] = -50 + dy * Math.cos(a) + dz * Math.sin(a);
-      p[2] = -16 - dy * Math.sin(a) + dz * Math.cos(a);
-    }
+    if (i >= 2 && china) p = inchina(p, china * lerp(0.6, 1, u));
     if (i > 1 && i < 5) p[3] *= 1 + resp * 0.018;
     return p;
   });
@@ -112,17 +112,14 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
     const r = lerp(30, 6, Math.pow(u, 0.8));
     return [onda * (nuota || va ? 26 : 13) + u * u * 20 * k, Math.min(-r * 0.9, lerp(G[1], -12, Math.min(1, u * 2.2)) + (nuota ? -18 * u : 0)), G[2] - 12 - i * 28, r];
   });
-  pezzi.push({
-    z: fondo(coda[3]),
-    fai: () => {
-      const T = new Tubo(coda, [0, -1, 0]);
-      pezzo(pn, T.sagoma(V), {
-        ...o0,
-        luce: [5 * s, -6 * s],
-        deco: (c) => zona(V, T, 0.06, 0.7, () => -0.5, () => -0.12, 16, 3).colora(c, lucido, 0),
-      });
-    },
+  const T = new Tubo(coda, [0, -1, 0]);
+  const laCoda = codaDi(pn, V, massa, T.C, {
+    ...o0,
+    luce: [5 * s, -6 * s],
+    deco: (c) => zona(V, T, 0.12, 0.7, () => -0.5, () => -0.12, 16, 3).colora(c, lucido, 0),
   });
+  pezzi.push({ z: Math.min(-1, fondo(coda[3])), fai: laCoda.sotto });
+  if (fondo(coda[3]) > 0) pezzi.push({ z: fondo(coda[3]), fai: laCoda.sopra });
 
   // ---- le zampe di dietro: corte, palmate
   const dita = (c: CanvasRenderingContext2D, p: number[], n = 4) => {
@@ -150,14 +147,12 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
   }
 
   // ---- il tronco
-  pezzi.push({
-    z: 0,
-    fai: () => {
-      const F = CORPO.sagoma(V).gusci([sfera(V, spalle[0])]).gusci([sfera(V, spalle[1])]);
+  const tronco = (fino = 1, su = pn) => {
+      const F = CORPO.sagoma(V, new Forma(), 0, fino).gusci([sfera(V, spalle[0])]).gusci([sfera(V, spalle[1])]);
       // il pelo bagnato si raccoglie in ciuffetti: pochi, bassi
       for (const [u, a, l] of [[0.12, 0.7, 9], [0.12, -0.7, 9], [0.3, 1.5, 7], [0.34, -1.5, 8], [0.52, 1.3, 7], [0.56, -1.3, 7], [0.74, 1.6, 6], [0.72, -1.6, 7]])
         F.poli(ciuffo(V.pro, CORPO.pelle(u, a, 0.92), CORPO.fuori(u, a), CORPO.lungo(u).map((v) => -v), 9, l));
-      pezzo(pn, F, {
+      pezzo(su, F, {
         ...o0,
         luce: [11 * s, -11 * s],
         deco: (c) => {
@@ -176,15 +171,15 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
           c.fillStyle = "rgba(150,118,118,.6)";
           c.beginPath();
           c.ellipse(nuca[0] - 3 * s, nuca[1] - 4 * s, 44 * s, 34 * s, 0, 0, TAU);
-          c.fill();
+          if (fino === 1) c.fill();
           c.restore();
         },
       });
-    },
-  });
+  };
+  pezzi.push({ z: 0, fai: () => tronco() });
 
   // ---- le braccia: corte, palmate, sempre in opera
-  const M0 = mani ?? RIPOSO;
+  const M0 = mani ?? RIPOSO.map((q) => inchina(q, china * 0.85));
   const dove = ([-1, 1] as const).map((d, i) => {
     const cammina = piede(fase + (d < 0 ? 0.5 : 0) + 0.12, 0.6, 62, 20);
     const terra = [d * 22, -8 + cammina.y * va, petto[2] + 12 + cammina.z * va];
@@ -269,8 +264,11 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
   const pro = (p: P) => H.pro(p);
   const vede = (p: P) => H.gira(p)[2];
   const lon = Math.sin(testaYaw) < 0 ? -1 : 1;
+  const diSpalle = vede([0, 0, 1]) < -0.3 && Math.cos(yaw) < 0 && k < 0.5;
+  let sagomaTesta: Forma | null = null;
+  if (diSpalle) pezzi.push({ z: 0.2, fai: () => oltreIlDorso(pn, sagomaTesta, (su) => tronco(0.58, su)) });
   pezzi.push({
-    z: vede([0, 0, 1]) < -0.3 && k < 0.5 ? -200 : 300,
+    z: diSpalle ? 0.1 : vede([0, 0, 1]) < -0.3 && k < 0.5 ? -200 : 300,
     fai: () => {
       const orecchio = (d: number) => {
         const g = orecchie[d < 0 ? 0 : 1];
@@ -289,6 +287,39 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
       if (bocca > 0.05) F.gusci([h(0, 26 + bocca * 13, 44, 15), h(0, 22, 20, 30)]);
       F.gusci(TESTA.sfere.slice(0, 3).map(([a, b, z, r]) => h(a, b, z, r))).gusci(TESTA.sfere.slice(0, 1).concat(TESTA.sfere.slice(3)).map(([a, b, z, r]) => h(a, b, z, r * (z < 0 ? 0.8 : 1))));
       for (const [a, l] of [[-7, 8], [4, 11]]) F.poli(ciuffo(pro, [a, -54, -2], [0, -1, 0], [0.2, -0.1, -0.8], 6, l));
+      sagomaTesta = F;
+      // oltre il profilo il naso e la bocca spuntano da dietro il muso: prima loro, poi la testa
+      const oltre = vede([0, 0, 1]) < -0.05;
+      const musetto = () => {
+        // la bocca
+        if (bocca > 0.05) {
+          const m = bocca * 17;
+          const f = new Forma().poli(curva([[-17, 31, 62], [0, 30, 73], [17, 31, 62], [10, 33 + m, 60], [-10, 33 + m, 60]].map(pro), 6, true));
+          pezzo(pn, f, { base: "#6a2f2c", w: w * 0.7, ink: INK, forza: 0, deco: (c) => {
+            const q = h(0, 38 + m, 58, 9);
+            c.fillStyle = "#d9857a";
+            c.beginPath();
+            c.arc(q[0], q[1], q[2], 0, TAU);
+            c.fill();
+          } });
+        }
+        const lati = Math.abs(Math.atan2(vede([1, 0, 0]) * -1, vede([0, 0, 1]))) > 1.05 ? [-lon] : [-1, 1];
+        for (const d of lati) tratto(c, [[0, 29, 74], [d * 9, 34, 72], [d * 20, 33, 64], [d * 32, 27 - sorriso * 9, 49]].map(pro), w * 1.35, INK, [0.8, 0.1]);
+        tratto(c, [[0, 14, 76], [0, 22, 75], [0, 29, 74]].map(pro), w * 1.0, INK, [0.6, 0.6]);
+        // il naso largo
+        pezzo(pn, new Forma().gusci([h(-9, 4, 70, 6), h(9, 4, 70, 6), h(0, 12, 73, 5)]), { base: NASO, w: w * 0.7, ink: INK, forza: 0, deco: (c) => {
+          const q = pro([4, 2, 77]);
+          c.fillStyle = "rgba(255,240,230,.65)";
+          c.beginPath();
+          c.ellipse(q[0], q[1], 4 * s, 2 * s, 0, 0, TAU);
+          c.fill();
+        } });
+        if (scheggia > 0.02) {
+          const S = [[-20, 30, 74], [10, 27, 78], [34 * scheggia, 28, 72], [8, 34, 77]].map(pro);
+          pezzo(pn, new Forma().poli(S), { base: "#d9bd8e", w: w * 0.7, ink: "#4b3522", forza: 0 });
+        }
+      };
+      if (oltre) musetto();
       pezzo(pn, F, {
         ...o0,
         luce: [8 * s, -9 * s],
@@ -317,40 +348,14 @@ export function lontra(pn: Penna, { x, y, s, t }: Posto, posa: PosaLontra, M: Ma
         },
       });
       for (const d of [lon, -lon]) if (vede([d * 0.9, 0, -0.4]) > 0.25) orecchio(d);
-      if (vede([0, 0, 1]) < -0.05) return;
-      // la bocca
-      if (bocca > 0.05) {
-        const m = bocca * 17;
-        const f = new Forma().poli(curva([[-17, 31, 62], [0, 30, 73], [17, 31, 62], [10, 33 + m, 60], [-10, 33 + m, 60]].map(pro), 6, true));
-        pezzo(pn, f, { base: "#6a2f2c", w: w * 0.7, ink: INK, forza: 0, deco: (c) => {
-          const q = h(0, 38 + m, 58, 9);
-          c.fillStyle = "#d9857a";
-          c.beginPath();
-          c.arc(q[0], q[1], q[2], 0, TAU);
-          c.fill();
-        } });
-      }
-      const lati = Math.abs(Math.atan2(vede([1, 0, 0]) * -1, vede([0, 0, 1]))) > 1.05 ? [-lon] : [-1, 1];
-      for (const d of lati) tratto(c, [[0, 29, 74], [d * 9, 34, 72], [d * 20, 33, 64], [d * 32, 27 - sorriso * 9, 49]].map(pro), w * 1.35, INK, [0.8, 0.1]);
-      tratto(c, [[0, 14, 76], [0, 22, 75], [0, 29, 74]].map(pro), w * 1.0, INK, [0.6, 0.6]);
-      // il naso largo
-      pezzo(pn, new Forma().gusci([h(-9, 4, 70, 6), h(9, 4, 70, 6), h(0, 12, 73, 5)]), { base: NASO, w: w * 0.7, ink: INK, forza: 0, deco: (c) => {
-        const q = pro([4, 2, 77]);
-        c.fillStyle = "rgba(255,240,230,.65)";
-        c.beginPath();
-        c.ellipse(q[0], q[1], 4 * s, 2 * s, 0, 0, TAU);
-        c.fill();
-      } });
-      if (scheggia > 0.02) {
-        const S = [[-20, 30, 74], [10, 27, 78], [34 * scheggia, 28, 72], [8, 34, 77]].map(pro);
-        pezzo(pn, new Forma().poli(S), { base: "#d9bd8e", w: w * 0.7, ink: "#4b3522", forza: 0 });
-      }
+      if (!oltre) musetto();
+      else if (vede([-lon * 0.7, 0, 0.7]) > 0.2) tratto(c, [[-lon * 9, 34, 72], [-lon * 20, 33, 64], [-lon * 32, 27 - sorriso * 9, 49]].map(pro), w * 1.35, INK, [0.1, 0.1]);
       // gli occhi: grandi, che ridono
       for (const d of [lon, -lon]) {
         const T = 0.52;
         const R = 14.5 * (1 + sorpresa * 0.14);
         occhio(pn, H, [d * 28, -15, 43], [Math.cos(T) * R, 0, -d * Math.sin(T) * R], [0, R * 1.04, 2], {
-          chiuso: Math.max(chiuso, M.brenta ? 0.1 * (1 - sorpresa) : 0),
+          chiuso: Math.max(chiuso, M.brenta ? 0.1 * (1 - sorpresa) : 0, voltaOcchio(vede, d, T)),
           gx, gy, iride: M.iride, iride2: M.iride2, pup, pelle: pelo, ink: "#1c120e", w: w * 0.95, felice, sotto: felice * 0.4 + (M.brenta ? 0.24 * (1 - sorpresa) : 0.08), irr: 0.93,
         });
         // la ruga di chi guarda controluce: ferma, anche quando non ride

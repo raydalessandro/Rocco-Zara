@@ -533,9 +533,9 @@ export class Palco {
     return { c, maschera: this.maschera, luce, w };
   }
 
-  private cose(f: Fotogramma, L: Luogo, w: number, piano: "lontano" | "dietro" | "davanti", daP = 0, aP = 1): void {
+  private cose(f: Fotogramma, L: Luogo, w: number, piano: "lontano" | "dietro" | "tra" | "davanti", daP = 0, aP = 1, dopo = 0): void {
     for (const cosa of f.cose) {
-      if ((cosa.piano ?? "davanti") !== piano) continue;
+      if ((cosa.piano ?? "davanti") !== piano || (piano === "tra" && cosa.dopo !== dopo)) continue;
       const p = piano === "lontano" ? (cosa.p ?? 0.5) : 1;
       if (piano === "lontano" && !(p >= daP && p < aP)) continue;
       const ins = this.disegni.inserti[cosa.tipo];
@@ -625,9 +625,9 @@ export class Palco {
       this.alone.figure.clearRect(0, 0, ALONE.w, ALONE.h);
     }
     f.attori.forEach((a, n) => {
-      if (a.riflesso?.solo) return;
       const p = f.peso?.figure[n];
-      this.attore(a, f, L, w, strati, p, posate[n]);
+      if (!a.riflesso?.solo) this.attore(a, f, L, w, strati, p, posate[n]);
+      this.cose(f, L, w, "tra", 0, 1, n);
     });
     this.cose(f, L, w, "davanti");
     if (!vicino && L.vivo && f.peso && this.suolo(L, f.camera.x, f.attori[0]?.y ?? f.camera.y).tipo === "erba") this.erbaInOmbra(f, L, strati, w);

@@ -4,9 +4,10 @@
 // corpo, a attorno). Le strisce sono pezzi di quella pelle: seguono il corpo in ogni posa,
 // si stringono di scorcio e spariscono dove il corpo gira.
 
-import type { Penna } from "../../motore/contratti";
+import type { Occhio, Penna } from "../../motore/contratti";
 import { Forma, type Pezzo, contesto, pezzo, piccola, tela } from "../../motore/inchiostro";
 import { type P, clamp, curva, lerp, terna } from "../../motore/numeri";
+import { vistoDa } from "../../motore/passaggio";
 
 /** Il corpo visto dalla camera, un poco dall'alto: chi è più vicino poggia più in basso nel quadro. */
 export interface Vista {
@@ -17,8 +18,21 @@ export interface Vista {
   s: number;
 }
 const ALTO = 0.14;
-export function vista(x: number, y: number, s: number, yaw: number): Vista {
+export function vista(x: number, y: number, s: number, yaw: number, occhio?: Occhio): Vista {
   const B = terna([0, 0, 0], { yaw, s });
+  if (occhio)
+    return {
+      pro(p) {
+        const q = B.gira(p);
+        const [a, b, k] = vistoDa(occhio, q);
+        return [x + a * s, y + b * s, q[2] * s, k * s];
+      },
+      verso(n) {
+        const q = B.gira(n);
+        return (q[0] * occhio.lato - q[1] * occhio.alto) / occhio.lontana + q[2];
+      },
+      s,
+    };
   return {
     pro(p) {
       const q = B.pro(p);

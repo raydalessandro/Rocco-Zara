@@ -9,7 +9,7 @@ import type { Appoggio, Penna, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, type Terna, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
 import { Cranio, dueOssa } from "../lince/cranio";
-import { attacca, esce, spallaInVista } from "../lontra/attacchi";
+import { attacca, coda, esce, oltreIlDorso, spallaInVista, voltaOcchio } from "../lontra/attacchi";
 import { Tubo, type Vista, pezzoNascente, sfera, vista } from "../zara/pelle";
 import { piede } from "../zara/scheletro";
 import type { PosaTozzo } from "./posa";
@@ -206,7 +206,10 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
     // la coda che striscia non entra nella terra
     for (const q of C) q[1] = Math.min(q[1], -q[3]);
     const T = new Tubo(C, [0, -0.6, 1], 6);
-    pezzi.push({ z: fondo(C[Math.min(2, C.length - 1)]) - 8, fai: () => pezzo(pn, T.sagoma(V), { ...base, luce: [5 * s, -6 * s], deco: (c) => M.dipingiCoda?.(c, T, B) }) });
+    const zc = fondo(C[Math.min(2, C.length - 1)]) - 8;
+    const laCoda = coda(pn, V, CORPO.C, T.C, { ...base, luce: [5 * s, -6 * s], deco: (c) => M.dipingiCoda?.(c, T, B) });
+    pezzi.push({ z: Math.min(-1, zc), fai: laCoda.sotto });
+    if (zc > 0) pezzi.push({ z: zc, fai: laCoda.sopra });
   }
 
   // ---- un piede con le dita
@@ -326,13 +329,11 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
   }
 
   // ---- il tronco
-  pezzi.push({
-    z: 0,
-    fai: () => {
-      const F = CORPO.sagoma(V);
+  const tronco = (fino = 1, su = pn) => {
+      const F = CORPO.sagoma(V, new Forma(), 0, fino);
       M.sagoma?.(F, B);
       const r = ossa[3][3] * s;
-      pezzo(pn, F, {
+      pezzo(su, F, {
         ...base,
         luce: [r * 0.26, -r * 0.27],
         deco: (c) => {
@@ -355,19 +356,22 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
           const q = H.pro([0, 0, 0]);
           const R = 58 * NS;
           c.ellipse(q[0] - 4 * s * pn.luce.lato, q[1] + R * 0.2, R, R, 0, 0, TAU);
-          c.fill();
+          if (fino === 1) c.fill();
           c.restore();
         },
       });
-    },
-  });
+  };
+  pezzi.push({ z: 0, fai: () => tronco() });
+  const diSpalle = vede([0, 0, 1]) < -0.35 && cosY < 0 && k < 0.5 && collo > -0.3 && china <= 0.5;
+  let sagomaTesta: Forma | null = null;
+  if (diSpalle) pezzi.push({ z: 0.3, fai: () => oltreIlDorso(pn, sagomaTesta, (su) => tronco(0.58, su)) });
   // quello che porta passa sotto le zampe davanti, ma sopra le spalle
-  if (M.addosso) pezzi.push({ z: 45, fai: () => M.addosso!(B, false) }, { z: 70, fai: () => M.addosso!(B, true) });
+  if (M.addosso) pezzi.push({ z: 45, fai: () => M.addosso!(B, false) }, { z: diSpalle ? 0.1 : 70, fai: () => M.addosso!(B, true) });
 
   // ---- la testa
   const lon = Math.sin(testaYaw) < 0 ? -1 : 1;
   pezzi.push({
-    z: vede([0, 0, 1]) < -0.35 && (k < 0.5 || collo < -0.3 || china > 0.5) ? -80 : k > 0.5 && dove.some((p) => V.pro(p)[1] < H.pro([0, 40, 0])[1] && fondo(p) > 0) ? 58 : 90,
+    z: diSpalle ? 0.2 : vede([0, 0, 1]) < -0.35 && (k < 0.5 || collo < -0.3 || china > 0.5) ? -80 : k > 0.5 && dove.some((p) => V.pro(p)[1] < H.pro([0, 40, 0])[1] && fondo(p) > 0) ? 58 : 90,
     fai: () => {
       const T = M.testa;
       const orecchio = (d: number) => T.orecchio(B, d, orecchie[d < 0 ? 0 : 1] + 0.35 * triste);
@@ -380,48 +384,55 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
       sf(S.slice(0, T.larghe));
       sf([[S[0][0], S[0][1] + 6, S[0][2], S[0][3] * 0.72], ...S.slice(T.larghe)]);
       T.sagoma?.(F, B);
-      pezzo(pn, F, { ...base, luce: [9 * NS, -10 * NS], deco: (c) => T.dipingi(c, B) });
-      for (const d of [lon, -lon]) if (!dietro(d)) orecchio(d);
-      if (vede([0, 0, 1]) < -0.08) return;
-      // la bocca
+      sagomaTesta = F;
+      // oltre il profilo il naso e la bocca spuntano da dietro il muso: prima loro, poi la testa
+      const oltre = vede([0, 0, 1]) < -0.05;
       const { y: by, z: bz, l } = T.bocca;
       const sor = sorriso - 0.75 * triste;
-      if (bocca > 0.05) {
-        const m = bocca * l * 0.68;
-        pezzo(pn, new Forma().poli(curva([[-l * 0.62, by + 2, bz - 12], [0, by + 1, bz], [l * 0.62, by + 2, bz - 12], [l * 0.4, by + 4 + m, bz - 14], [-l * 0.4, by + 4 + m, bz - 14]].map(pro), 6, true)), {
-          base: "#6a2f2c", w: w * 0.7, ink: M.ink, forza: 0,
+      const labbro = (d: number) => [[0, by, bz], [d * l * 0.3, by + 5, bz - 2], [d * l * 0.68, by + 4, bz - 11], [d * l * 1.06, by - 2 - sor * 9, bz - 25]].map(pro);
+      const musetto = () => {
+        if (bocca > 0.05) {
+          const m = bocca * l * 0.68;
+          pezzo(pn, new Forma().poli(curva([[-l * 0.62, by + 2, bz - 12], [0, by + 1, bz], [l * 0.62, by + 2, bz - 12], [l * 0.4, by + 4 + m, bz - 14], [-l * 0.4, by + 4 + m, bz - 14]].map(pro), 6, true)), {
+            base: "#6a2f2c", w: w * 0.7, ink: M.ink, forza: 0,
+            deco: (c) => {
+              const q = h(0, by + 10 + m, bz - 16, l * 0.38);
+              c.fillStyle = "#d9857a";
+              c.beginPath();
+              c.arc(q[0], q[1], q[2], 0, TAU);
+              c.fill();
+            },
+          });
+        }
+        const giro = Math.atan2(H.gira([0, 0, 1])[0], vede([0, 0, 1]));
+        for (const d of Math.abs(giro) > 1.05 ? [-lon] : [-1, 1]) tratto(c, labbro(d), w * 1.3, M.ink, [0.8, 0.1]);
+        const N = T.naso;
+        tratto(c, [[0, N.y + N.r, N.z + 1], [0, (N.y + by) / 2 + 2, Math.max(N.z, bz)], [0, by, bz]].map(pro), w * 0.95, M.ink, [0.6, 0.6]);
+        pezzo(pn, new Forma().gusci([h(-N.r * 0.9, N.y, N.z, N.r * 0.72), h(N.r * 0.9, N.y, N.z, N.r * 0.72), h(0, N.y + N.r * 0.75, N.z + 2, N.r * 0.6)]), {
+          base: N.col, w: w * 0.7, ink: M.ink, forza: 0,
           deco: (c) => {
-            const q = h(0, by + 10 + m, bz - 16, l * 0.38);
-            c.fillStyle = "#d9857a";
+            const q = pro([N.r * 0.3, N.y - N.r * 0.25, N.z + N.r]);
+            c.fillStyle = "rgba(255,240,230,.6)";
             c.beginPath();
-            c.arc(q[0], q[1], q[2], 0, TAU);
+            c.ellipse(q[0], q[1], N.r * 0.45 * NS, N.r * 0.24 * NS, 0, 0, TAU);
             c.fill();
           },
         });
-      }
-      const giro = Math.atan2(H.gira([0, 0, 1])[0], vede([0, 0, 1]));
-      for (const d of Math.abs(giro) > 1.05 ? [-lon] : [-1, 1]) tratto(c, [[0, by, bz], [d * l * 0.3, by + 5, bz - 2], [d * l * 0.68, by + 4, bz - 11], [d * l * 1.06, by - 2 - sor * 9, bz - 25]].map(pro), w * 1.3, M.ink, [0.8, 0.1]);
-      const N = T.naso;
-      tratto(c, [[0, N.y + N.r, N.z + 1], [0, (N.y + by) / 2 + 2, Math.max(N.z, bz)], [0, by, bz]].map(pro), w * 0.95, M.ink, [0.6, 0.6]);
-      pezzo(pn, new Forma().gusci([h(-N.r * 0.9, N.y, N.z, N.r * 0.72), h(N.r * 0.9, N.y, N.z, N.r * 0.72), h(0, N.y + N.r * 0.75, N.z + 2, N.r * 0.6)]), {
-        base: N.col, w: w * 0.7, ink: M.ink, forza: 0,
-        deco: (c) => {
-          const q = pro([N.r * 0.3, N.y - N.r * 0.25, N.z + N.r]);
-          c.fillStyle = "rgba(255,240,230,.6)";
-          c.beginPath();
-          c.ellipse(q[0], q[1], N.r * 0.45 * NS, N.r * 0.24 * NS, 0, 0, TAU);
-          c.fill();
-        },
-      });
+      };
+      if (oltre) musetto();
+      pezzo(pn, F, { ...base, luce: [9 * NS, -10 * NS], deco: (c) => T.dipingi(c, B) });
+      for (const d of [lon, -lon]) if (!dietro(d)) orecchio(d);
+      if (!oltre) musetto();
+      else if (vede([-lon * 0.7, 0, 0.7]) > 0.2) tratto(c, labbro(-lon).slice(1), w * 1.3, M.ink, [0.1, 0.1]);
       // gli occhi
       const O = T.occhio;
       for (const d of [lon, -lon]) {
         const R = O.r * (1 + sorpresa * 0.16);
         occhio(pn, H, [d * O.x, O.y, O.z], [Math.cos(O.a) * R, d * 2.4 * triste, -d * Math.sin(O.a) * R], [0, R * 1.04, 2], {
-          chiuso: Math.max(chiuso, O.calma * (1 - sorpresa)), gx, gy, iride: O.iride, iride2: O.iride2, pup: posa.pup ?? O.pup, pelle: O.pelle, ink: "#1c130f", w: w * 0.95, rabbia: rabbia - 1.1 * triste, felice, sotto: felice * 0.4 + 0.06, irr: O.irr ?? 0.93,
+          chiuso: Math.max(chiuso, O.calma * (1 - sorpresa), voltaOcchio(vede, d, O.a)), gx, gy, iride: O.iride, iride2: O.iride2, pup: posa.pup ?? O.pup, pelle: O.pelle, ink: "#1c130f", w: w * 0.95, rabbia: rabbia - 1.1 * triste, felice, sotto: felice * 0.4 + 0.06, irr: O.irr ?? 0.93,
         });
       }
-      T.sopra?.(B);
+      if (!oltre) T.sopra?.(B);
     },
   });
   if (M.sopra) pezzi.push({ z: 100, fai: () => M.sopra!(B) });
@@ -431,7 +442,7 @@ export function tozzo(pn: Penna, { x, y, s, t }: Posto, posa: PosaTozzo, M: Razz
 }
 
 /** Un orecchio tondo: fuori del colore dato, dentro più chiaro. */
-export function orecchioTondo(b: Banco, d: number, giu: number, [x, y, z, r]: P, col: string, dentro: string): void {
+export function orecchioTondo(b: Banco, d: number, giu: number, [x, y, z, r]: P, col: string, dentro: string, orlo = false): void {
   const { pn, w, h, s, vede } = b;
   const F = new Forma().gusci([h(d * (x - 4), y + 8 + giu * r * 0.5, z + 2, r * 0.95), h(d * (x + giu * 5), y + giu * r, z, r)]);
   pezzo(pn, F, {
@@ -439,9 +450,18 @@ export function orecchioTondo(b: Banco, d: number, giu: number, [x, y, z, r]: P,
     deco: (c) => {
       if (vede([d * 0.35, 0, 1]) < 0.1) return;
       const q = h(d * (x + giu * 5), y + 2 + giu * r, z + r * 0.55, r * 0.58);
-      c.fillStyle = dentro;
       c.beginPath();
       c.arc(q[0], q[1], q[2], 0, TAU);
+      if (orlo) {
+        // solo l'orlo: un tondo chiaro in un orecchio nero sembra un altro occhio
+        c.strokeStyle = dentro;
+        c.lineWidth = r * 0.24 * s;
+        c.beginPath();
+        c.arc(q[0], q[1] + r * 0.2 * s, r * 0.95 * s, Math.PI * 1.08, Math.PI * 1.92);
+        c.stroke();
+        return;
+      }
+      c.fillStyle = dentro;
       c.fill();
     },
   });

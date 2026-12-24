@@ -1,0 +1,252 @@
+{
+ "voci": {
+  "fagotto": {
+   "voce": "alex-fagotto",
+   "stato": "provino",
+   "impronta": "c4049aeb"
+  },
+  "giurati": {
+   "voce": "liam-giurati",
+   "stato": "provino",
+   "impronta": "150d4daf"
+  },
+  "sorcio": {
+   "voce": "puck-sorcio",
+   "stato": "provino",
+   "impronta": "20a688a8"
+  },
+  "rocco": {
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
+  },
+  "zara": {
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
+  },
+  "cecca": {
+   "voce": "qwen-cecca",
+   "stato": "definitiva",
+   "impronta": "b994e915"
+  }
+ },
+ "clip": {
+  "s03/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "—e come, senza poter accusare nessuno?",
+   "durata": 2.296,
+   "file": "s03-0-0.ogg",
+   "bocca": "5840668888875000000025787567177188860486688777765545666640"
+  },
+  "s03/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Semplice,",
+   "durata": 0.796,
+   "file": "s03-1-0.ogg",
+   "bocca": "34336888504740534310"
+  },
+  "s03/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Il pegno torna a casa. Oggi.",
+   "durata": 2.519,
+   "file": "s03-2-0.ogg",
+   "bocca": "488720588888861775787630056555315542000000000000006888510455420"
+  },
+  "s03/3/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "E il come?",
+   "durata": 0.555,
+   "file": "s03-3-0.ogg",
+   "bocca": "57886268887730"
+  },
+  "s03/4/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Il come si trova.",
+   "durata": 1.254,
+   "file": "s03-4-0.ogg",
+   "bocca": "48887103778888623720666552344300"
+  },
+  "s05/0/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "ci penso io, due passi e siamo—",
+   "durata": 1.931,
+   "file": "s05-0-0.ogg",
+   "bocca": "0468438887568777787547882487543676444766665443200"
+  },
+  "s07/0/0": {
+   "chi": "cecca",
+   "voce": "qwen-cecca",
+   "testo": "Aspetta, cos'è quel—",
+   "durata": 1.818,
+   "file": "s07-0-0.ogg",
+   "bocca": "2773200787500088888600686278500888888878877500"
+  },
+  "s09/0/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "Una sacca, due sacche, la terza dov'è, ci penso io, era il piano—",
+   "durata": 3.536,
+   "file": "s09-0-0.ogg",
+   "bocca": "48886688720386588866587620016557606884055757865876055740888754877777767677650277655533320"
+  },
+  "s09/1/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "Penso dopo,",
+   "durata": 0.979,
+   "file": "s09-1-0.ogg",
+   "bocca": "1088875588668876047664310"
+  },
+  "s09/2/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Come ti—",
+   "durata": 0.525,
+   "file": "s09-2-0.ogg",
+   "bocca": "57888704765200"
+  },
+  "s09/3/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "Fagotto! Aiutante!",
+   "durata": 1.329,
+   "file": "s09-3-0.ogg",
+   "bocca": "0187688800788778507777772476543100"
+  },
+  "s12/0/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Sta' largo,",
+   "durata": 0.766,
+   "file": "s12-0-0.ogg",
+   "bocca": "04207877888764377500"
+  },
+  "s13/0/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "la quarta! c'era una quarta, ci penso io—",
+   "durata": 2.363,
+   "file": "s13-0-0.ogg",
+   "bocca": "378605888650576356887888722787650575467508787657777666554200"
+  },
+  "s14/0/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "TROVATA!",
+   "durata": 0.776,
+   "file": "s14-0-0.ogg",
+   "bocca": "02788658776047554200"
+  },
+  "s14/2/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "Ho trovato la sacca che mancava!",
+   "durata": 1.934,
+   "file": "s14-2-0.ogg",
+   "bocca": "2884478688870887767676302862788777762577653543210"
+  },
+  "s15/2/0": {
+   "chi": "giurati",
+   "voce": "liam-giurati",
+   "testo": "Questa non è roba nostra,",
+   "durata": 1.793,
+   "file": "s15-2-0.ogg",
+   "bocca": "128862588887778875788857777877665552155544310"
+  },
+  "s15/3/0": {
+   "chi": "giurati",
+   "voce": "liam-giurati",
+   "testo": "Questa è roba giurata. Di qualcun altro.",
+   "durata": 2.619,
+   "file": "s15-3-0.ogg",
+   "bocca": "118876178877886787668886877760465444860338776127887666555034554310"
+  },
+  "s17/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "La conosciamo,",
+   "durata": 0.976,
+   "file": "s17-1-0.ogg",
+   "bocca": "0888703778865667766555300"
+  },
+  "s17/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "È dei Laghi del Vespro. Manca da un rito.",
+   "durata": 3.093,
+   "file": "s17-2-0.ogg",
+   "bocca": "167568776777764685787646765220045530000000000000007887785367577777756650044200"
+  },
+  "s17/3/0": {
+   "chi": "giurati",
+   "voce": "liam-giurati",
+   "testo": "E voi la riportereste?",
+   "durata": 1.749,
+   "file": "s17-3-0.ogg",
+   "bocca": "07886788887888778606876328867776555305544320"
+  },
+  "s17/4/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Perché no?",
+   "durata": 0.515,
+   "file": "s17-4-0.ogg",
+   "bocca": "4860687777540"
+  },
+  "s18/2/0": {
+   "chi": "giurati",
+   "voce": "liam-giurati",
+   "testo": "Questo è vivo,",
+   "durata": 1.224,
+   "file": "s18-2-0.ogg",
+   "bocca": "1388876518888766888866766654300"
+  },
+  "s18/3/0": {
+   "chi": "sorcio",
+   "voce": "puck-sorcio",
+   "testo": "Un professionista come me—",
+   "durata": 1.621,
+   "file": "s18-3-0.ogg",
+   "bocca": "47883888508755687888540770388877776643210"
+  },
+  "s18/4/0": {
+   "chi": "sorcio",
+   "voce": "puck-sorcio",
+   "testo": "Facciamo un patto: io non ho visto niente, voi non avete visto me.",
+   "durata": 3.518,
+   "file": "s18-4-0.ogg",
+   "bocca": "0188176888888840787500045404888888888477662877777666426543588877777777385576652766654320"
+  },
+  "s22/0/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "Ho trovato la sacca,",
+   "durata": 1.324,
+   "file": "s22-0-0.ogg",
+   "bocca": "3887278688707877565766500166543200"
+  },
+  "s24/0/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "Domani,",
+   "durata": 0.699,
+   "file": "s24-0-0.ogg",
+   "bocca": "138866767666542200"
+  },
+  "s24/1/0": {
+   "chi": "fagotto",
+   "voce": "alex-fagotto",
+   "testo": "vi aiuto anche meglio. Ci penso io. Era il piano.",
+   "durata": 2.772,
+   "file": "s24-1-0.ogg",
+   "bocca": "0478878855887387877774456530166708888767877777760068677610377665543310"
+  }
+ }
+}

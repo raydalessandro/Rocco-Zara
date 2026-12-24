@@ -4,8 +4,9 @@
 // zero a terra, z in avanti. Tre spazi, uno dentro l'altro: corpo → terra (il corpo dondola, le zampe
 // restano dove poggiano) → vista (il corpo gira, la camera guarda).
 
-import type { Posto } from "../../motore/contratti";
+import type { Occhio, Posto } from "../../motore/contratti";
 import { type P, TAU, type Terna, clamp, lerp, liscio } from "../../motore/numeri";
+import { cambio, daOcchio, vistoDa } from "../../motore/passaggio";
 import type { PosaRocco } from "./posa";
 
 export type Tre = [number, number, number];
@@ -63,8 +64,14 @@ interface Vista {
   lontana: number;
   occhio: number;
   alza: number;
+  /** la camera del set: al posto di tutto il resto */
+  set?: Occhio;
 }
 function schermo(v: Vista, [x, y, z]: P, k0 = 1): number[] {
+  if (v.set) {
+    const [a, b, k] = vistoDa(v.set, [x, y, z]);
+    return [v.x + v.s * a, v.y + v.s * b, z, v.s * k * k0];
+  }
   const dy = y - v.occhio;
   const d = Math.max(120, v.lontana - z);
   const c = Math.cos(v.alza);
@@ -103,9 +110,9 @@ export interface Scheletro {
   /** il centro del cranio (terra) */
   cranio: Tre;
   ossa: Osso[];
-  /** la testa è più vicina a noi del tronco */
-  testaDavanti: boolean;
-  codaDavanti: boolean;
+  /** quanto la testa (e la coda) è dalla nostra parte del tronco: 0 dietro, 1 davanti, in mezzo sta passando */
+  testaDavanti: number;
+  codaDavanti: number;
   /** quanto ha il sedere a terra (seduto o sdraiato), 0…1 */
   siede: number;
 }
@@ -162,23 +169,25 @@ export function scheletro({ x, y, s: intera, t = 0 }: Pick<Posto, "x" | "y" | "s
     scossa = 0,
     trema = 0,
     cucciolo = 0,
+    occhio,
   } = posa;
   const s = intera * taglia(cucciolo);
   const aTerra = Math.max(siede, sdraiato); // il sedere
   const piegate = Math.max(inGinocchio, sdraiato); // le zampe davanti
   const brivido = (fase: number) => trema * (Math.sin(t * 41 + fase) * 0.65 + Math.sin(t * 57 + fase * 2.3) * 0.35);
-  const v: Vista = { x, y, s, lontana: lerp(1500, 860, basso), occhio: lerp(-262, -20, basso), alza: lerp(0, 0.07, basso) };
+  const v: Vista = { x, y, s, lontana: lerp(1500, 860, basso), occhio: lerp(-262, -20, basso), alza: lerp(0, 0.07, basso), set: occhio };
 
   const spazio = (terra: (p: P) => Tre, gira: (p: P) => Tre, centro: P, k = 1): Spazio => {
     // una faccia si vede se guarda la camera, non solo «in avanti»: conta per il ventre e il mento dal basso
     const o = giraY(terra(centro), yaw);
-    const su = Math.atan2(v.occhio - o[1], v.lontana - o[2]) * clamp(basso * 1.5);
+    const su = occhio ? 0 : Math.atan2(v.occhio - o[1], v.lontana - o[2]) * clamp(basso * 1.5);
+    const D = daOcchio(occhio, o);
     return {
       s: s * k,
       terra,
       pro: (p) => schermo(v, giraY(terra(p), yaw), k),
       gira: (p) => {
-        const [a, b, c] = gira(p);
+        const [a, b, c] = D.gira(gira(p));
         return [a, b * Math.cos(su) - c * Math.sin(su), c * Math.cos(su) + b * Math.sin(su)];
       },
     };
@@ -217,15 +226,18 @@ export function scheletro({ x, y, s: intera, t = 0 }: Pick<Posto, "x" | "y" | "s
   const tp = testaPitch + onda(0.43) * 0.035 + abbassa * 0.3;
   const collo3 = tra3(nelCorpo([0, -290, 84]), cranio, 0.5);
   const grande = TESTA * lerp(1, 1.24, cucciolo);
+  // nel set la testa si inclina attorno a dove guarda; a schermo, come sempre, attorno a noi
+  const voltata = (p: P): Tre => (occhio ? giraY(giraZ(giraX(p, tp), testaRoll), testaYaw) : giraZ(giraY(giraX(p, tp), testaYaw), testaRoll));
   const inTesta = (p: P): Tre => {
     // pitch e yaw sono della testa, il roll è a schermo: così un cenno resta un cenno da ogni lato
-    const q = giraZ(giraY(giraX(p, tp), testaYaw), testaRoll);
+    const q = voltata(p);
     return piu(cranio, giraY([q[0] * grande, q[1] * grande, q[2] * grande], -yaw));
   };
-  const testa = spazio(inTesta, (p) => giraZ(giraY(giraX(p, tp), testaYaw), testaRoll), [0, 0, 0], grande);
+  const testa = spazio(inTesta, voltata, [0, 0, 0], grande);
 
   // --- le zampe: i piedi stanno dove poggiano, il ginocchio si trova da solo
-  const inVista = yaw < 0 ? 1 : -1;
+  const inVista = occhio?.mano ?? (yaw < 0 ? 1 : -1);
+  const yawVisto = yaw + daOcchio(occhio).yaw;
   const osso = (zampa: Zampa): Osso => {
     const davanti = zampa[0] === "a";
     const lato = zampa[1] === "s" ? 1 : -1;
@@ -237,7 +249,7 @@ export function scheletro({ x, y, s: intera, t = 0 }: Pick<Posto, "x" | "y" | "s
     const zVia = via ? via[2] : 0;
     const z = (davanti ? 62 + pianta * 26 - siede * 20 : lerp(-156 - pianta * 24, -46, aTerra)) + p.z + zVia + (sua ? avanti + nocca * 6 + tesa * 152 : 0) - (suaDietro ? arretra : 0);
     const alza = p.alza - (via ? via[1] : 0) + (sua ? zampaAlta * 52 + nocca * 12 + gradino + tesa * 72 : 0) + (suaDietro ? arretraAlta : 0);
-    const piega = p.piega + (sua ? clamp(zampaAlta) * 0.45 + nocca * 1.05 - tesa * 0.4 : 0);
+    const piega = p.piega + (sua ? clamp(zampaAlta) * 0.45 - clamp(zampaAlta - 1.5) * 0.4 + nocca * 1.05 - tesa * 0.4 : 0);
     const largo = davanti ? 68 : lerp(66, 112, aTerra);
     const poggia: Tre = [lato * largo * (1 + pianta * 0.3 - raccolto * 0.28) + (via ? via[0] : 0), suolo(z) - alza, z];
     // si piega facendo perno sulla punta; se la punta sale, sul tallone
@@ -255,7 +267,10 @@ export function scheletro({ x, y, s: intera, t = 0 }: Pick<Posto, "x" | "y" | "s
     const dy = caviglia[1] - spalla[1];
     const dz = caviglia[2] - spalla[2];
     const d = Math.hypot(dy, dz);
-    const h = Math.sqrt(Math.max(0, FEMORE * FEMORE - (d * d) / 4)) * (davanti ? 0.85 : -0.35);
+    // la zampa portata avanti all'altezza della spalla ha il gomito che pende, non che sale
+    const tesaAvanti = davanti ? clamp((dz / d - 0.6) / 0.25) : 0;
+    const libero = Math.sqrt(Math.max(0, FEMORE * FEMORE - (d * d) / 4));
+    const h = davanti ? lerp(libero * 0.85, -Math.max(libero * 0.6, d * 0.3), tesaAvanti) : libero * -0.35;
     const piegato: Tre = [
       lerp(spalla[0], caviglia[0], 0.55) + lato * 3 + brivido(lato * 2 + (davanti ? 0 : 3)) * 4.5,
       (spalla[1] + caviglia[1]) / 2 - (dz / d) * h,
@@ -265,9 +280,9 @@ export function scheletro({ x, y, s: intera, t = 0 }: Pick<Posto, "x" | "y" | "s
     const ginocchio = davanti
       ? tra3(piegato, [lato * 70, suolo(96) - 50, 96 + sdraiato * 34], sotto)
       : tra3(piegato, [lato * (112 - raccolto * 26), suolo(-96) - lerp(104, 88, sdraiato), -92], aTerra);
-    const vicina = giraY([lato * 0.8, 0, davanti ? 0.5 : lerp(-0.5, 0.2, aTerra)], yaw)[2];
+    const vicina = giraY([lato * 0.8, 0, davanti ? 0.5 : lerp(-0.5, 0.2, aTerra)], yawVisto)[2];
     return { zampa, lato, davanti, vicina, spalla, ginocchio, caviglia, piede: nelPiede, peso: p.peso };
   };
   const ossa = (["ds", "as", "dd", "ad"] as const).map(osso).sort((a, b) => a.vicina - b.vicina || (a.davanti ? 1 : -1));
-  return { terra, corpo, testa, collo: collo3, cranio, ossa, testaDavanti: Math.cos(yaw) > -0.25, codaDavanti: Math.cos(yaw) < -0.1, siede: aTerra };
+  return { terra, corpo, testa, collo: collo3, cranio, ossa, testaDavanti: cambio(Math.cos(yawVisto), -0.31, -0.19, -0.25, occhio), codaDavanti: cambio(-Math.cos(yawVisto), 0.04, 0.16, 0.1, occhio), siede: aTerra };
 }

@@ -28,7 +28,6 @@ export const regia: Regia = gira(T, {
   mondoDa: 430,
   // Sodo; Rocco dopo Brando; Sodo; Rocco dopo la Sila; Sodo; Rocco dopo il figlio; e poi Sodo, una faccia sola
   tagli: [
-    { fino: T.a(0) + 0.15, primoPiano: false },
     { fino: T.su(1, "Brando.") + 0.55, primoPiano: false },
     { fino: T.a(1) - 0.9, primoPiano: false },
     { fino: T.su(2, "uno per uno") - 0.2, primoPiano: false },
@@ -36,8 +35,7 @@ export const regia: Regia = gira(T, {
     { fino: 99, primoPiano: false },
   ],
   camera: (i) => respiro(perTaglio(i, [
-    { da: [3720, 1010, 1.05], a: [3700, 1010, 1.12], morbida: true },
-    { da: [3690, 1010, 1.25], a: [3690, 1010, 1.25] },
+    { da: [3720, 1010, 1.05], a: [3690, 1010, 1.25], morbida: true },
     R,
     { da: [3690, 1010, 1.25], a: [3690, 1010, 1.25] },
     { da: [2600, 900, 0.82], a: [2620, 900, 0.8] },

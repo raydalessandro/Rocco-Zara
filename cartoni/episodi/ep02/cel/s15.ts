@@ -4,13 +4,14 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { ANDATURA, brentaSta, centro, equipaggio, frase, inBarca, luceLago, roccoFermo, zaraSta } from "./vespro";
 
 const X = 1900;
 const xBarca = (i: Istante) => X + ANDATURA * i.t;
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_largo",
     fondale: fondaleFilm("ep02", "s15"),
@@ -46,4 +47,4 @@ export const regia: Regia = recita(
       { chi: "rocco", gesto: "dubbio", su: "Quanto basta", dopo: 0.7, forza: 0.8 },
     ],
   },
-);
+));

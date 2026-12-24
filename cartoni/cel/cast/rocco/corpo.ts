@@ -2,6 +2,7 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, dado, lerp, liscio, ondeggia, palla } from "../../motore/numeri";
+import { affiora } from "../../motore/passaggio";
 import { type Colori, INK, OMBRA, PIEGA } from "./colori";
 import type { Osso, Scheletro } from "./scheletro";
 import { tra3 } from "./scheletro";
@@ -34,6 +35,10 @@ export function zampa(pn: Penna, S: Scheletro, o: Osso, C: Colori, modo: Modo): 
   }
   const s = T.s;
   const su = o.davanti ? 0 : S.siede;
+  // la zampa nasce dalla spalla nel verso in cui va: in giù quando poggia, in avanti quando è alzata
+  const g0 = b(o.ginocchio, 1);
+  const lunga = Math.hypot(g0[0] - cima[0], g0[1] - cima[1]) || 1;
+  const alzata = o.davanti ? clamp((Math.abs(g0[0] - cima[0]) / lunga - 0.6) / 0.25) * clamp(lunga / (30 * s)) : 0;
   pezzo(pn, F, {
     base: modo === "lontana" ? C.lontana : C.base,
     ombra: OMBRA,
@@ -41,7 +46,9 @@ export function zampa(pn: Penna, S: Scheletro, o: Osso, C: Colori, modo: Modo): 
     ink: INK,
     w,
     // da seduto la coscia si legge: il contorno le gira anche sopra
-    sfuma: [cima[0], cima[1] - (6 + (modo === "lontana" ? 170 : 52) * su) * s, cima[0], cima[1] + (66 - (modo === "lontana" ? 140 : 66) * su) * s],
+    sfuma: alzata > 0
+      ? [cima[0], cima[1] - 6 * (1 - alzata) * s, lerp(cima[0], g0[0], alzata), lerp(cima[1] + 66 * s, g0[1], alzata)]
+      : [cima[0], cima[1] - (6 + (modo === "lontana" ? 170 : 52) * su) * s, cima[0], cima[1] + (66 - (modo === "lontana" ? 140 : 66) * su) * s],
     deco: (c) => {
       // l'unghia sta sulla punta del dito e gira con lui
       for (const { dx, p } of [...dita].sort((a, d) => T.pro(o.piede(a.p))[2] - T.pro(o.piede(d.p))[2])) {
@@ -49,14 +56,15 @@ export function zampa(pn: Penna, S: Scheletro, o: Osso, C: Colori, modo: Modo): 
         const n1 = o.piede([dx * 0.012, 0.05, 1]);
         const n = T.gira([n1[0] - n0[0], n1[1] - n0[1], n1[2] - n0[2]]);
         const k = clamp((n[2] + 0.12) / 0.75);
-        if (k <= 0.05) continue;
+        const f = affiora(k, 0, 0.35);
+        if (f <= 0) continue;
         const q = T.pro(o.piede([p[0] * 1.06, p[1] + 5, p[2] + 25]));
         c.beginPath();
-        c.ellipse(q[0], q[1], 16 * q[3] * Math.max(0.3, k), 16.5 * q[3], 0, 0, TAU);
+        c.ellipse(q[0], q[1], 16 * q[3] * Math.max(0.3, k) * f, 16.5 * q[3] * lerp(0.6, 1, f), 0, 0, TAU);
         c.fillStyle = C.unghia;
         c.fill();
         c.strokeStyle = INK;
-        c.lineWidth = w * 0.6;
+        c.lineWidth = w * 0.6 * f;
         c.stroke();
       }
       C.addosso?.(c);
@@ -113,7 +121,8 @@ export function tronco(pn: Penna, S: Scheletro, C: Colori, resp: number, bagnato
   const nuca = b(0, -290, 78, 88);
   const collo = palla(S.terra, S.collo, 84);
   F.gusci([...petto, nuca]).gusci([nuca, collo]);
-  if (S.testaDavanti) F.gusci([collo, palla(S.terra, S.cranio, 76)]);
+  // il collo arriva fin sotto il cranio quando la testa è dalla nostra parte, e si ritira mentre passa di là
+  if (S.testaDavanti > 0) F.gusci([collo, palla(S.terra, tra3(S.collo, S.cranio, S.testaDavanti), lerp(84, 76, S.testaDavanti))]);
 
   pezzo(pn, F, {
     base: C.base,
@@ -147,14 +156,23 @@ export function tronco(pn: Penna, S: Scheletro, C: Colori, resp: number, bagnato
       // le pieghe della corazza morbida: dietro la spalla, davanti all'anca, al collo
       const piega = (punti: { p: number[]; v: number }[], k: number) => {
         let tr: number[][] = [];
+        let alto = 0;
         const via = () => {
-          if (tr.length > 3) tratto(c, tr, w * k, PIEGA, [0.2, 0.1]);
+          // la piega si assottiglia mentre gira via: mai un pezzo in meno di colpo
+          if (tr.length > 1) tratto(c, tr, w * k * affiora(alto, 0.06, 0.4), PIEGA, [0.2, 0.1]);
           tr = [];
+          alto = 0;
         };
-        for (const { p, v } of punti) {
-          if (v > 0.06) tr.push(p);
-          else via();
-        }
+        punti.forEach(({ p, v }, i) => {
+          const q = punti[i - 1];
+          // il punto esatto dove la pelle gira, fra un campione e l'altro
+          const orlo = q && q.v > 0.06 !== v > 0.06 ? (0.06 - q.v) / (v - q.v) : -1;
+          if (orlo >= 0) tr.push(q.p.map((a, j) => lerp(a, p[j], orlo)));
+          if (v > 0.06) {
+            tr.push(p);
+            alto = Math.max(alto, v);
+          } else via();
+        });
         via();
       };
       const anello = (z0: number, curvo: number, a0: number, a1: number, k: number) => {
@@ -197,9 +215,10 @@ export function tronco(pn: Penna, S: Scheletro, C: Colori, resp: number, bagnato
         const a = -Math.PI / 2 + (r() - 0.5) * 3.4;
         const raggio = 1.8 + r() * 3.4;
         const v = vista(z, a);
-        if (v < 0.22) continue;
+        const f = affiora(v, 0.1, 0.45);
+        if (f <= 0) continue;
         const q = B.pro(pelle(z, a));
-        c.fillStyle = "rgba(52,42,36,.2)";
+        c.fillStyle = `rgba(52,42,36,${0.2 * f})`;
         c.beginPath();
         c.ellipse(q[0], q[1], raggio * q[3] * Math.max(0.5, v), raggio * 0.8 * q[3], 0, 0, TAU);
         c.fill();
