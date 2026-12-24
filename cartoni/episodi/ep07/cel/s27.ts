@@ -25,7 +25,6 @@ function attori(i: Istante): Attore[] {
 export const regia: Regia = popola(recita(
   {
     ...FILM("s27"),
-    terreno: false,
     luogo: "argine_via_chiuso",
     mondoDa: 530,
     tagli: [{ fino: 99, primoPiano: false }],

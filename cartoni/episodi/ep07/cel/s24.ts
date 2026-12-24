@@ -37,7 +37,6 @@ const cose = (i: Istante): Cosa[] => [{ tipo: "mucchio", piano: "davanti", dati:
 export const regia: Regia = popola(recita(
   {
     ...FILM("s24"),
-    terreno: false,
     luogo: "argine",
     mondoDa: 470,
     tagli: [{ fino: 99, primoPiano: false }],

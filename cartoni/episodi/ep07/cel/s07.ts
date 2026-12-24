@@ -18,7 +18,7 @@ function attori(i: Istante): Attore[] {
       sta(i, "tasso", 1, 1250 + m.d, 1345, { yaw: 1.25, testaYaw: 1, ritta: 0, passo: passoDi(m.d, FALCATA_TASSO), ampiezza: m.vivo }),
       // davanti: la schiena di chi lavora, che lo copre un momento
       sta(i, "giurato", 5, 1930, 1500, { yaw: -2.3, testaYaw: -2.2, seme: 2, testaPitch: 0.2 }, vicini),
-      sta(i, "capocava", 2, 2560, 1500, { yaw: -2.5, testaYaw: -2.2, testaPitch: 0.15 }, vicini),
+      sta(i, "capocava", 2, 2560, 1500, { yaw: -2.5, testaYaw: -1.5, testaPitch: 0.15 }, vicini),
     ];
   }
   const via = dice(i, "Nessuna accusa");
@@ -28,7 +28,7 @@ function attori(i: Istante): Attore[] {
   return [
     sta(i, "riccio", 4, 3330, 1310, { yaw: -0.7, testaYaw: -0.75, seme: 1, corda: 1, testaPitch: -0.12 }),
     sta(i, "tasso", 1, 2960, 1330, { yaw: 0.35, testaYaw: 0.25, mani: GIUNTE, opera: giunge, gx: guarda.gx! + (i.t > via ? ancora.gx! : 0), gy: guarda.gy }),
-    sta(i, "capocava", 2, 2690, 1450, { yaw: 2.4, testaYaw: 2.2, testaPitch: -0.05 }, { scala: 1.15 }),
+    sta(i, "capocava", 2, 2690, 1450, { yaw: 2.4, testaYaw: 1.5, testaPitch: -0.05 }, { scala: 1.15 }),
   ];
 }
 export const regia: Regia = popola(recita(
