@@ -7,6 +7,7 @@ import { POSATOIO, luogo } from "../../../cel/luoghi/soglia_riva";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { clamp, lerp, liscio, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { dopoAttesa } from "../attese";
 import { ciglia, quando } from "./incontro";
 import { ombra, rumore, vita, zara } from "./zara_sola";
@@ -98,7 +99,7 @@ function lei(i: Istante): PosaZara {
   };
 }
 
-export const regia: Regia = rigira(dopoAttesa("s10", {
+export const regia: Regia = popola(rigira(dopoAttesa("s10", {
   luogo: "soglia_riva",
   cielo: 5,
   tagli: [
@@ -151,4 +152,4 @@ export const regia: Regia = rigira(dopoAttesa("s10", {
   },
 }), [
   { chi: "zara", gesto: "dubbio", su: "senza finire", dopo: 0.3 },
-]);
+]));

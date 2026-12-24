@@ -16,6 +16,8 @@ const W = 3600;
 const H = 1800;
 /** Il bordo delle assi, in alto: le zampe stanno qui, e il riflesso si capovolge su questa quota. */
 export const BORDO = 470;
+/** L'orlo di là del pontile. */
+const LONTANO = 330;
 /** Le canne viste nell'acqua: si disegnano dritte su un foglio, e il foglio si capovolge. */
 const CANNE: readonly Canneto[] = [
   { da: 0, a: 980, y: [0, 40], h: [420, 760], n: 170, seme: 1601, fitto: (x) => clamp((980 - x) / 420) },
@@ -95,19 +97,49 @@ export const luogo: Luogo = {
         g.addColorStop(1, "rgba(34,38,44,0)");
         c.fillStyle = g;
         c.fillRect(0, BORDO, W, 190);
-        // le assi, viste di testa
+        // di là dal pontile l'acqua continua, chiara e lontana
+        for (let i = 0; i < 260; i++) {
+          const v = r();
+          pennellata(c, r() * W, LONTANO * v, 120 + r() * 220, 3 + 4 * v, 0, r() < 0.6 ? T.riflesso : T.acqua[2][1], r, 0.22);
+        }
+        const q = c.createLinearGradient(0, LONTANO - 60, 0, LONTANO);
+        q.addColorStop(0, "rgba(34,38,44,0)");
+        q.addColorStop(1, "rgba(34,38,44,.34)");
+        c.fillStyle = q;
+        c.fillRect(0, LONTANO - 60, W, 60);
+        // le assi di traverso, viste da poco sopra: si stringono andando in là
+        const fuga = (x: number) => 1800 + (x - 1800) * 0.93;
         c.fillStyle = t("#3b2f28");
-        c.fillRect(0, 0, W, BORDO - 4);
-        for (let x = -20; x < W; ) {
-          const w = 104 + r() * 46;
-          const col = t(mix("#8a6f55", "#b39570", r()));
-          c.fillStyle = col;
-          c.fillRect(x, 0, w - 5, BORDO - 26);
-          for (let i = 0; i < 34; i++) pennellata(c, x + 8 + r() * (w - 20), r() * (BORDO - 60), 90 + r() * 120, 5, Math.PI / 2, t(mix("#6d5642", "#cfb18a", r())), r, 0.4);
+        c.fillRect(0, LONTANO + 4, W, BORDO - LONTANO - 8);
+        for (let x = -160; x < W + 160; ) {
+          const w = 70 + r() * 34;
+          const sb = (r() - 0.5) * 5;
+          const k0 = r();
+          c.save();
+          c.beginPath();
+          c.moveTo(fuga(x), LONTANO + sb);
+          c.lineTo(fuga(x + w) - 4, LONTANO + sb);
+          c.lineTo(x + w - 5, BORDO - 26 + sb);
+          c.lineTo(x, BORDO - 26 + sb);
+          c.closePath();
+          c.fillStyle = t(mix("#8a6f55", "#b39570", k0));
+          c.fill();
+          c.clip();
+          for (let i = 0; i < 22; i++) {
+            const v = r();
+            const px = x + 6 + r() * (w - 14);
+            pennellata(c, lerp(fuga(px), px, v), lerp(LONTANO, BORDO - 26, v), 60 + r() * 50, 5, Math.PI / 2 + Math.atan((fuga(px) - px) / (BORDO - LONTANO)), t(mix("#6d5642", "#cfb18a", r())), r, 0.4);
+          }
+          c.restore();
+          // la testa dell'asse
           c.fillStyle = t(mix("#5a4636", "#7a614b", r()));
-          c.fillRect(x, BORDO - 28, w - 5, 34 + r() * 8);
+          c.fillRect(x, BORDO - 28 + sb, w - 5, 24);
           x += w;
         }
+        // la trave che le regge, e i pali che escono di un palmo oltre il piano
+        c.fillStyle = t("#54422f");
+        c.fillRect(0, BORDO - 5, W, 14);
+        for (let i = 0; i < 60; i++) pennellata(c, r() * W, BORDO + 1 + r() * 6, 160, 4, 0, t(mix("#4a3929", "#9b7c5c", r())), r, 0.5);
         return k;
       },
       vivo(pn: Penna, f: Fotogramma) {

@@ -53,7 +53,7 @@ export const SCHEDE: Readonly<Record<string, Scheda>> = {
   mastino: tozzo(760, 860),
   camoscio: { alto: 560, lungo: 700, pose: { fermo: {}, "in salita": { china: -0.25 }, balzo: { balzo: 1 }, "balzo, raccolto": { balzo: 1, raccolto: 1 } } },
   stambecco: zoccoli(620, 600),
-  montanaro: zoccoli(680, 660),
+  montanaro: con(zoccoli(680, 660), { "conta gli anelli": { conta: 3, zoccoloSu: 1 } }),
   giurato: con(zoccoli(560, 560), { "giovane, spinge": { giovane: 1, spinge: 1, polsi: 0 }, "coi polsi legati": { polsi: 5 } }),
   mulo: con(zoccoli(760, 860), { "basto carico": { basto: 2 }, "senza basto": { basto: 0 } }),
   bue: con(zoccoli(820, 960), { "senza giogo": { giogo: 0 }, "con la biscia": { biscia: 1 } }),

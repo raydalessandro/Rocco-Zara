@@ -138,9 +138,11 @@ export function portatrice(i: Istante, x: number, x0: number, posa: PosaLince, v
 export const va = (t: number, da: number, a: number, x0: number, x1: number): number => lerp(x0, x1, liscio(clamp((t - da) / (a - da))));
 
 // ---------------------------------------------------------- come si gira --
-/** Chi è sulla cima dell'argine è a terra anche se il terreno del luogo è più in basso. */
+/** Chi è sulla cima dell'argine è a terra, chi è nell'acqua no. */
 function sta(a: Chiunque, luogo: string): Chiunque {
   if (luogo === "rive_basse" && a.finoA === undefined && Math.abs(a.y - argine(a.x)) < 60) return { appoggia: true, ...a };
+  // chi è nell'acqua del varco non cerca il fondo con le zampe: lo regge la scena
+  if (luogo === "rive_basse" && a.finoA === undefined) return { appoggia: false, ...a };
   return a;
 }
 interface Giro extends Recitazione {

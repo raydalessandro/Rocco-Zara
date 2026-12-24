@@ -5,6 +5,7 @@ import { quadro, taglio } from "../../../cel/inquadrature";
 import { testaDi } from "../../../cel/inquadrature/teste";
 import { rampa } from "../../../cel/motore/numeri";
 import { POSE } from "../../../cel/cast/rocco/moto";
+import { popola } from "../../../cel/vita";
 import { EP09 } from "../copione";
 import { bestia, gira, rocco, tempi, zara } from "./comune";
 
@@ -24,10 +25,10 @@ function attori(i: Istante): Attore[] {
     rocco(i, CAMPO.rocco, CAMPO.y, { ...POSE.seduto, yaw: 1, testaYaw: 0.95, testaPitch: 0.1 + 0.1 * sente, gx: 0.35, gy: 0.15 + 0.3 * sente, sorriso: -0.05 - 0.15 * sente, pena: 0.2 + 0.45 * sente, orecchie: [0.1 + 0.35 * sente, 0.1 + 0.35 * sente] }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "aperto_campo",
   mondoDa: 190,
   tagli: [{ fino: T.a(0) + 0.35 }, taglio(Q[0], T.a(1) + 0.15), taglio(Q[1], 99, { primoPiano: false, sfuma: 0.8 })],
   camera: (i) => respiro(perTaglio(i, [{ da: [3820, 960, 0.74], a: [3700, 960, 0.78], morbida: true }, ...Q]), i.mondo),
   attori,
-}, { vita: { rocco: 0.5 } });
+}, { vita: { rocco: 0.5 } }), { quanto: 0.4 });

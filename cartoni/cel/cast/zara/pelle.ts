@@ -4,8 +4,7 @@
 // corpo, a attorno). Le strisce sono pezzi di quella pelle: seguono il corpo in ogni posa,
 // si stringono di scorcio e spariscono dove il corpo gira.
 
-import type { Penna } from "../../motore/contratti";
-import type { Occhio } from "../../motore/contratti";
+import type { Occhio, Penna } from "../../motore/contratti";
 import { Forma, type Pezzo, contesto, pezzo, piccola, tela } from "../../motore/inchiostro";
 import { type P, clamp, curva, lerp, terna } from "../../motore/numeri";
 import { vistoDa } from "../../motore/passaggio";

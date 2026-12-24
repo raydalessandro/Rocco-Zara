@@ -4,6 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { LATO } from "../../../cel/luoghi/anguicorte_lastra";
 import { PALAZZO } from "../../../cel/luoghi/anguicorte_vie";
+import { popola } from "../../../cel/vita";
 import { EP10 } from "../copione";
 import { gira, rocco, tempi, zara, zolla } from "./comune";
 
@@ -22,7 +23,7 @@ function attori(i: Istante): Attore[] {
     zara(i, PALAZZO.x - 180, y + 30, { yaw: 1.05, testaYaw: 1.4, testaPitch: -0.2 }, { scala: s }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "anguicorte_vie",
   mondoDa: 353,
   tagli: [{ fino: T.su(0, "era capovolta") - 0.2 }, { fino: 99, sfuma: 1.3, luogo: "anguicorte_lastra", primoPiano: false }],
@@ -33,4 +34,4 @@ export const regia: Regia = gira(T, {
     { tipo: "capovolta", piano: "dietro", dati: { che: "lastra", giro: rampa(i.t, GIRO.da, GIRO.a), segni: rampa(i.t, GIRO.da + 1, GIRO.a + 0.6) } },
     ...(i.t > CODA ? [{ tipo: "coda_serpe", dati: { x: M, y: M, u: Math.min(1, (i.t - CODA) / 6.5) } }] : []),
   ] : []),
-});
+}), { senza: ["fumo"] });

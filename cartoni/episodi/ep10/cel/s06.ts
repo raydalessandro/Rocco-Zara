@@ -2,6 +2,7 @@
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { EP10 } from "../copione";
 import { POSTI, gira, rocco, tempi, zampa, zara, zolla } from "./comune";
 
@@ -22,7 +23,7 @@ function attori(i: Istante): Attore[] {
     zara(i, 1230, 1430, { yaw: 1.05, testaYaw: 0.95, testaPitch: -0.2, gx: 0.3, gy: -0.3, pup: 0.65, sorriso: 0.2 * nome }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "anguicorte_mercato",
   mondoDa: 123,
   tagli: [{ fino: T.da(2) - 0.25, fuoco: "figure", primoPiano: false }, { fino: T.a(3) + 0.2, luogo: "anguicorte_cerchio", primoPiano: false }, { fino: T.a(5) + 0.25, fuoco: "figure", primoPiano: false }, { fino: 99 }],
@@ -44,4 +45,4 @@ export const regia: Regia = gira(T, {
       zampa({ chi: "rocco", x: PIETRA.x + lerp(-420, 0, giu), y: PIETRA.y + lerp(620, 0, giu), angolo: -0.32, alza: 1 - giu, preme: rampa(i.t, POSA + 1.2, POSA + 2) }),
     ];
   },
-});
+}), { quanto: 0.6, senza: ["fumo"] });

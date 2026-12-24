@@ -5,6 +5,7 @@ import { lerp, rampa } from "../../../cel/motore/numeri";
 import { LATO } from "../../../cel/luoghi/anguicorte_soglia";
 import { SOGLIE } from "../../../cel/luoghi/anguicorte_vie";
 import { POSE } from "../../../cel/cast/rocco/moto";
+import { popola } from "../../../cel/vita";
 import { EP10 } from "../copione";
 import { gira, rocco, tempi, zara, zolla } from "./comune";
 
@@ -28,7 +29,7 @@ function attori(i: Istante): Attore[] {
     rocco(i, QUI.x - 520, Y, { ...POSE.testaStorta, yaw: 0.95, testaYaw: lerp(0.8, 0.95, drizza), testaRoll: -(1 - drizza) * (i.taglio.n === 0 ? storta : 0.6), testaPitch: lerp(0.24, -0.04, drizza), gx: 0.3, gy: lerp(0.55, -0.25, drizza), pup: 0.6, sorriso: 0.15 + 0.25 * drizza }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "anguicorte_vie",
   mondoDa: 255,
   tagli: [{ fino: T.a(0) + 0.15, primoPiano: false }, { fino: T.da(3) - 0.15, luogo: "anguicorte_soglia", primoPiano: false }, { fino: 99, primoPiano: false }],
@@ -40,4 +41,4 @@ export const regia: Regia = gira(T, {
   meteo: () => ({ vento: 0.08, nebbia: 0.15 }),
   attori,
   cose: (i) => (i.taglio.n === 1 ? [{ tipo: "capovolta", piano: "dietro", dati: { che: "nuvola", giro: rampa(i.t, GIRO.da, GIRO.a) } }] : []),
-});
+}), { senza: ["fumo"] });
