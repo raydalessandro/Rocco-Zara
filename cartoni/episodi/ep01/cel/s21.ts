@@ -88,8 +88,8 @@ export const regia: Regia = popola(rigira(dopoAttesa("s21", {
   },
   luce: (i) => mescolaLuce(LUCI.albaLavata, GIORNO, i.taglio.n < LAGO ? 0.15 : 0.15 + 0.3 * rampa(i.t, i.battute[2].da, i.battute[2].da + 2.5)),
   meteo: (i) => ({ vento: 0.18, nebbia: 0.2, luccichii: i.taglio.n < LAGO ? 0.1 : 0.1 + 0.9 * rampa(i.t, i.battute[2].da, quando(i.battute[2], "mille")) }),
-  // sull'involto c'è solo lei: gli altri due entrerebbero a pezzi, dai bordi
-  attori: (i) => (i.taglio.n === INVOLTO ? iDue(i).slice(1) : [gazza(i), ...iDue(i)]),
+  // da vicino c'è uno solo, la gazza e poi Zara: gli altri entrerebbero a pezzi, dai bordi
+  attori: (i) => (i.taglio.n === 0 ? [gazza(i)] : i.taglio.n === INVOLTO ? iDue(i).slice(1) : [gazza(i), ...iDue(i)]),
   ombre: (i) => (i.taglio.n === INVOLTO ? [] : ombre(R_RIVA, RIVA_Y, Z_RIVA)),
 }), [
   { chi: "zara", gesto: "allerta", su: "poi l'involto" },
