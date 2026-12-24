@@ -5,7 +5,8 @@ import type { Fotogramma, Luogo, NomeLuce, Penna } from "../../motore/contratti"
 import { contesto, tela } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, dado, liscio } from "../../motore/numeri";
 import { aria } from "../soglia/comune/tempesta";
-import { crepa, gelata, selciato } from "../anguicorte/comune/citta";
+import { GRIGIA, crepa, gelata } from "../anguicorte/comune/citta";
+import { lastricato } from "../anguicorte/comune/lastre";
 
 const W = 3800;
 const H = 2200;
@@ -16,7 +17,9 @@ const liscioIn = (x: number, y: number) => {
   const d = Math.hypot(x - CENTRO.x, y - CENTRO.y) / CENTRO.R;
   return Math.exp(-(((d - 0.94) / 0.13) ** 2)) + 0.4 * Math.exp(-(((d - 0.42) / 0.1) ** 2)) + 0.3 * clamp(1 - d);
 };
-const pianta = (c: CanvasRenderingContext2D, l: NomeLuce, gelo: number) => selciato(c, l, { da: -100, a: W + 100, alto: () => -40, fondo: H + 40, seme: 6401, prima: 78, ultima: 78, gelo, liscio: liscioIn });
+// due lastre stanno ferme: quella delle tre zampe, e quella che Rocco tocca per prima (ep10 s06, s21)
+const pianta = (c: CanvasRenderingContext2D, l: NomeLuce, gelo: number) =>
+  lastricato(c, l, { w: W, h: H, seme: 6401, tinta: GRIGIA, gelo, y0: -60, file: [130, 110, 150, 120, 140, 110, 130, 130, 290, 140, 190, 120, 150, 130, 140, 150], ferme: [[8, 1685, 2130], [10, 3010, 3290]], liscio: liscioIn });
 const asciutti = new Map<NomeLuce, HTMLCanvasElement>();
 
 export const luogo: Luogo = {
