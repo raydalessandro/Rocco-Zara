@@ -97,6 +97,7 @@ function rana(pn: Penna, { x, y, s, t }: Posto, posa: PosaRana): void {
     }
     for (const d of Math.sin(yaw) < 0 ? [-1, 1] : [1, -1]) {
       const T = 0.75;
+      if (z([d * Math.sin(T), 0, Math.cos(T)]) < 0.3) continue; // di taglio sarebbe una scheggia
       occhio(pn, B, [d * 17, -55, 21], [Math.cos(T) * 8.4, 0, -d * Math.sin(T) * 8.4], [0, 8.4, 0], { chiuso: Math.max(chiuso, gonfia * 0.35), gx, gy, iride: "#d9b45a", iride2: "#8a6424", pup: 0.55, pelle, ink: INK, w: w * 0.9, sotto: gonfia * 0.2, irr: 0.95 });
     }
     for (const d of [-1, 1]) if (z([d, 0, 0.5]) >= 0) sacco(d);

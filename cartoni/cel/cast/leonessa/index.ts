@@ -7,6 +7,7 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { tratto } from "../../motore/inchiostro";
 import { type P, curva, mix } from "../../motore/numeri";
+import { inVista } from "../lontra/attacchi";
 import type { Tubo, Vista } from "../zara/pelle";
 import { type MantoFelino, felino } from "./corpo";
 import { type PosaFelino, SCALE } from "./posa";
@@ -21,7 +22,11 @@ function cordone(pn: Penna, V: Vista, CORPO: Tubo, posa: PosaFelino, t: number):
   const { c, w } = pn;
   const Q = curva(GIRO, 7);
   const onda = Math.sin(t * 1.7) * 0.01;
-  const via = Q.map(([u, a]) => ({ p: V.pro(CORPO.pelle(u + onda * (0.9 - u) * 4, a, 1.05)), v: V.verso(CORPO.fuori(u, a)) }));
+  const via = Q.map(([u, a]) => {
+    const q = CORPO.pelle(u + onda * (0.9 - u) * 4, a, 1.05);
+    // da dietro il corpo gli sta davanti
+    return { p: V.pro(q), v: inVista(V, CORPO.C, q, 12) ? V.verso(CORPO.fuori(u, a)) : -1 };
+  });
   const pezzi: number[][][] = [];
   let ora: number[][] = [];
   for (const { p, v } of via) {

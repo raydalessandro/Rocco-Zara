@@ -52,7 +52,9 @@ function orecchio(b: Banco, d: number, giu: number): void {
     return dritto(P);
   };
   const dentro = vede([d * 0.3, 0, 1]) > 0;
-  pezzo(pn, new Forma().poli(giro(1, 0)), {
+  // di profilo resta lo spessore della cartilagine, non un ago
+  const spessa = [[Math.PI, 0.5, 8], [0, 0.45, 9], [0, 0.78, 7]].map(([a, r, q]) => [...Q(a, r).slice(0, 2), q * s]);
+  pezzo(pn, new Forma().poli(giro(1, 0)).catena(spessa), {
     base: dentro ? mix(K.pelo, K.pelle, 0.25) : K.scuro, w, ink: K.ink, luce: [3 * s, -4 * s],
     deco: (c) => {
       if (!dentro) return;

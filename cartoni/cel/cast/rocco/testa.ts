@@ -6,6 +6,7 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, curva3, lerp, mix, ondeggia, palla } from "../../motore/numeri";
+import { voltaOcchio } from "../lontra/attacchi";
 import { affiora, cambio, passa, velo } from "../../motore/passaggio";
 import { ANCORE, type Colori, FANGO, INK, OMBRA, PIEGA } from "./colori";
 import { cigliaGelate, pietra } from "./inverno";
@@ -211,7 +212,7 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
         linea([[-30, -62, 78], [0, -57, 88], [30, -62, 78]], 0.8 * fronte, PIEGA);
         linea([[-22, -76, 68], [0, -72, 76], [22, -76, 68]], 0.6 * fronte, PIEGA);
         // il corno di dietro: appena un bozzo sotto la pelle
-        linea([[-15, -18, 98], [-9, -31, 100], [3, -35, 100], [14, -28, 100], [17, -17, 99]], 1.1 * fronte, PIEGA);
+        linea([[-15, -25, 98], [-6, -33, 100], [4, -34, 100], [15, -26, 99]], fronte, PIEGA);
         // la pelle che fa l'orlo al corno
         linea([[-31, 26, 140], [-19, 9, 141], [2, 2, 142], [23, 10, 141], [32, 26, 140]], fronte, PIEGA);
       }
@@ -324,15 +325,19 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
   });
   // occhi e sopracciglia: prima quello lontano
   const su = (d: number) => 20 * (d < 0 ? ciglio[0] : ciglio[1]);
+  // a testa china il capo interno, che sporge di più, scenderebbe da solo: un cipiglio che nessuno ha chiesto
+  const china = clamp(H.gira([0, 0, 1])[1]);
   // un sopracciglio che scende si porta dietro la palpebra
   const chiusoDi = (d: number) => Math.max(chiuso, Math.min(0.6, chiuso - su(d) * 0.02));
   for (const d of lati) {
     const fai = (pn: Penna) => {
       const { c } = pn;
       const linea = (P: readonly P[], k: number, col: string, punta?: P) => tratto(c, P.map((q) => H.pro(q)), w * k, col, punta);
-      const a = 0.72;
+      // di tre quarti l'occhio lontano resta un po' voltato verso di noi: di taglio sarebbe una scheggia
+      const via = H.gira([d, 0, 0])[2];
+      const a = lerp(0.72, 0.36, viso > 0 ? clamp((-via - 0.25) / 0.35) : 0);
       occhio(pn, H, [d * 67, -8, 74], [Math.cos(a) * 25, 0, -d * Math.sin(a) * 25], [0, 28, 4], {
-        chiuso: chiusoDi(d),
+        chiuso: Math.max(chiusoDi(d), voltaOcchio((q) => H.gira(q)[2], d, a, 0.52)),
         gx,
         gy,
         iride: "#80664a",
@@ -348,10 +353,10 @@ export function testa(pn: Penna, H: Spazio, posa: PosaRocco, C: Colori, t: numbe
       });
       const f = affiora(H.gira([d * 0.7, -0.3, 0.6])[2], 0.02, 0.3);
       if (f > 0)
-        linea([[d * 42, -52 - pena * 16 - su(d) * 0.8, 88], [d * 64, lerp(-61, -57, pena) - su(d), 73], [d * 88, -46 + pena * 8 - su(d) * 0.7, 46]], 2 * f, INK, [0.2, 0]);
+        linea([[d * 42, -52 - pena * 16 - su(d) * 0.8 - 30 * china, 88], [d * 64, lerp(-61, -57, pena) - su(d) - 24 * china, 73], [d * 88, -46 + pena * 8 - su(d) * 0.7, 46]], 2 * f, INK, [0.2, 0]);
     };
     const n = H.gira([d * 0.66, 0, 0.75])[2];
-    const f = cambio(n, 0.16, 0.42, 0.28, posa.occhio);
+    const f = viso > 0 ? cambio(n, 0.04, 0.24, 0.12, posa.occhio) : cambio(n, 0.12, 0.34, 0.2, posa.occhio);
     if (f <= 0) continue;
     if (H.gira([d, 0, 0])[2] < 0 || n < 0.5) dentro(() => velo(pn, f, fai));
     else velo(pn, f, fai);
