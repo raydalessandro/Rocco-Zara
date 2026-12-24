@@ -112,7 +112,8 @@ Due segnalazioni sullo stesso difetto vogliono dire che manca un controllo, non 
 |---|---|
 | `npm run check` (`test/cartoni.*`) | testi non approvati, voci mancanti, tempi che si accavallano, bocche ferme, occhi chiusi sull'attacco, scene fuori mappa |
 | `test/cartoni.schede.test.ts` | un personaggio senza scheda, che non tocca terra o affonda in una posa, o che è cambiato e nessuno l'ha riguardato |
-| `test/cartoni.confine.test.ts` | un motore che conosce i personaggi (non guarda ancora il set, le inquadrature, la vita e `gira.ts`) |
+| `test/cartoni.confine.test.ts` | un motore che conosce i personaggi |
+| `test/cartoni.nuovo.test.ts` | un motore che non sa girare un altro film |
 | `gira.ts --sonde` | figure che saltano, zampe che scivolano: si lancia a mano, prima di consegnare una scena |
 | `gira.ts --sonde --terreno` | zampe che scivolano, si staccano o reggono sul vuoto, su sassi, gradini e passerelle: a mano (nelle scene con `terreno: true` basta `--sonde`) |
 | `cartoni/cel/prove/giro/scatti.py`, dopo il banco | un personaggio che ha pezzi che scattano quando la camera gli gira attorno: a mano, uno per volta, prima del set |
@@ -151,46 +152,42 @@ passato il banco e il critico l'ha vista. Se manca una di queste cose esce la ve
 
 ## Un altro film
 
-Provato il 24/12/2026 su una copia della repo: un personaggio, un luogo e due episodi inventati, con gli episodi e i brani di questa storia tolti.
+I motori sono gli stessi per ogni film: quale film girano lo dice la cartella della storia. Provato il 24/12/2026 con due personaggi e due episodi inventati, camera che gira
+compresa. Il film più piccolo, `test/film_finto/`, si gira da solo a ogni `npm run check`: se un motore torna a sapere di Rocco e Zara, lì si rompe.
 
 ### Come si parte
 
-1. **Si copia la repo intera e si tolgono solo** `cartoni/episodi/*`, la prosa in `saga/prosa/`, i brani (in `cartoni/brani/brani.json` resta `{}`) e
-   le riprese. **Personaggi, luoghi e oggetti vecchi restano**, come catalogo: nel video entra solo quello che una scena nomina, e dentro ci sono gli attrezzi con cui si
-   disegnano i nuovi (`luoghi/soglia/comune/`, `cast/lontra/attacchi.ts`, i corpi di famiglia). Si sfoltisce a film finito.
-2. **Si scrive la storia nuova** dove la cercano gli agenti: la prosa in `saga/prosa/epNN.md` (`# epNN — Titolo`, poi `## Pagina 1`), le schede in `saga/bible/`,
-   i luoghi in `saga/cartografia/`. Poi le quattro cose che decidono il film: `STILE_CARTONI`, l'arco in `INQUADRATURE`, la mappa in `cartoni/film/ritmo.md`, i
-   colori in `cartoni/film/colori.ts`.
-3. **Un agente per ogni protagonista**: si copia `cartoni-zara`, si cambiano nome, scheda e cartella. Gli altri quindici restano; dove nominano Rocco e Zara è un esempio.
-4. **Le voci**: i ruoli in `cartoni/voce/voce.json`, i profili in `cartoni/cast/voci.ts`. Ray sceglie ascoltando.
-5. **Una scena di prova**: un protagonista con la sua riga in `cartoni/cel/schede/`, un luogo, un copione con due scene
-   (`npm run cartone:nuovo -- --episodio ep01` fa lo scheletro dalla prosa). Si gira, si monta, si guarda. Da qui vale «Come nasce un film».
+1. **Si copia `test/film_finto/` in `storie/<nome>/`** (stessa profondità, così gli import reggono) e si riempie `film/film.ts`: titolo, episodi, passaggi, cartella della
+   prosa, chi parla. Rocco e Zara restano dove sono. Da qui ogni comando prende `--storia storie/<nome>` (`CEL`, «Un film nuovo»).
+2. **Si scrive la storia**: la prosa, un file per episodio (`# ep01 — Titolo`, poi `## Pagina 1`), e una scheda per personaggio e per luogo. Poi le quattro cose
+   che decidono il film: lo stile, l'arco delle inquadrature, il ritmo, i colori. I modelli sono `STILE_CARTONI`, `INQUADRATURE`, `cartoni/film/{ritmo.md,colori.ts}`.
+3. **Gli agenti sono gli stessi**, più uno per ogni protagonista: si copia `cartoni-zara` e si cambiano nome, scheda e cartella. A tutti si dice qual è la storia: dove i
+   documenti dicono `cartoni/cel/cast/`, `luoghi/`, `inserti/` o `cartoni/episodi/`, si lavora nella sua cartella.
+4. **Le voci**: i ruoli in `voce/voce.json`, i profili in `cast/voci.ts`, dentro la storia. Ray sceglie ascoltando.
+5. **Una scena di prova**: un protagonista, un luogo, un copione con due scene (`cartoni/render/nuovo.ts` fa lo scheletro dalla prosa). Si gira, si monta, si guarda.
+   Da qui vale «Come nasce un film».
 
 ### Che cosa resta, che cosa si rifà
 
-| Resta com'è | Si rifà |
+| Resta com'è | Si rifà, nella cartella della storia |
 |---|---|
-| `cartoni/cel/motore/`, `cartoni/motore/`, `cartoni/audio/`, `cartoni/cel/{gira,officina}.ts` | i personaggi, i luoghi e gli oggetti che la storia chiede, `cartoni/episodi/` |
-| `cartoni/cel/recitazione/`, `cartoni/cel/inquadrature/index.ts`, `cartoni/cel/vita/index.ts` | `cartoni/cel/inquadrature/teste.ts`, `cartoni/cel/vita/{abitanti,forme,tinte}.ts` |
-| il set: camera, mosse, strade, fuoco (`cartoni/cel/set/`) | i luoghi in volume, e chi ci sale |
-| questa pagina, `CEL`, `RECITAZIONE`, `PESO`, le emozioni di `INQUADRATURE`, le regole di `REGIA_FILM`, `COLORI_FILM` e `CINEPRESA` (tranne la 7 e la 8) | `STILE_CARTONI`, l'arco in `INQUADRATURE`, la mappa in `cartoni/film/`, chi vive dove in `VITA` |
+| i motori: `cartoni/cel/{motore,set,recitazione,inquadrature,vita}/`, `cartoni/{motore,audio,render}/`, `gira.ts`, `unisci.ts`, `coda.ts` | personaggi, luoghi e oggetti; episodi; chi abita i luoghi |
+| gli attrezzi del disegno, `cartoni/cel/attrezzi/`: cieli, prati, acqua, alberi, tempesta, pelle, attacco degli arti | la mappa di ritmo e colori, le voci, i brani e i temi musicali |
+| questa pagina, `CEL`, `RECITAZIONE`, `PESO`, le emozioni di `INQUADRATURE`, le regole di `REGIA_FILM`, `COLORI_FILM` e `CINEPRESA` (tranne la 7 e la 8) | lo stile, l'arco delle inquadrature, i test sulla storia (qui `cartoni.storia`, `.film`, `.episodi`) |
 
-Il lavoro vero è la colonna di destra: nel primo film personaggi, luoghi e oggetti sono circa 32.000 righe di disegno, tutti i motori circa 12.000. Ogni
+Dentro quelle cartelle del motore sono ancora di questa storia `cartoni/audio/temi.ts`, `cartoni/cel/inquadrature/teste.ts` e `cartoni/cel/vita/{index,abitanti,forme}.ts`.
+
+Il lavoro vero è la colonna di destra: nel primo film il disegno di personaggi, luoghi e oggetti era più del doppio di tutti i motori. Ogni
 episodio ha chiesto tra 7 e 25 pezzi nuovi, anche gli ultimi. Una storia che torna negli stessi posti, con gli stessi animali, costa molto meno di una che cambia mondo ogni volta.
 
 ### Dove oggi ci si ferma
 
-Il motore gira, recita, fa pesare le figure e monta un film nuovo così com'è. Questi punti invece hanno dentro la storia, e si cambiano a mano finché non sono staccati:
-
 | Dove | Che cosa succede |
 |---|---|
-| `cartoni/cel/set/{proietta,cammino,mosse}.ts` | un personaggio nuovo non sale sul set: va aggiunto alle tabelle, col suo corpo. Luoghi nuovi in `mondi.ts` |
-| `cartoni/film/unisci.ts`, `cartoni/film/coda.ts` | gli episodi sono dodici, e i titoli di coda sono i nostri |
-| `cartoni/render/monta.ts`, `cartoni/motore/serie.ts` | puntate e film si leggono dal grafo della saga: il film si unisce con `unisci.ts` |
-| `cartoni/render/nuovo.ts` | riconosce chi parla solo fra tre nomi |
-| `cartoni/cel/gira.ts`, `PASSI` | i passi si sentono a tempo con le zampe solo per Rocco |
-| `cartoni/audio/temi.ts` | i temi musicali sono di questa storia |
-| `test/cartoni.{inquadrature,motore,set,volume}.test.ts` | chiedono episodi, voci e brani del primo film: rossi finché non ci sono i nuovi |
+| `cartoni/cel/schede/` | mostra e firma solo i personaggi di questa storia: quelli nuovi si guardano con una pagina di prova loro |
+| `cartoni/cel/prove/giro/banco.ts` | vuole il prato `giro_prova`: per usarlo in un'altra storia lo si copia tra i suoi luoghi |
+| `.gitignore` | non copre `storie/<nome>/out/`: i video non si mettono in git |
+| sassi, legni e corpi di famiglia | sono ancora nelle cartelle di Rocco e Zara (`REPARTI`, «Debiti aperti») |
 
 E finora tutti i personaggi sono animali: persone con mani e vestiti vorrebbero un modo nuovo di disegnare le figure.
 
