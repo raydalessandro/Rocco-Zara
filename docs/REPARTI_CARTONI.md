@@ -10,8 +10,8 @@
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i due file del peso), `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
-| Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,terreno}.ts`, `cartoni/cel/prove/peso.ts`, `docs/PESO.md` (come le figure stanno per terra) |
+| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso), `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
+| Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,pianta,terreno}.ts`, `cartoni/cel/prove/{peso,terreno}.ts`, `docs/PESO.md` (come le figure stanno per terra) |
 | Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
 | | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |
@@ -60,7 +60,8 @@ a 360 gradi entra nella rigenerazione dopo.
 
 - **Critica mancante**: ep02, ep04 ed ep05 sono montati senza `critica.md`. Da guardare prima della rigenerazione. → `cartoni-critico`
 - **Personaggi**: la revisione di tutti, e un controllo che ferma chi non è a posto. In corso. → `cartoni-cast`, `cartoni-rocco`, `cartoni-zara`
-- **Contatto col suolo**: sassi, gradini e passerelle. In corso. → `cartoni-peso`
+- **Contatto col suolo**: lo strumento c'è (`terreno: true`, `docs/PESO.md`), le scene non lo chiedono ancora. Da accendere nella rigenerazione
+  su sassi, gradini, passerelle e dove si vede camminare; i luoghi coi vuoti vogliono i loro `tratti`. → `cartoni-regia`, `cartoni-luoghi`
 - **Zara**: col pelo gonfio la testa si stacca dal collo: da ricontrollare nella revisione. → `cartoni-zara`
 - **Rocco e Zara**: colori e segni da riportare sulle schede. → `cartoni-rocco`, `cartoni-zara`
 - **`ciglia`** sta in `ep01/cel/incontro.ts` e la importano ep02 ed ep03; `quando` è riscritta in ep01, ep02 ed ep04, oltre a

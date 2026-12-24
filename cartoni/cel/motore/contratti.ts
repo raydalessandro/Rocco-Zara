@@ -51,6 +51,8 @@ export interface PosaBase {
   bagnato?: number;
   /** di quanto restano indietro le parti molli, punto per punto (unità del pupazzo, a schermo): lo scrive inerzia.ts, mai la regia */
   tira?: readonly (readonly number[])[];
+  /** di quanto ogni zampa si sposta per stare dov'è posata (unità del pupazzo, nel corpo: di lato, in giù, in avanti): lo scrive pianta.ts, mai la regia */
+  piante?: Readonly<Record<string, readonly [lato: number, giu: number, avanti: number]>>;
 }
 
 /** Un personaggio in scena. `x`, `y` = dove poggia, nel mondo del luogo. */
@@ -91,6 +93,8 @@ export interface Appoggio {
   r: number;
   /** quanto regge: 0 è alzata … 1 è piantata */
   carico: number;
+  /** quanto la suola sta sopra il suo posto a terra (px del mondo; sotto zero, sta più giù). Chi lo dice può posare le zampe sul terreno (`terreno`) */
+  alta?: number;
 }
 /** Dove tocca terra un personaggio, data la posa. Puro: `cartoni/cel/cast/<id>/appoggi.ts`, `export const appoggi`. */
 export type Appoggi<Posa extends PosaBase = PosaBase> = (posto: Posto, posa: Posa) => Appoggio[];
@@ -234,6 +238,16 @@ export interface Luogo {
   misura: { w: number; h: number; cx: number; cy: number; z0: number; zMin: number };
   /** l'altezza del terreno in x: dove poggiano le zampe */
   terra(x: number): number;
+  /**
+   * dove il terreno non è tutto di seguito (sassi nell'acqua, passerelle rotte): i tratti su cui una zampa può posare,
+   * da sinistra a destra. Tra l'uno e l'altro è vuoto. Senza: si posa dappertutto
+   */
+  tratti?: readonly { da: number; a: number }[];
+  /**
+   * fin dove il suolo viene avanti, verso di noi, dove davanti c'è un bordo (un molo, una terrazza): la y oltre la quale
+   * non si posa più niente. Oltre non cade nessuna ombra, e `--sonde` dice chi ci mette una zampa. Senza: non finisce
+   */
+  orlo?(x: number): number;
   /** di che cosa è fatto lì dove si cammina (default: duro). Lo sentono le zampe, con `peso` */
   suolo?: Suolo | ((x: number, y: number) => Suolo);
   strati: readonly Strato[];
@@ -306,6 +320,11 @@ export interface Regia {
    * Le `ombre` scritte a mano sotto le figure non si disegnano più
    */
   peso?: boolean;
+  /**
+   * le zampe conoscono il terreno (chiede `peso`): ognuna si posa in un punto e ci resta finché regge, sale sui sassi,
+   * scavalca i vuoti (`luogo.tratti`), e il corpo la segue. Alla regia basta la `x`: l'altezza la dà il terreno (pianta.ts)
+   */
+  terreno?: boolean;
   /** code e parti molli restano indietro negli strappi e poi si assestano (inerzia.ts) */
   inerzia?: boolean;
   /** gli strappi voluti (un colpo, un crac), in secondi della scena: `--sonde` non li segnala. Non cambiano il disegno */
@@ -375,7 +394,7 @@ export interface Fotogramma {
   ombre: OmbraATerra[];
   velo: Velo | null;
   /** solo nelle scene col peso (lo aggiunge peso.ts): una voce per ogni attore, e le impronte */
-  peso?: { figure: PesoFigura[]; orme: Orma[] };
+  peso?: { figure: PesoFigura[]; orme: Orma[]; /** le zampe conoscono il terreno: sui vuoti non cade nessuna ombra */ terreno?: boolean };
   /** solo dove ce ne sono: sopra a tutto */
   titoli?: TitoloInQuadro[];
   /** solo durante una dissolvenza dentro la scena: il taglio che se ne va, e quanto si vede ancora (0..1) */

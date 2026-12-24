@@ -3,11 +3,12 @@ import { aScatti } from "../../../cel/cast/cecca/gesti";
 import type { PosaMarmotta } from "../../../cel/cast/marmotta/posa";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
+import { mescolaLuce } from "../../../cel/motore/luci";
 import { batti, clamp, lerp, rampa, scatto } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { TERRA, quando } from "./incontro";
 import { NOTTE, att, ombre, roccoSta, zaraSta } from "./tempesta";
+import { luceDi, rigira } from "./rigiro";
 
 const MARMOTTA = { x: 1500, y: 1200 } as const;
 const XZ = 1200;
@@ -80,7 +81,7 @@ function iDue(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = dopoAttesa("s16", {
+export const regia: Regia = rigira(dopoAttesa("s16", {
   luogo: "soglia",
   cielo: 5,
   mondoDa: 210,
@@ -94,7 +95,7 @@ export const regia: Regia = dopoAttesa("s16", {
       ]),
       i.mondo,
     ),
-  luce: (i) => mescolaLuce(LUCI.giorno, NOTTE, i.taglio.n === 0 ? 0 : 0.1 + 0.4 * rampa(i.t, 5.4, 16)),
+  luce: (i) => mescolaLuce(luceDi("s16")({ t: 0, durata: 1 }), NOTTE, i.taglio.n === 0 ? 0 : 0.1 + 0.4 * rampa(i.t, 5.4, 16)),
   meteo(i) {
     if (i.taglio.n === 0) return { vento: 0.35 };
     // prima di girare il vento cade: poi torna dall'altra parte, dalla tempesta
@@ -103,4 +104,8 @@ export const regia: Regia = dopoAttesa("s16", {
   },
   attori: (i) => (i.taglio.n ? iDue(i) : [marmotta(i)]),
   ombre: (i) => (i.taglio.n ? ombre(XR, TERRA, XZ, TERRA + 20, i.taglio.n === 1 ? 2.35 : 0.8) : [{ x: 1492, y: 1204, a: 92, b: 15, forza: 0.6 }]),
-});
+}), [
+  { chi: "rocco", gesto: "annusa", su: "portò odore" },
+  { chi: "zara", gesto: "annusa", su: "portò odore", dopo: 0.3 },
+  { chi: "zara", gesto: "allerta", su: "di acqua", dopo: 0.2 },
+]);

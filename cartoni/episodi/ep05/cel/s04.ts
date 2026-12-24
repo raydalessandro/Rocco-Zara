@@ -4,6 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { alla, detta, rocco, testa, zara } from "./comune";
 
@@ -19,7 +20,7 @@ function attori(i: Istante): Attore[] {
     rocco(i, R.x, R.y, { testaYaw: lerp(-1.05, -0.75, giu), testaPitch: lerp(-0.12, 0.2, giu), gx: lerp(-0.3, -0.5, giu), gy: lerp(-0.6, 0.5, giu), sorriso: 0.25 * giu }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "forterocca_porta",
     fondale: "giorno",
@@ -33,4 +34,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "rocco", gesto: "fierezza", su: "la porto io", dopo: 0.3 }, { chi: "zara", gesto: "dubbio", su: "lo guardò", dopo: 0.4, forza: 0.7 }, { chi: "zara", gesto: "tenerezza", su: "Non disse", dopo: 0.5 }] },
-);
+));

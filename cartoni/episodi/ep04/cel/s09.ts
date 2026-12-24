@@ -1,6 +1,7 @@
 // s09 · Il peso prima (p.6): la piccola col fratellino in bocca; Zara fa il passo sul posto; la zampa si posa.
 import { passoLince } from "../../../cel/cast/lince/posa";
 import { passoZara } from "../../../cel/cast/zara/posa";
+import { luogo as rivalba } from "../../../cel/luoghi/rivalba";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante } from "../../../cel/motore/contratti";
 import { TAU, lerp, rampa } from "../../../cel/motore/numeri";
@@ -22,13 +23,11 @@ function piccola(i: Istante): Attore {
   const ok = rampa(t, zampa.da + 0.6, zampa.a); // smette di tremare mentre Zara parla
   const va = rampa(t, PROVA + 0.5, POSA);
   const x = lerp(XP, M.x - 60, va);
-  const volo = Math.sin(Math.PI * va);
-  const y = lerp(PIANO, M.y, va) - 46 * volo;
   const verso = rampa(t, ACCANTO + 1.3, ACCANTO + 1.9) * (1 - rampa(t, zampa.a, zampa.a + 0.5));
   return {
     chi: "lince",
     x,
-    y,
+    y: rivalba.terra(x),
     scala: 0.6,
     posa: {
       ...linceFerma(i, 1, 8, [3.3, 7.2, zampa.a + 0.3]),

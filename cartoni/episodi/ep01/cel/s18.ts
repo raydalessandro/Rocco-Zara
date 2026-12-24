@@ -5,6 +5,7 @@ import { lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { CONCA, PIANTATO, RIPARATA, att, ciglia, lampoPrima, nottePiu, ombreRiparo, roccoRipara, zaraRiparata } from "./tempesta";
+import { rigira } from "./rigiro";
 
 /** I tre tuoni del copione, dentro le tre frasi. */
 const tuoni = (i: Istante) => [i.battute[0].da + 0.2, i.battute[1].da + 1.22, i.battute[2].da + 2.71] as const;
@@ -74,7 +75,7 @@ function lei(i: Istante): Attore {
   );
 }
 
-export const regia: Regia = dopoAttesa("s18", {
+export const regia: Regia = rigira(dopoAttesa("s18", {
   luogo: "soglia_conca",
   fondale: "notteTempesta",
   cielo: 1,
@@ -99,4 +100,6 @@ export const regia: Regia = dopoAttesa("s18", {
   meteo: (i) => ({ vento: 1, verso: -1, pioggia: i.taglio.n === 2 ? 0.7 : 1, lampo: lampi(i, i.t), ...(i.taglio.n === 0 ? { saetta: { x: 0.24, seme: 4 } } : {}) }),
   attori: (i) => [lui(i), lei(i)],
   ombre: ombreRiparo,
-});
+}), [
+  { chi: "zara", gesto: "sollievo", su: "sul suo fiato" },
+]);

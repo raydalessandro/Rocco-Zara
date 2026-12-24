@@ -4,6 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { MONDO, TERRA, X_ROCCO, ombreDeiDue, rocco, roccoSta, zara, zaraSta } from "./incontro";
+import { rigira } from "./rigiro";
 
 const X = X_ROCCO - 42;
 /** Seduta accanto a lui, un po' più avanti: così si possono guardare in faccia. */
@@ -61,7 +62,7 @@ function lei(i: Istante): Attore {
   );
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia",
   cielo: 0,
   fondale: "tramonto",
@@ -82,4 +83,7 @@ export const regia: Regia = {
   meteo: () => ({ vento: 0.12, nebbia: 0.25, luccichii: 0.5 }),
   attori: (i) => (i.taglio.n === 1 ? [lei(i)] : [lui(i), lei(i)]),
   ombre: () => ombreDeiDue(X, LEI, 1),
-};
+}, [
+  { chi: "zara", gesto: "malinconia", su: "e si fermò" },
+  { chi: "rocco", gesto: "tenerezza", su: "Quando vuoi", dopo: -0.5 },
+]);

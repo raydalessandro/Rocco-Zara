@@ -11,6 +11,7 @@
 //   Con --film si gira l'episodio com'è nel film: senza i titoli e la coda segnati «solo: "episodio"» nel copione
 //   (con --monta esce <ep>_film.mp4; si rigirano solo le scene che cambiano). Poi li unisce render/monta.ts --film.
 //   Con --peso le figure pesano anche se la regia non lo chiede (`peso: true`): per vedere prima e dopo.
+//   Con --terreno le zampe si posano sul terreno del luogo anche se la regia non lo chiede (`terreno: true`; accende anche il peso).
 //   Con --inerzia la coda resta indietro negli strappi anche se la regia non lo chiede (`inerzia: true`).
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --zampe [--scena s25]    non gira niente: dice quali zampe scivolano, e quanto (con --peso: dopo la correzione)
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --sonde [--scena s14]    non gira niente: dice dove una figura salta da un disegno all'altro, e le zampe che scivolano di più
@@ -41,7 +42,7 @@ import { apriChromium } from "../render/gira.mjs";
 import type { Appoggi, Fotogramma, Luogo, Molle, Prova, Punti, Pupazzo, Regia } from "./motore/contratti";
 import { MEMORIA, type Molli, conInerzia } from "./motore/inerzia";
 import { colpi } from "./motore/passi";
-import { type Terreno, conPeso, scivolate } from "./motore/peso";
+import { type Terreno, conPeso, malferme, scivolate, sporgenze } from "./motore/peso";
 import { FPS, type Scena, difetti, fotogrammi, scene } from "./motore/ripresa";
 import { type Corpi, scatti } from "./motore/sonde";
 
@@ -140,7 +141,7 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
 // ------------------------------------------------------------------ il peso --
 /** Le zampe dei personaggi e il terreno dei luoghi di questi fotogrammi, dalle cartelle. */
 async function terreno(ff: Fotogramma[]): Promise<Terreno> {
-  const T = { piedi: {} as Record<string, Terreno["piedi"][string]>, terra: {} as Record<string, Terreno["terra"][string]> };
+  const T = { piedi: {} as Record<string, Terreno["piedi"][string]>, terra: {} as Record<string, Terreno["terra"][string]>, tratti: {} as Record<string, NonNullable<Terreno["tratti"]>[string]>, orlo: {} as Record<string, NonNullable<Terreno["orlo"]>[string]> };
   const tutti = ff.flatMap((f) => (f.uscente ? [f, f.uscente.quadro] : [f]));
   const carica = async <M>(p: string) => (await import(pathToFileURL(join(RADICE, "cartoni/cel", p)).href)) as M;
   for (const chi of new Set(tutti.flatMap((f) => f.attori.map((a) => a.chi)))) {
@@ -152,6 +153,8 @@ async function terreno(ff: Fotogramma[]): Promise<Terreno> {
   for (const l of new Set(tutti.map((f) => f.luogo))) {
     const { luogo } = await carica<{ luogo: Luogo }>(`luoghi/${l}/index.ts`);
     T.terra[l] = (x) => luogo.terra(x);
+    T.tratti[l] = luogo.tratti;
+    T.orlo[l] = luogo.orlo && ((x) => luogo.orlo!(x));
   }
   return T;
 }
@@ -181,10 +184,14 @@ async function molli(ff: Fotogramma[]): Promise<Molli> {
 }
 const PESO = flag("peso");
 const INERZIA = flag("inerzia");
+const TERRENO = flag("terreno");
 /** Nel nome dei file: quello che ha acceso la riga di comando. */
-const AGGIUNTE = `${PESO ? "_peso" : ""}${INERZIA ? "_inerzia" : ""}`;
+const AGGIUNTE = `${PESO ? "_peso" : ""}${INERZIA ? "_inerzia" : ""}${TERRENO ? "_terreno" : ""}`;
+/** La regia, con le zampe sul terreno se lo chiede la riga di comando (e allora anche col peso). */
+const colTerreno = (regia: Regia): Regia => (TERRENO ? { ...regia, peso: true, terreno: true } : regia);
 /** I fotogrammi da dipingere: fatti dalla regia, e col peso se lo chiede lei o la riga di comando. */
-async function daDipingere(regia: Regia, s: Scena, da = 0, a = s.fotogrammi + s.coda): Promise<Fotogramma[]> {
+async function daDipingere(sua: Regia, s: Scena, da = 0, a = s.fotogrammi + s.coda): Promise<Fotogramma[]> {
+  const regia = colTerreno(sua);
   const pesa = async (da: number) => (PESO || regia.peso ? conPeso(regia, s, await terreno(fotogrammi(regia, s)), da, a) : fotogrammi(regia, s, da, a));
   if (!INERZIA && !regia.inerzia) return dati(await pesa(da));
   // la coda ricorda: per un ritaglio servono anche i fotogrammi appena prima
@@ -445,9 +452,16 @@ async function sonda(s: Scena, regia: Regia): Promise<void> {
   const ff = await daDipingere(regia, s, 0, s.fotogrammi);
   const salti = scatti(ff, regia, await corpi(ff));
   for (const v of salti) console.log(`${s.id}  ${v.t.toFixed(2)}s  ${v.chi} salta: ${v.punto} ${v.px} px${v.voluto ? ` (voluto: ${v.voluto})` : ""}`);
-  const via = scivolate(regia, s, await terreno(ff), PESO || regia.peso, 40);
+  const T = await terreno(ff);
+  const R = colTerreno(regia);
+  // con le zampe sul terreno si guarda dove sono disegnate, non dove le voleva il passo
+  const via = R.terreno ? [] : scivolate(regia, s, T, PESO || regia.peso, 40);
   for (const v of via) console.log(`${s.id}  ${v.da.toFixed(2)}–${v.a.toFixed(2)}s  ${v.chi} scivola: ${v.zampa} ${v.px} px`);
-  if (!salti.length && !via.length) console.log(`${s.id}  pulita`);
+  const mal = R.terreno ? malferme(ff, R, T) : [];
+  for (const v of mal) console.log(`${s.id}  ${v.t.toFixed(2)}s  ${v.chi} ${v.che === "vuoto" ? "regge sul vuoto" : v.che}: ${v.zampa} ${v.px} px`);
+  const oltre = sporgenze(ff, R, T);
+  for (const v of oltre) console.log(`${s.id}  ${v.t.toFixed(2)}s  ${v.chi} oltre il bordo: ${v.zampa} ${v.px} px`);
+  if (!salti.length && !via.length && !mal.length && !oltre.length) console.log(`${s.id}  pulita`);
 }
 
 async function main(): Promise<void> {

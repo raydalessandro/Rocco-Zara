@@ -6,11 +6,11 @@ import type { PosaZara } from "../../../cel/cast/zara/posa";
 import { POSATOIO, luogo } from "../../../cel/luoghi/soglia_riva";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
-import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
+import { clamp, lerp, liscio, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { ciglia, quando } from "./incontro";
 import { ombra, rumore, vita, zara } from "./zara_sola";
+import { luceDi, rigira } from "./rigiro";
 
 /** Prima beve, sull'orlo del lago; poi si è voltata verso il ramo. */
 const BEVE = { x: 1370, y: 1262 } as const;
@@ -48,7 +48,7 @@ function cecca(i: Istante): { x: number; y: number; posa: PosaCecca } {
     const u = (t - M.parte) / (M.prende - M.parte);
     const s = clamp((u - 0.2) / 0.72);
     const p = u < 0.6 ? stacco(u / 0.6) : { busto: 0.95, ali: 1 - rampa(u, 0.8, 1) * 0.6, colpo: 0.6, raccolte: 1 - rampa(u, 0.65, 0.95), ventaglio: 1, coda: 0.3 };
-    return { x: lerp(POSATOIO.x, COSA.x - 74, s), y: lerp(POSATOIO.y, COSA.y - 2, s * s) - 30 * Math.sin(Math.PI * s), posa: { yaw: 1.15, testaYaw: 1.15, testaPitch: 0.5, pup: 0.88, gy: 0.6, ...p } };
+    return { x: lerp(POSATOIO.x, COSA.x - 74, s), y: lerp(POSATOIO.y, COSA.y - 2, liscio(s)) - 30 * Math.sin(Math.PI * s), posa: { yaw: 1.15, testaYaw: 1.15, testaPitch: 0.5, pup: 0.88, gy: 0.6, ...p } };
   }
   if (t < M.via) {
     const g = 1 - rampa(t, M.prende + 0.16, M.via - 0.05);
@@ -59,7 +59,7 @@ function cecca(i: Istante): { x: number; y: number; posa: PosaCecca } {
   const v = volo(u);
   const k = Math.max(0, u - 0.25);
   const s = u < 0.7 ? stacco(u / 0.7) : v.posa;
-  return { x: COSA.x - 74 + 235 * k, y: COSA.y - 600 * rampa(u, 0.2, 1.9) - (u < 0.7 ? 0 : v.dy) - 10 * k, posa: { yaw: 1.3, testaYaw: 1.3, testaPitch: 0.03, preda: 1, rollio: -0.06, ...s } };
+  return { x: COSA.x - 74 + 235 * k, y: COSA.y - 600 * rampa(u, 0.2, 1.9) - v.dy * rampa(u, 0.7, 1.1) - 10 * k, posa: { yaw: 1.3, testaYaw: 1.3, testaPitch: 0.03, preda: 1, rollio: -0.06, ...s } };
 }
 /** Vola via anche in profondità: si fa piccola. */
 const quantoLontana = (i: Istante, t: number) => lerp(1, 0.32, rampa(t, momenti(i).via + 0.5, momenti(i).via + 5));
@@ -98,7 +98,7 @@ function lei(i: Istante): PosaZara {
   };
 }
 
-export const regia: Regia = dopoAttesa("s10", {
+export const regia: Regia = rigira(dopoAttesa("s10", {
   luogo: "soglia_riva",
   cielo: 5,
   tagli: [
@@ -125,7 +125,7 @@ export const regia: Regia = dopoAttesa("s10", {
       ]),
       i.mondo,
     ),
-  luce: () => LUCI.giorno,
+  luce: luceDi("s10"),
   meteo: () => ({ vento: 0.3, luccichii: 0.6 }),
   attori(i): Attore[] {
     const n = i.taglio.n;
@@ -149,4 +149,6 @@ export const regia: Regia = dopoAttesa("s10", {
     const M = momenti(i);
     return i.taglio.n === 4 || i.taglio.n === 5 ? [{ tipo: "luccichio", piano: "dietro", dati: { ...COSA, u: i.q - M.brilla, resta: i.q < M.prende + 0.12 ? 1 : 0 } }] : [];
   },
-});
+}), [
+  { chi: "zara", gesto: "dubbio", su: "senza finire", dopo: 0.3 },
+]);

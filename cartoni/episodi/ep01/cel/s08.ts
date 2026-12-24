@@ -3,12 +3,12 @@ import { fermo, ombraSotto } from "../../../cel/cast/rocco/moto";
 import { luogo } from "../../../cel/luoghi/soglia_aperto";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { VEDETTA, VENTO, inCammino } from "./lontano";
-import { ombra, vita, zara } from "./zara_sola";
+import { DIETRO_LA_ROCCIA, vita, zara } from "./zara_sola";
+import { luceDi, rigira } from "./rigiro";
 
 const YAW = -1.15;
 const LONTANO = [0.12, 0.2] as const;
@@ -21,7 +21,7 @@ function masso(i: Istante, t: number) {
   return { ...a, y: luogo.terra(a.x) - (n ? 44 : 78) };
 }
 
-export const regia: Regia = dopoAttesa("s08", {
+export const regia: Regia = rigira(dopoAttesa("s08", {
   luogo: "soglia_aperto",
   cielo: 3,
   tagli: [{ fino: 3.1 }, { fino: 99, primoPiano: false }],
@@ -33,18 +33,20 @@ export const regia: Regia = dopoAttesa("s08", {
       ]),
       i.mondo,
     ),
-  luce: () => LUCI.giorno,
+  luce: luceDi("s08"),
   meteo: () => VENTO,
   attori(i) {
     if (i.taglio.n) return [masso(i, i.t)];
     const vede = rampa(i.t, quando(i.battute[0], "vide") - 0.2, quando(i.battute[0], "vide") + 0.2);
     const E = vita(i);
     // le orecchie si drizzano, il collo si allunga
-    return [masso(i, i.t), zara(VEDETTA.x, VEDETTA.y, { ...E, yaw: 1.05, testaYaw: 1.15, testaPitch: 0.05 - 0.1 * vede, collo: -0.4 + 0.4 * vede, orecchie: [0.4 * (1 - vede), 0.4 * (1 - vede)], coda: 0.12 + 0.1 * Math.sin(i.t * 1.6) + 0.2 * vede })];
+    return [masso(i, i.t), zara(VEDETTA.x, VEDETTA.y, { ...E, yaw: 1.05, testaYaw: 1.15, testaPitch: 0.05 - 0.1 * vede, collo: -0.4 + 0.4 * vede, orecchie: [0.4 * (1 - vede), 0.4 * (1 - vede)], coda: 0.12 + 0.1 * Math.sin(i.t * 1.6) + 0.2 * vede }, DIETRO_LA_ROCCIA)];
   },
   ombre(i) {
     const m = masso(i, i.q);
     const o = ombraSotto(m.x, m.y, YAW, m.scala, 0.5);
-    return i.taglio.n ? o : [...o, ...ombra(VEDETTA.x, VEDETTA.y)];
+    return o;
   },
-});
+}), [
+  { chi: "zara", gesto: "allerta", su: "un masso grigio" },
+]);

@@ -3,9 +3,11 @@
 import { describe, expect, it } from "vitest";
 import { appoggi as rocco } from "../cartoni/cel/cast/rocco/appoggi";
 import { appoggi as zara } from "../cartoni/cel/cast/zara/appoggi";
+import { luogo as rivalba } from "../cartoni/cel/luoghi/rivalba/index";
+import { passoZara } from "../cartoni/cel/cast/zara/posa";
 import type { Appoggi, Attore, Regia } from "../cartoni/cel/motore/contratti";
 import { LUCI } from "../cartoni/cel/motore/luci";
-import { type Terreno, conPeso, scivolate } from "../cartoni/cel/motore/peso";
+import { type Terreno, conPeso, malferme, scivolate, sporgenze } from "../cartoni/cel/motore/peso";
 import { DISEGNI, fotogrammaA } from "../cartoni/cel/motore/ripresa";
 import { affonda } from "../cartoni/cel/motore/terreno";
 
@@ -65,6 +67,25 @@ describe("cartoni — il peso", () => {
     expect(aTerra({ appoggia: false })).toBe(false);
   });
 
+  it("chi viene avanti sul suolo resta a terra per tutta la strada; nell'acqua profonda e in alto no", () => {
+    const pesi = (y: (t: number) => number, posa = {}) =>
+      conPeso({ ...cammina(1), attori: (i): Attore[] => [{ chi: "tizio", x: i.t * 200, y: y(i.t), posa: { passo: 1, ...posa } }] }, S, T, 0, N).map((f) => f.peso!.figure[0].aTerra);
+    // si avvicina a noi camminando: nessun fotogramma perde l'ombra
+    expect(pesi((t) => 1130 + 30 * t).every(Boolean)).toBe(true);
+    expect(pesi(() => 1200, { acqua: 90 }).some(Boolean)).toBe(false);
+    expect(pesi(() => 800).some(Boolean)).toBe(false);
+    expect(pesi(() => 1400).some(Boolean)).toBe(false);
+  });
+
+  it("dove il suolo ha un bordo, la prova dice chi ci mette una zampa oltre", () => {
+    const r = cammina(1);
+    const oltre = (y: number) => sporgenze(conPeso(r, S, T, 0, N), r, { ...T, orlo: { piano: () => y } });
+    expect(oltre(1040)).toEqual([]);
+    expect(oltre(960).every((v) => v.chi === "tizio" && v.px > 8)).toBe(true);
+    expect(oltre(960).length).toBeGreaterThan(0);
+    expect(sporgenze(conPeso(r, S, T, 0, N), r, T)).toEqual([]);
+  });
+
   it("in salita le zampe seguono il terreno", () => {
     expect(conPeso(cammina(1, {}, "salita"), S, T, 0, 1)[0].peso!.figure[0].inclina).toBeCloseTo(-0.1);
   });
@@ -92,5 +113,60 @@ describe("cartoni — il peso", () => {
       expect(tagli(tipo).flat().every(Number.isFinite), tipo).toBe(true);
     }
     expect([...tagli("duro"), ...tagli("erba")]).toEqual([]);
+  });
+});
+
+describe("cartoni — le zampe sul terreno", () => {
+  // Zara dalla passerella ai massi, fino oltre quello alto
+  const R = { id: "sYY", durata: 14, voci: [] };
+  const V = 190;
+  const T2: Terreno = { piedi: { zara: { appoggi: zara as Appoggi, scala: 1.5 } }, terra: { rivalba: rivalba.terra }, tratti: { rivalba: rivalba.tratti } };
+  const strada = (terreno: boolean): Regia => ({
+    luogo: "rivalba",
+    peso: true,
+    terreno,
+    tagli: [{ fino: 99 }],
+    camera: () => ({ x: 2000, y: 900, z: 1 }),
+    luce: () => LUCI.giorno,
+    attori: ({ t }): Attore[] => [{ chi: "zara", x: 1000 + V * t, y: rivalba.terra(1000 + V * t), posa: { inPiedi: 1, yaw: 1.2, passo: passoZara((V * t) / Math.sin(1.2)) + 0.01 } as Attore["posa"] }],
+  });
+  const fine = R.durata * DISEGNI;
+
+  it("sui massi nessuna zampa scivola, si stacca o regge sul vuoto, e la strada resta della regia", () => {
+    const r = strada(true);
+    const ff = conPeso(r, R, T2, 0, fine);
+    expect(malferme(ff, r, T2)).toEqual([]);
+    ff.forEach((f, k) => expect(f.attori[0].x).toBeCloseTo(1000 + (V * k) / DISEGNI, 6));
+    // il corpo non vola: da un disegno all'altro sale e scende di poco
+    ff.slice(1).forEach((f, k) => expect(Math.abs(f.attori[0].y - ff[k].attori[0].y)).toBeLessThan(20));
+  });
+
+  it("la prova si accorge di una zampa tolta dal suo posto", () => {
+    const r = strada(true);
+    const ff = conPeso(r, R, T2, 0, fine).map((f, k) => (k < 100 || k > 110 ? f : { ...f, attori: f.attori.map((a) => ({ ...a, y: a.y - 30 })) }));
+    expect(malferme(ff, r, T2).map((v) => v.che)).toContain("stacca");
+  });
+
+  it("sale una scala, una pedata per volta", () => {
+    const scala = (x: number) => 1000 - 30 * Math.max(0, Math.min(12, Math.floor((x - 1500) / 120) + 1));
+    const tratti = [{ da: -1e5, a: 1500 }, ...Array.from({ length: 11 }, (_, k) => ({ da: 1500 + k * 120, a: 1620 + k * 120 })), { da: 2820, a: 1e5 }];
+    const S3: Terreno = { ...T2, terra: { rivalba: scala }, tratti: { rivalba: tratti } };
+    const r = strada(true);
+    const ff = conPeso({ ...r, attori: (i) => r.attori(i).map((q) => ({ ...q, y: scala(q.x) })) }, R, S3, 0, fine);
+    expect(malferme(ff, r, S3)).toEqual([]);
+    ff.slice(1).forEach((f, k) => expect(Math.abs(f.attori[0].y - ff[k].attori[0].y)).toBeLessThan(10));
+  });
+
+  it("un pezzo della scena è uguale alla scena intera, ed è fatto solo di dati", () => {
+    const tutti = conPeso(strada(true), R, T2, 0, fine);
+    expect(conPeso(strada(true), R, T2, 120, 200)).toEqual(tutti.slice(120, 200));
+    expect(JSON.parse(JSON.stringify(tutti[150]))).toEqual(tutti[150]);
+  });
+
+  it("spento, non lascia traccia", () => {
+    for (const f of conPeso(strada(false), R, T2, 0, 48)) {
+      expect(f.peso).not.toHaveProperty("terreno");
+      expect(f.attori[0].posa).not.toHaveProperty("piante");
+    }
   });
 });

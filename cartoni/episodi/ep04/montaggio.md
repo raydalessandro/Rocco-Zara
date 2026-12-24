@@ -57,10 +57,12 @@ La versione vista da Ray è la prima. Le regie qui hanno già le migliorie e asp
 
 - **colori** dalla mappa del film, con un 30% di luna in più di notte perché i musi si leggano; s03, s21 e s22 passano da un'ora all'altra;
 - **volti** con `recita`, e un gesto per scena agganciato a una parola; in s17, s18, s23 e s30 la vita del volto è abbassata, lì si sta fermi;
-- **peso** a terra; sui massi di rivalba si sta dritti (`salita: 0`), sull'argine delle rive basse `appoggia: true`;
-- **passi sui massi**: Zara e le linci si raccolgono prima di staccarsi e assorbono quando toccano.
-  **Non basta**: Ray vede Zara volare tra un sasso e l'altro (4:40, s21) e i passi sulle passerelle poco naturali. Manca il contatto col suolo del
-  motore: quando c'è, vale per s08, s09, s15-s21 e s31.
+- **peso** a terra; sull'argine delle rive basse `appoggia: true`;
+- **zampe sul terreno** (`terreno: true`, docs/PESO.md) in tutte le scene di rivalba: la regia dà solo la strada, `y: rivalba.terra(x)`.
+  Nelle rive basse è spento finché la quota del luogo non è quella dipinta (s07 è l'altra scena dove servirebbe).
+
+Dalla critica del film: s14 finisce prima che si veda il bordo dell'acqua (L2), in s20 i nasi non si toccano più (I2), l'ombra rimasta in s27
+(S2) è sparita con le ombre scritte a mano.
 
 Inquadrature: restano quelle di prima; la grammatica di `docs/INQUADRATURE.md` le conferma dove le ho confrontate (s07, s18, s20, s23).
 

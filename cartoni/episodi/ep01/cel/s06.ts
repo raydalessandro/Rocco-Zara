@@ -2,10 +2,10 @@
 import type { PosaZara } from "../../../cel/cast/zara/posa";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { quando } from "./incontro";
 import { ombra, rumore, vita, zara } from "./zara_sola";
+import { luceDi, rigira } from "./rigiro";
 
 const DORME = { x: 1190, y: 1212 } as const;
 /** Accanto alla pietra, dalla parte dei laghi. */
@@ -73,7 +73,7 @@ function cose(i: Istante): Cosa[] {
   return macro;
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia_conca",
   fondale: "albaFredda",
   cielo: 6,
@@ -98,7 +98,7 @@ export const regia: Regia = {
       i.mondo,
     ),
   // il sole viene su da dietro i monti: pochissimo per volta
-  luce: (i) => mescolaLuce(LUCI.albaFredda, LUCI.albaLavata, 0.75 * rampa(i.t, 7, i.durata)),
+  luce: (i) => luceDi("s06")(i),
   meteo: (i) => ({ vento: 0.12, nebbia: lerp(0.6, 0.15, rampa(i.t, 3, i.durata)) }),
   attori: lei,
   ombre: (i) => {
@@ -107,4 +107,7 @@ export const regia: Regia = {
     return n === 2 ? ombra(ANNUSA.x, ANNUSA.y, 250, 0.4) : n === 5 ? ombra(ACCANTO.x, ACCANTO.y, 215, 0.45) : [];
   },
   cose,
-};
+}, [
+  { chi: "zara", gesto: "annusa", su: "tranne" },
+  { chi: "zara", gesto: "capisce", su: "non erano zampe", dopo: 0.2 },
+]);
