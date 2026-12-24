@@ -1,0 +1,59 @@
+{
+  "id": "/",
+  "name": "Rocco & Zara",
+  "short_name": "Rocco & Zara",
+  "description": "Le Terre Annodate: una mappa da percorrere, chi ci vive, il film e il libro.",
+  "lang": "it",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff6e2",
+  "theme_color": "#fff6e2",
+  "categories": [
+    "kids",
+    "entertainment",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "icone/icona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone/icona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone/icona-piena-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icone/icona-piena-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icone/schermo-telefono.jpg",
+      "sizes": "1080x2160",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "La mappa delle Terre Annodate"
+    },
+    {
+      "src": "icone/schermo-largo.jpg",
+      "sizes": "1280x760",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "La mappa delle Terre Annodate"
+    }
+  ]
+}

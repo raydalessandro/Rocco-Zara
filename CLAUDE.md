@@ -23,7 +23,7 @@ instradamento, delega cache-native, ratifica — in `.claude/agents/orchestratri
 | `lib/ai/*` · `lib/images/*` (chiamate ai modelli + generazione foto/video/audio; costi/limiti; MCP lato chiamata) | **ai** | `.claude/agents/ai.md` + `docs/AI_LAYER.md` (frontiera: facciata stabile + registry fresco) |
 | `lib/store.ts` · `lib/supabase/*` · migrazioni · bucket · auth (persistenza/storage, M3) | **supabase** | `.claude/agents/supabase.md` + `docs/SUPABASE_SPEC.md` |
 | `saga/serializzatore/` (src + cli) · `test/serializzatore.*` · `test/ep.cli.*` — il ponte deterministico saga→Seed + PCG + CLI `npm run ep` | **backend** | stessa qualità/invarianti di `lib/` (determinismo, golden); resta in `saga/` per coesione con SPEC/fixtures (deciso con l'umano) |
-| `web/` — la sala di regia statica (index+app.js+data; deploy Vercel) | **frontend** | `web/README.md` (dati da `saga/` via raw; indice cast rigenerato con `node web/tools/build_cast.mjs`, sync blindata dal test) |
+| `web/` — il sito statico: app dei bambini (`index.html`+`mondo/`) e sala di regia (`regia/`+`data/`); deploy Vercel | **frontend** | `web/README.md` (dati da `saga/` via raw; indice cast rigenerato con `node web/tools/build_cast.mjs`, sync blindata dal test) |
 | comporre i **prompt-immagine** e generare le **scene** (una tavola/pagina) via Manus — saga | **scenografo** *(autoriale)* | `.claude/agents/scenografo.md` + `docs/SCENOGRAFO.md` |
 | **consegnare** in repo le immagini HD (scena/intro/catalogo) + aggiornare il registro reference — saga | **illustratore** *(autoriale)* | `.claude/agents/illustratore.md` + `docs/ILLUSTRATORE.md` |
 | far **nascere le reference di catalogo** (ritratti canonici riusabili, contesto 1c) via Manus — proposta→validazione→HD→consegna; lavora PRIMA di scenografo/illustratore — saga | **ritrattista** *(autoriale)* | `.claude/agents/ritrattista.md` + `saga/reference/CATALOGO_VISIVO.md` (+ `docs/ILLUSTRATORE.md`/`SCENOGRAFO.md`) |
@@ -88,7 +88,7 @@ agenti: ogni modifica è rivedibile, la CI gira sulla PR, `main` resta protetto.
   pull_request): si mergia **solo a verde**.
 - **`main` si aggiorna SOLO via PR mergiata** — quando l'utente dà l'ok. Niente
   `git push origin HEAD:main`, niente fast-forward a mano sul `main`.
-- `main` deploya la **sala di regia `web/`** su Vercel ad ogni aggiornamento → ragione
+- `main` deploya il **sito `web/`** (app dei bambini + sala di regia) su Vercel ad ogni aggiornamento → ragione
   in più per passare sempre dalla PR.
 - **Prima di aprire la PR**: `npm run check` verde in locale (= il job JS della CI; il
   secondo job CI è `pytest seme/tests`, la parità Python).
@@ -138,7 +138,7 @@ Verifica i flussi che hai toccato (gate verde è il minimo, non il massimo).
 (stesso `nonce` → stesso nodo) è un invariante: non romperla.
 
 ## Deploy
-- `main` → Vercel pubblica la **sala di regia `web/`** (statico: `vercel.json` con
+- `main` → Vercel pubblica il **sito `web/`**: app dei bambini in prima pagina, sala di regia in `/regia/` (statico: `vercel.json` con
   `framework: null` + `outputDirectory: web`; i dati `saga/…` arrivano da GitHub raw).
 - L'app Next **scrivia** (`app/` + `components/`) NON è più deployata: resta come
   **harness di sviluppo** (host di `/api/ai` e `/api/images`, futura workspace R&Z) —

@@ -3,5 +3,6 @@
   "framework": null,
   "installCommand": "echo 'no install: sito statico'",
   "buildCommand": "echo 'no build: sito statico in web/'",
-  "outputDirectory": "web"
+  "outputDirectory": "web",
+  "trailingSlash": true
 }

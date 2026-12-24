@@ -36,8 +36,8 @@ async function tryFetch(urls){
   }
   throw lastErr || new Error('nessuna sorgente raggiungibile');
 }
-const fetchSaga = p => tryFetch(['../saga/'+p, ...BRANCHES.map(b=>rawBase(b)+'saga/'+p)]);
-const fetchData = n => tryFetch(['./data/'+n,  ...BRANCHES.map(b=>rawBase(b)+'web/data/'+n)]);
+const fetchSaga = p => tryFetch(['../../saga/'+p, ...BRANCHES.map(b=>rawBase(b)+'saga/'+p)]);
+const fetchData = n => tryFetch(['../data/'+n,  ...BRANCHES.map(b=>rawBase(b)+'web/data/'+n)]);
 
 /* ---- helpers di mappatura ---- */
 function fazKey(id, txt){
@@ -924,7 +924,7 @@ function runCascade(){
 
 /* ---- fetch testo (markdown) con stesso fallback ---- */
 async function tryText(urls){ let e; for(const u of urls){ try{ const r=await fetch(u,{cache:'no-store'}); if(r.ok) return await r.text(); e=new Error('HTTP '+r.status);}catch(x){e=x;} } throw e||new Error('nessuna sorgente'); }
-const fetchSagaText = p => tryText(['../saga/'+p, ...BRANCHES.map(b=>rawBase(b)+'saga/'+p)]);
+const fetchSagaText = p => tryText(['../../saga/'+p, ...BRANCHES.map(b=>rawBase(b)+'saga/'+p)]);
 
 /* ---- mini-renderer markdown ---- */
 function mdEscape(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -962,7 +962,7 @@ function md(src){
 
 /* ---- slot-immagine (mostra l'illustrazione se presente, altrimenti sparisce) ---- */
 function slugify(s){ return (s||'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
-function imgSlot(kind, slug, style){ return `<img class="repo-img" src="img/${kind}/${slug}.webp" alt="" loading="lazy" style="${style||''}" onerror="this.remove()">`; }
+function imgSlot(kind, slug, style){ return `<img class="repo-img" src="../img/${kind}/${slug}.webp" alt="" loading="lazy" style="${style||''}" onerror="this.remove()">`; }
 
 /* ---- direzione artistica del regno ---- */
 function realmArt(r){
@@ -1015,9 +1015,9 @@ function refCandidates(entity, kind){
   const id=entity.entityId, out=[], u=entity.imageUrl;
   if(u){
     if(/^https?:/i.test(u)) out.push(u);                 // già URL assoluto
-    else { out.push(rawBase(BRANCHES[0])+u); out.push('../'+u); out.push(u); } // raw · repo-root · relativo
+    else { out.push(rawBase(BRANCHES[0])+u); out.push('../../'+u); out.push(u); } // raw · repo-root · relativo
   }
-  out.push(`img/${kind}/${id}.webp`);                    // slot locale del sito
+  out.push(`../img/${kind}/${id}.webp`);                  // slot locale del sito
   out.push(rawBase(BRANCHES[0])+`web/img/${kind}/${id}.webp`);
   return out.filter(Boolean);
 }
@@ -1026,7 +1026,7 @@ function refCandidates(entity, kind){
 const deriveThumb = u => u.replace(/\/([^/]+)\.[^./]+$/, '/_thumb/$1.webp');
 function thumbCandidates(entity, kind){
   const u=entity.imageUrl, out=[];
-  if(u && !/^https?:/i.test(u)){ const t=deriveThumb(u); out.push(rawBase(BRANCHES[0])+t, '../'+t, t); }
+  if(u && !/^https?:/i.test(u)){ const t=deriveThumb(u); out.push(rawBase(BRANCHES[0])+t, '../../'+t, t); }
   return out.concat(refCandidates(entity, kind));        // fallback: piena risoluzione + slot locale
 }
 function entShot(entity, kind, style){
