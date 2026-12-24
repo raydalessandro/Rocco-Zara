@@ -86,10 +86,10 @@ export const uccello = (i: Istante, chi: string, x: number, y: number, posa: Pos
 export const zoccoli = (m: { d: number; vivo: number }, yaw: number, falcata: number, scala = 1) => ({
   yaw, testaYaw: yaw * 0.95, passo: passoDi(m.d / (Math.abs(Math.sin(yaw)) * scala), falcata), ampiezza: m.vivo,
 });
-/** Chi ha gli zoccoli e si volta sul posto fa due passetti, da `da` a `a`; finisce dove comincia il primo passo di `zoccoli`. */
+/** Chi ha gli zoccoli e si volta sul posto fa tre passetti, da `da` a `a`; finisce dove comincia il primo passo di `zoccoli`. */
 export const siVolta = (t: number, da: number, a: number) => {
   const u = Math.min(1, Math.max(0, (t - da) / (a - da)));
-  return { passo: (u - 1) * Math.PI * 4 + 0.001, ampiezza: 0.45 * Math.sin(Math.PI * u) };
+  return { passo: (u - 1) * Math.PI * 6 + 0.001, ampiezza: 0.45 * Math.min(1, 3 * Math.sin(Math.PI * u)) };
 };
 /** Un passo che c'era già e non finisce: `v` px al secondo. */
 export const sempre = (t: number, v: number) => ({ d: v * (t + 4), vivo: 1 });
