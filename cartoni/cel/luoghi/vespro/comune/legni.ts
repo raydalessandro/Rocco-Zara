@@ -70,6 +70,16 @@ export interface Passerella {
   parapetto?: boolean;
   /** ogni quanto c'è un palo */
   passo?: number;
+  /** di quanto il piano sta più giù in x (`assiVive`): la stessa funzione va nella `terra` del luogo */
+  giu?: (x: number) => number;
+}
+/** Assi vere, non tirate col righello: cedono un poco tra un palo e l'altro, e nessuna sta alla quota della vicina. Da 0 a una decina di px. */
+export function assiVive(da: number, a: number, passo: number, seme: number, k = 7): (x: number) => number {
+  const n = Math.max(1, Math.round((a - da) / passo));
+  return (x) => {
+    const u = clamp((x - da) / (a - da)) * n;
+    return k * (Math.sin(Math.PI * u) ** 2 + 0.22 * (1 + Math.sin(x * 0.047 + seme) * Math.sin(x * 0.0193 + seme * 1.7)));
+  };
 }
 /** Una passerella su pali: le assi viste un po' da sopra. */
 export function passerella(c: C, luce: NomeLuce, o: Passerella): void {
@@ -81,6 +91,7 @@ export function passerella(c: C, luce: NomeLuce, o: Passerella): void {
   const n = Math.max(1, Math.round((o.a - o.da) / passo));
   const px = (i: number) => lerp(o.da + 24 * s, o.a - 24 * s, i / n);
   const Y0 = o.y - largo;
+  const giu = o.giu ?? (() => 0);
   // i pali di dietro, in ombra sotto il piano
   for (let i = 0; i <= n; i++) palo(c, luce, px(i) + 26 * s, o.y - 4, o.acqua - 16 * s, 19 * s, r);
   c.fillStyle = t("#332c2a");
@@ -98,7 +109,7 @@ export function passerella(c: C, luce: NomeLuce, o: Passerella): void {
     const w = asse * (0.75 + r() * 0.5);
     const k = 0.5 + r() * 0.34;
     const x1 = Math.min(o.a, x + w);
-    const sb = (r() - 0.5) * 5 * s;
+    const sb = (r() - 0.5) * 5 * s + giu((x + x1) / 2);
     c.fillStyle = t(tre(LEGNO, k));
     c.beginPath();
     c.moveTo(x + 5 * s, Y0 + sb);
@@ -106,7 +117,7 @@ export function passerella(c: C, luce: NomeLuce, o: Passerella): void {
     c.lineTo(x1, o.y + sb);
     c.lineTo(x, o.y + sb);
     c.fill();
-    for (let i = 0; i < 4; i++) pennellata(c, lerp(x, x1, 0.2 + 0.6 * r()) + 2 * s, lerp(Y0, o.y, r()), largo * 0.6, w * 0.22, Math.PI / 2 + 0.05, t(tre(LEGNO, k + (r() - 0.45) * 0.35)), r, 0.5);
+    for (let i = 0; i < 4; i++) pennellata(c, lerp(x, x1, 0.2 + 0.6 * r()) + 2 * s, lerp(Y0, o.y, r()) + giu((x + x1) / 2), largo * 0.6, w * 0.22, Math.PI / 2 + 0.05, t(tre(LEGNO, k + (r() - 0.45) * 0.35)), r, 0.5);
     // la testa dell'asse e la fessura
     c.fillStyle = t(tre(LEGNO, k * 0.5));
     c.fillRect(x, o.y + sb, x1 - x, 13 * s);

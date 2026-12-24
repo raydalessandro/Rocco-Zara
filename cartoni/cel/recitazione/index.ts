@@ -202,13 +202,15 @@ export function recita(regia: Regia, { gesti = [], vita = 1 }: Recitazione = {})
     // il sopracciglio che sale è quello dell'occhio più vicino a noi: è lì che si legge
     const vicinoANoi = clamp((P.testaYaw ?? P.yaw ?? 0) * 4, -1, 1);
     const palpebra = attacca(t) ? Math.min(v.chiuso, 0) : v.chiuso;
+    const socchiusi = clamp(chiusi + palpebra * sveglio, 0, 0.55);
     const out: PosaBase = {
       ...P,
       gx: clamp((P.gx ?? 0) + (passa("gx") + v.gx) * sveglio, -1, 1),
       gy: clamp((P.gy ?? 0) + (passa("gy") + v.gy) * sveglio, -1, 1),
       // mai del tutto chiusi per somma: chiudere gli occhi è una scelta, o un battito
-      chiuso: Math.max(chiusi, clamp(chiusi + palpebra * sveglio, 0, 0.55), ciglia * sveglio * Math.min(1, forza * 2)),
-      strizza: clamp((P.strizza ?? 0) + v.strizza * desto),
+      chiuso: Math.max(chiusi, socchiusi, ciglia * sveglio * Math.min(1, forza * 2)),
+      // se la palpebra di sopra è già scesa quella di sotto sale poco: due fessure sembrano cattive
+      strizza: clamp((P.strizza ?? 0) + Math.min(v.strizza, clamp(1 - 1.7 * socchiusi)) * desto),
       ciglio: [-1, 1].map((d, n) => clamp((P.ciglio?.[n] ?? 0) + (v.ciglio - d * vicinoANoi * v.storto) * desto, -1, 1)) as [number, number],
       naso: clamp((P.naso ?? 0) + v.naso),
       orecchie: [tardi(0) + v.orecchie + v.orecchioSolo, tardi(1) + v.orecchie - v.orecchioSolo * 0.3],

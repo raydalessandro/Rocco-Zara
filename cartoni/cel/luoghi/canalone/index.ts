@@ -65,6 +65,8 @@ export const luogo: Luogo = {
   id: "canalone",
   misura: { w: W, h: H, cx: 2390, cy: 960, z0: 0.68, zMin: 0.61 },
   terra: (x) => (x < SALTO.da || x > SALTO.a ? SALTO.orlo : SALTO.gradino),
+  // di qua, il gradino, di là: sugli orli non ci si posa a metà
+  tratti: [{ da: -1e5, a: SALTO.da }, { da: SALTO.da, a: SALTO.a }, { da: SALTO.a, a: 1e5 }],
   strati: [
     ...fondoDeiMonti({ w: W, h: H, or: 860, alti: 560, seme: 31, neve: 0.16, nubi: 4 }),
     {

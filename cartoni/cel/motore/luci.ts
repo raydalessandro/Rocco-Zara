@@ -11,6 +11,8 @@ import { portata } from "./terreno";
 
 const BIANCO = "#ffffff";
 const SENZA_TINTA = { alto: BIANCO, mezzo: BIANCO, basso: BIANCO, forza: 0 };
+/** quanto dell'alone arriva addosso alle figure, se la luce non lo dice: di più le cancella */
+export const ADDOSSO = 0.25;
 const SENZA_ALONE = { x: 960, y: 540, raggio: 900, colore: BIANCO, forza: 0 };
 
 export const LUCI: Record<NomeLuce, Luce> = {
@@ -120,6 +122,7 @@ export function mescolaLuce(a: Luce, b: Luce, k: number): Luce {
       raggio: lerp(a.alone.raggio, b.alone.raggio, ka),
       colore: mix(a.alone.colore, b.alone.colore, ka),
       forza: lerp(a.alone.forza, b.alone.forza, k),
+      addosso: lerp(a.alone.addosso ?? ADDOSSO, b.alone.addosso ?? ADDOSSO, ka),
     },
     ...(a.satura === undefined && b.satura === undefined ? {} : { satura: lerp(a.satura ?? 1, b.satura ?? 1, k) }),
     ...(a.portata || b.portata
