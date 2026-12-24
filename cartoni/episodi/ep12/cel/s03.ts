@@ -27,12 +27,12 @@ function attori(i: Istante): Attore[] {
   const lei = zara(i, Z.x, Z.y, { yaw: n === 3 ? 1.75 : 1, testaYaw: n === 3 ? 1.85 : lerp(1, 1.15, rampa(t, VA, VA + 1)), testaPitch: -0.12 * (1 - rampa(t, VA, VA + 3)), alza: 0.8 * zampa, tocca: zampa, scorre: 0.6 * zampa, orecchie: [0.05, 0.05], sorriso: -0.1, coda: 0 });
   if (n === 2) return [lei];
   const c = cammina(t, VIA);
-  const [a, b, d] = [rampa(t, CIELO, CIELO + 0.5), rampa(t, LEI, LEI + 0.5), rampa(t, VA - 0.4, VA + 0.4)];
+  const [a, b, d] = [rampa(t, CIELO, CIELO + 0.5), rampa(t, LEI, LEI + 0.5), rampa(t, VA - 0.4, VA + 0.7)];
   const guarda = { testaYaw: lerp(lerp(1.35, 1.1, a), lerp(-0.2, 2, d), Math.max(b, d)), testaPitch: lerp(lerp(0.08, -0.4, a), lerp(0.25, 0.1, d), Math.max(b, d)) };
   return [
     rocco(i, R.x + c.dx, R.y + c.dy, t < VA + 0.1
       ? { yaw: lerp(1.85, 2.05, rampa(t, VA - 0.7, VA + 0.1)), ...guarda, pena: 0.3, sorriso: 0.1 * b, orecchie: [0.1, 0.1] }
-      : { ...c.posa, testaYaw: 2, testaPitch: 0.1 + (c.posa.testaPitch ?? 0), orecchie: [0.05, 0.05] }, { scala: c.scala }),
+      : { ...c.posa, testaYaw: guarda.testaYaw, testaPitch: guarda.testaPitch + (c.posa.testaPitch ?? 0), pena: 0.3 * (1 - d), sorriso: 0.1 * (1 - d), orecchie: [0.05, 0.05] }, { scala: c.scala }),
     lei,
   ];
 }

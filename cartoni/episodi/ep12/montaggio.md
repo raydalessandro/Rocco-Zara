@@ -23,3 +23,11 @@ Nella terza il vento tace già dalla parola, e al bianco non resta nessun suono:
 
 s07 dopo «Storto»; il bianco di s12; s13 prima delle parole; s14 dopo «E non l'hai usato», quando entra la musica; s15 prima di «Il campo è
 vostro»; s20, il fiume da solo; gli ultimi secondi di s23, fermi e puliti, dove nel film arrivano i titoli.
+
+## Consuntivo
+
+- 23 scene, 6′26″ (di cui 6″ di titoli, solo dell'episodio). Non ancora girato intero: entra nel render unico del film.
+- Regia sui tempi stimati, poi un giro sulle voci: le pause sono in `copione.ts`, compresa quella di s11 prima di «Tre cariche» (+0,8 s).
+- Le voci vere sono più svelte delle stime: due tagli erano scesi sotto il secondo (s06 «Il fiato», s11 il fiato e il falco), e il bianco di
+  s12 si era allungato a undici secondi. Rimessi a mano.
+- I quadri sulle zampe stanno sotto il muso (zoom 2, y 1300): più in alto il bordo taglia Rocco a metà occhio.
