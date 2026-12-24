@@ -24,6 +24,7 @@ I file di ognuno sono in `docs/REPARTI_CARTONI.md`.
 | Vita | `VITA` | luoghi finiti, chi ci abita | chi si muove sullo sfondo | non ruba l'occhio |
 | Musica | `ANIMATORE` §6, `REGIA_FILM` | i tempi veri delle scene | brani, tagli, partitura | la voce si sente; i brani **li sceglie Ray** |
 | Regia | `CEL`, `REGIA_CARTONI`, `INQUADRATURE`, `RECITAZIONE`, `PESO`; sul set `CINEPRESA` | voci, personaggi, luoghi, emozioni | le scene assegnate | sonde e zampe pulite, foglio e ritaglio guardati |
+| Luce | `COLORI_FILM`, `CEL` «La regia di una scena»; sul set `CINEPRESA` | la mappa dei colori, i luoghi | le luci col loro nome, e come cadono su figure e fondo | le figure si staccano dal fondo e nessuna sbiadisce; due scene vicine nello stesso posto hanno la stessa luce |
 | Recitazione | `RECITAZIONE` | la regia | volti vivi, gesti con un nome | prima e dopo, sulla stessa scena |
 | Peso | `PESO` | la regia, il suolo dei luoghi | figure che stanno per terra | nessuna zampa scivola o resta sul vuoto |
 | Montaggio | `REGIA_FILM` «I passaggi», `CEL` «Comandi» | le scene | l'episodio, il consuntivo | audio in sincrono, nessun salto agli stacchi |
@@ -114,20 +115,21 @@ Ogni nota ha: scena e secondo, che cosa si vede, gravità (**blocca**, **da corr
 
 ## La squadra di cinematografia
 
-Cinque mestieri intorno a ogni inquadratura. Quattro ci sono già e si allargano; la luce oggi non ha un padrone.
+In vigore dal 24/12/2026, quando Ray ha portato la camera a 360 gradi nella rigenerazione del primo film. Cinque mestieri intorno a ogni inquadratura:
 
-| Mestiere | Chi lo fa | Che cosa si aggiunge quando il set è in tre dimensioni |
+| Mestiere | Chi lo fa | Che cosa fa in più quando la scena è sul set |
 |---|---|---|
-| Regia | `cartoni-regia`; per il film intero `cartoni-film` | dirige le posizioni sul set: chi si muove, verso chi, quando |
-| Camera | `cartoni-inquadrature` | oltre a dove si guarda, come ci si muove: controcampo, carrello, gru, giro, regola dei 180 gradi, come specifiche |
+| Regia | `cartoni-regia`; per il film intero `cartoni-film` | le posizioni a terra: chi si muove, verso chi, quando. `cartoni-film` decide **in quali scene** la camera gira |
+| Camera | `cartoni-inquadrature` | i movimenti, come specifiche: controcampo, carrello, gru, giro, regola dei 180 gradi |
 | Scenografia | `cartoni-luoghi` | luoghi in volume, da ogni lato (lo `scenografo` della repo è un altro mestiere: le tavole del libro) |
-| Luce | **manca**: oggi divisa tra motore, luoghi e mappa dei colori | un reparto nuovo, `cartoni-luce`. Primo compito: una luce ferma nel mondo; se la camera gira, ombre, controluce e cielo la seguono insieme |
+| Luce | `cartoni-luce`, nuovo | una luce ferma nel mondo: se la camera gira, ombre, controluce e cielo la seguono insieme |
 | Recitazione | `cartoni-recitazione` | il corpo e il suo asse, oltre al volto |
 
-Il set e la camera, come codice (`cartoni/cel/set/`), sono del motore; movimenti, regole e quando **non** usarli sono in `docs/CINEPRESA.md`. **La forma del terreno è una sola**, di `cartoni-peso` (`docs/PESO.md`): il set la legge, nessuno ne fa una seconda.
+Il set e la camera, come codice (`cartoni/cel/set/`), sono del motore; movimenti, regole e quando **non** usarli sono in `docs/CINEPRESA.md`. **La forma del
+terreno è una sola**, di `cartoni-peso` (`docs/PESO.md`): il set la legge, nessuno ne fa una seconda.
 
-**È una proposta, d'accordo con chi costruisce la 360, non ancora in vigore.** Ray (23/12/2026): la camera a 360 gradi si usa «nella seconda rigenerazione che facciamo del primo
-film dopo quella gia avviata». Gli agenti si aggiornano quando il set funziona; fino ad allora si gira come adesso.
+**Il luogo dipinto resta la regola.** Una scena sale sul set solo se la mappa del film lo dice (`cartoni/film/ritmo.md`, «Dove la camera gira»), i suoi personaggi hanno
+passato il banco e il critico l'ha vista. Se manca una di queste cose esce la versione dipinta: il film non aspetta.
 
 ## Un altro film: che cosa resta, che cosa si rifà
 
@@ -136,7 +138,7 @@ film dopo quella gia avviata». Gli agenti si aggiornano quando il set funziona;
 | `cartoni/cel/motore/`, `cartoni/motore/`, `cartoni/audio/`, `cartoni/cel/gira.ts` | `cartoni/cel/{cast,luoghi,inserti}/`, `cartoni/episodi/` |
 | `cartoni/cel/recitazione/`, `cartoni/cel/inquadrature/index.ts` | `cartoni/cel/inquadrature/teste.ts`, `cartoni/cel/vita/{abitanti,forme,tinte}.ts` |
 | questa pagina, `CEL`, `RECITAZIONE`, `PESO`, le emozioni di `INQUADRATURE`, le regole di `REGIA_FILM` e `COLORI_FILM` | `STILE_CARTONI`, l'arco in `INQUADRATURE`, la mappa in `cartoni/film/{ritmo.md,colori.ts}`, chi vive dove in `VITA` |
-| i sedici agenti, tranne i due dei protagonisti | `cartoni-rocco` e `cartoni-zara`: uno per ogni protagonista nuovo |
+| i diciassette agenti, tranne i due dei protagonisti | `cartoni-rocco` e `cartoni-zara`: uno per ogni protagonista nuovo |
 
 **Ancora legati a questa storia**, da staccare a primo film finito: `cartoni/motore/serie.ts`, `cartoni/audio/temi.ts`,
 `cartoni/render/{monta,nuovo}.ts` (leggono `saga/`), `cartoni/film/unisci.ts` (l'elenco degli episodi).

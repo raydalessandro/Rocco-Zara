@@ -1,7 +1,7 @@
 # I REPARTI DEI CARTONI — chi fa che cosa, per tutta la saga
 
 > Doc-compagno degli agenti `cartoni-*`. Confermati da Ray il 23/12/2026 (la musica l'ha chiesta lui
-> lo stesso giorno, e così la regia del film intero, le inquadrature, la recitazione, il peso e la vita dei luoghi): quattordici reparti fissi, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
+> lo stesso giorno, e così la regia del film intero, le inquadrature, la recitazione, il peso e la vita dei luoghi): quindici reparti fissi, con la luce aggiunta il 24/12/2026, gli stessi da un episodio all'altro, ognuno coi **suoi** file. Il motore si usa come dice `docs/CEL.md`;
 > lo stile è `docs/STILE_CARTONI.md`; come si lavora è `docs/METODO_CARTONI.md`; la serie, il copione e le voci sono in `docs/ANIMATORE.md`.
 
 ## Chi scrive dove
@@ -10,8 +10,9 @@
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso), `cartoni/cel/set/`, `cartoni/cel/prove/`, `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
+| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso e `luci.ts`), `cartoni/cel/set/`, `cartoni/cel/prove/` (tranne i file di peso e luce), `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
 | Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,pianta,terreno}.ts`, `cartoni/cel/prove/{peso,terreno}.ts`, `docs/PESO.md` (come le figure stanno per terra) |
+| Luce | `cartoni-luce` | `cartoni/cel/motore/luci.ts`, `cartoni/cel/prove/luci.ts` (le luci di tutti; **quale** luce in quale scena è di `cartoni-film`) |
 | Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
 | | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi |
@@ -53,12 +54,15 @@ Ordine, consegne, cancelli, regole tra reparti e griglia del critico sono in `do
 
 ## A che punto è il primo film
 
-Deciso da Ray il 23/12/2026: si finiscono ep01-ep12; poi un giro di migliorie, tutte insieme; poi si rigenera il film **una volta sola**. La camera
-a 360 gradi entra nella rigenerazione dopo.
+Deciso da Ray la sera del 23/12/2026: niente prima versione montata, si rigenera **una volta sola** con tutte le migliorie, camera a 360 gradi compresa. Che cosa deve
+essere su `main` prima del via lo tiene la regia del film, nei file del progetto: `film-intero/rigenerazione.md`. I difetti trovati dal critico sono in
+`film-intero/critica/difetti-critico.md`.
 
 ## Debiti aperti
 
-- **Critica mancante**: ep02, ep04 ed ep05 sono montati senza `critica.md`. Da guardare prima della rigenerazione. → `cartoni-critico`
+- **Critica**: ep02, ep04 ed ep05 non hanno `critica.md`; il critico li ha guardati nell'elenco del film. Ep06, ep08, ep10 ed ep12 sono visti solo sulle prove: vanno
+  guardati montati, nel film rigenerato. → `cartoni-critico`
+- **Luce sul set**: una luce ferma nel mondo ancora non c'è; oggi `lato` dice solo destra o sinistra. Il primo caso è il fuoco di ep09. → `cartoni-luce`
 - **Personaggi**: la revisione di tutti, e un controllo che ferma chi non è a posto. In corso. → `cartoni-cast`, `cartoni-rocco`, `cartoni-zara`
 - **Banco del set** (`docs/CINEPRESA.md`): al 23/12/2026 passano Rocco e Zara; bufalo, orso, mastino e Cervara no, gli altri non sono provati. Serve solo a
   chi sale sul set. → `cartoni-cast`
