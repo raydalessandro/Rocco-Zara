@@ -2,6 +2,7 @@
 //
 //   npx tsx cartoni/film/unisci.ts --da /mnt/project-files --uscita film.mp4 [--larghezza 1280] [--coda coda.mp4] [--parziale] [--tieni cartella]
 //
+// Quali episodi, in che ordine e con che passaggi lo dice film/film.ts (con --film 2, quelli del secondo).
 // Prende da ogni episodio la versione film (`gira.ts --episodio epNN --monta --film`: niente titoli né coda), cercata in
 // <da>/epNN-intero/epNN_film.mp4 oppure in cartoni/out/cel/epNN/. A differenza di render/monta.ts --film, che accosta i
 // file senza ricodificare, qui i passaggi sono quelli di ritmo.md:
@@ -15,11 +16,10 @@
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { titoloDallaProsa } from "../motore/serie";
+import { USCITA, ilFilm, parte, titoloDi } from "../render/storia";
 
-const RADICE = resolve(__dirname, "../..");
 const FPS = 24;
 const VOLUME = -18;
 /** I neri che `gira.ts` mette ai due capi di un episodio, in fotogrammi. */
@@ -27,9 +27,6 @@ const CAPO = 14;
 const FINE = 29;
 const sec = (f: number) => (f / FPS).toFixed(6);
 
-const EPISODI = Array.from({ length: 12 }, (_, i) => `ep${String(i + 1).padStart(2, "0")}`);
-/** Come si entra in un episodio. Dove non c'è scritto, dal nero. */
-const DISSOLVENZE = new Set(["ep03", "ep10"]);
 const SILENZIO = 14;
 const BUIO = 28;
 const APRE = 32;
@@ -126,9 +123,11 @@ function gruppo(pezzi: Pezzo[], primo: boolean, larga: number, base: string): { 
   return { video, audio, n, inizi };
 }
 
-function main(): void {
-  const cartella = resolve(arg("da") ?? join(RADICE, "cartoni/out/cel"));
-  const uscita = resolve(arg("uscita") ?? join(RADICE, "cartoni/out/primo_film.mp4"));
+async function main(): Promise<void> {
+  const film = await ilFilm();
+  const EPISODI = parte(film, Number(arg("film") ?? 1));
+  const cartella = resolve(arg("da") ?? join(USCITA, "cel"));
+  const uscita = resolve(arg("uscita") ?? join(USCITA, "primo_film.mp4"));
   const larga = Number(arg("larghezza") ?? 1920);
   const dove = (id: string) => [join(cartella, `${id}-intero`, `${id}_film.mp4`), join(cartella, id, `${id}_film.mp4`)].find(existsSync);
   const ci = EPISODI.filter(dove);
@@ -153,7 +152,7 @@ function main(): void {
     const gruppi: Pezzo[][] = [];
     for (const p of pezzi) {
       const prima = gruppi.at(-1)?.at(-1);
-      if (prima && DISSOLVENZE.has(p.id) && EPISODI.indexOf(prima.id) === EPISODI.indexOf(p.id) - 1) gruppi.at(-1)!.push(p);
+      if (prima && film.dissolvenze?.includes(p.id) && EPISODI.indexOf(prima.id) === EPISODI.indexOf(p.id) - 1) gruppi.at(-1)!.push(p);
       else gruppi.push([p]);
     }
     const coda = arg("coda");
@@ -162,7 +161,7 @@ function main(): void {
     const capitoli: string[] = [];
     const fatti = gruppi.map((g, i) => {
       const r = gruppo(g, i === 0, larga, join(tmp, g.map((p) => p.id).join("-")));
-      g.forEach((p, k) => capitoli.push(`${Math.round(((t + r.inizi[k]) / FPS) * 1000)}|${p.id === "coda" ? "Titoli di coda" : titolo(p.id)}`));
+      g.forEach((p, k) => capitoli.push(`${Math.round(((t + r.inizi[k]) / FPS) * 1000)}|${p.id === "coda" ? "Titoli di coda" : titoloDi(film, p.id)}`));
       console.log(`${g.map((p) => p.id).join(" + ")} → ${(r.n / FPS).toFixed(1)}s`);
       t += r.n;
       return r;
@@ -175,7 +174,7 @@ function main(): void {
     const fine = Math.round((t / FPS) * 1000);
     const inizi = capitoli.map((c) => Number(c.split("|")[0]));
     const meta = join(tmp, "capitoli.txt");
-    writeFileSync(meta, `;FFMETADATA1\ntitle=Rocco & Zara\n${capitoli.map((c, i) => `[CHAPTER]\nTIMEBASE=1/1000\nSTART=${i ? inizi[i] : 0}\nEND=${inizi[i + 1] ?? fine}\ntitle=${c.split("|")[1]}\n`).join("")}`);
+    writeFileSync(meta, `;FFMETADATA1\ntitle=${film.titolo}\n${capitoli.map((c, i) => `[CHAPTER]\nTIMEBASE=1/1000\nSTART=${i ? inizi[i] : 0}\nEND=${inizi[i + 1] ?? fine}\ntitle=${c.split("|")[1]}\n`).join("")}`);
     ffmpeg(
       "-f", "concat", "-safe", "0", "-i", lista("v.txt", fatti.map((r) => r.video)),
       "-f", "concat", "-safe", "0", "-i", lista("a.txt", fatti.map((r) => r.audio)),
@@ -187,11 +186,8 @@ function main(): void {
     if (!tieni) rmSync(tmp, { recursive: true, force: true });
   }
 }
-const titolo = (id: string) => titoloDallaProsa(readFileSync(join(RADICE, "saga/prosa", `${id}.md`), "utf8")) ?? id;
 
-try {
-  main();
-} catch (e) {
+main().catch((e: unknown) => {
   console.error(e instanceof Error ? e.message : e);
   process.exit(1);
-}
+});

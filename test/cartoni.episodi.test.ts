@@ -27,9 +27,10 @@ import { Bus } from "../cartoni/audio/sintesi";
 import { VOCI } from "../cartoni/cast/voci";
 import { type Adattamento, fonteDidascalia, fontiDelCopione, leggiAdattamento } from "../cartoni/motore/adattamento";
 import { aCapo } from "../cartoni/motore/didascalie";
+import { titoloDallaProsa } from "../cartoni/motore/film";
 import { inSvg } from "../cartoni/motore/fotogramma";
 import { type Episodio, durata, fotogramma, perVersione, scaletta } from "../cartoni/motore/montaggio";
-import { DURATA_EPISODIO, puntataDi, puntate, titoliVolumi, titoloDallaProsa } from "../cartoni/motore/serie";
+import { DURATA_EPISODIO, puntataDi, puntate, titoliVolumi } from "../cartoni/motore/serie";
 import { type Battute, type Narrazione, daNarrare, daRecitare } from "../cartoni/motore/voce";
 import { conLeVoci } from "../cartoni/player/cartone";
 

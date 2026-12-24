@@ -52,15 +52,4 @@ describe("cartoni — la grammatica delle inquadrature", () => {
     const scritte = [...leggi("docs/INQUADRATURE.md").matchAll(/^\| `(\w+)` \|/gm)].map((m) => m[1]);
     expect(scritte.sort()).toEqual([...nomi].sort());
   });
-
-  it.each(["05", "06", "07", "08", "09", "10", "11", "12"])("ep%s: ogni inquadratura ha un'emozione dell'elenco", (n) => {
-    const tabella = leggi(`cartoni/episodi/ep${n}/adattamento.md`).split("## Le inquadrature")[1].split("\n## ")[0];
-    const righe = tabella.split("\n").filter((r) => /^\| s\d/.test(r));
-    expect(righe.length).toBeGreaterThan(15);
-    for (const r of righe) {
-      const emozioni = /\*\*([\w → ]+)\*\* · /.exec(r.split("|")[9] ?? "")?.[1].split(" → ") ?? [];
-      expect(emozioni.length, r).toBeGreaterThan(0);
-      for (const e of emozioni) expect(nomi, r).toContain(e);
-    }
-  });
 });

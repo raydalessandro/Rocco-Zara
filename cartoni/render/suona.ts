@@ -1,6 +1,6 @@
 // cartoni/render/suona.ts — scrive la colonna sonora di un episodio in WAV.
 //
-//   npx tsx cartoni/render/suona.ts --episodio ep01 [--narratrice] [--grammelot] [--uscita cartoni/out/ep01.wav]
+//   npx tsx cartoni/render/suona.ts --episodio ep01 [--narratrice] [--grammelot] [--uscita cartoni/out/ep01.wav] [--storia cartella]
 //
 // Musica (episodi/<id>/partitura.ts), effetti e ambiente dal copione; i
 // personaggi con le loro voci registrate (episodi/<id>/voce/battute.json, se
@@ -13,17 +13,16 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { VOCI } from "../cast/voci";
 import { colonna, wav } from "../audio/colonna";
-import { type Brani, postiDeiBrani, postiDelleSezioni, suonaBrani } from "../audio/brani";
+import { postiDeiBrani, postiDelleSezioni, suonaBrani } from "../audio/brani";
 import { battute } from "../audio/grammelot";
 import { CALORE_BASE, type Calore, riprese } from "../audio/narratrice";
+import type { Musica } from "../audio/partitura";
 import { Bus, SR } from "../audio/sintesi";
 import { durata, type Episodio } from "../motore/montaggio";
-import type { Battute, Narrazione } from "../motore/voce";
-import { conLeVoci } from "../player/cartone";
+import { type Battute, type Narrazione, conVoce } from "../motore/voce";
+import { STORIA, USCITA, carica, iBrani, leVoci } from "./storia";
 
-const RADICE = resolve(__dirname, "../..");
 const arg = (nome: string, def?: string) => {
   const i = process.argv.indexOf(`--${nome}`);
   return i >= 0 ? process.argv[i + 1] : def;
@@ -52,13 +51,14 @@ function leggiRipresa(file: string): Float32Array {
 async function main(): Promise<void> {
   const id = arg("episodio");
   if (!id) throw new Error("uso: suona.ts --episodio ep01 [--narratrice] [--uscita file.wav]");
-  const cartella = join(RADICE, "cartoni/episodi", id);
-  const ep: Episodio = (await import(join(cartella, "copione.ts"))).default;
-  const musica = (await import(join(cartella, "partitura.ts"))).default;
+  const cartella = join(STORIA, "episodi", id);
+  const VOCI = await leVoci();
+  const ep = (await carica<{ default: Episodio }>(`episodi/${id}/copione.ts`)).default;
+  const musica = (await carica<{ default: Musica }>(`episodi/${id}/partitura.ts`)).default;
   const conNarratrice = flag("narratrice");
   const fileBattute = join(cartella, "voce/battute.json");
   const bat: Battute | null = !flag("grammelot") && existsSync(fileBattute) ? (JSON.parse(readFileSync(fileBattute, "utf8")) as Battute) : null;
-  const uscita = resolve(arg("uscita", `cartoni/out/${id}${conNarratrice ? "_narrato" : ""}.wav`)!);
+  const uscita = resolve(arg("uscita") ?? join(USCITA, `${id}${conNarratrice ? "_narrato" : ""}.wav`));
   let narr: Narrazione | null = null;
   if (conNarratrice) {
     const f = join(cartella, "voce/narrazione.json");
@@ -66,7 +66,7 @@ async function main(): Promise<void> {
     narr = JSON.parse(readFileSync(f, "utf8")) as Narrazione;
   }
   const t0 = Date.now();
-  const epV = conLeVoci(ep, narr, bat);
+  const epV = conVoce(ep, { voci: VOCI, narrazione: narr, battute: bat });
   if (epV.senzaRipresa.length) console.warn(`⚠ ${epV.senzaRipresa.length} pezzi di narrazione senza ripresa (restano solo scritti):\n  ${epV.senzaRipresa.join("\n  ")}`);
   if (epV.senzaRegistrazione.length) console.warn(`⚠ ${epV.senzaRegistrazione.length} battute senza registrazione (dette in grammelot):\n  ${epV.senzaRegistrazione.join("\n  ")}`);
   const passi = arg("passi") ? (JSON.parse(readFileSync(arg("passi")!, "utf8")) as Record<string, Record<string, number[]>>) : {};
@@ -78,7 +78,7 @@ async function main(): Promise<void> {
     if (e.clip && !file.has(e.clip.file)) file.set(e.clip.file, leggiRipresa(join(cartella, "voce", e.clip.file)));
   }
   if (file.size) {
-    const saga = JSON.parse(readFileSync(join(RADICE, "cartoni/voce/voce.json"), "utf8")) as {
+    const saga = JSON.parse(readFileSync(join(STORIA, "voce/voce.json"), "utf8")) as {
       calore?: Calore;
       candidate: Record<string, { calore?: Partial<Calore> }>;
     };
@@ -88,11 +88,11 @@ async function main(): Promise<void> {
   }
   // i brani registrati che l'episodio usa: nelle inquadrature e nella partitura
   let braniBus: Bus | undefined;
-  const reg = JSON.parse(readFileSync(join(RADICE, "cartoni/brani/brani.json"), "utf8")) as Brani;
+  const reg = iBrani();
   const posti = [...postiDeiBrani(epV, reg), ...postiDelleSezioni(epV, musica.sezioni ?? [], reg)];
   if (posti.length) {
     const audio = new Map<string, [Float32Array, Float32Array]>();
-    for (const p of posti) if (!audio.has(p.id)) audio.set(p.id, leggiStereo(join(RADICE, "cartoni/brani", reg[p.id].file)));
+    for (const p of posti) if (!audio.has(p.id)) audio.set(p.id, leggiStereo(join(STORIA, "brani", reg[p.id].file)));
     braniBus = new Bus(durata(epV) + 3);
     suonaBrani(braniBus, posti, audio);
   }

@@ -13,22 +13,26 @@ const leggi = (f: string) => readFileSync(join(RADICE, f), "utf8");
 const elenco = (d: string) => readdirSync(join(RADICE, d));
 
 /** Le cartelle che un altro film prenderebbe così come sono. */
-const MOTORE = ["cartoni/cel/motore", "cartoni/cel/recitazione", "cartoni/motore", "cartoni/audio"];
+const MOTORE = ["cartoni/cel/motore", "cartoni/cel/recitazione", "cartoni/cel/inquadrature", "cartoni/motore", "cartoni/audio"];
+/** Gli attrezzi che girano, suonano e montano: anche loro sanno del film solo quello che dice film/film.ts. */
+const ATTREZZI = ["cel/gira", "cel/officina", "render/storia", "render/suona", "render/nuovo", "render/narra", "render/monta", "film/unisci", "film/coda"].map((f) => `cartoni/${f}.ts`);
 /** File che stanno lì ma sono di questa storia: a un altro film ne servono altri. */
-const DELLA_STORIA = new Set(["cartoni/motore/serie.ts", "cartoni/audio/temi.ts"]);
+const DELLA_STORIA = new Set(["cartoni/audio/temi.ts"]);
 
 /** Il campionario dei rumori: «zampa» o «folaga» lì sono suoni, non personaggi. */
 const RUMORI = "cartoni/audio/effetti.ts";
 
-const file = MOTORE.flatMap((d) => elenco(d).filter((f) => f.endsWith(".ts")).map((f) => `${d}/${f}`)).filter((f) => !DELLA_STORIA.has(f));
+const file = [...ATTREZZI, ...MOTORE.flatMap((d) => elenco(d).filter((f) => f.endsWith(".ts")).map((f) => `${d}/${f}`))].filter((f) => !DELLA_STORIA.has(f));
 const nomi = ["cast", "luoghi", "inserti"].flatMap((d) => elenco(`cartoni/cel/${d}`)).map((n) => n.replace(/\.ts$/, ""));
 
 describe("cartoni — il confine tra il motore e la storia", () => {
   it("il motore importa solo motore: né personaggi, né luoghi, né episodi, né la saga", () => {
     const fuori = file.flatMap((f) =>
       [...leggi(f).matchAll(/(?:from|import)\s*\(?\s*["'](\.[^"']+)["']/g)]
+        // il carattere dei titoli e il pezzo che apre il browser non sono della storia
+        .filter((m) => !/\.(woff2|mjs)$/.test(m[1]))
         .map((m) => relative(RADICE, resolve(RADICE, dirname(f), m[1])))
-        .filter((p) => !MOTORE.some((d) => p.startsWith(`${d}/`)) || DELLA_STORIA.has(`${p.replace(/\.ts$/, "")}.ts`))
+        .filter((p) => !(MOTORE.some((d) => p === d || p.startsWith(`${d}/`)) || ATTREZZI.includes(`${p.replace(/\.ts$/, "")}.ts`)) || DELLA_STORIA.has(`${p.replace(/\.ts$/, "")}.ts`))
         .map((p) => `${f} → ${p}`),
     );
     expect(fuori).toEqual([]);

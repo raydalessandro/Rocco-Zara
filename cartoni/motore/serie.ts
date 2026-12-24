@@ -34,17 +34,6 @@ export interface Puntata {
  */
 export const DURATA_EPISODIO = { mira: 300, min: 180, max: 510 } as const;
 
-/** I due film, divisi al Gran Fiume (Ray, 23/12/2026): il primo finisce con questo episodio. */
-export const FINE_PRIMO_FILM = "ep12";
-
-/** Gli episodi del primo o del secondo film, in ordine. */
-export function film(serie: readonly Puntata[], n: 1 | 2): string[] {
-  const tutti = serie.flatMap((p) => p.episodi);
-  const meta = tutti.indexOf(FINE_PRIMO_FILM) + 1;
-  if (!meta) throw new Error(`nella serie non c'è ${FINE_PRIMO_FILM}, dove finisce il primo film`);
-  return n === 1 ? tutti.slice(0, meta) : tutti.slice(meta);
-}
-
 /** I titoli dei volumi, dalla tabella dell'indice: `| 1 | [i Laghi del Vespro](VOLUME_1.md) | …`. */
 export function titoliVolumi(indice: string): Record<number, string> {
   const out: Record<number, string> = {};
@@ -71,8 +60,3 @@ export function puntate(grafo: GrafoSerie, titoli: Readonly<Record<number, strin
 
 /** La puntata in cui sta un episodio (undefined se non è nella serie). */
 export const puntataDi = (serie: readonly Puntata[], id: string): Puntata | undefined => serie.find((p) => p.episodi.includes(id));
-
-/** Il titolo di un episodio, dall'intestazione della sua prosa (`# ep02 — Il regno senza riflesso`). */
-export function titoloDallaProsa(prosa: string): string | undefined {
-  return /^#\s+ep\d+\s+[—–-]\s+(.+?)\s*$/m.exec(prosa)?.[1];
-}

@@ -5,7 +5,6 @@
 // Rocco arriva camminando in curva; Zara si alza, gli va incontro di lato e salta su un masso; la camera scende,
 // accompagna, sta dietro la spalla, poi gira piano e sale. Le parole e le voci sono di ep01 (s17 e s24).
 
-import battute from "../../../episodi/ep01/voce/battute.json";
 import type { PosaRocco } from "../../cast/rocco/posa";
 import type { PosaZara } from "../../cast/zara/posa";
 import { posaSalto } from "../../cast/zara/salto";
@@ -23,11 +22,7 @@ import { tra } from "../pose";
 import tempi from "./set.json";
 
 const G = Math.PI / 180;
-type Clip = Record<string, { chi: string; testo: string; durata: number; file: string; bocca: string }>;
-const VOCI: Voce[] = tempi.voci.map(({ clip, da }) => {
-  const c = (battute.clip as Clip)[clip];
-  return { chi: c.chi, testo: c.testo, durata: c.durata, da, clip: c as unknown as Voce["clip"] };
-});
+const VOCI: Voce[] = tempi.voci.map(({ da, chi, testo, durata, bocca }) => ({ chi, testo, durata, da, clip: { bocca } as unknown as Voce["clip"] }));
 const [VIENI, POSTO, ANCHIO] = VOCI;
 const T = tempi.tagli;
 

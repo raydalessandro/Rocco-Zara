@@ -79,6 +79,27 @@ npx tsx cartoni/film/unisci.ts --da $D --uscita film.mp4
 come figura si copia intera (8 MB). Perciò chi disegna un pezzo usa `pezzo`, o una tela di servizio presa con `piccola(w, h)`,
 mai una sua grande come il quadro.
 
+## Un film nuovo
+
+I motori non sanno che film girano. Lo dice un file solo, `cartoni/film/film.ts`: titolo, episodi in ordine, dove si entra in dissolvenza,
+dove sta la prosa, come si chiama chi parla, di chi sono i passi, i titoli di coda, le puntate (che cosa vuol dire ogni voce: `cartoni/motore/film.ts`).
+
+Una **storia** è una cartella fatta come `cartoni/`: `film/film.ts`, `cel/{cast,luoghi,inserti}/`, `episodi/`, e se ci sono `cast/voci.ts`,
+`voce/voce.json`, `brani/`. Tutti gli attrezzi (`gira`, `suona`, `narra`, `nuovo`, `monta`, `unisci`, `coda`) prendono `--storia <cartella>`; senza, girano questa.
+Quello che esce va in `<cartella>/out/`.
+
+```bash
+npx tsx cartoni/render/nuovo.ts --storia altro_film --episodio ep01              # lo scheletro, dalla prosa
+npx tsx cartoni/cel/gira.ts --storia altro_film --episodio ep01 --controlla      # si può girare? (senza browser)
+npx tsx cartoni/cel/gira.ts --storia altro_film --episodio ep01-ep12 --monta --film
+npx tsx cartoni/film/unisci.ts --storia altro_film --uscita film.mp4
+```
+
+Il film più piccolo che c'è è `test/film_finto/` (una palla in un cortile): lo gira `test/cartoni.nuovo.test.ts` a ogni controllo, e da lì si può
+partire. `--controlla` stampa anche l'impronta di ogni scena: se prima e dopo una modifica al motore è la stessa, l'immagine è la stessa.
+
+I test di questa storia sono `cartoni.storia`, `cartoni.film` e `cartoni.episodi`; a un film nuovo servono i suoi.
+
 ## La regia di una scena
 
 ```ts

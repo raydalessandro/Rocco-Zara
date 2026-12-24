@@ -35,11 +35,12 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { VOCI } from "../cast/voci";
 import type { Episodio } from "../motore/montaggio";
-import { type Battute, type DaNarrare, type DaRecitare, type Narrazione, type Ripresa, daNarrare, daRecitare, impronta } from "../motore/voce";
+import { type Battute, type DaNarrare, type DaRecitare, type Narrazione, type ProfiloVoce, type Ripresa, daNarrare, daRecitare, impronta } from "../motore/voce";
+import { RADICE, STORIA, USCITA, carica, ilFilm, leVoci, parte } from "./storia";
 
-const RADICE = resolve(__dirname, "../..");
+/** Chi parla e come: le legge main() dalla storia. */
+let VOCI: Record<string, ProfiloVoce> = {};
 const arg = (nome: string, def?: string) => {
   const i = process.argv.indexOf(`--${nome}`);
   return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : def;
@@ -193,7 +194,7 @@ const opus = (wav: string, file: string) => ffmpeg("-i", wav, "-ac", "1", "-ar",
 const nomeFile = (chiave: string) => chiave.replace(/\//g, "-");
 
 async function episodio(id: string): Promise<Episodio> {
-  return (await import(join(RADICE, "cartoni/episodi", id, "copione.ts"))).default as Episodio;
+  return (await carica<{ default: Episodio }>(`episodi/${id}/copione.ts`)).default;
 }
 
 function candidata(saga: VociSaga, id: string | undefined, ruolo: string): Candidata & { id: string } {
@@ -277,8 +278,8 @@ function inFila(pezzi: string[], sr: number, uscita: string, tmp: string): void 
 
 /** I provini: per la narratrice, o per ogni personaggio. */
 async function provini(saga: VociSaga, quali: string): Promise<void> {
-  const id = arg("episodio", "ep01")!;
-  const uscita = resolve(arg("uscita", "cartoni/out/provini_voce")!);
+  const id = arg("episodio") ?? parte(await ilFilm())[0];
+  const uscita = resolve(arg("uscita") ?? join(USCITA, "provini_voce"));
   mkdirSync(uscita, { recursive: true });
   const ep = await episodio(id);
   if (quali !== "personaggi") {
@@ -364,7 +365,8 @@ function riaccorda(ep: Episodio, cartella: string, da: string): string[] {
 }
 
 async function main(): Promise<void> {
-  const saga = JSON.parse(readFileSync(join(RADICE, "cartoni/voce/voce.json"), "utf8")) as VociSaga;
+  const saga = JSON.parse(readFileSync(join(STORIA, "voce/voce.json"), "utf8")) as VociSaga;
+  VOCI = await leVoci();
   PRONUNCIA = saga.pronuncia ?? {};
   if (flag("provini")) {
     await provini(saga, arg("provini", "tutti")!);
@@ -373,7 +375,7 @@ async function main(): Promise<void> {
   const id = arg("episodio");
   if (!id) throw new Error("manca --episodio");
   const ep = await episodio(id);
-  const cartella = join(RADICE, "cartoni/episodi", id, "voce");
+  const cartella = join(STORIA, "episodi", id, "voce");
   mkdirSync(cartella, { recursive: true });
   if (flag("elenco")) {
     elenco(ep, cartella);
