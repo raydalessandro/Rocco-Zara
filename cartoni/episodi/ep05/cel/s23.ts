@@ -32,6 +32,7 @@ export const regia: Regia = popola(recita(
     cielo: 2,
     mondoDa: 700,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 2.4, primoPiano: false }, { fino: 4.2, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2720, 900, 0.7], a: [2720, 900, 0.7] }, quadro("orgoglio", [testa("leonessa", L.x, L.y, { dx: 200 })], { verso: 1, davanti: 0.6, testa: 0.36, su: 0.4 }), { da: [2740, 890, 0.7], a: [2740, 890, 0.67], morbida: true }]), i.mondo),
     luce: (i) => luceFilm("ep05", "s23", i.t / i.durata),

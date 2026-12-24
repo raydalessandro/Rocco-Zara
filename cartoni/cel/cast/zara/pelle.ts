@@ -6,7 +6,7 @@
 
 import type { Penna } from "../../motore/contratti";
 import type { Occhio } from "../../motore/contratti";
-import { Forma, type Pezzo, pezzo, tela, contesto } from "../../motore/inchiostro";
+import { Forma, type Pezzo, contesto, pezzo, piccola, tela } from "../../motore/inchiostro";
 import { type P, clamp, curva, lerp, terna } from "../../motore/numeri";
 import { vistoDa } from "../../motore/passaggio";
 
@@ -223,7 +223,7 @@ export function ciuffo(pro: (p: P) => number[], b: P, fuori: P, piega: P, largo:
 
 // ---------------------------------------------------------------- attacchi --
 const strati = new WeakMap<HTMLCanvasElement, CanvasRenderingContext2D>();
-/** Una tela di servizio grande come quella della penna. */
+/** Una tela di servizio grande come quella della penna. Costa: per un pezzo solo c'è `piccola`. */
 export function servizio(pn: Penna): CanvasRenderingContext2D {
   let s = strati.get(pn.maschera.canvas);
   if (!s) {
@@ -239,7 +239,6 @@ export function servizio(pn: Penna): CanvasRenderingContext2D {
  */
 export function pezzoNascente(pn: Penna, F: Forma, o: Pezzo, da: P, a: P): void {
   const { c } = pn;
-  const L = servizio(pn);
   const m = c.getTransform();
   const { width, height } = c.canvas;
   const og = (pn.w * 3 + 4) * m.a;
@@ -250,18 +249,21 @@ export function pezzoNascente(pn: Penna, F: Forma, o: Pezzo, da: P, a: P): void 
   const x1 = Math.min(width, Math.ceil(F.b[2] * m.a + m.e + og));
   const y1 = Math.min(height, Math.ceil(F.b[3] * m.d + Math.max(...pende) + m.f + og));
   if (x1 <= x0 || y1 <= y0) return;
+  const [w, h] = [x1 - x0, y1 - y0];
+  // una tela sua, non quella delle ombre: dentro la passata `pezzo` usa anche quella
+  const L = piccola(w, h, "pelle");
   const riquadro = () => {
     L.setTransform(1, 0, 0, 1, 0, 0);
     L.beginPath();
-    L.rect(x0, y0, x1 - x0, y1 - y0);
+    L.rect(0, 0, w, h);
     L.clip();
   };
   const passata = (p: Pezzo, fino: number) => {
     L.save();
     riquadro();
     L.globalCompositeOperation = "source-over";
-    L.clearRect(x0, y0, x1 - x0, y1 - y0);
-    L.setTransform(m);
+    L.clearRect(0, 0, w, h);
+    L.setTransform(m.a, m.b, m.c, m.d, m.e - x0, m.f - y0);
     pezzo({ ...pn, c: L }, F, p);
     L.globalCompositeOperation = "destination-in";
     const g = L.createLinearGradient(da[0], da[1], lerp(da[0], a[0], fino), lerp(da[1], a[1], fino));
@@ -272,7 +274,7 @@ export function pezzoNascente(pn: Penna, F: Forma, o: Pezzo, da: P, a: P): void 
     L.restore();
     c.save();
     c.setTransform(1, 0, 0, 1, 0, 0);
-    c.drawImage(L.canvas, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+    c.drawImage(L.canvas, 0, 0, w, h, x0, y0, w, h);
     c.restore();
   };
   passata({ ...o, deco: null, forza: 0 }, 1);

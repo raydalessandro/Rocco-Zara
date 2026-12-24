@@ -44,7 +44,40 @@ npm run cartone:cel -- --prova cartoni/cel/cast/zara/prova.ts --foglio 16
 ```
 
 Tutto esce in `cartoni/out/cel/`, che non va in git. Una scena si rigira solo se cambiano i suoi dati
-o i disegni che usa. A 1080p, su quattro processori, un secondo di cartone costa circa 3,5 secondi.
+o i disegni che usa.
+
+### Rigirare tanto: un episodio, o il film intero
+
+```bash
+D=/cartella/che/vedono/tutte/le/macchine
+
+# una macchina sola
+npm run cartone:cel -- --episodio ep01-ep12 --film --monta --deposito $D
+
+# quattro macchine: ognuna gira la sua parte (1/4, 2/4, 3/4, 4/4)…
+npm run cartone:cel -- --episodio ep01-ep12 --film --scena tutte --parte 1/4 --deposito $D
+# …e quando hanno finito tutte, ognuna monta i suoi episodi (o una sola li monta tutti, senza --parte)
+npm run cartone:cel -- --episodio ep01-ep12 --film --monta --parte 1/4 --deposito $D
+
+# il film: gli episodi montati sono in $D/epNN-intero/epNN_film.mp4
+npx tsx cartoni/film/unisci.ts --da $D --uscita film.mp4
+```
+
+- **Tutte le macchine sullo stesso commit.** Se i disegni non sono gli stessi le impronte non combaciano, e chi monta
+  rigira le scene degli altri.
+- **Si è fermato?** Si rilancia lo stesso comando: le scene finite restano, quella a metà riparte dal pezzo dopo (quattro
+  secondi l'uno). Se una macchina è sparita, si rilancia la sua parte da un'altra: nel deposito c'è quello che aveva finito.
+- **Quante scene insieme** lo decide lui: una per processore, se la memoria basta. Una scena la porta in fondo un lavoratore
+  solo, coi suoi fondali; alla fine chi è libero aiuta le scene lunghe. A ogni scena Chromium si chiude e la memoria torna
+  libera; se cade, il pezzo si rifà con uno nuovo.
+- **Una scena rotta non ferma le altre**: alla fine c'è l'elenco, e il suo episodio non si monta.
+- **`--confronta`**, dopo aver aggiornato il motore: se i dati di una scena sono gli stessi ma i disegni no, guarda due
+  fotogrammi al secondo e se l'immagine è uguale la tiene. Può sfuggirgli un cambio che dura meno di mezzo secondo: per la
+  versione da consegnare si gira senza.
+
+**Che cosa costa.** Quasi tutto il tempo è dipingere i pixel: ogni fotogramma si ridisegna da capo, e una tela grande usata
+come figura si copia intera (8 MB). Perciò chi disegna un pezzo usa `pezzo`, o una tela di servizio presa con `piccola(w, h)`,
+mai una sua grande come il quadro.
 
 ## La regia di una scena
 

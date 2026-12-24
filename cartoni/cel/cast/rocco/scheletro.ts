@@ -249,7 +249,7 @@ export function scheletro({ x, y, s: intera, t = 0 }: Pick<Posto, "x" | "y" | "s
     const zVia = via ? via[2] : 0;
     const z = (davanti ? 62 + pianta * 26 - siede * 20 : lerp(-156 - pianta * 24, -46, aTerra)) + p.z + zVia + (sua ? avanti + nocca * 6 + tesa * 152 : 0) - (suaDietro ? arretra : 0);
     const alza = p.alza - (via ? via[1] : 0) + (sua ? zampaAlta * 52 + nocca * 12 + gradino + tesa * 72 : 0) + (suaDietro ? arretraAlta : 0);
-    const piega = p.piega + (sua ? clamp(zampaAlta) * 0.45 + nocca * 1.05 - tesa * 0.4 : 0);
+    const piega = p.piega + (sua ? clamp(zampaAlta) * 0.45 - clamp(zampaAlta - 1.5) * 0.4 + nocca * 1.05 - tesa * 0.4 : 0);
     const largo = davanti ? 68 : lerp(66, 112, aTerra);
     const poggia: Tre = [lato * largo * (1 + pianta * 0.3 - raccolto * 0.28) + (via ? via[0] : 0), suolo(z) - alza, z];
     // si piega facendo perno sulla punta; se la punta sale, sul tallone
