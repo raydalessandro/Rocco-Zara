@@ -8,7 +8,7 @@ import type { Attore, Istante, NomeLuce, Prova, Regia } from "../../motore/contr
 import { camTra, respiro } from "../../motore/camera";
 import { LUCI, mescolaLuce } from "../../motore/luci";
 import { batti, lerp, liscio, rampa } from "../../motore/numeri";
-import { conLampo, lampo } from "./comune/tempesta";
+import { conLampo, lampo } from "../../attrezzi/mondo/tempesta";
 
 const E = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env;
 const tutto = [{ fino: 99 }];

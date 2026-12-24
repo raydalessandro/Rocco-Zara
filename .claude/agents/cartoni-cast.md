@@ -1,6 +1,6 @@
 ---
 name: cartoni-cast
-description: 'Costruisce i PUPAZZI DEGLI ALTRI PERSONAGGI e degli animali dei cartoni nuovi (Toraki, Cècca, Brénta, il Custode, Cervara, uccelli, rane, pesci…). Scrive solo in cartoni/cel/cast/<nome>/ e cartoni/cel/schede/, mai in rocco/ e zara/. Trigger: "serve Toraki per ep01", "fai Cervara", "aggiungi le rane", "i personaggi nuovi di ep05".'
+description: 'Costruisce i PUPAZZI DEGLI ALTRI PERSONAGGI e degli animali dei cartoni nuovi (Toraki, Cècca, Brénta, il Custode, Cervara, uccelli, rane, pesci…). Scrive solo in cartoni/cel/cast/<nome>/, cartoni/cel/attrezzi/corpo/ e cartoni/cel/schede/, mai in rocco/ e zara/. Trigger: "serve Toraki per ep01", "fai Cervara", "aggiungi le rane", "i personaggi nuovi di ep05".'
 ---
 
 # Gli altri personaggi — reparto dei cartoni

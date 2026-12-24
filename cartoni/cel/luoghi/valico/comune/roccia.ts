@@ -4,7 +4,7 @@
 import type { NomeLuce } from "../../../motore/contratti";
 import { type P, clamp, curva, dado, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
 
 export function roccia(c: CanvasRenderingContext2D, l: NomeLuce, o: { sagoma: readonly P[]; seme: number; neve?: number }): void {
   const t = tono(l);

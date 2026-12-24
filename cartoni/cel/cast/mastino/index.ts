@@ -11,7 +11,7 @@ import { Cranio } from "../lince/cranio";
 import { giroCollo } from "../montanaro/corpo";
 import { type Banco, type Razza, peli, tozzo } from "../orso/corpo";
 import type { PosaTozzo } from "../orso/posa";
-import { zona } from "../zara/pelle";
+import { zona } from "../../attrezzi/corpo/pelle";
 
 export interface PosaMastino extends PosaTozzo {
   /** basso e tutto in avanti, 0…1: come viene alla carica */

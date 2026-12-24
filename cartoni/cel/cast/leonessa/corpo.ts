@@ -7,9 +7,9 @@ import type { Penna, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, type Terna, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
 import { Cranio, dueOssa } from "../lince/cranio";
-import { type Striscia, Tubo, type Vista, ciuffo, pezzoNascente, sfera, strisce, vista, zona } from "../zara/pelle";
+import { type Striscia, Tubo, type Vista, ciuffo, pezzoNascente, sfera, strisce, vista, zona } from "../../attrezzi/corpo/pelle";
 import { type Zampa, scheletro } from "../zara/scheletro";
-import { oltreIlDorso, voltaOcchio } from "../lontra/attacchi";
+import { oltreIlDorso, voltaOcchio } from "../../attrezzi/corpo/attacchi";
 import type { PosaFelino } from "./posa";
 
 export interface MantoFelino {

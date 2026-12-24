@@ -4,7 +4,7 @@
 import type { Fotogramma, Luce, Penna } from "../../../motore/contratti";
 import { LUCI } from "../../../motore/luci";
 import { TAU, dado } from "../../../motore/numeri";
-import { tempoAria } from "../../soglia/comune/vento";
+import { tempoAria } from "../../../attrezzi/mondo/vento";
 
 /** La notte alla luce dei fuochi (fondale: "notteLuna"). */
 export const LUCE_TORCE: Luce = {

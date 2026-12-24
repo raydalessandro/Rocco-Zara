@@ -3,8 +3,8 @@
 import type { Fotogramma, NomeLuce, Penna } from "../../../motore/contratti";
 import { clamp, dado, lerp } from "../../../motore/numeri";
 import { pennellata, sfuma } from "../../../motore/pittura";
-import { albero } from "../../soglia/comune/natura";
-import { TAVOLOZZE } from "../../soglia/comune/tavolozza";
+import { albero } from "../../../attrezzi/mondo/natura";
+import { TAVOLOZZE } from "../../../attrezzi/mondo/tavolozza";
 import { type Salto, salto, saltoVivo } from "./salti";
 import { CALCE, OCRA, casa, muro, torre } from "./pietra";
 

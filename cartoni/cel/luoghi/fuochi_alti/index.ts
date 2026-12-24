@@ -5,8 +5,8 @@
 import type { Fotogramma, Luogo, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { dado } from "../../motore/numeri";
-import { profilo } from "../soglia/comune/natura";
-import { aria } from "../soglia/comune/tempesta";
+import { profilo } from "../../attrezzi/mondo/natura";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { trave } from "../vespro/comune/legni";
 import { massoTondo } from "../vespro/comune/sassi";
 import { faville, fiamma } from "../forterocca/comune/fuochi";

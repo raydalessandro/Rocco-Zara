@@ -10,7 +10,7 @@ import { type P, TAU, clamp, curva, lerp, mix } from "../../motore/numeri";
 import { Cranio } from "../lince/cranio";
 import { type Banco, type Razza, baffi, peli, tozzo } from "../orso/corpo";
 import type { PosaTozzo } from "../orso/posa";
-import { ciuffo, dritto, strisce, zona } from "../zara/pelle";
+import { ciuffo, dritto, strisce, zona } from "../../attrezzi/corpo/pelle";
 
 export interface PosaSorcio extends PosaTozzo {
   /** fa la cosa: si chiude a palla, occhi chiusi, 0…1. Non passare `resp` né sbattere gli occhi */

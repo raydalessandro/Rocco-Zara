@@ -3,7 +3,7 @@
 
 import type { NomeLuce } from "../../../motore/contratti";
 import { type P, TAU, clamp, curva } from "../../../motore/numeri";
-import { tono } from "../../soglia/comune/tavolozza";
+import { tono } from "../../../attrezzi/mondo/tavolozza";
 
 /** Storto: più largo da una parte, e chi l'ha fatto non è tornato proprio al punto di partenza. */
 const GIRO: readonly P[] = curva(Array.from({ length: 17 }, (_, i): P => {

@@ -35,7 +35,7 @@ describe("cartoni — la vita negli ambienti", () => {
         expect([c.tipo, c.p, volte]).toEqual([c.tipo, c.p, 1]);
       }
     expect([...viste].sort()).toEqual([...new Set(d.chi.map((a) => `vita_${a.chi}`))].sort());
-    for (const v of viste) expect(existsSync(join(CEL, "inserti", `${v}.ts`))).toBe(true);
+    for (const v of viste) expect(existsSync(join(CEL, "vita/inserti", `${v}.ts`))).toBe(true);
   });
 
   it("aggiunge solo cose, e le mette prima di quelle della scena", () => {

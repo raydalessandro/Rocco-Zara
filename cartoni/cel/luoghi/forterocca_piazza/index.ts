@@ -5,10 +5,10 @@ import type { Fotogramma, Luogo, NomeLuce, Penna } from "../../motore/contratti"
 import { contesto, tela } from "../../motore/inchiostro";
 import { TAU, clamp, dado, lerp, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { nebbia } from "../soglia/comune/lago";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
-import { tempoAria } from "../soglia/comune/vento";
+import { nebbia } from "../../attrezzi/mondo/lago";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
+import { tempoAria } from "../../attrezzi/mondo/vento";
 import { palo } from "../vespro/comune/legni";
 import { type Citta, citta, cittaViva } from "../forterocca/comune/citta";
 import { fondoDeiMonti } from "../forterocca/comune/monti";

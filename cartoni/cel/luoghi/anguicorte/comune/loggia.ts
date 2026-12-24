@@ -2,7 +2,7 @@
 
 import type { NomeLuce } from "../../../motore/contratti";
 import { mix } from "../../../motore/numeri";
-import { tono } from "../../soglia/comune/tavolozza";
+import { tono } from "../../../attrezzi/mondo/tavolozza";
 import { GRIGIA, NOBILE, muraglia, palazzo } from "./citta";
 
 type C = CanvasRenderingContext2D;

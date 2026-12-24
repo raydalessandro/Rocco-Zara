@@ -3,7 +3,7 @@
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { dado } from "../motore/numeri";
 import { MAESTRO, fusto } from "../luoghi/forterocca/comune/molo";
-import { figurina, ombretta } from "../luoghi/soglia/comune/figurina";
+import { figurina, ombretta } from "../attrezzi/mondo/figurina";
 
 export interface DatiPaloSteso {
   x: number;

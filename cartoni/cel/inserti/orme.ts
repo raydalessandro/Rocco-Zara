@@ -2,7 +2,7 @@
 // `entrano` ed `escono` 0…1: quanta strada è già segnata; `zara` false finché passa solo Rocco.
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { type P, clamp, curva, lerp } from "../motore/numeri";
-import { tono } from "../luoghi/soglia/comune/tavolozza";
+import { tono } from "../attrezzi/mondo/tavolozza";
 import { ARRIVO, USCITA } from "../luoghi/valico_alto/index";
 
 export interface DatiOrme {

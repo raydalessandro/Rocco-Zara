@@ -4,12 +4,12 @@ import type { Fotogramma, Luogo, NomeLuce, Penna } from "../../../motore/contrat
 import { contesto, tela } from "../../../motore/inchiostro";
 import { dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { ciuffi } from "../../soglia/comune/ciuffi";
-import { stendiErba } from "../../soglia/comune/natura";
-import { colorePrato, prateria } from "../../soglia/comune/prateria";
-import { erbaTranne } from "../../soglia/comune/suolo";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { aria } from "../../soglia/comune/tempesta";
+import { ciuffi } from "../../../attrezzi/mondo/ciuffi";
+import { stendiErba } from "../../../attrezzi/mondo/natura";
+import { colorePrato, prateria } from "../../../attrezzi/mondo/prateria";
+import { erbaTranne } from "../../../attrezzi/mondo/suolo";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { aria } from "../../../attrezzi/mondo/tempesta";
 import { trave } from "../../vespro/comune/legni";
 import { massoTondo } from "../../vespro/comune/sassi";
 import { faville, fiamma } from "../../forterocca/comune/fuochi";

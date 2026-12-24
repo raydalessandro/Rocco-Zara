@@ -5,12 +5,12 @@ import type { Fotogramma, Luogo, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { dado, mix, rgba } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { nebbia } from "../soglia/comune/lago";
-import { stendiErba } from "../soglia/comune/natura";
-import { colorePrato, prateria } from "../soglia/comune/prateria";
-import { erbaTranne } from "../soglia/comune/suolo";
-import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { nebbia } from "../../attrezzi/mondo/lago";
+import { stendiErba } from "../../attrezzi/mondo/natura";
+import { colorePrato, prateria } from "../../attrezzi/mondo/prateria";
+import { erbaTranne } from "../../attrezzi/mondo/suolo";
+import { TAVOLOZZE, tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { INVERNO, distesa, verde, via } from "../aperto/comune/distesa";
 import { gelata, mura, profiloDiCitta, selciato } from "./comune/citta";
 

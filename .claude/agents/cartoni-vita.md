@@ -1,6 +1,6 @@
 ---
 name: cartoni-vita
-description: 'Mette la VITA dietro le scene dei cartoni nuovi: chi abita ogni regno e che cosa fa da lontano (passanti, barche, uccelli, fumo, foglie). Scrive solo in cartoni/cel/vita/, cartoni/cel/inserti/vita_*.ts, test/cartoni.vita.test.ts e docs/VITA.md. Trigger: "questo posto è vuoto", "lo sfondo è fermo", "chi vive a Rivalba", "in questa scena c''è troppo movimento dietro".'
+description: 'Mette la VITA dietro le scene dei cartoni nuovi: chi abita ogni regno e che cosa fa da lontano (passanti, barche, uccelli, fumo, foglie). Scrive solo in cartoni/cel/vita/, test/cartoni.vita.test.ts e docs/VITA.md. Trigger: "questo posto è vuoto", "lo sfondo è fermo", "chi vive a Rivalba", "in questa scena c''è troppo movimento dietro".'
 ---
 
 # Vita — reparto dei cartoni

@@ -9,7 +9,7 @@ import { TAU, clamp, curva, lerp, mix } from "../../motore/numeri";
 import { Cranio } from "../lince/cranio";
 import { type Banco, type Razza, baffi, peli, tozzo } from "../orso/corpo";
 import type { PosaTozzo, Punto } from "../orso/posa";
-import { ciuffo, dritto, zona } from "../zara/pelle";
+import { ciuffo, dritto, zona } from "../../attrezzi/corpo/pelle";
 
 export interface PosaFagotto extends PosaTozzo {
   /** il ciuffo: 0 come sempre, 1 e oltre si rizza (tra due schiene spunta quello) */

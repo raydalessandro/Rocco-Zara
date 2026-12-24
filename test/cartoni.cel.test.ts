@@ -4,7 +4,7 @@
 // browser: si guarda coi fogli (cartoni/cel/gira.ts --foglio).
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { basename, join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { Attore, Istante, Luce, Regia } from "../cartoni/cel/motore/contratti";
@@ -183,9 +183,9 @@ describe("cel · i confini", () => {
     const id = (p: string, cosa: string) => new RegExp(`export const ${cosa}\\b[\\s\\S]*?\\bid: "([^"]+)"`).exec(readFileSync(p, "utf8"))?.[1];
     for (const n of nomi("cast")) expect(id(join(CEL, "cast", n, "index.ts"), "pupazzo")).toBe(n);
     for (const n of nomi("luoghi")) expect(id(join(CEL, "luoghi", n, "index.ts"), "luogo")).toBe(n);
-    for (const n of nomi("inserti")) {
-      const f = join(CEL, "inserti", n);
-      expect(id(statSync(f).isDirectory() ? join(f, "index.ts") : f, "inserto")).toBe(n.replace(/\.ts$/, ""));
+    for (const n of [...nomi("inserti").map((f) => `inserti/${f}`), ...nomi("vita/inserti").map((f) => `vita/inserti/${f}`)]) {
+      const f = join(CEL, n);
+      expect(id(statSync(f).isDirectory() ? join(f, "index.ts") : f, "inserto")).toBe(basename(n, ".ts"));
     }
   });
 });
@@ -228,7 +228,7 @@ describe.each(conRegie)("cel · le regie di %s", (id) => {
       expect(fotogrammi(regia, s, 40, 42)).toEqual(ff.slice(40, 42));
       for (const chi of new Set(ff.flatMap((f) => f.attori.map((a) => a.chi)))) expect(existsSync(join(CEL, "cast", chi, "index.ts")), chi).toBe(true);
       for (const tipo of new Set(ff.flatMap((f) => f.cose.map((c) => c.tipo)))) {
-        expect([`${tipo}.ts`, `${tipo}/index.ts`].some((p) => existsSync(join(CEL, "inserti", p))), tipo).toBe(true);
+        expect([`inserti/${tipo}.ts`, `inserti/${tipo}/index.ts`, `vita/inserti/${tipo}.ts`].some((p) => existsSync(join(CEL, p))), tipo).toBe(true);
       }
       for (const l of new Set(ff.map((f) => f.luogo))) expect(existsSync(join(CEL, "luoghi", l, "index.ts")), l).toBe(true);
     }

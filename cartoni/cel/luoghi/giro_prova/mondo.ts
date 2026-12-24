@@ -7,9 +7,9 @@ import { contesto, tela } from "../../motore/inchiostro";
 import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../motore/numeri";
 import { pennellata, sfuma } from "../../motore/pittura";
 import { OR, PH, PW, type Pianta, type Volume, ciuffo } from "../../set/mondo";
-import { dipingiNuvole } from "../soglia/comune/cieli";
-import { albero, bosco, cresta, foschia, masso } from "../soglia/comune/natura";
-import { TAVOLOZZE } from "../soglia/comune/tavolozza";
+import { dipingiNuvole } from "../../attrezzi/mondo/cieli";
+import { albero, bosco, cresta, foschia, masso } from "../../attrezzi/mondo/natura";
+import { TAVOLOZZE } from "../../attrezzi/mondo/tavolozza";
 
 const LUCE: NomeLuce = "giorno";
 const T = TAVOLOZZE[LUCE];

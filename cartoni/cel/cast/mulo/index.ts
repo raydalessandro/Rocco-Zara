@@ -7,7 +7,7 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, dado, lerp, mix } from "../../motore/numeri";
-import { ciuffo, sfera, zona } from "../zara/pelle";
+import { ciuffo, sfera, zona } from "../../attrezzi/corpo/pelle";
 import { type Banco, type RazzaZoccoli, falcata, giroCollo, zoccoli } from "../montanaro/corpo";
 import type { PosaZoccoli } from "../montanaro/posa";
 

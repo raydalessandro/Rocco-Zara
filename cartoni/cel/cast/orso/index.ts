@@ -9,7 +9,7 @@ import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp, mix } from "../../motore/numeri";
 import { Cranio } from "../lince/cranio";
-import { Toppa, ciuffo, zona } from "../zara/pelle";
+import { Toppa, ciuffo, zona } from "../../attrezzi/corpo/pelle";
 import { type Banco, type Razza, orecchioTondo, peli, tozzo } from "./corpo";
 import type { PosaTozzo, Punto } from "./posa";
 

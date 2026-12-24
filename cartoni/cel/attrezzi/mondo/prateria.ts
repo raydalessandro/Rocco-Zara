@@ -1,9 +1,9 @@
 // Un prato intero: il fondale dipinto e l'erba che ci cresce sopra, con lo stesso colore.
 
-import type { Fotogramma, NomeLuce, Penna } from "../../../motore/contratti";
+import type { Fotogramma, NomeLuce, Penna } from "../../motore/contratti";
 import { type Campo, erba, semina } from "./erba";
 import { type ColorePrato, type Quota, versoSole } from "./natura";
-import { mix, clamp } from "../../../motore/numeri";
+import { mix, clamp } from "../../motore/numeri";
 import { tono } from "./tavolozza";
 import { schizzi } from "./tempesta";
 

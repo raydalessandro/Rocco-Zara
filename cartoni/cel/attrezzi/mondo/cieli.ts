@@ -1,10 +1,10 @@
 // Il cielo e le nuvole. Le nuvole si dipingono da un numero (`cielo`): un numero, un
 // disegno. La tela si ripete in orizzontale, perché le nuvole passano col vento.
 
-import type { NomeLuce } from "../../../motore/contratti";
-import { contesto, tela } from "../../../motore/inchiostro";
-import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
-import { pennellata, sfuma } from "../../../motore/pittura";
+import type { NomeLuce } from "../../motore/contratti";
+import { contesto, tela } from "../../motore/inchiostro";
+import { TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../motore/numeri";
+import { pennellata, sfuma } from "../../motore/pittura";
 import { TAVOLOZZE } from "./tavolozza";
 
 /** La misura di una tela di cielo: `or` = quota dell'orizzonte. */

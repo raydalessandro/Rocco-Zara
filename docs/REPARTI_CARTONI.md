@@ -15,9 +15,9 @@
 | Luce | `cartoni-luce` | `cartoni/cel/motore/luci.ts`, `cartoni/cel/prove/luci.ts` (le luci di tutti; **quale** luce in quale scena è di `cartoni-film`) |
 | Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
 | | `cartoni-zara` | `cartoni/cel/cast/zara/` |
-| | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi; `cartoni/cel/schede/` (la scheda da guardare di ogni personaggio) |
-| Luoghi | `cartoni-luoghi` | `cartoni/cel/luoghi/`, `cartoni/cel/inserti/` tranne `vita_*.ts` (paesaggi, meteo, oggetti, macro) |
-| Vita | `cartoni-vita` | `cartoni/cel/vita/`, `cartoni/cel/inserti/vita_*.ts`, `docs/VITA.md` (chi abita i luoghi, dietro la scena) |
+| | `cartoni-cast` | `cartoni/cel/cast/<ogni altro>/`, animali compresi; `cartoni/cel/attrezzi/corpo/` (pelle e attacchi, di tutti i corpi); `cartoni/cel/schede/` (la scheda da guardare di ogni personaggio) |
+| Luoghi | `cartoni-luoghi` | `cartoni/cel/luoghi/`, `cartoni/cel/inserti/`, `cartoni/cel/attrezzi/mondo/` (paesaggi, meteo, oggetti, macro) |
+| Vita | `cartoni-vita` | `cartoni/cel/vita/`, `docs/VITA.md` (chi abita i luoghi, dietro la scena) |
 | Voci e suono | `cartoni-voci` | `cartoni/voce/`, `cartoni/audio/` (tranne i tre file della musica), `cartoni/cast/voci.ts`, `cartoni/render/{narra.ts,suona.ts,ascolta.py,leggi_voce.py}`, e di ogni episodio `voce/` |
 | Recitazione | `cartoni-recitazione` | `cartoni/cel/recitazione/`, `docs/RECITAZIONE.md` (sguardi, palpebre, orecchie, respiro, reazioni: di tutti, senza conoscere nessuno) |
 | Musica | `cartoni-musica` | `cartoni/brani/`, `cartoni/audio/{temi.ts,brani.ts,partitura.ts}`, e di ogni episodio `partitura.ts` |
@@ -59,10 +59,8 @@ Finito il 24/12/2026: dodici episodi, 78′34″, nei file del progetto in `film
 
 ## Debiti aperti
 
-- **Staccare la storia dal motore**, per poter fare un altro film: l'elenco è in `docs/METODO_CARTONI.md`, «Dove oggi ci si ferma». Le immagini non devono
-  cambiare. → `cartoni-motore`
-- **Attrezzi fuori posto**: colori, erba, massi, cieli e vento stanno in `cartoni/cel/luoghi/soglia/comune/`, gli attacchi degli arti in `cartoni/cel/cast/lontra/attacchi.ts`,
-  ma li usano tutti. Il loro posto è il motore. → `cartoni-motore`, con `cartoni-luoghi` e `cartoni-cast`
+- **Pezzi buoni per tutti rimasti nella storia**: sassi e legni in `cartoni/cel/luoghi/vespro/comune/`, i corpi di famiglia (`montanaro`, `orso`, `lince`) in `cartoni/cel/cast/`.
+  Passano in `cartoni/cel/attrezzi/` quando un film nuovo li chiede. → `cartoni-motore`, con `cartoni-luoghi` e `cartoni-cast`
 - **Firma di Rocco e Zara**: il controllo dei personaggi non la chiede a loro due, che sono quelli che si vedono di più. → `cartoni-cast`, `cartoni-rocco`, `cartoni-zara`
 - **Banco del set** (`docs/CINEPRESA.md`): al 23/12/2026 passano Rocco e Zara; bufalo e mastino sono stati sistemati il 24/12/2026 per
   le scene sul set; orso e Cervara no, gli altri non sono provati. Serve solo a

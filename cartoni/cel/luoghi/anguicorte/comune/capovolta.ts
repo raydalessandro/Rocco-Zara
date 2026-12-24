@@ -6,7 +6,7 @@ import type { NomeLuce } from "../../../motore/contratti";
 import { contesto, tela } from "../../../motore/inchiostro";
 import { dado, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
 import { ANTICA, GRIGIA, NOBILE, frammento, gelata, muraglia, segno } from "./citta";
 
 /** Il lato del quadro, e il suo centro: la camera sta lì (z da 0,75 in su, così girando non si vedono gli angoli). */

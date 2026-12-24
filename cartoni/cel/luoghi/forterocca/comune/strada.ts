@@ -3,8 +3,8 @@
 import type { NomeLuce } from "../../../motore/contratti";
 import { TAU, clamp, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import type { Verdi } from "../../soglia/comune/prateria";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
+import type { Verdi } from "../../../attrezzi/mondo/prateria";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
 
 /** L'erba di montagna, corta. */
 export const VERDI_CONCA: Verdi = { ombra: "#5f7046", sole: "#a3a758", fondo: "#4d5f3a", secco: "#c0a65e", punta: "#e2da98" };

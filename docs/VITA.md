@@ -49,8 +49,13 @@ I luoghi con uno strato solo (`anguicorte_cerchio`, `forterocca_pozzo`, `orlo_pi
 
 1. In `cartoni/cel/vita/abitanti.ts`, una riga nel luogo: posizione nelle misure dello strato `p` su cui sta. `p` va scritta uguale a
    quella dello strato: la cosa si dipinge subito dopo. L'ordine è l'importanza.
-2. Una specie nuova è una riga in `vita/forme.ts`: arriva nei dati, e non fa rigirare gli altri. Una cosa nuova è un file suo, `cartoni/cel/inserti/vita_<nome>.ts`: così chi non la usa non si rigira.
+2. Una specie nuova è una riga in `vita/forme.ts`: arriva nei dati, e non fa rigirare gli altri. Una cosa nuova è un file suo, `cartoni/cel/vita/inserti/vita_<nome>.ts`: così chi non la usa non si rigira.
 3. Colori con `lontano(f, aria)` di `vita/tinte.ts`; movimento da `tempoAria(f)` e `dado(seme)`; piccolo, lento, poco contrasto.
 4. `npx tsx cartoni/cel/gira.ts --prova cartoni/cel/vita/prova.ts --foglio 56` e poi `test/cartoni.vita.test.ts`.
+
+## In un altro film
+
+`vita/popola.ts` e `vita/inserti/` sono del motore; `abitanti.ts`, `forme.ts` e `index.ts` sono di questa storia. Un film nuovo scrive i suoi e li dà a
+`popolaCon({ dimore, forme, voli })`: l'esempio più piccolo è `test/film_finto/cel/vita.ts`.
 
 **Il render**: 3 secondi di ep03 s01b a 1920, 22,2 s senza e 22,9 s con la vita (23/12/2026): circa il 3% in più.

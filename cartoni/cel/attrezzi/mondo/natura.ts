@@ -1,10 +1,10 @@
 // Le cose dipinte una volta sola che più luoghi hanno in comune: creste, acqua, bosco,
 // pianura, prato, massi, alberi. I colori si scrivono com'è di giorno e passano da `tono`.
 
-import type { NomeLuce } from "../../../motore/contratti";
-import { pennino } from "../../../motore/inchiostro";
-import { type P, TAU, clamp, curva, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
-import { pennellata, sfuma } from "../../../motore/pittura";
+import type { NomeLuce } from "../../motore/contratti";
+import { pennino } from "../../motore/inchiostro";
+import { type P, TAU, clamp, curva, dado, lerp, liscio, mix, rgba } from "../../motore/numeri";
+import { pennellata, sfuma } from "../../motore/pittura";
 import { TAVOLOZZE, tono } from "./tavolozza";
 
 type C = CanvasRenderingContext2D;

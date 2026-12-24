@@ -3,7 +3,7 @@
 // (x, y) è il centro del rotolo, a terra. Va davanti al terzo carico di `aperto_crocevia`.
 import type { Inserto, Penna } from "../motore/contratti";
 import { type P, TAU, clamp, dado, lerp, liscio } from "../motore/numeri";
-import { ombretta } from "../luoghi/soglia/comune/figurina";
+import { ombretta } from "../attrezzi/mondo/figurina";
 import { type Fibra, nodo, treccia } from "./corda";
 import { LAVORO } from "./funi";
 

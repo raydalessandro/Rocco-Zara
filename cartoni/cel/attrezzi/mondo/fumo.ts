@@ -1,9 +1,9 @@
 // Il fiato della crepa: un filo che sale e sparisce. Non è una luce, non brilla: è aria tiepida nel freddo.
 
-import type { Fotogramma, Penna } from "../../../motore/contratti";
-import { dado, mix, rgba } from "../../../motore/numeri";
-import { TAVOLOZZE } from "../../soglia/comune/tavolozza";
-import { tempoAria } from "../../soglia/comune/vento";
+import type { Fotogramma, Penna } from "../../motore/contratti";
+import { dado, mix, rgba } from "../../motore/numeri";
+import { TAVOLOZZE } from "./tavolozza";
+import { tempoAria } from "./vento";
 
 export function fumo({ c }: Penna, f: Fotogramma, o: { x: number; y: number; alto: number; largo: number; seme: number; forza?: number }): void {
   const t = tempoAria(f);

@@ -126,7 +126,7 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
   const gruppi = [
     { campo: "cast", export: "pupazzo", nomi: nomi(ff.flatMap((f) => f.attori.map((a) => a.chi))), dove: (n: string) => [`cast/${n}/index.ts`] },
     { campo: "luoghi", export: "luogo", nomi: nomi(ff.map((f) => f.luogo)), dove: (n: string) => [`luoghi/${n}/index.ts`] },
-    { campo: "inserti", export: "inserto", nomi: nomi(cose.map((c) => c.tipo).filter((t) => !delSet(t))), dove: (n: string) => [`inserti/${n}.ts`, `inserti/${n}/index.ts`] },
+    { campo: "inserti", export: "inserto", nomi: nomi(cose.map((c) => c.tipo).filter((t) => !delSet(t))), dove: (n: string) => [`inserti/${n}.ts`, `inserti/${n}/index.ts`], comune: (n: string) => `cartoni/cel/vita/inserti/${n}.ts` },
   ];
   let testa = `import { monta } from "./motore/cinepresa";\n`;
   if (suoi.length) {
@@ -139,7 +139,8 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
   }
   const campi = gruppi.map((g) => {
     const voci = g.nomi.map((n, i) => {
-      const f = g.dove(n).map((p) => join(STORIA, "cel", p)).find(existsSync);
+      // prima quello della storia; la vita dietro le scene la disegna il motore, per tutte
+      const f = [...g.dove(n).map((p) => join(STORIA, "cel", p)), ...(g.comune ? [join(RADICE, g.comune(n))] : [])].find(existsSync);
       if (!f) throw new Error(`manca ${relative(RADICE, join(STORIA, "cel", g.dove(n)[0]))} (serve a disegnare «${n}»)`);
       testa += `import { ${g.export} as ${g.campo}${i} } from ${JSON.stringify(f)};\n`;
       return `${JSON.stringify(n)}: ${g.campo}${i}`;

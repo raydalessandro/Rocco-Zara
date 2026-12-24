@@ -1,6 +1,6 @@
 // Il fumo dei carbonai che sale dai boschi, lontano (docs/VITA.md). Lo stesso fumo di Anguicorte, più quieto.
-import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
-import { fumo } from "../luoghi/anguicorte/comune/fumo";
+import type { Fotogramma, Inserto, Penna } from "../../motore/contratti";
+import { fumo } from "../../attrezzi/mondo/fumo";
 
 export interface DatiVitaFumo {
   x: number;

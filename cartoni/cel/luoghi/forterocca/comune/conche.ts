@@ -5,8 +5,8 @@ import type { Fotogramma, NomeLuce, Penna, Strato } from "../../../motore/contra
 import { contesto, tela } from "../../../motore/inchiostro";
 import { clamp, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata, sfuma } from "../../../motore/pittura";
-import { type Specchio, acquaViva, nebbia } from "../../soglia/comune/lago";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
+import { type Specchio, acquaViva, nebbia } from "../../../attrezzi/mondo/lago";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
 import { type Citta, citta, cittaViva } from "./citta";
 import { abetaia, fondoDeiMonti, montagna } from "./monti";
 

@@ -1,7 +1,7 @@
 // Il canneto: ogni canna ha stelo, foglie e pannocchia, e si muove col vento.
 
-import type { Fotogramma, NomeLuce, Penna } from "../../../motore/contratti";
-import { TAU, clamp, dado, lerp, mix, rgba } from "../../../motore/numeri";
+import type { Fotogramma, NomeLuce, Penna } from "../../motore/contratti";
+import { TAU, clamp, dado, lerp, mix, rgba } from "../../motore/numeri";
 import { tono, TAVOLOZZE } from "./tavolozza";
 import { piega, tempoAria } from "./vento";
 

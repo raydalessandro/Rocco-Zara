@@ -5,8 +5,8 @@ import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { dado, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { blocco, lastrico, muro } from "../forterocca/comune/pietra";
 import { segni } from "../forterocca/comune/segni";
 

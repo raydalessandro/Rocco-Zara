@@ -1,10 +1,10 @@
-// I colori della Soglia in ogni luce. Il motore passa comunque la sua tinta sopra
+// I colori del mondo in ogni luce. Il motore passa comunque la sua tinta sopra
 // (motore/luci.ts): qui cambia quello che la tinta da sola non può fare, cioè la
 // forma del cielo, dove sta il sole, quanto il prato è acceso o spento.
 
-import type { NomeLuce } from "../../../motore/contratti";
-import { clamp, lerp } from "../../../motore/numeri";
-import type { Sfumatura } from "../../../motore/pittura";
+import type { NomeLuce } from "../../motore/contratti";
+import { clamp, lerp } from "../../motore/numeri";
+import type { Sfumatura } from "../../motore/pittura";
 
 export type TipoCielo = "cumuli" | "strisce" | "coperto" | "stracci";
 

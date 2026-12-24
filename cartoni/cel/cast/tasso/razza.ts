@@ -4,7 +4,7 @@ import { tratto } from "../../motore/inchiostro";
 import { TAU, clamp, curva, lerp, mix } from "../../motore/numeri";
 import { Cranio } from "../lince/cranio";
 import { type Razza, baffi, orecchioTondo, peli } from "../orso/corpo";
-import { type Striscia, ciuffo, strisce, zona } from "../zara/pelle";
+import { type Striscia, ciuffo, strisce, zona } from "../../attrezzi/corpo/pelle";
 
 const INK = "#201a17";
 export const TESTA_TASSO = new Cranio([

@@ -3,7 +3,7 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, type Terna, dado, lerp, mix, palla, terna } from "../../motore/numeri";
-import { ciuffo } from "../zara/pelle";
+import { ciuffo } from "../../attrezzi/corpo/pelle";
 
 /** `H` è la testa di chi porta; `k` quanto è grande quello che pende. */
 export function carico(pn: Penna, H: Terna, cosa: "cucciolo" | "cesta", t: number, k: number): void {

@@ -9,38 +9,14 @@
 // Le misure sono quelle del luogo: `p` è la parallasse dello strato su cui la cosa sta (docs/VITA.md).
 
 import type { Specie, Volo } from "./forme";
+import type { Dimora, Abitante as UnoCheAbita } from "./popola";
 
-export type Abitante =
-  /** un filo di fumo che sale dai boschi o da un camino */
-  | { chi: "fumo"; p: number; x: number; y: number; alto: number }
-  /** qualcuno che va da una porta all'altra */
-  | { chi: "gente"; p: number; specie: Specie; da: number; a: number; y: number; s: number; carico?: boolean }
-  /** una lontra in barca, alle reti */
-  | { chi: "barca"; p: number; x: number; y: number; s: number; va: number }
-  /** l'airone fermo nell'acqua bassa */
-  | { chi: "airone"; p: number; x: number; y: number; s: number; verso: 1 | -1 }
-  /** un pesce che salta e lascia i cerchi, dentro questo specchio d'acqua */
-  | { chi: "pesce"; p: number; da: number; a: number; su: number; giu: number; s: number }
-  /** qualcuno passa in cielo, sopra l'orizzonte `y` (alla parallasse `p`) */
-  | { chi: "uccelli"; p: number; y: number; volo: Volo; quanti: number }
-  /** foglie che cadono piano, dove siamo noi */
-  | { chi: "foglie"; quante: number }
-  /** farfalle sul prato, fra queste due quote */
-  | { chi: "farfalle"; quante: number; su: number; giu: number };
-
-export interface Dimora {
-  /** il punto di vista di partenza del luogo (`luogo.misura`): serve a sapere che cosa si vede */
-  cx: number;
-  cy: number;
-  z0: number;
-  /** dal più importante: con meno vita si tengono i primi */
-  chi: readonly Abitante[];
-}
+type Abitante = UnoCheAbita<Specie, Volo>;
 
 const CIELO: Pick<Extract<Abitante, { chi: "uccelli" }>, "chi"> = { chi: "uccelli" };
 const lago = (y: number): Abitante => ({ ...CIELO, p: 0.26, y, volo: "airone", quanti: 2 });
 
-export const DIMORE: Readonly<Record<string, Dimora>> = {
+export const DIMORE: Readonly<Record<string, Dimora<Specie, Volo>>> = {
   // ------------------------------------------------------------ Laghi del Vespro
   rivalba: {
     cx: 3100, cy: 900, z0: 0.66,

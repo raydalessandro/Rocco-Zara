@@ -3,7 +3,7 @@
 import type { NomeLuce } from "../../../motore/contratti";
 import { TAU, clamp, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
 import { palo, trave } from "../../vespro/comune/legni";
 
 type C = CanvasRenderingContext2D;

@@ -4,9 +4,9 @@
 import type { Fotogramma, Luogo, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { clamp, dado, liscio } from "../../motore/numeri";
-import { nebbia } from "../soglia/comune/lago";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { nebbia } from "../../attrezzi/mondo/lago";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { palo, trave } from "../vespro/comune/legni";
 import { banco } from "../forterocca/comune/banchi";
 import { carico } from "../aperto/comune/carichi";

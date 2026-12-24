@@ -3,8 +3,8 @@
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { clamp } from "../../motore/numeri";
-import { profilo } from "../soglia/comune/natura";
-import { aria } from "../soglia/comune/tempesta";
+import { profilo } from "../../attrezzi/mondo/natura";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { massoTondo } from "../vespro/comune/sassi";
 import { banco, cesta } from "../forterocca/comune/banchi";
 import { muro } from "../forterocca/comune/pietra";

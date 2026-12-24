@@ -3,8 +3,8 @@
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { dado } from "../motore/numeri";
 import { blocco } from "../luoghi/forterocca/comune/pietra";
-import { figurina } from "../luoghi/soglia/comune/figurina";
-import { tono } from "../luoghi/soglia/comune/tavolozza";
+import { figurina } from "../attrezzi/mondo/figurina";
+import { tono } from "../attrezzi/mondo/tavolozza";
 
 export interface DatiPietraDritta {
   x: number;

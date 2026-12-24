@@ -6,7 +6,7 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, curva3, lerp, mix, ondeggia, palla } from "../../motore/numeri";
-import { voltaOcchio } from "../lontra/attacchi";
+import { voltaOcchio } from "../../attrezzi/corpo/attacchi";
 import { affiora, cambio, passa, velo } from "../../motore/passaggio";
 import { ANCORE, type Colori, FANGO, INK, OMBRA, PIEGA } from "./colori";
 import { cigliaGelate, pietra } from "./inverno";

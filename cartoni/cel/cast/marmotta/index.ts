@@ -3,8 +3,8 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, curva3, lerp, palla, terna } from "../../motore/numeri";
-import { attacca, coda as codaDi, esce, oltreIlDorso, voltaOcchio } from "../lontra/attacchi";
-import { Tubo } from "../zara/pelle";
+import { attacca, coda as codaDi, esce, oltreIlDorso, voltaOcchio } from "../../attrezzi/corpo/attacchi";
+import { Tubo } from "../../attrezzi/corpo/pelle";
 import type { PosaMarmotta } from "./posa";
 
 const MM = { pelo: "#a17f57", scuro: "#6a4f3b", pancia: "#cfa468", muso: "#e2d2b2", naso: "#3a2a26", ink: "#38261d", denti: "#f3e6c4", bocca: "#74302f" };

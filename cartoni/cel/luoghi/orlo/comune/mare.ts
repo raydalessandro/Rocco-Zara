@@ -4,11 +4,11 @@ import type { Fotogramma, NomeLuce, Penna, Strato } from "../../../motore/contra
 import { contesto, tela } from "../../../motore/inchiostro";
 import { type P, clamp, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata, sfuma } from "../../../motore/pittura";
-import { dipingiCielo, dipingiNuvole } from "../../soglia/comune/cieli";
-import { type Specchio, acquaViva, nebbia } from "../../soglia/comune/lago";
-import { foschia } from "../../soglia/comune/natura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { cieloVivo } from "../../soglia/comune/tempesta";
+import { dipingiCielo, dipingiNuvole } from "../../../attrezzi/mondo/cieli";
+import { type Specchio, acquaViva, nebbia } from "../../../attrezzi/mondo/lago";
+import { foschia } from "../../../attrezzi/mondo/natura";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { cieloVivo } from "../../../attrezzi/mondo/tempesta";
 import { P_LUNA, luna } from "../../vespro/comune/acqua";
 import { abetaia, montagna } from "../../forterocca/comune/monti";
 import { eNotte } from "../../forterocca/comune/pietra";

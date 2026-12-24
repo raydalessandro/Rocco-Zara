@@ -4,12 +4,12 @@
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { type P, clamp, curva, dado, mix } from "../../motore/numeri";
-import { type Canneto, canneto, folto } from "../soglia/comune/canne";
-import { ciuffi } from "../soglia/comune/ciuffi";
-import { type Specchio, acquaViva, nebbia } from "../soglia/comune/lago";
-import { alPiede, legno } from "../soglia/comune/natura";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { type Canneto, canneto, folto } from "../../attrezzi/mondo/canne";
+import { ciuffi } from "../../attrezzi/mondo/ciuffi";
+import { type Specchio, acquaViva, nebbia } from "../../attrezzi/mondo/lago";
+import { alPiede, legno } from "../../attrezzi/mondo/natura";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { conRiflesso } from "../vespro/comune/acqua";
 import { acquaVicina, fondoDelLago } from "../vespro/comune/base";
 import { palafitta, passerella } from "../vespro/comune/legni";

@@ -1,11 +1,11 @@
 // Il tempo brutto: il fronte che avanza, le cortine d'acqua lontane, la pioggia, la
 // saetta. Tutto dipende da `meteo` e dal tempo: stessa scena, stessa tempesta.
 
-import type { Fotogramma, Luce, Penna } from "../../../motore/contratti";
-import { contesto, pennino, tela } from "../../../motore/inchiostro";
-import { mescolaLuce } from "../../../motore/luci";
-import { type P, TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
-import { pennellata } from "../../../motore/pittura";
+import type { Fotogramma, Luce, Penna } from "../../motore/contratti";
+import { contesto, pennino, tela } from "../../motore/inchiostro";
+import { mescolaLuce } from "../../motore/luci";
+import { type P, TAU, clamp, dado, lerp, liscio, mix, rgba } from "../../motore/numeri";
+import { pennellata } from "../../motore/pittura";
 import { TAVOLOZZE } from "./tavolozza";
 import { tempoAria } from "./vento";
 

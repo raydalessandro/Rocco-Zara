@@ -95,6 +95,10 @@ npx tsx cartoni/cel/gira.ts --storia altro_film --episodio ep01-ep12 --monta --f
 npx tsx cartoni/film/unisci.ts --storia altro_film --uscita film.mp4
 ```
 
+**Gli attrezzi del disegno** sono in `cartoni/cel/attrezzi/`, e valgono per ogni storia: `mondo/` (i colori in ogni luce, cieli, prato, erba, canne, acqua,
+massi, alberi, vento, tempesta, fumo) e `corpo/` (la pelle sulle ossa, come nasce un arto). La vita dietro le scene si accende dando a `popolaCon`
+chi abita nei luoghi nuovi (`docs/VITA.md`).
+
 Il film più piccolo che c'è è `test/film_finto/` (una palla in un cortile): lo gira `test/cartoni.nuovo.test.ts` a ogni controllo, e da lì si può
 partire. `--controlla` stampa anche l'impronta di ogni scena: se prima e dopo una modifica al motore è la stessa, l'immagine è la stessa.
 
@@ -165,7 +169,7 @@ lontana sta dietro il corpo; disegnata davanti diventa un salsicciotto col capo 
 3. **Dove la spalla è dalla nostra parte** l'arto affiora dalla pelle senza contorno. Una sfumatura tra due colori diversi
    è una sbavatura: prima si sistema il colore sotto.
 
-Lo fanno `attacca` ed `esce` in `cartoni/cel/cast/lontra/attacchi.ts` (esempi: la lontra, la marmotta); chi ha il petto di un
+Lo fanno `attacca` ed `esce` in `cartoni/cel/attrezzi/corpo/attacchi.ts` (esempi: la lontra, la marmotta); chi ha il petto di un
 altro colore e niente spalle nella sagoma usa `spallaInVista` (esempio: `cast/orso/corpo.ts`). Un corpo nuovo si aggiunge a
 `cast/brenta/prova_attacchi.ts`, che mostra ognuno da quattro lati, e si guarda da vicino prima di consegnarlo.
 
@@ -188,7 +192,7 @@ primo film stavano lì, dove nessuno aveva guardato.
    tocchino terra; il resto lo vede solo chi guarda. Un disegno cambiato, anche da un file comune, fa cadere la firma: si riguarda e si
    rifirma. Rocco e Zara hanno i loro fogli e non chiedono la firma.
 
-Gli strumenti dei punti 2-4 sono in `cartoni/cel/cast/lontra/attacchi.ts`. In scena, chi si guarda a lungo tiene `testaYaw` entro 1.6: oltre,
+Gli strumenti dei punti 2-4 sono in `cartoni/cel/attrezzi/corpo/attacchi.ts`. In scena, chi si guarda a lungo tiene `testaYaw` entro 1.6: oltre,
 l'occhio è già nascosto ed è giusto così.
 
 ## Chi dipinge un luogo

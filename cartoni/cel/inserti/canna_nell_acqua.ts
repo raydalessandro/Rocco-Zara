@@ -1,5 +1,5 @@
 // Una canna da vicino, piantata nell'acqua (ep04 s02): il segno chiaro dov'era il pelo, e l'acqua che lo supera.
-import { TAVOLOZZE, tono } from "../luoghi/soglia/comune/tavolozza";
+import { TAVOLOZZE, tono } from "../attrezzi/mondo/tavolozza";
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
 import { type P, curva, mix, rgba } from "../motore/numeri";

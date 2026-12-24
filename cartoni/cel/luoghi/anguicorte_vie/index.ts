@@ -4,10 +4,10 @@
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { clamp } from "../../motore/numeri";
-import { nebbia } from "../soglia/comune/lago";
-import { profilo } from "../soglia/comune/natura";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { nebbia } from "../../attrezzi/mondo/lago";
+import { profilo } from "../../attrezzi/mondo/natura";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { INVERNO, distesa } from "../aperto/comune/distesa";
 import { NOBILE, type Segno, gelata, muraglia, palazzo, profiloDiCitta, selciato, soglia } from "../anguicorte/comune/citta";
 

@@ -3,7 +3,7 @@
 import type { Strato } from "../../../motore/contratti";
 import { contesto, tela } from "../../../motore/inchiostro";
 import { dado } from "../../../motore/numeri";
-import { nebbia } from "../../soglia/comune/lago";
+import { nebbia } from "../../../attrezzi/mondo/lago";
 import { conRiflesso } from "./acqua";
 import { colle } from "./colli";
 import { palafitta, passerella } from "./legni";

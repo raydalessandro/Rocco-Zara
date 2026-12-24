@@ -13,7 +13,7 @@ import { Forma, type Pezzo, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp } from "../../motore/numeri";
 import { affiora, cambio, daOcchio, velo } from "../../motore/passaggio";
 import { colori } from "./colori";
-import { type Striscia, Tubo, type Vista, ciuffo, dritto, pezzoNascente, sfera, strisce, vista, zona } from "./pelle";
+import { type Striscia, Tubo, type Vista, ciuffo, dritto, pezzoNascente, sfera, strisce, vista, zona } from "../../attrezzi/corpo/pelle";
 import type { PosaZara } from "./posa";
 import { type Zampa, scheletro } from "./scheletro";
 import { capo, testa } from "./testa";

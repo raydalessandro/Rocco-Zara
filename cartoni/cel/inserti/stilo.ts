@@ -2,7 +2,7 @@
 // destra. Alla scala 1 è lungo 230.
 import type { Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo, tratto } from "../motore/inchiostro";
-import { foglio } from "../luoghi/soglia/comune/girata";
+import { foglio } from "../attrezzi/mondo/girata";
 
 export interface DatiStilo {
   x: number;

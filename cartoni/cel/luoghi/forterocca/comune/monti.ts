@@ -4,11 +4,11 @@ import type { Luogo, NomeLuce, Strato } from "../../../motore/contratti";
 import { contesto, tela } from "../../../motore/inchiostro";
 import { type P, clamp, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { dipingiCielo, dipingiNuvole } from "../../soglia/comune/cieli";
-import { nebbia } from "../../soglia/comune/lago";
-import { foschia, profilo, sotto } from "../../soglia/comune/natura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { cieloVivo } from "../../soglia/comune/tempesta";
+import { dipingiCielo, dipingiNuvole } from "../../../attrezzi/mondo/cieli";
+import { nebbia } from "../../../attrezzi/mondo/lago";
+import { foschia, profilo, sotto } from "../../../attrezzi/mondo/natura";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { cieloVivo } from "../../../attrezzi/mondo/tempesta";
 import { luna } from "../../vespro/comune/acqua";
 
 type C = CanvasRenderingContext2D;

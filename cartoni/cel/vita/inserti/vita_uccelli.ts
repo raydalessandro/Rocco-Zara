@@ -1,10 +1,10 @@
 // Chi passa in cielo, lontano (docs/VITA.md): l'airone, a colpi d'ala lenti, o uno stormo di uccelli piccoli.
-import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
-import { tratto } from "../motore/inchiostro";
-import { TAU, dado } from "../motore/numeri";
-import { tempoAria } from "../luoghi/soglia/comune/vento";
-import type { Piume } from "../vita/forme";
-import { lontano } from "../vita/tinte";
+import type { Fotogramma, Inserto, Penna } from "../../motore/contratti";
+import { tratto } from "../../motore/inchiostro";
+import { TAU, dado } from "../../motore/numeri";
+import { tempoAria } from "../../attrezzi/mondo/vento";
+import type { Piume } from "../popola";
+import { lontano } from "../tinte";
 
 export interface DatiVitaUccelli {
   piume: Piume;

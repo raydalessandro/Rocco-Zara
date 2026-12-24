@@ -2,7 +2,7 @@
 
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { nebbia } from "../soglia/comune/lago";
+import { nebbia } from "../../attrezzi/mondo/lago";
 import { conRiflesso } from "../vespro/comune/acqua";
 import { fondoDelLago } from "../vespro/comune/base";
 import { colle } from "../vespro/comune/colli";

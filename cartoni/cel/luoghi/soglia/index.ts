@@ -6,12 +6,12 @@
 
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { ciuffi } from "./comune/ciuffi";
-import { dipingiCielo, dipingiNuvole } from "./comune/cieli";
+import { ciuffi } from "../../attrezzi/mondo/ciuffi";
+import { dipingiCielo, dipingiNuvole } from "../../attrezzi/mondo/cieli";
 import { dipingiLontano, lontanoVivo } from "./comune/lontano";
-import { alPiede, stendiErba, masso, sottoI } from "./comune/natura";
-import { type Verdi, colorePrato, prateria } from "./comune/prateria";
-import { aria, cieloVivo } from "./comune/tempesta";
+import { alPiede, stendiErba, masso, sottoI } from "../../attrezzi/mondo/natura";
+import { type Verdi, colorePrato, prateria } from "../../attrezzi/mondo/prateria";
+import { aria, cieloVivo } from "../../attrezzi/mondo/tempesta";
 
 const W = 3000;
 const H = 1700;

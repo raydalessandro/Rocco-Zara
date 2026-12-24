@@ -3,9 +3,9 @@
 import type { Fotogramma, NomeLuce, Penna } from "../../../motore/contratti";
 import { TAU, clamp, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import type { Quota } from "../../soglia/comune/natura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { tempoAria } from "../../soglia/comune/vento";
+import type { Quota } from "../../../attrezzi/mondo/natura";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { tempoAria } from "../../../attrezzi/mondo/vento";
 
 type C = CanvasRenderingContext2D;
 export function neve(c: C, luce: NomeLuce, o: { da: number; a: number; alto: Quota; fondo: number; seme: number }): void {

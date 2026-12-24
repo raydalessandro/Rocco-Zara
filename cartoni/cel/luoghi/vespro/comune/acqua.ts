@@ -5,8 +5,8 @@ import type { Fotogramma, Luogo, NomeLuce, Penna } from "../../../motore/contrat
 import { contesto, tela } from "../../../motore/inchiostro";
 import { TAU, clamp, dado, lerp, mix, rgba } from "../../../motore/numeri";
 import { type Sfumatura, pennellata, sfuma } from "../../../motore/pittura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { tempoAria } from "../../soglia/comune/vento";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { tempoAria } from "../../../attrezzi/mondo/vento";
 
 type C = CanvasRenderingContext2D;
 

@@ -4,11 +4,11 @@ import type { Fotogramma, Luogo, NomeLuce, Penna, Strato } from "../../../motore
 import { contesto, tela } from "../../../motore/inchiostro";
 import { clamp, dado, lerp, liscio, mix } from "../../../motore/numeri";
 import { pennellata, sfuma } from "../../../motore/pittura";
-import { dipingiCielo, dipingiNuvole } from "../../soglia/comune/cieli";
-import { type Specchio, acquaViva, nebbia } from "../../soglia/comune/lago";
-import type { Verdi } from "../../soglia/comune/prateria";
-import { cieloVivo } from "../../soglia/comune/tempesta";
-import { tono } from "../../soglia/comune/tavolozza";
+import { dipingiCielo, dipingiNuvole } from "../../../attrezzi/mondo/cieli";
+import { type Specchio, acquaViva, nebbia } from "../../../attrezzi/mondo/lago";
+import type { Verdi } from "../../../attrezzi/mondo/prateria";
+import { cieloVivo } from "../../../attrezzi/mondo/tempesta";
+import { tono } from "../../../attrezzi/mondo/tavolozza";
 import { P_LUNA, acquaVespro, luna, oro, sciaDiLuna } from "./acqua";
 import { type VistaLago, dipingiLago } from "./colli";
 

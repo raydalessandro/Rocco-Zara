@@ -6,7 +6,7 @@ import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostr
 import { type P, TAU, clamp, curva, lerp, palla, type Terna, terna } from "../../motore/numeri";
 import { affiora, cambio, passa, ternaNelSet, velo } from "../../motore/passaggio";
 import type { Colori } from "./colori";
-import { type Striscia, Toppa, ciuffo, dritto, pezzoNascente } from "./pelle";
+import { type Striscia, Toppa, ciuffo, dritto, pezzoNascente } from "../../attrezzi/corpo/pelle";
 import type { PosaZara } from "./posa";
 
 /** La grandezza della testa rispetto al corpo. */

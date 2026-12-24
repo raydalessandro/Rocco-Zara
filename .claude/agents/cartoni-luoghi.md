@@ -1,6 +1,6 @@
 ---
 name: cartoni-luoghi
-description: 'Dipinge i LUOGHI dei cartoni nuovi (strati, acqua, erba, meteo) e gli INSERTI (oggetti, effetti, primi piani di dettaglio). Scrive solo in cartoni/cel/luoghi/ e cartoni/cel/inserti/. Trigger: "serve la Soglia sotto la pioggia", "dipingi Rivalba", "la corda di Toraki da vicino", "i luoghi nuovi di ep05".'
+description: 'Dipinge i LUOGHI dei cartoni nuovi (strati, acqua, erba, meteo) e gli INSERTI (oggetti, effetti, primi piani di dettaglio). Scrive solo in cartoni/cel/luoghi/, cartoni/cel/inserti/ e cartoni/cel/attrezzi/mondo/. Trigger: "serve la Soglia sotto la pioggia", "dipingi Rivalba", "la corda di Toraki da vicino", "i luoghi nuovi di ep05".'
 ---
 
 # Luoghi — reparto dei cartoni

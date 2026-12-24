@@ -3,7 +3,7 @@
 // stanno SULLA pelle, quindi girano con la testa. (La testa di Zara ha la sua, in zara/testa.ts.)
 
 import { type P, type Terna, clamp, curva, lerp } from "../../motore/numeri";
-import { type Striscia, Toppa } from "../zara/pelle";
+import { type Striscia, Toppa } from "../../attrezzi/corpo/pelle";
 
 const G = Math.PI / 180;
 

@@ -1,9 +1,9 @@
-// cartoni/cel/luoghi/soglia/comune/figurina.ts — le cose che si muovono ma sono dipinte come i luoghi: si
+// cartoni/cel/attrezzi/mondo/figurina.ts — le cose che si muovono ma sono dipinte come i luoghi: si
 // dipingono una volta per luce, e poi si spostano, si girano e si ingrandiscono come una figurina.
 
-import type { NomeLuce } from "../../../motore/contratti";
-import { contesto, tela } from "../../../motore/inchiostro";
-import { TAU } from "../../../motore/numeri";
+import type { NomeLuce } from "../../motore/contratti";
+import { contesto, tela } from "../../motore/inchiostro";
+import { TAU } from "../../motore/numeri";
 
 type C = CanvasRenderingContext2D;
 const album = new Map<string, HTMLCanvasElement>();

@@ -1,5 +1,5 @@
 // Una tana che cede un angolo (ep04 p.4): la crepa, la terra che scivola giù, il mucchio che resta. `u`: 0…1.
-import { tono } from "../luoghi/soglia/comune/tavolozza";
+import { tono } from "../attrezzi/mondo/tavolozza";
 import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
 import { Forma, pezzo } from "../motore/inchiostro";
 import { type P, clamp, curva, dado, lerp, mix } from "../motore/numeri";

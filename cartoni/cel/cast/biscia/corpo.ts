@@ -3,8 +3,8 @@
 import type { Appoggio, Penna, PosaBase, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, lerp, mix, palla, terna } from "../../motore/numeri";
-import { voltaOcchio } from "../lontra/attacchi";
-import { Tubo, pezzoNascente, sfera, vista, zona } from "../zara/pelle";
+import { voltaOcchio } from "../../attrezzi/corpo/attacchi";
+import { Tubo, pezzoNascente, sfera, vista, zona } from "../../attrezzi/corpo/pelle";
 
 export interface PosaSerpe extends PosaBase {
   /** quanto alza la testa da terra, 0…1 (0.6) */

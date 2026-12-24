@@ -4,13 +4,13 @@
 import type { Luogo } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { dado, lerp } from "../../motore/numeri";
-import { ciuffi } from "../soglia/comune/ciuffi";
-import { dipingiCielo, dipingiNuvole } from "../soglia/comune/cieli";
+import { ciuffi } from "../../attrezzi/mondo/ciuffi";
+import { dipingiCielo, dipingiNuvole } from "../../attrezzi/mondo/cieli";
 import { dipingiLontano, lontanoVivo } from "../soglia/comune/lontano";
-import { alPiede, albero, bosco, stendiErba, masso, sottoI } from "../soglia/comune/natura";
-import { type Verdi, colorePrato, prateria } from "../soglia/comune/prateria";
-import { ERBA } from "../soglia/comune/suolo";
-import { aria, cieloVivo } from "../soglia/comune/tempesta";
+import { alPiede, albero, bosco, stendiErba, masso, sottoI } from "../../attrezzi/mondo/natura";
+import { type Verdi, colorePrato, prateria } from "../../attrezzi/mondo/prateria";
+import { ERBA } from "../../attrezzi/mondo/suolo";
+import { aria, cieloVivo } from "../../attrezzi/mondo/tempesta";
 
 const W = 5200;
 const H = 1900;

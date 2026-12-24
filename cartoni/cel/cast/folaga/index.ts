@@ -4,7 +4,7 @@
 import type { Penna, PosaBase, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, curva, lerp, palla, terna } from "../../motore/numeri";
-import { voltaOcchio } from "../lontra/attacchi";
+import { voltaOcchio } from "../../attrezzi/corpo/attacchi";
 
 export interface PosaFolaga extends PosaBase {
   /** il verso: collo teso, becco aperto, 0…1 */

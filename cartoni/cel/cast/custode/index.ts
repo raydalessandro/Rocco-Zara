@@ -7,8 +7,8 @@ import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp, mix, palla, terna } from "../../motore/numeri";
 import { Cranio } from "../lince/cranio";
-import { voltaOcchio } from "../lontra/attacchi";
-import { Tubo, sfera, vista, zona } from "../zara/pelle";
+import { voltaOcchio } from "../../attrezzi/corpo/attacchi";
+import { Tubo, sfera, vista, zona } from "../../attrezzi/corpo/pelle";
 import { piede } from "../zara/scheletro";
 import type { PosaCustode } from "./posa";
 

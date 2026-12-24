@@ -10,7 +10,7 @@ import type { Cosa } from "../../motore/contratti";
 import { type P, TAU, clamp, lerp, liscio } from "../../motore/numeri";
 import { RIPOSO, traMani } from "../../cast/lontra/gesti";
 import type { PosaLontra, Punto } from "../../cast/lontra/posa";
-import { vista } from "../../cast/zara/pelle";
+import { vista } from "../../attrezzi/corpo/pelle";
 
 /** Mezza lunghezza, e dove sta chi voga: spazio della barca (x di lato, y in giù dal pelo dell'acqua, z verso prua). */
 export const MEZZA = 760;

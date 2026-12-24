@@ -8,7 +8,7 @@ import { serpe } from "../biscia/corpo";
 import { cornoLiscio } from "../bufalo/index";
 import { type Banco, type RazzaZoccoli, falcata, zoccoli } from "../montanaro/corpo";
 import type { PosaZoccoli } from "../montanaro/posa";
-import { sfera } from "../zara/pelle";
+import { sfera } from "../../attrezzi/corpo/pelle";
 
 export interface PosaBue extends PosaZoccoli {
   giogo?: number;

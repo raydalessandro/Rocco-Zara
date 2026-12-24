@@ -1,6 +1,6 @@
 // I ciuffi sfocati davanti all'obiettivo.
-import { contesto, tela } from "../../../motore/inchiostro";
-import { dado, mix } from "../../../motore/numeri";
+import { contesto, tela } from "../../motore/inchiostro";
+import { dado, mix } from "../../motore/numeri";
 
 export function ciuffi(verdi: readonly [string, string, string], seme = 8): () => HTMLCanvasElement {
   return () => {

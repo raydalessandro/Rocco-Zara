@@ -5,9 +5,9 @@
 import type { Fotogramma, Luogo, Penna } from "../../../motore/contratti";
 import { contesto, tela } from "../../../motore/inchiostro";
 import { clamp, dado, lerp } from "../../../motore/numeri";
-import { nebbia } from "../../soglia/comune/lago";
-import { aria } from "../../soglia/comune/tempesta";
-import { tempoAria } from "../../soglia/comune/vento";
+import { nebbia } from "../../../attrezzi/mondo/lago";
+import { aria } from "../../../attrezzi/mondo/tempesta";
+import { tempoAria } from "../../../attrezzi/mondo/vento";
 import { massoTondo } from "../../vespro/comune/sassi";
 import type { Citta } from "./citta";
 import { acquaDiConca, dietroLaConca, ghiaccio, specchio } from "./conche";

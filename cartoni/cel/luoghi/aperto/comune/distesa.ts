@@ -5,13 +5,13 @@ import type { Fotogramma, NomeLuce, Penna, Strato } from "../../../motore/contra
 import { contesto, tela } from "../../../motore/inchiostro";
 import { type P, clamp, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import { dipingiCielo, dipingiNuvole } from "../../soglia/comune/cieli";
-import { nebbia } from "../../soglia/comune/lago";
+import { dipingiCielo, dipingiNuvole } from "../../../attrezzi/mondo/cieli";
+import { nebbia } from "../../../attrezzi/mondo/lago";
 import { mandrie, ombreDiNuvole } from "../../soglia/comune/lontano";
-import { type Quota, foschia, sotto } from "../../soglia/comune/natura";
-import type { Verdi } from "../../soglia/comune/prateria";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { cieloVivo } from "../../soglia/comune/tempesta";
+import { type Quota, foschia, sotto } from "../../../attrezzi/mondo/natura";
+import type { Verdi } from "../../../attrezzi/mondo/prateria";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { cieloVivo } from "../../../attrezzi/mondo/tempesta";
 import { luna } from "../../vespro/comune/acqua";
 
 type C = CanvasRenderingContext2D;

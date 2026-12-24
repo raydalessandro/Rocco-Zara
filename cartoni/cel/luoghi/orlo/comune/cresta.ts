@@ -4,8 +4,8 @@ import type { NomeLuce } from "../../../motore/contratti";
 import { pennino } from "../../../motore/inchiostro";
 import { clamp, curva, dado, lerp, mix } from "../../../motore/numeri";
 import { pennellata } from "../../../motore/pittura";
-import type { Quota } from "../../soglia/comune/natura";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
+import type { Quota } from "../../../attrezzi/mondo/natura";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
 
 type C = CanvasRenderingContext2D;
 export interface Roccia {

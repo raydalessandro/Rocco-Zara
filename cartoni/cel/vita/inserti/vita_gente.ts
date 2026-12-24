@@ -1,8 +1,8 @@
 // Chi va e viene per le passerelle, lontano (docs/VITA.md): linci e lontre, a quattro zampe, senza vestiti.
-import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
-import { tratto } from "../motore/inchiostro";
-import type { Forma } from "../vita/forme";
-import { lontano } from "../vita/tinte";
+import type { Fotogramma, Inserto, Penna } from "../../motore/contratti";
+import { tratto } from "../../motore/inchiostro";
+import type { Forma } from "../popola";
+import { lontano } from "../tinte";
 
 export interface DatiVitaGente {
   forma: Forma;

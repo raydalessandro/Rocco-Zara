@@ -4,10 +4,10 @@
 import type { Fotogramma, Luogo, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
 import { type P, clamp, dado, lerp, mix } from "../../motore/numeri";
-import { foschia } from "../soglia/comune/natura";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
-import { tempoAria } from "../soglia/comune/vento";
+import { foschia } from "../../attrezzi/mondo/natura";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
+import { tempoAria } from "../../attrezzi/mondo/vento";
 import { stendiAcqua } from "../vespro/comune/acqua";
 import { PRIMAVERA, distesa, riga, verde } from "../aperto/comune/distesa";
 

@@ -1,8 +1,8 @@
 // Le foglie d'autunno che scendono piano, dietro alle figure (docs/VITA.md). Con più vento vanno di lato.
-import type { Fotogramma, Inserto, Penna } from "../motore/contratti";
-import { TAU, dado } from "../motore/numeri";
-import { tempoAria } from "../luoghi/soglia/comune/vento";
-import { lontano } from "../vita/tinte";
+import type { Fotogramma, Inserto, Penna } from "../../motore/contratti";
+import { TAU, dado } from "../../motore/numeri";
+import { tempoAria } from "../../attrezzi/mondo/vento";
+import { lontano } from "../tinte";
 
 export interface DatiVitaFoglie {
   /** quante se ne vedono, più o meno, in un campo largo */

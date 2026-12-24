@@ -1,7 +1,7 @@
 // L'acqua che si muove: increspature, luccichii di sole, cerchi di pioggia, nebbia bassa.
 
-import type { Fotogramma, Penna } from "../../../motore/contratti";
-import { type P, TAU, clamp, dado, lerp, rgba } from "../../../motore/numeri";
+import type { Fotogramma, Penna } from "../../motore/contratti";
+import { type P, TAU, clamp, dado, lerp, rgba } from "../../motore/numeri";
 import { TAVOLOZZE } from "./tavolozza";
 import { tempoAria } from "./vento";
 

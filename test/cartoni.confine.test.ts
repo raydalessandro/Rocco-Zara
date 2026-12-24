@@ -13,14 +13,17 @@ const leggi = (f: string) => readFileSync(join(RADICE, f), "utf8");
 const elenco = (d: string) => readdirSync(join(RADICE, d));
 
 /** Le cartelle che un altro film prenderebbe così come sono. */
-const MOTORE = ["cartoni/cel/motore", "cartoni/cel/recitazione", "cartoni/cel/inquadrature", "cartoni/cel/set", "cartoni/motore", "cartoni/audio"];
+const MOTORE = ["cartoni/cel/motore", "cartoni/cel/recitazione", "cartoni/cel/inquadrature", "cartoni/cel/set", "cartoni/cel/vita", "cartoni/cel/vita/inserti", "cartoni/cel/attrezzi/mondo", "cartoni/cel/attrezzi/corpo", "cartoni/motore", "cartoni/audio"];
 /** Gli attrezzi che girano, suonano e montano: anche loro sanno del film solo quello che dice film/film.ts. */
 const ATTREZZI = ["cel/gira", "cel/officina", "render/storia", "render/suona", "render/nuovo", "render/narra", "render/monta", "film/unisci", "film/coda"].map((f) => `cartoni/${f}.ts`);
 /** File che stanno lì ma sono di questa storia: a un altro film ne servono altri. */
-const DELLA_STORIA = new Set(["cartoni/audio/temi.ts"]);
+const DELLA_STORIA = new Set(["audio/temi", "cel/inquadrature/teste", "cel/vita/index", "cel/vita/abitanti", "cel/vita/forme", "cel/vita/prova"].map((f) => `cartoni/${f}.ts`));
 
 /** Il campionario dei rumori: «zampa» o «folaga» lì sono suoni, non personaggi. */
 const RUMORI = "cartoni/audio/effetti.ts";
+
+/** Parole comuni che sono anche il nome di un oggetto: qui dicono un modo di passare e una forma d'erba. */
+const OMONIMI: Record<string, readonly string[]> = { "cartoni/cel/vita/popola.ts": ["barca"], "cartoni/cel/attrezzi/mondo/erba.ts": ["ramo"] };
 
 const file = [...ATTREZZI, ...MOTORE.flatMap((d) => elenco(d).filter((f) => f.endsWith(".ts")).map((f) => `${d}/${f}`))].filter((f) => !DELLA_STORIA.has(f));
 const nomi = ["cast", "luoghi", "inserti"].flatMap((d) => elenco(`cartoni/cel/${d}`)).map((n) => n.replace(/\.ts$/, ""));
@@ -42,7 +45,7 @@ describe("cartoni — il confine tra il motore e la storia", () => {
     const trovati = file.filter((f) => f !== RUMORI).flatMap((f) => {
       const codice = leggi(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
       const scritte = [...codice.matchAll(/(["'`])((?:\\.|(?!\1).)*)\1/g)].map((m) => m[2]);
-      return scritte.filter((s) => nomi.includes(s) || /^ep\d\d$/.test(s) || s.startsWith("saga/")).map((s) => `${f}: «${s}»`);
+      return scritte.filter((s) => (nomi.includes(s) && !OMONIMI[f]?.includes(s)) || /^ep\d\d$/.test(s) || s.startsWith("saga/")).map((s) => `${f}: «${s}»`);
     });
     expect(trovati).toEqual([]);
   });

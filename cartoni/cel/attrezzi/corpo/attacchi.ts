@@ -1,4 +1,4 @@
-// cartoni/cel/cast/lontra/attacchi.ts — come un arto nasce dal tronco. Vale per ogni corpo, anche i prossimi.
+// cartoni/cel/attrezzi/corpo/attacchi.ts — come un arto nasce dal tronco. Vale per ogni corpo, anche i prossimi.
 //
 // Il difetto da non rifare: un braccio disegnato tutto intero sopra il petto. La spalla lontana sta
 // DIETRO il corpo, e se la si disegna davanti si vede un salsicciotto col capo tondo, appoggiato lì.
@@ -10,7 +10,7 @@
 import type { Penna } from "../../motore/contratti";
 import { Forma, type Pezzo, pezzo } from "../../motore/inchiostro";
 import { type P, clamp, lerp } from "../../motore/numeri";
-import { type Vista, pezzoNascente, servizio } from "../zara/pelle";
+import { type Vista, pezzoNascente, servizio } from "./pelle";
 
 /** Quanto sporge dal tronco una sfera dell'arto: 0 è dentro o dietro, 1 è tutta fuori. `sopra`: ha il tronco sotto di sé. */
 function sporge(V: Vista, tronco: readonly (readonly number[])[], q: P): { e: number; sopra: boolean } {

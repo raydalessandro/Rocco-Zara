@@ -5,8 +5,8 @@ import type { Fotogramma, Luogo, NomeLuce, Penna } from "../../motore/contratti"
 import { contesto, tela } from "../../motore/inchiostro";
 import { type P, clamp, curva, dado, liscio, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
-import { tono } from "../soglia/comune/tavolozza";
-import { aria } from "../soglia/comune/tempesta";
+import { tono } from "../../attrezzi/mondo/tavolozza";
+import { aria } from "../../attrezzi/mondo/tempesta";
 import { GRIGIA, gelata, selciato } from "../anguicorte/comune/citta";
 
 const W = 4600;

@@ -5,12 +5,12 @@ import type { Fotogramma, Luogo, NomeLuce, Penna, Strato } from "../../../motore
 import { contesto, tela } from "../../../motore/inchiostro";
 import { clamp, dado, lerp, liscio, mix, rgba } from "../../../motore/numeri";
 import { pennellata, sfuma } from "../../../motore/pittura";
-import { nebbia } from "../../soglia/comune/lago";
-import { profilo } from "../../soglia/comune/natura";
-import { NEVE } from "../../soglia/comune/suolo";
-import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
-import { aria } from "../../soglia/comune/tempesta";
-import { tempoAria } from "../../soglia/comune/vento";
+import { nebbia } from "../../../attrezzi/mondo/lago";
+import { profilo } from "../../../attrezzi/mondo/natura";
+import { NEVE } from "../../../attrezzi/mondo/suolo";
+import { TAVOLOZZE, tono } from "../../../attrezzi/mondo/tavolozza";
+import { aria } from "../../../attrezzi/mondo/tempesta";
+import { tempoAria } from "../../../attrezzi/mondo/vento";
 import { palo } from "../../vespro/comune/legni";
 import { massoTondo } from "../../vespro/comune/sassi";
 import { rotolo } from "../../forterocca/comune/banchi";

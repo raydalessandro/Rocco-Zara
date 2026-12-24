@@ -1,3 +1,4 @@
+import { dipingiCielo } from "../../../../../cartoni/cel/attrezzi/mondo/cieli";
 import type { Luogo } from "../../../../../cartoni/cel/motore/contratti";
 import { contesto, tela } from "../../../../../cartoni/cel/motore/inchiostro";
 
@@ -17,7 +18,7 @@ export const luogo: Luogo = {
   terra: () => 1190,
   suolo: { tipo: "erba" },
   strati: [
-    { id: "cielo", p: 0.1, dipingi: tinta("#bcd9e6", 0) },
+    { id: "cielo", p: 0.1, dipingi: (luce) => dipingiCielo(luce, { w: W, h: H, or: 1140 }) },
     { id: "prato", p: 1, dipingi: tinta("#8aa857", 1140) },
   ],
 };
