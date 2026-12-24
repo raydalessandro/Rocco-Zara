@@ -34,21 +34,23 @@ function attori(i: Istante): Attore[] {
     for (let q = 0; q < t; q += PASSO) {
       const orlo = MOLO.da + Math.max(1, Math.round(fatti(q, i.durata) * 15) - 6) * CAMPATA - 130;
       if (x > orlo) verso = -1;
-      if (x < 1000) verso = 1;
+      if (x < 820) verso = 1;
       gira = clamp(gira + verso * PASSO * 5, -1, 1);
       x += v * gira * PASSO;
       strada += v * Math.abs(gira) * PASSO;
     }
-    return { x, yaw: 1.3 * gira, testaYaw: 1.25 * gira, passo: (strada / Math.sin(1.3) / falcata) * Math.PI * 2 + 0.001, ampiezza: 1 };
+    // si gira con un saltello: le zampe non strisciano
+    const salto = 1 - gira * gira;
+    return { x, su: 44 * salto, posa: { yaw: 1.3 * gira, testaYaw: 1.25 * gira, passo: (strada / Math.sin(1.3) / falcata) * Math.PI * 2 + 0.001, ampiezza: 1 } };
   };
   const [a, b, c, e] = [corre(430, 100, FALCATA_GIURATO), corre(500, 340, FALCATA_GIURATO), corre(250, 220, FALCATA_RICCIO), corre(280, 20, FALCATA_RICCIO)];
   const grida = t > alla(i, "Fermo il grosso") - 1.2 && t < alla(i, "Leghiamo noi") + 2;
   return [
-    muto(i, a.x, 1234, { seme: 1, ...a }),
-    muto(i, b.x, 1246, { seme: 2, ...b }),
+    muto(i, a.x, 1234 - a.su, { seme: 1, ...a.posa }, { appoggia: a.su < 1 }),
+    muto(i, b.x, 1246 - b.su, { seme: 2, ...b.posa }, { appoggia: b.su < 1 }),
     capocorda(i, 1420, 1300, { ritta: 1, yaw: grida ? 0.7 : 0.2, testaYaw: grida ? 0.75 : 0.9 * Math.sin(t * 1.9), testaPitch: grida ? -0.2 : 0 }),
-    riccio(i, c.x, 1276, { seme: 3, corda: 1, ...c }),
-    riccio(i, e.x, 1290, { seme: 5, ...e }),
+    riccio(i, c.x, 1276 - c.su, { seme: 3, corda: 1, ...c.posa }, { appoggia: c.su < 1 }),
+    riccio(i, e.x, 1290 - e.su, { seme: 5, ...e.posa }, { appoggia: e.su < 1 }),
     rocco(i, R.x + 60 * (1 - arriva), R.y, { ...TIENE, collo: lerp(-8, TIENE.collo, arriva), chiuso: 0.25 * g, fiato: 0, resp: 0.5 * Math.sin(t * 1.1) }),
   ];
 }

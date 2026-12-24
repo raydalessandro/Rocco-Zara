@@ -29,7 +29,8 @@ cammina segue il bordo già costruito. I rumori sono in `suoni` di ogni scena e 
 ## Secondo giro, dopo la critica (nel codice, si vede nella rigenerazione unica)
 
 - **Sul molo** Rocco poggia a `SUL_MOLO` (`cel/comune.ts`): le assi sono profonde 86 px, più in basso le zampe davanti escono dal bordo.
-- **s03**: la fila e Zara più larghe, nessun muso addosso a un altro. **s12**: i tre tengono il palo dall'altra parte, il corno arriva al palo.
+- **s03**: la fila più larga, e una schiena sola davanti al tasso (due incrociate parevano un capriolo con due teste). **s12**: i tre tengono il palo dall'altra parte, il corno arriva al palo.
+- **s20**: chi corre si gira con un saltello, così le zampe non strisciano. In s16 lo stacco cade mentre Zara si siede.
 - **s15, s16**: Rocco più a destra, il corno non tocca il bordo; s15 ha due inquadrature; in s16 Zara entra da fuori, lungo la banchina, e
   passa dietro di lui (prima camminava sull'acqua, già in quadro durante la dissolvenza).
 - **s22**: la nocca con gli occhi di Rocco in quadro. **s26**: Zara non tiene più gli occhi socchiusi.
