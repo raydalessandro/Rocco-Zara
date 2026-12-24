@@ -10,7 +10,7 @@ import { POSE, colPunto, fermo } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import type { PosaZara } from "../../../cel/cast/zara/posa";
 import { BRECCIA, INCASTRO } from "../../../cel/luoghi/argine";
-import type { Attore, Istante, Luce, PosaBase, Regia } from "../../../cel/motore/contratti";
+import type { Attore, Istante, PosaBase, Regia } from "../../../cel/motore/contratti";
 import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { quando } from "../../../cel/recitazione/index";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
@@ -19,14 +19,12 @@ import { alPasso, va } from "../../ep03/cel/comune";
 export { alPasso, va };
 
 // ------------------------------------------------------------------- luci --
-/** L'alone del sole sta sopra alle figure: a piena forza sbiadisce chi ci sta sotto. */
-const alonePiano = (l: Luce): Luce => ({ ...l, alone: { ...l.alone, forza: 0.4 * l.alone.forza } });
 /**
  * Fondale e luce di una scena, dalla mappa dei colori del film (docs/COLORI_FILM.md). `cielo`: la versione dipinta.
  * Le zampe le posa il motore (docs/PESO.md).
  */
 export const colori = (ep: string, cielo: number) => (scena: string) =>
-  ({ fondale: fondaleFilm(ep, scena), luce: (i: Istante) => alonePiano(luceFilm(ep, scena, i.t / i.durata)), cielo, peso: true, terreno: true }) satisfies Partial<Regia>;
+  ({ fondale: fondaleFilm(ep, scena), luce: (i: Istante) => luceFilm(ep, scena, i.t / i.durata), cielo, peso: true, terreno: true }) satisfies Partial<Regia>;
 export const FILM = colori("ep07", 4);
 
 // --------------------------------------------------------------- le parole --
