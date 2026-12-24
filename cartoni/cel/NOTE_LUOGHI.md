@@ -130,7 +130,7 @@ Si mettono tra le `cose` dell'inquadratura. Dove non è detto altro `(x, y)` è 
 * `mucchio {x, y, quante, s}`: `y` è la terra. Il pezzo dopo la virgola fa scendere la prossima pietra al suo posto.
 * `fascia {x, y, s, posa}`: su `PIANO.fascia` di `pietre_incise_lastra`.
 * `nodo_vecchio {x, y, s, sciolto, corda}`: su `PIANO.nodo`. `corda` da 0 a 1 in cinque o sei secondi: prima arriva la
-  corda da sinistra, poi tre giri, poi stringe.
+  corda da sinistra, poi due giri che passano davanti e dietro, poi il capo di traverso, poi stringe.
 
 **Ep06**
 
