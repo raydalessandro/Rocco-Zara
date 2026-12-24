@@ -45,7 +45,7 @@ function rocco(pn: Penna, posto: Posto, posa: PosaRocco): void {
     const g = R.zampe?.[o.zampa];
     if (g && modo !== "piena") schiuma(pn, S, g.dietro, corrente, t);
     fuoriDallAcqua(pn, g, () => zampa(pn, S, o, con(G?.zampa(o)), modo));
-    if (g && modo !== "inchiostro") schiuma(pn, S, g.davanti, corrente, t);
+    if (g && modo !== "inchiostro" && modo !== "contorno") schiuma(pn, S, g.davanti, corrente, t);
   };
   if (R.tutto) schiuma(pn, S, R.tutto.dietro, corrente, t);
   fuoriDallAcqua(pn, R.tutto, () => {
@@ -53,7 +53,7 @@ function rocco(pn: Penna, posto: Posto, posa: PosaRocco): void {
     if (K.dietro) coda(pn, S, C, t, vento);
     for (const o of S.ossa) if (davanti(o) < 1) gamba(pn, o, "lontana");
     // l'attacco senza cucitura: prima l'inchiostro dietro al tronco, poi la zampa piena davanti
-    for (const o of vicine) velo(pn, davanti(o), (pn) => gamba(pn, o, "inchiostro"));
+    for (const o of vicine) velo(pn, davanti(o), (su) => gamba(su, o, su === pn ? "inchiostro" : "contorno"));
     tronco(pn, S, con(G?.tronco), resp, bagnato);
     for (const o of vicine) velo(pn, davanti(o), (pn) => gamba(pn, o, "piena"));
     velo(pn, K.sopra, (pn) => coda(pn, S, C, t, vento));

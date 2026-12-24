@@ -7,7 +7,7 @@ import { type Colori, INK, OMBRA, PIEGA } from "./colori";
 import type { Osso, Scheletro } from "./scheletro";
 import { tra3 } from "./scheletro";
 
-export type Modo = "piena" | "lontana" | "inchiostro";
+export type Modo = "piena" | "lontana" | "inchiostro" | "contorno";
 
 // ------------------------------------------------------------------- zampe --
 /** Una zampa «una taglia in più»: colonna, polso largo, piede a tre dita. */
@@ -24,12 +24,17 @@ export function zampa(pn: Penna, S: Scheletro, o: Osso, C: Colori, modo: Modo): 
   F.gusci([caviglia, suola]);
   const dita = [-36, 0, 36].map((dx) => ({ dx, p: [dx, -29, 48 - Math.abs(dx) * 0.42] }));
   for (const d of dita) F.gusci([suola, b(o.piede(d.p), 30 * largo)]);
-  if (modo === "inchiostro") {
+  if (modo === "inchiostro" || modo === "contorno") {
     c.save();
     c.lineJoin = "round";
     c.strokeStyle = INK;
     c.lineWidth = w * 2;
     c.stroke(F.p);
+    // mentre la zampa passa di qua è un velo: i giri dell'inchiostro dentro la sagoma si vedrebbero come una rete
+    if (modo === "contorno") {
+      c.globalCompositeOperation = "destination-out";
+      c.fill(F.p);
+    }
     c.restore();
     return;
   }

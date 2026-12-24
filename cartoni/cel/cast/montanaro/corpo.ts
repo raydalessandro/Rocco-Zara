@@ -150,19 +150,12 @@ export function appoggiZoccoli({ x, y, s }: Posto, posa: PosaZoccoli, K: RazzaZo
   return out;
 }
 
-export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: RazzaZoccoli): void {
-  const { c, w } = pn;
-  const { yaw = 0.7, testaYaw = yaw * 0.9, testaPitch = 0, testaRoll = 0, chiuso = 0, gx = 0, gy = 0, orecchie = [0, 0], passo = 0, ampiezza = 1, collo = 0, accucciato = 0, spinge = 0, bocca = 0, triste = 0, rabbia = 0, sorpresa = 0, felice = 0, sorriso = 0, bagnato = 0, inchino = 0, resp = Math.sin(t * 2) } = posa;
+/** Il tronco e il collo, un tubo solo: le palle dalla groppa alla nuca, e come il corpo porta le altre cose. */
+function busto(posa: PosaZoccoli, K: RazzaZoccoli, t: number) {
+  const { passo = 0, ampiezza = 1, collo = 0, accucciato = 0, spinge = 0, inchino = 0, resp = Math.sin(t * 2) } = posa;
   const china = (posa.china ?? 0) - 0.16 * spinge + 0.24 * inchino;
   const cammina = passo ? ampiezza * (1 - accucciato) : 0;
-  const bagna = (k: string) => mix(k, "#3f352c", 0.3 * bagnato);
-  const pelo = bagna(K.pelo);
-  const calze = bagna(K.calze);
-  const { occhio: set } = posa;
-  const V = vista(x, y, s, yaw, set);
-  const G = K.gamba;
-  const L = K.lungo;
-  const g = K.grosso;
+  const [G, L, g] = [K.gamba, K.lungo, K.grosso];
   const giu = accucciato * (G - 26 * g);
   const mola = cammina * Math.sin(2 * passo) * 2.2 - giu + spinge * -10;
   const [ca, sa] = [Math.cos(china), Math.sin(china)];
@@ -170,8 +163,6 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
     const [dy, dz] = [p[1] + G, p[2]];
     return [p[0], -G - mola + dy * ca + dz * sa, dz * ca - dy * sa, ...p.slice(3)];
   };
-
-  // ---- il tronco e il collo, un tubo solo
   const Y = -G - 14 * g;
   const gar = K.garrese ?? 0;
   const base = [0, Y - 14 * g - gar, 1.02 * L] as const;
@@ -181,6 +172,43 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
   const N1 = [0, base[1] - Math.cos(via) * K.collo * 0.5, base[2] + Math.sin(via) * K.collo * 0.5];
   const N2 = [0, N1[1] - Math.cos(via2) * K.collo * 0.5, N1[2] + Math.sin(via2) * K.collo * 0.5];
   const T = [[0, Y, -1.33 * L, 28 * g], [0, Y - 3, -0.9 * L, 36 * g], [0, Y + 5 * g, -0.12 * L, 37 * g + resp * 0.6], [0, Y + 3 * g - gar, 0.6 * L, 39 * g + gar * 0.35], [...base, 31 * g * K.colloGrosso], [...N1, 23 * g * K.colloGrosso], [...N2, 19 * g * K.colloGrosso]].map(R);
+  return { china, cammina, giu, mola, abbassa, R, Y, T };
+}
+/** Dove comincia una zampa, nel tronco. */
+const attacco = (K: RazzaZoccoli, Y: number, dav: boolean, d: number): P => (dav ? [d * 19 * K.grosso, Y + 16 * K.grosso, 0.72 * K.lungo] : [d * 21 * K.grosso, Y + 10 * K.grosso, -1.0 * K.lungo]);
+/** Il corpo a catene di palle [x, y, z, raggio], per chi ne vuole l'ombra: il tronco, la testa col muso, le quattro zampe. */
+export function ossaZoccoli(posa: PosaZoccoli, K: RazzaZoccoli, t: number): number[][][] {
+  const { R, Y, T } = busto(posa, K, t);
+  const g = K.grosso;
+  const nuca = T[6];
+  const a = (posa.testaYaw ?? posa.yaw ?? 0) - (posa.yaw ?? 0);
+  const avanti = (l: number, giu: number, r: number) => [nuca[0] + Math.sin(a) * l * K.testa, nuca[1] + giu * K.testa, nuca[2] + Math.cos(a) * l * K.testa, r * K.testa];
+  const giu = 34 * Math.sin(0.4 + (posa.testaPitch ?? 0));
+  const posate = dovePosa(posa, K);
+  return [
+    T,
+    [avanti(10, -8, 24), avanti(38, giu, 15)],
+    ...ZAMPE.map(([dav, d], n) => {
+      const A = R(attacco(K, Y, dav, d));
+      const F = posate[n];
+      return [[...A, 24 * g], [...F.map((v, j) => lerp(A[j], v, 0.5)), 13 * g], [...F, 8.4 * K.zampa]];
+    }),
+  ];
+}
+export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: RazzaZoccoli): void {
+  const { c, w } = pn;
+  const { yaw = 0.7, testaYaw = yaw * 0.9, testaPitch = 0, testaRoll = 0, chiuso = 0, gx = 0, gy = 0, orecchie = [0, 0], passo = 0, ampiezza = 1, collo = 0, accucciato = 0, spinge = 0, bocca = 0, triste = 0, rabbia = 0, sorpresa = 0, felice = 0, sorriso = 0, bagnato = 0, inchino = 0, resp = Math.sin(t * 2) } = posa;
+  const { china, cammina, giu, mola, abbassa, R, Y, T } = busto(posa, K, t);
+  const bagna = (k: string) => mix(k, "#3f352c", 0.3 * bagnato);
+  const pelo = bagna(K.pelo);
+  const calze = bagna(K.calze);
+  const { occhio: set } = posa;
+  const V = vista(x, y, s, yaw, set);
+  const G = K.gamba;
+  const L = K.lungo;
+  const g = K.grosso;
+
+  // ---- il tronco e il collo
   const CORPO = new Tubo(T, [0, -1, 0]);
   const col: Pezzo = { base: pelo, w, ink: K.ink, ombra: "rgb(188,164,164)", luce: [9 * s, -10 * s] };
   const pezzi: Banco["pezzi"] = [];
@@ -208,7 +236,7 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
   const fine = K.zampa;
   const posate = dovePosa(posa, K);
   for (const [n, [dav, d]] of ZAMPE.entries()) {
-      const A = R(dav ? [d * 19 * g, Y + 16 * g, 0.72 * L] : [d * 21 * g, Y + 10 * g, -1.0 * L]);
+      const A = R(attacco(K, Y, dav, d));
       let F = posate[n];
       const alto = dav && d === vicina ? clamp(posa.zoccoloSu ?? (posa.zoccoloA ? 1 : 0)) : 0;
       let meta: P | undefined = posa.zoccoloA;
@@ -375,7 +403,8 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
     const so = sorriso - 0.7 * triste;
     for (const d of !set && Math.abs(diLato) > 0.85 ? [-lon] : [-1, 1]) tratto(pn.c, [[0, 20, mz + 19], [d * 8, 24, mz + 12], [d * mx, 21 - so * 5, mz - 4], [d * mx * 1.08, 18 - so * 9, mz - 14]].map(pro), w * 1.1 * (set && d === lon ? 1 - affiora(Math.abs(diLato), 0.7, 0.92) : 1), K.ink, [0.7, 0.1]);
   };
-  const barbaDavanti = passa(cambio(guarda, -0.35, -0.15, -0.25, set));
+  // sul set la barba pende sempre da dietro il mento: davanti al muso, di fronte e di tre quarti, pare un secondo naso
+  const barbaDavanti = passa(set ? 0 : guarda >= -0.25 ? 1 : 0);
   // sul set corno e orecchio di un lato passano davanti alla testa insieme; nelle scene di sempre ognuno ha la sua soglia
   const lati = [lon, -lon].map((d) => {
     const v = vede([d, 0, -0.3]);

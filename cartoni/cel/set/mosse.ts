@@ -23,7 +23,7 @@ export interface Soggetto {
   /** dove guarda (radianti, nel mondo) */
   yaw: number;
 }
-const TESTE = { rocco: { su: 615, testa: 430, avanti: 215 }, zara: { su: 426, testa: 230, avanti: 20 } } as const;
+const TESTE = { rocco: { su: 615, testa: 430, avanti: 215 }, zara: { su: 426, testa: 230, avanti: 20 }, bufalo: { su: 560, testa: 215, avanti: 330 }, mastino: { su: 560, testa: 300, avanti: 400 } } as const;
 /** La testa di chi poggia in [x, z], alto `quota`, col corpo girato di `corpo` e il muso verso `yaw`. */
 export function soggetto(chi: keyof typeof TESTE, [x, z]: P, { quota = 0, corpo = 0, yaw, giu = 0 }: { quota?: number; corpo?: number; yaw?: number; giu?: number } = {}): Soggetto {
   const t = TESTE[chi];

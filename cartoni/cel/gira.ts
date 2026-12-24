@@ -20,6 +20,7 @@
 //   --lavoratori 3          quante scene insieme (se non si dice: una per processore)
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --zampe [--scena s25]    non gira niente: dice quali zampe scivolano, e quanto (con --peso: dopo la correzione)
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --sonde [--scena s14]    non gira niente: dice dove una figura salta da un disegno all'altro, e le zampe che scivolano di più
+//   npx tsx cartoni/cel/gira.ts --episodio ep09 --scena s16 --dipinte   la versione a strati, anche se c'è quella sul set (episodi/<id>/volume/)
 //   npx tsx cartoni/cel/gira.ts --prova cartoni/cel/cast/zara/prova.ts   una pagina di prova (con --foglio, --fermo…)
 //
 // Come funziona: la regia della scena (episodi/<id>/cel/<scena>.ts) si valuta qui e
@@ -96,7 +97,11 @@ async function episodio(id: string): Promise<{ tutte: Scena[]; diverse: Set<stri
   return { tutte, diverse: new Set(tutte.filter((s) => daSolo.get(s.id) !== JSON.stringify(s)).map((s) => s.id)), tagliata: tutte.length < epV.inquadrature.length };
 }
 
-const fileRegia = (ep: string, scena: string) => join(RADICE, "cartoni/episodi", ep, "cel", `${scena}.ts`);
+/** La regia di una scena: quella sul set (volume/), se c'è; se no, o con --dipinte, quella a strati (cel/). */
+const fileRegia = (ep: string, scena: string): string => {
+  const dove = (d: string) => join(RADICE, "cartoni/episodi", ep, d, `${scena}.ts`);
+  return !flag("dipinte") && existsSync(dove("volume")) ? dove("volume") : dove("cel");
+};
 async function regiaDi(ep: string, s: Scena): Promise<Regia | null> {
   const f = fileRegia(ep, s.id);
   if (!existsSync(f)) return null;
