@@ -63,7 +63,7 @@ essere su `main` prima del via lo tiene la regia del film, nei file del progetto
 - **Critica**: ep02, ep04 ed ep05 non hanno `critica.md`; il critico li ha guardati nell'elenco del film. Ep06, ep08, ep10 ed ep12 sono visti solo sulle prove: vanno
   guardati montati, nel film rigenerato. → `cartoni-critico`
 - **Luce sul set**: una luce ferma nel mondo ancora non c'è; oggi `lato` dice solo destra o sinistra. Il primo caso è il fuoco di ep09. → `cartoni-luce`
-- **Personaggi**: la revisione di tutti, e un controllo che ferma chi non è a posto. In corso. → `cartoni-cast`, `cartoni-rocco`, `cartoni-zara`
+- **Firma di Rocco e Zara**: il controllo dei personaggi non la chiede a loro due, che sono quelli che si vedono di più. → `cartoni-cast`, `cartoni-rocco`, `cartoni-zara`
 - **Banco del set** (`docs/CINEPRESA.md`): al 23/12/2026 passano Rocco e Zara; bufalo, orso, mastino e Cervara no, gli altri non sono provati. Serve solo a
   chi sale sul set. → `cartoni-cast`
 - **Contatto col suolo**: lo strumento c'è (`terreno: true`, `docs/PESO.md`), le scene non lo chiedono ancora. Da accendere nella rigenerazione

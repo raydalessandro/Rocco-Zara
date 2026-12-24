@@ -19,7 +19,7 @@ I file di ognuno sono in `docs/REPARTI_CARTONI.md`.
 | Adattamento | `ANIMATORE` «L'adattamento», `REGIA_FILM` | la prosa e le note del film | il testo, scena per scena | **lo approva Ray** |
 | Voci e suono | `ANIMATORE` §4-§6 | il testo approvato | riprese, rumori, missaggio | si capisce ogni parola; una voce nuova **la sceglie Ray** |
 | Inquadrature | `INQUADRATURE`; sul set `CINEPRESA` | il testo approvato | emozione e inquadratura di ogni scena | ogni scena ne ha una sola, dell'elenco |
-| Personaggi | la scheda, `STILE`, `CEL` «Come nasce un arto» e «Prima di consegnare» | la scheda, le pose che servono | il pupazzo e il suo foglio | la verifica qui sotto |
+| Personaggi | la scheda, `STILE`, `CEL` «Come nasce un arto», «Come si costruisce un personaggio» e «Prima di consegnare» | la scheda, le pose che servono | il pupazzo e il suo foglio | la verifica qui sotto |
 | Luoghi | `STILE`, `CEL` «Chi dipinge un luogo», `cartoni/cel/NOTE_LUOGHI.md`; sul set `CINEPRESA` | la carta, le ore e il tempo che servono | luoghi e oggetti, da ogni lato da cui si vedranno | regge nelle luci chieste, con un personaggio dentro |
 | Vita | `VITA` | luoghi finiti, chi ci abita | chi si muove sullo sfondo | non ruba l'occhio |
 | Musica | `ANIMATORE` §6, `REGIA_FILM` | i tempi veri delle scene | brani, tagli, partitura | la voce si sente; i brani **li sceglie Ray** |
@@ -59,8 +59,9 @@ Il passo 7 non si salta nemmeno di fretta: i test non vedono una testa tagliata 
 
 **Un personaggio entra in scena** quando si è guardato il suo foglio: da ogni lato, di spalle compreso; fermo, al passo, seduto e nelle pose
 che le scene useranno; accanto agli altri, alla sua misura. Arti, collo e coda nascono dal corpo, le zampe stanno a terra, i segni sul pelo
-girano con lui. Un oggetto in cui si sale si prova con qualcuno dentro. *In arrivo* (23/12/2026): il processo scritto in `CEL`, «Come si costruisce un
-personaggio», con una scheda per ognuno e un test che ferma chi non è a posto.
+girano con lui. Un oggetto in cui si sale si prova con qualcuno dentro. Il processo, passo per passo, è in `CEL`, «Come si costruisce un
+personaggio»: ognuno ha la sua riga in `cartoni/cel/schede/`, si guarda dagli otto lati e in moto, e si **firma**. Se poi il disegno cambia, anche da un file
+comune, la firma cade e il test resta rosso finché qualcuno non lo riguarda. Rocco e Zara non hanno firma: chi li tocca rigira i loro fogli.
 
 **Un personaggio sale sul set in tre dimensioni** quando ha passato anche il **banco**: sta fermo, la vista gli gira attorno mezzo grado per
 fotogramma, e uno script elenca i pezzi che scattano (`CINEPRESA`, «Un personaggio prima di salire sul set»). Se lo scatto più
@@ -94,6 +95,7 @@ Due segnalazioni sullo stesso difetto vogliono dire che manca un controllo, non 
 | Controllo | Che cosa ferma |
 |---|---|
 | `npm run check` (`test/cartoni.*`) | testi non approvati, voci mancanti, tempi che si accavallano, bocche ferme, occhi chiusi sull'attacco, scene fuori mappa |
+| `test/cartoni.schede.test.ts` | un personaggio senza scheda, che non tocca terra o affonda in una posa, o che è cambiato e nessuno l'ha riguardato |
 | `test/cartoni.confine.test.ts` | un motore che conosce i personaggi |
 | `gira.ts --sonde` | figure che saltano, zampe che scivolano: si lancia a mano, prima di consegnare una scena |
 | `gira.ts --sonde --terreno` | zampe che scivolano, si staccano o reggono sul vuoto, su sassi, gradini e passerelle: a mano (nelle scene con `terreno: true` basta `--sonde`) |

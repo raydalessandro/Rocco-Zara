@@ -20,7 +20,7 @@ function attori(i: Istante): Attore[] {
   return [
     zolla(i, POSTI.zolla, 1290, { yaw: -0.95, testaYaw: -0.88, collo: -0.35, testaPitch: 0.16 + 0.14 * (1 - guarda), chiuso: 0.14, gx: -0.35, gy: lerp(0.75, 0.25, guarda), sorriso: 0.15 * nome, felice: 0.2 * nome, orecchie: [0.1, 0.1] }),
     rocco(i, POSTI.rocco, POSTI.y, { yaw: 1.05, testaYaw: 0.9, testaPitch: 0, gx: 0.3, gy: -0.35, pup: 0.62, sorriso: 0.25 * nome - 0.05, pena: 0.35 - 0.2 * nome, orecchie: [0.05, 0.05] }),
-    zara(i, 1230, 1430, { yaw: 1.05, testaYaw: 0.95, testaPitch: -0.2, gx: 0.3, gy: -0.3, pup: 0.65, sorriso: 0.2 * nome }),
+    zara(i, 1100, 1430, { yaw: 1.05, testaYaw: 0.95, testaPitch: -0.2, gx: 0.3, gy: -0.3, pup: 0.65, sorriso: 0.2 * nome }),
   ];
 }
 export const regia: Regia = popola(gira(T, {
@@ -28,9 +28,9 @@ export const regia: Regia = popola(gira(T, {
   mondoDa: 123,
   tagli: [{ fino: T.da(2) - 0.25, fuoco: "figure", primoPiano: false }, { fino: T.a(3) + 0.2, luogo: "anguicorte_cerchio", primoPiano: false }, { fino: T.a(5) + 0.25, fuoco: "figure", primoPiano: false }, { fino: 99 }],
   camera: (i) => respiro(perTaglio(i, [
-    { da: [2700, 520, 1.1], a: [2690, 560, 1.16], morbida: true },
+    { da: [2560, 540, 1.04], a: [2550, 570, 1.1], morbida: true },
     FERMA,
-    { da: [2720, 540, 1.2], a: [2710, 540, 1.3], morbida: true },
+    { da: [2560, 560, 1.1], a: [2550, 570, 1.18], morbida: true },
     { da: [2350, 880, 0.7], a: [2320, 890, 0.64], morbida: true },
   ]), i.mondo),
   meteo: () => ({ vento: 0.06, nebbia: 0.15 }),
