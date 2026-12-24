@@ -1,0 +1,326 @@
+{
+ "voci": {
+  "leonessa": {
+   "voce": "dora-leonessa",
+   "stato": "provino",
+   "impronta": "edd9a1b7"
+  },
+  "giurati": {
+   "voce": "liam-giurati",
+   "stato": "provino",
+   "impronta": "150d4daf"
+  },
+  "artiglio": {
+   "voce": "michael-artiglio",
+   "stato": "provino",
+   "impronta": "4e0af5fd"
+  },
+  "montanaro": {
+   "voce": "fable-montanaro",
+   "stato": "provino",
+   "impronta": "11f45578"
+  },
+  "riccio": {
+   "voce": "santa-riccio",
+   "stato": "provino",
+   "impronta": "0a8c8b45"
+  },
+  "giurato": {
+   "voce": "onyx-giurato",
+   "stato": "provino",
+   "impronta": "23fd734f"
+  },
+  "rocco": {
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
+  },
+  "zara": {
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
+  }
+ },
+ "clip": {
+  "s01/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Quella fascia—",
+   "durata": 1.066,
+   "file": "s01-1-0.ogg",
+   "bocca": "178888743786545555430000000"
+  },
+  "s02/1/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Noi della Conca abbiamo un nodo da proporre. Ai forestieri.",
+   "durata": 4.104,
+   "file": "s02-1-0.ogg",
+   "bocca": "0788885787786004688870378777548877777777787376585004740057773445441000000007886126868767445677664333100"
+  },
+  "s02/2/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Ma non si giura sopra uno sporco. Prima si chiude ciò che è aperto.",
+   "durata": 4.619,
+   "file": "s02-2-0.ogg",
+   "bocca": "17888888654875467887885447850577777654400777640015544000000007788888544650127768840563887011777777501788631001443310"
+  },
+  "s04/1/0": {
+   "chi": "giurati",
+   "voce": "liam-giurati",
+   "testo": "Vecchia,",
+   "durata": 0.711,
+   "file": "s04-1-0.ogg",
+   "bocca": "166888731278776520"
+  },
+  "s04/2/0": {
+   "chi": "giurati",
+   "voce": "liam-giurati",
+   "testo": "Viene da su. Da prima di noi.",
+   "durata": 1.84,
+   "file": "s04-2-0.ogg",
+   "bocca": "36788878858866648875786037888875677777765432100"
+  },
+  "s05/1/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Il dovuto della stagione,",
+   "durata": 1.793,
+   "file": "s05-1-0.ogg",
+   "bocca": "588756886578824876877766632877655578876543210"
+  },
+  "s05/2/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "A norma. Registrato.",
+   "durata": 1.717,
+   "file": "s05-2-0.ogg",
+   "bocca": "3788888888767766568755676660177776630245310"
+  },
+  "s05/3/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "La Conca paga il pattuito,",
+   "durata": 2.012,
+   "file": "s05-3-0.ogg",
+   "bocca": "268702488887368600688756777502763054566650345433200"
+  },
+  "s05/4/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Non il dovuto.",
+   "durata": 1.254,
+   "file": "s05-4-0.ogg",
+   "bocca": "07888888875388643677605466544200"
+  },
+  "s05/5/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Registrato,",
+   "durata": 1.242,
+   "file": "s05-5-0.ogg",
+   "bocca": "26688755677551077777760156643200"
+  },
+  "s07/0/0": {
+   "chi": "montanaro",
+   "voce": "fable-montanaro",
+   "testo": "Nuvola bassa. Si dorme qui.",
+   "durata": 2.234,
+   "file": "s07-0-0.ogg",
+   "bocca": "27888668887657877645554565554003557658886677620267654300"
+  },
+  "s07/1/0": {
+   "chi": "montanaro",
+   "voce": "fable-montanaro",
+   "testo": "La pietra è vecchia. Si passa a uno.",
+   "durata": 2.529,
+   "file": "s07-1-0.ogg",
+   "bocca": "4786047888267887678870011777664015658508876765777778877776554420"
+  },
+  "s09/0/0": {
+   "chi": "riccio",
+   "voce": "santa-riccio",
+   "testo": "Comodo,",
+   "durata": 0.711,
+   "file": "s09-0-0.ogg",
+   "bocca": "564788888877776200"
+  },
+  "s10/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "E voi?",
+   "durata": 0.516,
+   "file": "s10-1-0.ogg",
+   "bocca": "5885688777500"
+  },
+  "s10/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Quanti nodi portate addosso, voi della Conca?",
+   "durata": 3.01,
+   "file": "s10-2-0.ogg",
+   "bocca": "0788882488887747605762006760465237663221552000000005588775876630277770255100"
+  },
+  "s11/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Chissà se—",
+   "durata": 0.755,
+   "file": "s11-0-0.ogg",
+   "bocca": "3686557887444777630"
+  },
+  "s11/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "—se pesa di più portarla, una parola sbagliata. O finirla.",
+   "durata": 4.713,
+   "file": "s11-1-0.ogg",
+   "bocca": "0358708886877717852885078754444000000000000078887287778777547865764301441000000000000000000000000038523888877345541000"
+  },
+  "s15/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Ancora un giorno,",
+   "durata": 1.035,
+   "file": "s15-1-0.ogg",
+   "bocca": "06662588878777647763333210"
+  },
+  "s15/2/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "La Leonessa ha detto che—",
+   "durata": 1.45,
+   "file": "s15-2-0.ogg",
+   "bocca": "3777888888744467754487102761367400000"
+  },
+  "s15/3/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Toraki non aspetta i giorni degli altri.",
+   "durata": 2.494,
+   "file": "s15-3-0.ogg",
+   "bocca": "278878886032788888888543068850038777538887888688658888740455520"
+  },
+  "s15/4/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Abbiamo dato la—",
+   "durata": 1.171,
+   "file": "s15-4-0.ogg",
+   "bocca": "058678878778742777877776665400"
+  },
+  "s16/0/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Tu hai dato.",
+   "durata": 0.786,
+   "file": "s16-0-0.ogg",
+   "bocca": "37888777457553035410"
+  },
+  "s16/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Io ho un fratello.",
+   "durata": 1.361,
+   "file": "s16-1-0.ogg",
+   "bocca": "48888887888888885157600766666665300"
+  },
+  "s19/0/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "La scorta è consegnata. La parola è finita.",
+   "durata": 3.337,
+   "file": "s19-0-0.ogg",
+   "bocca": "067560388864078840377756577777777776105543235664026767888877666650015656655301433200"
+  },
+  "s19/1/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "La notte della breccia, la mia parola faceva da schiena a chi rovinava l'argine.",
+   "durata": 5.552,
+   "file": "s19-1-0.ogg",
+   "bocca": "0678888200886787888757888860015542554410026678888505887888886106621555874764665662001777766665530044016767557776664676666666644311235443310"
+  },
+  "s19/2/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "Non so il nome. Non lo spendo.",
+   "durata": 2.221,
+   "file": "s19-2-0.ogg",
+   "bocca": "06777454888876777777766665456665666444100575555454443210"
+  },
+  "s20/0/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "La parola vale se costa. Questa costa la fascia.",
+   "durata": 3.556,
+   "file": "s20-0-0.ogg",
+   "bocca": "06742887888888668887777644661147777533100554443007853077304788741057666400565554432443320"
+  },
+  "s22/1/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Noi della Conca diamo ciò che vale,",
+   "durata": 2.455,
+   "file": "s22-1-0.ogg",
+   "bocca": "07888886688788502388884357753358788876057477026863687764432110"
+  },
+  "s22/2/0": {
+   "chi": "leonessa",
+   "voce": "dora-leonessa",
+   "testo": "Una mantenuta.",
+   "durata": 1.311,
+   "file": "s22-2-0.ogg",
+   "bocca": "078888878878647877777404666433300"
+  },
+  "s23/0/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "I Laghi hanno già tenuto,",
+   "durata": 1.631,
+   "file": "s23-0-0.ogg",
+   "bocca": "48888888866887788875258860688887620155430"
+  },
+  "s25/1/0": {
+   "chi": "giurato",
+   "voce": "onyx-giurato",
+   "testo": "La parola era anche quella,",
+   "durata": 2.158,
+   "file": "s25-1-0.ogg",
+   "bocca": "067701888888887877778667764467774227401067665554443200"
+  },
+  "s27/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Somigliano,",
+   "durata": 0.868,
+   "file": "s27-1-0.ogg",
+   "bocca": "0323788888876676555420"
+  },
+  "s27/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "A quelli delle Coppelle. Uguali di mano.",
+   "durata": 2.933,
+   "file": "s27-2-0.ogg",
+   "bocca": "56500588777847867305720276656555400000000000078743787776755888876655554300"
+  },
+  "s27/3/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Allora chi—",
+   "durata": 0.651,
+   "file": "s27-3-0.ogg",
+   "bocca": "38888886035776510"
+  },
+  "s28/0/0": {
+   "chi": "montanaro",
+   "voce": "fable-montanaro",
+   "testo": "All'alba si scende,",
+   "durata": 1.601,
+   "file": "s28-0-0.ogg",
+   "bocca": "07888888888768876648655548778777766655200"
+  }
+ }
+}
