@@ -10,6 +10,7 @@
 import { EMOZIONI, type Emozione } from "../inquadrature";
 import { type P, lerp, liscio } from "../motore/numeri";
 import { type Obiettivo, angolo, daPosto, posto, verso } from "./camera";
+import type { SulSet } from "./corpo";
 
 const G = Math.PI / 180;
 
@@ -23,10 +24,8 @@ export interface Soggetto {
   /** dove guarda (radianti, nel mondo) */
   yaw: number;
 }
-const TESTE = { rocco: { su: 615, testa: 430, avanti: 215 }, zara: { su: 426, testa: 230, avanti: 20 }, bufalo: { su: 560, testa: 215, avanti: 330 }, mastino: { su: 560, testa: 300, avanti: 400 } } as const;
 /** La testa di chi poggia in [x, z], alto `quota`, col corpo girato di `corpo` e il muso verso `yaw`. */
-export function soggetto(chi: keyof typeof TESTE, [x, z]: P, { quota = 0, corpo = 0, yaw, giu = 0 }: { quota?: number; corpo?: number; yaw?: number; giu?: number } = {}): Soggetto {
-  const t = TESTE[chi];
+export function soggetto({ testa: t }: Pick<SulSet, "testa">, [x, z]: P, { quota = 0, corpo = 0, yaw, giu = 0 }: { quota?: number; corpo?: number; yaw?: number; giu?: number } = {}): Soggetto {
   return { x: x + Math.sin(corpo) * t.avanti, z: z + Math.cos(corpo) * t.avanti, su: quota + t.su - giu, testa: t.testa, yaw: yaw ?? corpo };
 }
 

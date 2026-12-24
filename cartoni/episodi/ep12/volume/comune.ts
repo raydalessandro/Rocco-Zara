@@ -3,6 +3,9 @@
 // Recitazione, tempi e voci sono quelli delle scene a strati (cel/), che restano come riserva.
 // Il centro del cerchio è (0, 0). Rocco sta a −x, il Mastino a +x: la linea fra loro non si scavalca mai.
 
+import { set as diRocco } from "../../../cel/cast/rocco/set";
+import { set as diZara } from "../../../cel/cast/zara/set";
+import { set as diMastino } from "../../../cel/cast/mastino/set";
 import type { Cosa, Istante, Luce, Regia } from "../../../cel/motore/contratti";
 import { clamp, lerp } from "../../../cel/motore/numeri";
 import { type Recitazione, recita } from "../../../cel/recitazione";
@@ -22,7 +25,7 @@ export const URTO = 90;
 export const [VERSO_LUI, VERSO_ROCCO] = [1.42, -1.42];
 
 /** Rocco a sinistra, il Mastino a destra. */
-export const fra = (rx: number = ROCCO[0], mx: number = MASTINO[0]) => linea(soggetto("rocco", [rx, 0], { corpo: VERSO_LUI }), soggetto("mastino", [mx, 0], { corpo: VERSO_ROCCO }));
+export const fra = (rx: number = ROCCO[0], mx: number = MASTINO[0]) => linea(soggetto(diRocco, [rx, 0], { corpo: VERSO_LUI }), soggetto(diMastino, [mx, 0], { corpo: VERSO_ROCCO }));
 
 /** Il sole sta basso alle spalle di Rocco, un po' verso di noi: la sua ombra va verso il Mastino. */
 const SOLE = -1.36;
@@ -48,6 +51,7 @@ export function sulSet(id: string, { obiettivo, sfoca, lunga, cose, ...r }: Scen
   const base = recita({ ...r, luogo, fondale: fondaleFilm("ep12", id), tagli: r.tagli.map((q) => ({ ...q, primoPiano: false })), camera: () => ({ x: 960, y: 540, z: 1 }) }, recitazione);
   return proietta({
     ...base,
+    corpi: { rocco: diRocco, zara: diZara, mastino: diMastino },
     peso: false,
     luogo,
     attori: (i) => base.attori(i) as AttoreSet[],

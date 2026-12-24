@@ -57,7 +57,7 @@ Le regole 1, 2 e 5 le controlla da sé `test/cartoni.volume.test.ts`, fotogramma
 
 `cartoni/episodi/<ep>/volume/<scena>.ts`, accanto a quella a strati in `cel/`, che **resta** come riserva: stessi tempi, stesse voci, stessa recitazione. `gira.ts` prende quella in `volume/` quando c'è; con `--dipinte` gira l'altra, per confrontarle. Il primo caso vero è il fuoco di ep09 (`ep09/volume/`): i posti nel mondo, la linea fra i due e la luce stanno in `comune.ts`, una volta per tutte e tre le scene.
 
-Un **luogo in volume** è solo la sua pittura: un file di dati (`luoghi/<nome>/mondo.ts`, tipo `Volume`: terra, piante, oggetti, cielo) e il suo nome in `set/mondi.ts`. Se c'è un fuoco, la regia passa `lume`: il chiarore sta fermo nel mondo, e ogni figura è chiara dalla parte del fuoco da qualunque lato la si guardi. Il fuoco non fa ombre lunghe: solo il buio sotto la pancia.
+Un **luogo in volume** è solo la sua pittura: un file di dati (`luoghi/<nome>/mondo.ts`, tipo `Volume`: terra, piante, oggetti, cielo) che esporta `mondo`: lo si trova dal nome della cartella. Se c'è un fuoco, la regia passa `lume`: il chiarore sta fermo nel mondo, e ogni figura è chiara dalla parte del fuoco da qualunque lato la si guardi. Il fuoco non fa ombre lunghe: solo il buio sotto la pancia.
 
 Si evita, finché i pupazzi non crescono: Zara molto vicina vista da dietro (l'orecchio si sforma) e una testa scura girata oltre il profilo.
 
@@ -68,6 +68,10 @@ dicono la stessa cosa), resta sul luogo dipinto: è più bello, e non costa nien
 si trovano. Prati, neve, pietre e buio vengono bene; folle, case e acqua coi riflessi no, per ora.
 
 ## Un personaggio prima di salire sul set
+
+Porta con sé i suoi dati in `cast/<nome>/set.ts`, che esporta `set` (tipo `SulSet`, in `cel/set/corpo.ts`): quanto è grande, dove ha la testa, le palle del
+corpo per l'ombra, e se cammina la sua andatura. La regia passa a `proietta` quelli di chi c'è (`corpi: { rocco: diRocco, … }`), e gli stessi vanno a `soggetto(diRocco, …)`.
+Chi non ce l'ha non sale: `proietta` si ferma e dice quale file manca.
 
 Passa dal banco: fermo, con la vista che gli gira attorno mezzo grado per fotogramma. Se un pezzo scatta, lì il pupazzo non sa ancora girare.
 

@@ -145,3 +145,5 @@ export const valico = (l: NomeLuce): Volume => {
     aria: (c, _q, f) => fiocchi({ c } as Parameters<typeof fiocchi>[0], f, { w: 1920, h: 1080, n: 46, seme: 7421, grandi: 5, forza: 0.6 }),
   };
 };
+
+export const mondo = valico("albaLavata");

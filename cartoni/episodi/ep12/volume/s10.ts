@@ -1,5 +1,6 @@
 // s10 sul set · Due (p.10): l'urto visto dal basso, a camera ferma. Un movimento solo: un carrello raso alla neve,
 // accanto alla zampa che scivola indietro; si ferma quando la zampa si pianta. Poi Zara sul bordo, in piedi.
+import { set as diZara } from "../../../cel/cast/zara/set";
 import { incassa } from "../../../cel/cast/rocco/moto";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { rampa } from "../../../cel/motore/numeri";
@@ -39,7 +40,7 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-const LEI_SOLA = soggetto("zara", ZARA, { corpo: 1.35 });
+const LEI_SOLA = soggetto(diZara, ZARA, { corpo: 1.35 });
 const MOSSE = [
   // basso, dalla parte di Rocco: chi arriva è grande
   fra(R, FERMO).campo("paura", { tra: 0.34, testa: 0.4, sopra: -230, alto: 0.4, lente: 1700, stringe: 1, fuori: -16, posto: 0.56 }),
