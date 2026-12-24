@@ -30,3 +30,4 @@ seme/.pytest_cache/
 # cartoni: video, audio e pacchetti si rigenerano dal copione (la verità è nel copione)
 cartoni/out/
 cartoni/dist/
+test/film_finto/out/

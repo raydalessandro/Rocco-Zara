@@ -179,7 +179,7 @@ cartoni/
   episodi/     <id>/copione.ts · partitura.ts · voce/ (riprese) — il pacchetto a parte
 ```
 
-## Le regole (blindate da `test/cartoni.motore.test.ts` e `test/cartoni.episodi.test.ts`)
+## Le regole (blindate da `test/cartoni.motore.test.ts`, `test/cartoni.storia.test.ts` e `test/cartoni.episodi.test.ts`)
 
 1. **Le didascalie sono citazioni — della prosa, o dell'adattamento approvato da Ray.**
    Ogni parola a schermo viene *alla lettera* dalla pagina di prosa dichiarata, oppure

@@ -21,6 +21,8 @@
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --zampe [--scena s25]    non gira niente: dice quali zampe scivolano, e quanto (con --peso: dopo la correzione)
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --sonde [--scena s14]    non gira niente: dice dove una figura salta da un disegno all'altro, e le zampe che scivolano di più
 //   npx tsx cartoni/cel/gira.ts --episodio ep09 --scena s16 --dipinte   la versione a strati, anche se c'è quella sul set (episodi/<id>/volume/)
+//   npx tsx cartoni/cel/gira.ts --episodio ep01 --controlla [--scena s14]  non dipinge niente: fa i conti di ogni scena e dice se si può girare, con la sua impronta
+//   --storia <cartella>     gira un altro film: la cartella coi suoi disegni e i suoi episodi (render/storia.ts)
 //   npx tsx cartoni/cel/gira.ts --prova cartoni/cel/cast/zara/prova.ts   una pagina di prova (con --foglio, --fermo…)
 //
 // Come funziona: la regia della scena (episodi/<id>/cel/<scena>.ts) si valuta qui e
@@ -41,8 +43,8 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import type { Versione } from "../motore/didascalie";
 import { type Episodio, perVersione } from "../motore/montaggio";
-import type { Battute, EpisodioConVoce, Narrazione } from "../motore/voce";
-import { conLeVoci } from "../player/cartone";
+import { type Battute, type EpisodioConVoce, type Narrazione, conVoce } from "../motore/voce";
+import { CON_STORIA, RADICE, STORIA, USCITA, carica, ilFilm, leVoci } from "../render/storia";
 import type { Appoggi, Fotogramma, Luogo, Molle, Prova, Punti, Pupazzo, Regia } from "./motore/contratti";
 import { MEMORIA, type Molli, conInerzia } from "./motore/inerzia";
 import { colpi } from "./motore/passi";
@@ -51,8 +53,7 @@ import { FPS, type Scena, difetti, fotogrammi, scene } from "./motore/ripresa";
 import { type Corpi, scatti } from "./motore/sonde";
 import { Lavoratore, type Lavoro, accosta, copia, ffmpeg, giraTutte, inFila, lancia, leggiImpronta, quantiLavoratori, scriviImpronta, spartisci, uguale } from "./officina";
 
-const RADICE = resolve(__dirname, "../..");
-const FUORI = join(RADICE, "cartoni/out/cel");
+const FUORI = join(USCITA, "cel");
 
 // --------------------------------------------------------------- argomenti --
 const arg = (nome: string): string | undefined => {
@@ -83,11 +84,11 @@ const dati = (f: Fotogramma[]): Fotogramma[] =>
 
 // ---------------------------------------------------------- episodio e regie --
 async function conVoci(id: string): Promise<EpisodioConVoce> {
-  const cartella = join(RADICE, "cartoni/episodi", id);
+  const cartella = join(STORIA, "episodi", id);
   if (!existsSync(join(cartella, "copione.ts"))) throw new Error(`episodio sconosciuto: ${id}`);
-  const ep = ((await import(pathToFileURL(join(cartella, "copione.ts")).href)) as { default: Episodio }).default;
+  const ep = (await carica<{ default: Episodio }>(`episodi/${id}/copione.ts`)).default;
   const leggi = <T>(f: string): T | null => (existsSync(join(cartella, "voce", f)) ? (JSON.parse(readFileSync(join(cartella, "voce", f), "utf8")) as T) : null);
-  return conLeVoci(ep, leggi<Narrazione>("narrazione.json"), leggi<Battute>("battute.json"));
+  return conVoce(ep, { voci: await leVoci(), narrazione: leggi<Narrazione>("narrazione.json"), battute: leggi<Battute>("battute.json") });
 }
 async function episodio(id: string): Promise<{ tutte: Scena[]; diverse: Set<string>; tagliata: boolean }> {
   const epV = await conVoci(id);
@@ -99,7 +100,7 @@ async function episodio(id: string): Promise<{ tutte: Scena[]; diverse: Set<stri
 
 /** La regia di una scena: quella sul set (volume/), se c'è; se no, o con --dipinte, quella a strati (cel/). */
 const fileRegia = (ep: string, scena: string): string => {
-  const dove = (d: string) => join(RADICE, "cartoni/episodi", ep, d, `${scena}.ts`);
+  const dove = (d: string) => join(STORIA, "episodi", ep, d, `${scena}.ts`);
   return !flag("dipinte") && existsSync(dove("volume")) ? dove("volume") : dove("cel");
 };
 async function regiaDi(ep: string, s: Scena): Promise<Regia | null> {
@@ -124,9 +125,9 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
   let testa = `import { monta } from "./motore/cinepresa";\n`;
   const campi = gruppi.map((g) => {
     const voci = g.nomi.map((n, i) => {
-      const f = g.dove(n).find((p) => existsSync(join(RADICE, "cartoni/cel", p)));
-      if (!f) throw new Error(`manca cartoni/cel/${g.dove(n)[0]} (serve a disegnare «${n}»)`);
-      testa += `import { ${g.export} as ${g.campo}${i} } from "./${f}";\n`;
+      const f = g.dove(n).map((p) => join(STORIA, "cel", p)).find(existsSync);
+      if (!f) throw new Error(`manca ${relative(RADICE, join(STORIA, "cel", g.dove(n)[0]))} (serve a disegnare «${n}»)`);
+      testa += `import { ${g.export} as ${g.campo}${i} } from ${JSON.stringify(f)};\n`;
       return `${JSON.stringify(n)}: ${g.campo}${i}`;
     });
     return `${g.campo}: { ${voci.join(", ")} }`;
@@ -150,17 +151,16 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
 // ------------------------------------------------------------------ il peso --
 /** Le zampe dei personaggi e il terreno dei luoghi di questi fotogrammi, dalle cartelle. */
 async function terreno(ff: Fotogramma[]): Promise<Terreno> {
-  const T = { piedi: {} as Record<string, Terreno["piedi"][string]>, terra: {} as Record<string, Terreno["terra"][string]>, tratti: {} as Record<string, NonNullable<Terreno["tratti"]>[string]>, orlo: {} as Record<string, NonNullable<Terreno["orlo"]>[string]> };
+  const T: { [K in keyof Terreno]-?: { -readonly [chi in string]: NonNullable<Terreno[K]>[string] } } = { piedi: {}, terra: {}, tratti: {}, orlo: {} };
   const tutti = ff.flatMap((f) => (f.uscente ? [f, f.uscente.quadro] : [f]));
-  const carica = async <M>(p: string) => (await import(pathToFileURL(join(RADICE, "cartoni/cel", p)).href)) as M;
   for (const chi of new Set(tutti.flatMap((f) => f.attori.map((a) => a.chi)))) {
-    if (!existsSync(join(RADICE, "cartoni/cel/cast", chi, "appoggi.ts"))) continue;
-    const { appoggi } = await carica<{ appoggi: Appoggi }>(`cast/${chi}/appoggi.ts`);
-    const { pupazzo } = await carica<{ pupazzo: Pupazzo }>(`cast/${chi}/index.ts`);
+    if (!existsSync(join(STORIA, "cel/cast", chi, "appoggi.ts"))) continue;
+    const { appoggi } = await carica<{ appoggi: Appoggi }>(`cel/cast/${chi}/appoggi.ts`);
+    const { pupazzo } = await carica<{ pupazzo: Pupazzo }>(`cel/cast/${chi}/index.ts`);
     T.piedi[chi] = { appoggi, scala: pupazzo.scala };
   }
   for (const l of new Set(tutti.map((f) => f.luogo))) {
-    const { luogo } = await carica<{ luogo: Luogo }>(`luoghi/${l}/index.ts`);
+    const { luogo } = await carica<{ luogo: Luogo }>(`cel/luoghi/${l}/index.ts`);
     T.terra[l] = (x) => luogo.terra(x);
     T.tratti[l] = luogo.tratti;
     T.orlo[l] = luogo.orlo && ((x) => luogo.orlo!(x));
@@ -171,10 +171,9 @@ async function terreno(ff: Fotogramma[]): Promise<Terreno> {
 async function corpi(ff: Fotogramma[]): Promise<Corpi> {
   const C: Record<string, Corpi[string]> = {};
   for (const chi of new Set(ff.flatMap((f) => f.attori.map((a) => a.chi)))) {
-    const cartella = join(RADICE, "cartoni/cel/cast", chi);
-    if (!existsSync(join(cartella, "punti.ts"))) continue;
-    const { punti } = (await import(pathToFileURL(join(cartella, "punti.ts")).href)) as { punti: Punti };
-    const { pupazzo } = (await import(pathToFileURL(join(cartella, "index.ts")).href)) as { pupazzo: Pupazzo };
+    if (!existsSync(join(STORIA, "cel/cast", chi, "punti.ts"))) continue;
+    const { punti } = await carica<{ punti: Punti }>(`cel/cast/${chi}/punti.ts`);
+    const { pupazzo } = await carica<{ pupazzo: Pupazzo }>(`cel/cast/${chi}/index.ts`);
     C[chi] = { punti, scala: pupazzo.scala };
   }
   return C;
@@ -183,10 +182,9 @@ async function corpi(ff: Fotogramma[]): Promise<Corpi> {
 async function molli(ff: Fotogramma[]): Promise<Molli> {
   const M: Record<string, Molli[string]> = {};
   for (const chi of new Set(ff.flatMap((f) => [f, ...(f.uscente ? [f.uscente.quadro] : [])]).flatMap((f) => f.attori.map((a) => a.chi)))) {
-    const cartella = join(RADICE, "cartoni/cel/cast", chi);
-    if (!existsSync(join(cartella, "molle.ts"))) continue;
-    const { molle } = (await import(pathToFileURL(join(cartella, "molle.ts")).href)) as { molle: Molle };
-    const { pupazzo } = (await import(pathToFileURL(join(cartella, "index.ts")).href)) as { pupazzo: Pupazzo };
+    if (!existsSync(join(STORIA, "cel/cast", chi, "molle.ts"))) continue;
+    const { molle } = await carica<{ molle: Molle }>(`cel/cast/${chi}/molle.ts`);
+    const { pupazzo } = await carica<{ pupazzo: Pupazzo }>(`cel/cast/${chi}/index.ts`);
     M[chi] = { molle, scala: pupazzo.scala };
   }
   return M;
@@ -238,11 +236,12 @@ async function foglio(ff: Fotogramma[], js: string, quanti: number, titolo: stri
 }
 
 // ------------------------------------------------------------------ l'audio --
-/** Di chi sono i passi del copione: quel suono è la camminata di Rocco sull'erba (`audio/effetti.ts`). */
-const PASSI = { suono: "passi", chi: "rocco", ritmo: 1.7 };
 /** Quando toccano terra le zampe, per ogni suono di passi: scena → numero del suono → istanti. */
 async function passi(ep: string): Promise<Record<string, Record<string, number[]>>> {
   const out: Record<string, Record<string, number[]>> = {};
+  // di chi è il suono dei passi lo dice il film
+  const { passi: PASSI } = await ilFilm();
+  if (!PASSI) return out;
   const epV = await conVoci(ep);
   const tutte = scene(epV);
   for (const [n, q] of epV.inquadrature.entries()) {
@@ -274,15 +273,15 @@ async function rifaiAudio(ep: string): Promise<string> {
     if (statSync(p).isDirectory()) for (const n of readdirSync(p).sort()) cammina(join(p, n));
     else file.push(p);
   };
-  for (const p of ["audio", "brani", "motore", "voce", "cast/voci.ts", "render/suona.ts", `episodi/${ep}/copione.ts`, `episodi/${ep}/partitura.ts`, `episodi/${ep}/voce`]) cammina(join(RADICE, "cartoni", p));
+  for (const p of ["audio", "brani", "motore", "voce", "cast/voci.ts", "render/suona.ts", `episodi/${ep}/copione.ts`, `episodi/${ep}/partitura.ts`, `episodi/${ep}/voce`]) cammina(join(["audio", "motore", "render/suona.ts"].includes(p) ? join(RADICE, "cartoni") : STORIA, p));
   const colpiVeri = JSON.stringify(await passi(ep));
   const chiave = impronta(colpiVeri, ...file.map((f) => relative(RADICE, f) + createHash("sha256").update(readFileSync(f)).digest("hex")));
   if (existsSync(wav) && existsSync(`${wav}.chiave`) && readFileSync(`${wav}.chiave`, "utf8") === chiave) return wav;
   mkdirSync(dirname(wav), { recursive: true });
-  const narrata = existsSync(join(RADICE, "cartoni/episodi", ep, "voce/narrazione.json"));
+  const narrata = existsSync(join(STORIA, "episodi", ep, "voce/narrazione.json"));
   const filePassi = join(FUORI, ep, "passi.json");
   writeFileSync(filePassi, colpiVeri);
-  await lancia("npx", ["tsx", "cartoni/render/suona.ts", "--episodio", ep, "--uscita", wav, "--passi", filePassi, ...(narrata ? ["--narratrice"] : [])], { cwd: RADICE });
+  await lancia("npx", ["tsx", "cartoni/render/suona.ts", "--episodio", ep, "--uscita", wav, "--passi", filePassi, ...(narrata ? ["--narratrice"] : []), ...CON_STORIA], { cwd: RADICE });
   writeFileSync(`${wav}.chiave`, chiave);
   return wav;
 }
@@ -472,7 +471,7 @@ async function main(): Promise<void> {
     const f = resolve(fileProva);
     const { prova } = (await import(pathToFileURL(f).href)) as { prova?: Prova };
     if (!prova) throw new Error(`${fileProva} non esporta «prova»`);
-    const nome = relative(join(RADICE, "cartoni/cel"), f).replace(/\.ts$/, "").replace(/[\\/]+/g, "_");
+    const nome = relative(join(STORIA, "cel"), f).replace(/\.ts$/, "").replace(/[\\/]+/g, "_");
     const n = Math.round(prova.durata * FPS);
     const s: Scena = { id: nome, titolo: nome, inizio: 0, durata: prova.durata, primo: 0, fotogrammi: n, coda: 0, entrata: { tipo: "stacco", fotogrammi: 0 }, voci: [] };
     const cartella = join(FUORI, "prove");
@@ -522,6 +521,22 @@ async function guarda(ep: string): Promise<boolean> {
     return true;
   }
   const mie = scelte(ep, tutte);
+  if (flag("controlla")) {
+    let rotte = 0;
+    for (const s of mie) {
+      const regia = await regiaDi(ep, s);
+      const guai = regia ? difetti(regia, s) : ["manca la regia"];
+      if (guai.length) {
+        rotte++;
+        console.log(`${ep} ${s.id}  ${guai.join("; ")}`);
+        continue;
+      }
+      const ff = await daDipingere(regia!, s);
+      console.log(`${ep} ${s.id}  ${ff.length} fotogrammi  ${impronta(await disegni(ff), JSON.stringify(ff))}`);
+    }
+    if (rotte) throw new Error(`${ep}: ${rotte} scene non si possono girare`);
+    return true;
+  }
   if (flag("zampe") || flag("sonde")) {
     for (const s of mie) {
       const regia = await regiaDi(ep, s);

@@ -10,7 +10,7 @@
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso e `luci.ts`), `cartoni/cel/set/`, `cartoni/cel/prove/` (tranne i file di peso e luce), `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
+| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso e `luci.ts`), `cartoni/cel/set/`, `cartoni/cel/prove/` (tranne i file di peso e luce), `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts,storia.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
 | Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,pianta,terreno}.ts`, `cartoni/cel/prove/{peso,terreno}.ts`, `docs/PESO.md` (come le figure stanno per terra) |
 | Luce | `cartoni-luce` | `cartoni/cel/motore/luci.ts`, `cartoni/cel/prove/luci.ts` (le luci di tutti; **quale** luce in quale scena è di `cartoni-film`) |
 | Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
