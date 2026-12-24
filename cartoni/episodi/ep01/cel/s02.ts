@@ -2,10 +2,10 @@
 import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import { luogo } from "../../../cel/luoghi/soglia_laghi";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, liscio } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { VELOCE, ombra, vita, zara } from "./zara_sola";
+import { luceDi, rigira } from "./rigiro";
 
 const YAW = 1.3;
 /** Da dove riparte a ogni stacco: la strada è sempre quella, cambia il pezzo di collina. */
@@ -32,7 +32,7 @@ function lei(i: Istante, t: number): { x: number; y: number; posa: PosaZara } {
   };
 }
 
-export const regia: Regia = dopoAttesa("s02", {
+export const regia: Regia = rigira(dopoAttesa("s02", {
   luogo: "soglia_laghi",
   cielo: 2,
   tagli: [{ fino: 2.7 }, { fino: 4.4, fuoco: "figure" }, { fino: 99 }],
@@ -46,7 +46,7 @@ export const regia: Regia = dopoAttesa("s02", {
     const X = DA[2] + 900;
     return { x: X + 260 * u, y: luogo.terra(X) - 250 - 50 * u, z: 0.72 };
   },
-  luce: () => LUCI.giorno,
+  luce: luceDi("s02"),
   meteo: () => ({ vento: 0.45, luccichii: 0.5 }),
   attori(i) {
     const { x, y, posa } = lei(i, i.t);
@@ -56,4 +56,4 @@ export const regia: Regia = dopoAttesa("s02", {
     const { x, y } = lei(i, i.q);
     return ombra(x, y, 240, 0.5);
   },
-});
+}));

@@ -2,10 +2,9 @@
 import { TANE } from "../../../cel/luoghi/rive_basse";
 import { passoZara } from "../../../cel/cast/zara/posa";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
 import { passoLince } from "../../../cel/cast/lince/posa";
-import { type Attore, NOTTE, argine, linceFerma, ombra, pausa, pelo, scena, zaraFerma } from "./comune";
+import { gira, type Attore, argine, linceFerma, pausa, pelo, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s07");
 const [guarda, forestiera, cede] = b;
@@ -13,14 +12,13 @@ const SOLA = pausa(guarda, forestiera);
 const TANA = pausa(forestiera, cede);
 export const CROLLA = lerp(cede.da, cede.a, 0.3);
 const VIA = lerp(cede.da, cede.a, 0.72);
-const X = 2720;
+const X = 2790;
 const PIENA = 0.64;
 /** La zampa parte e torna giù: `forza` quanto ci è andata vicina. */
 const provaci = (t: number, a: number, forza = 1) => forza * rampa(t, a, a + 0.35) * (1 - rampa(t, a + 0.6, a + 0.95));
 
-export const regia: Regia = {
+export const regia = gira("s07", {
   luogo: "rive_basse",
-  fondale: "notteTempesta",
   cielo: 9,
   tagli: [
     { fino: SOLA, primoPiano: false },
@@ -37,7 +35,6 @@ export const regia: Regia = {
     ]);
     return scossa(respiro(c, i.mondo), i.t, CROLLA, 9, 0.8);
   },
-  luce: () => NOTTE,
   meteo: () => ({ vento: 0.45, piena: PIENA }),
   attori(i): Attore[] {
     const { t } = i;
@@ -70,6 +67,5 @@ export const regia: Regia = {
     const x = X + strada;
     return [piccola, { chi: "zara", x, y: argine(x), posa: { ...Z, yaw: 1.2, testaYaw: 1.1, testaPitch: 0.05, corsa: 1, passo: passoZara(strada / 0.93, 1) + 0.01, coda: 0.9, orecchie: [0.3, 0.3] } }];
   },
-  ombre: (i) => (i.taglio.n < 2 ? [ombra(X, argine(X), 210)] : []),
   cose: (i) => (i.taglio.n < 2 ? [] : [{ tipo: "frana", piano: "dietro", dati: { x: TANE[0].x + 112, y: TANE[0].y - 150, fondo: pelo(PIENA) - 2, u: rampa(i.q, CROLLA, CROLLA + 1.5) } }]),
-};
+}, { gesti: [{ chi: "zara", gesto: "esita", su: "Forestiera" }, { chi: "zara", gesto: "allerta", su: "cedette", dopo: 0.3 }] });

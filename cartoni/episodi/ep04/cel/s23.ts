@@ -3,10 +3,8 @@ import { POSE, esce, nellAcqua } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { VARCO } from "../../../cel/luoghi/rive_basse";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
-import { type Attore, argine, ombra, pausa, pelo, quando, scena, zaraFerma } from "./comune";
+import { gira, type Attore, argine, pausa, pelo, quando, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s23");
 const [ancora, freddo, prima] = b;
@@ -16,9 +14,8 @@ const APRE = quando(ancora, "era diventato") + 0.2;
 const PIENA = 0.34;
 const XZ = 1120;
 
-export const regia: Regia = {
+export const regia = gira("s23", {
   luogo: "rive_basse",
-  fondale: "albaFredda",
   cielo: 9,
   tagli: [{ fino: VICINO, primoPiano: false }, { fino: FUORI, fuoco: "terra", primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) =>
@@ -30,7 +27,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => LUCI.albaFredda,
   meteo: () => ({ vento: 0.1, nebbia: 0.4, piena: PIENA }),
   attori(i): Attore[] {
     const { t } = i;
@@ -57,5 +53,4 @@ export const regia: Regia = {
     const gioia = rampa(t, FUORI + 4.4, FUORI + 5.6);
     return [rocco, { chi: "zara", x: XZ, y: argine(XZ), posa: { ...zaraFerma(i, 1, [2.2, FUORI + 2.4]), testaPitch: -0.08, inPiedi: 1, coda: 0.3 + 0.3 * gioia, sorriso: 0.15 + 0.6 * gioia, orecchie: [-0.12, -0.12] } }];
   },
-  ombre: (i) => (i.taglio.n === 1 ? [] : [ombra(XZ, argine(XZ), 200)]),
-};
+}, { vita: { rocco: 0.5 }, gesti: [{ chi: "zara", gesto: "tenerezza", su: "Ho freddo", dopo: 0.7 }] });

@@ -45,6 +45,8 @@ export const luogo: Luogo = {
     for (const m of M) if (Math.abs(x - m.x) < m.w * 0.48) return cima(m, x) + 12;
     return ACQUA;
   },
+  // le passerelle, i sette massi, e in mezzo l'acqua: la zampa si posa dove il masso è ancora in piano
+  tratti: [{ da: -1e5, a: PASSERELLE[0].a - 20 }, ...M.map((m) => ({ da: m.x - m.w * 0.42, a: m.x + m.w * 0.42 })), { da: PASSERELLE[1].da + 20, a: 1e5 }],
   strati: [
     ...fondoDelLago({ misura: MISURA, w: W, h: H, or: OR, seme: 6, nubi: 5, luna: LUNA }),
     colleDelleCoppelle({ w: W, h: H, p: 0.34, x: 3900, y: 880, alto: 420 }),

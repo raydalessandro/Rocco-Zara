@@ -9,15 +9,14 @@
 | Ep | Scene | Dura | Riusato | Inventato | Render | Lavoro |
 |---|---|---|---|---|---|---|
 | 01 | 28 | 6′43″, poi 7′02″ coi passaggi più lenti | solo voci, audio e montaggio della prima versione | motore, Rocco, Zara, Cècca, martin pescatore, marmotta, la Soglia in sei punti | circa 30′ (1080p, una scena per processo, 3 lavoratori) | circa 4 ore dal motore al primo montato intero, coi reparti in parallelo; 8 correzioni nel primo giro, 20 passaggi nel secondo |
-| 03 | 32 | 7′11″ | Rocco, Zara, le voci scelte, i rumori, la partitura della prima versione da riadattare | Cervara e le linci, il camoscio, la barca di Brénta, Rivalba e le Coppelle, il riflesso nell'acqua | circa 28′, più 6 di montaggio | circa 2 ore e mezza di regia e montaggio; 4 correzioni in un giro |
+| 02 | 28 | 7′02″ | Rocco, Zara, Cècca, il martin pescatore, le linci, il motore, voci e rumori | Brénta e i suoi gesti, il Custode, la folaga, il Lago del Vespro in sette punti, la barca | circa 35′ (una scena per processo), più 7-8 di montaggio | — |
+| 03 | 32 | 7′11″ | Rocco, Zara, le voci scelte, i rumori, la partitura della prima versione da riadattare | Cervara e le linci, il camoscio, la barca di Brénta, Rivalba e le Coppelle, il riflesso nell'acqua | circa 28′, più 6 di montaggio | circa 2 ore e mezza di regia e montaggio; 4 correzioni in un giro. Rigirato con volti, peso, balzi e colori: 43′ di render, 13 di montaggio per le due versioni |
+| 04 | 33 | 7′22″ | Rivalba, le rive basse, le Coppelle, l'Altura, Rocco, Zara, le linci, Cervara, il Custode, Brénta, le lontre, la marmotta, la barca | il primo nodo che si chiude, la frana della tana, la cesta sul tetto, i passi in fila sui massi | circa 28′ (4 scene insieme), più 8 di montaggio | — |
+| 05 | 27 | 6′29″ | la Leonessa, il tasso, l'orso, i caprioli, le voci, i brani di Suno a tagli, la grammatica delle inquadrature, i volti, il peso | Forterocca e la Conca, il molo che si siede e si rifà | circa 40′, più 5 di montaggio | circa un'ora di regia e montaggio; 1 giro di correzioni |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
 
-## Che cosa è del motore e che cosa è della storia
-
-- **Motore**, si porta in un altro film: `cartoni/cel/motore/`, `cartoni/motore/`, `cartoni/audio/`, `gira.ts`.
-- **Storia**, si rifà: `cartoni/cel/{cast,luoghi,inserti}/`, `cartoni/episodi/`, le voci, `serie.ts`, `temi.ts`.
-- Il confine lo controlla `test/cartoni.confine.test.ts`. La separazione in un progetto suo si fa a primo film finito.
+Che cosa resta e che cosa si rifà per un altro film: `docs/METODO_CARTONI.md`, in fondo.
 
 ## Lezioni
 
@@ -37,3 +36,15 @@
   tutti: ora servono anche agli altri episodi.
 - **La regia si può fare prima delle voci**, su tempi stimati dal copione, se i gesti sono agganciati alle battute. All'arrivo delle voci di ep03 si
   sono spostati soprattutto i tagli, che sono secondi fissi: 17 scene su 32 in un quarto d'ora.
+- **Gli oggetti si provano da tutte le direzioni, con la gente dentro.** La barca era stata guardata di spalle con la sola Brénta: con Rocco a bordo,
+  a prua lo scafo era bucato, e in ep02 l'ha visto Ray. Un foglio con 18 direzioni lo mostra in pochi secondi.
+- **Chi sta attorno a Rocco va messo largo.** Il suo corpo prende circa 300 punti per parte e il corno 400 davanti: sotto gli 800 un altro
+  personaggio finisce nascosto. In ep05 si è spostata Zara in tre scene, dopo averle già scritte.
+- **I rumori si scrivono sulle parole, non sui secondi.** In ep05 e ep06 ogni rumore è agganciato a una parola («il molo sedette» più un secondo)
+  e i secondi del copione si ricavano da lì: quando arrivano le voci si rifanno tutti insieme.
+- **I difetti che ha trovato Ray il 23/12 erano in ep02 ed ep04, montati senza una critica scritta** (barca bucata, arti appoggiati sul corpo, zampe
+  sul vuoto tra i sassi). Nessuno dei tre lo vedeva un test. Per questo la critica non si salta, e ogni correzione porta il suo controllo.
+- **Chi sta su una cosa che non è terreno lo dice.** In barca il peso crede a terra chi ha la `y` vicina all'acqua: chi ha `finoA` è a posto, gli
+  altri vogliono `appoggia: false` (ep02).
+- **L'alone di `albaLavata` e `tramonto` sta sopra alle figure** e sbiadisce Zara: in ep02 è al 40%.
+- **Nel copione `...quadri(...)` porta i suoi `suoni`** e cancella quelli scritti prima nella stessa scena: i `suoni` vanno dopo (ep04).

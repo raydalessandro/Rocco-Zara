@@ -11,6 +11,7 @@ import { lerp, rampa } from "../../../cel/motore/numeri";
 import { ombraZara } from "./incontro";
 import { FINE, ombreLontane, vanno } from "./s25";
 import { att, roccoSta, zaraSta } from "./tempesta";
+import { diFianco, rigira } from "./rigiro";
 
 const terra = luogo.terra;
 /** Quanto dura s25: la coda continua la stessa strada. */
@@ -19,7 +20,7 @@ const YAW = 1.2;
 const [LONTANI, CORSA, TITOLO, LUI, LEI, INSIEME, CIELO] = [0, 1, 2, 3, 4, 5, 6];
 
 /** Il passo lento della canzone, tutto di fila: ogni taglio ne prende un pezzo. */
-const passo = (t: number) => cammina(t, { da: -1, durata: 45, passi: 63, yaw: YAW });
+const passo = (t: number) => diFianco(cammina(t, { da: -1, durata: 45, passi: 63, yaw: YAW }));
 const strada = (i: Istante, t: number) => passo(t).dx - passo(i.taglio.da).dx;
 
 /** Dove sono, taglio per taglio: lui parte da `x`, lei sta `lei` più avanti (o più indietro). */
@@ -136,7 +137,7 @@ function ombre(i: Istante): OmbraATerra[] {
   ];
 }
 
-export const regia: Regia = {
+export const regia: Regia = rigira({
   luogo: "soglia_aperto",
   fondale: "tramonto",
   cielo: 3,
@@ -174,4 +175,4 @@ export const regia: Regia = {
   meteo: () => ({ vento: 0.35, luccichii: 0.6 }),
   attori,
   ombre,
-};
+});
