@@ -3,6 +3,7 @@ import { barca } from "../../../cel/inserti/barca/bordo";
 import { ACQUA, MOLO } from "../../../cel/luoghi/rivalba_molo";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { POSTI, Y, cervara } from "./corte";
 import { gira, type Attore, pausa, quando, scena } from "./comune";
 
@@ -13,7 +14,7 @@ const MOLO_ = quando(guarda, "giù al molo") - 0.6;
 const LEI = quando(guarda, "che ti ha tradito") - 0.3;
 const qui = (t: number) => barca({ x: MOLO.barca, y: ACQUA, t, fermo: 1, onda: 0.5, telo: 1, scostato: 1 });
 
-export const regia = gira("s26", {
+export const regia = popola(gira("s26", {
   luogo: "coppelle",
   cielo: 4,
   tagli: [{ fino: MOLO_, fuoco: "terra", primoPiano: false }, { fino: LEI, luogo: "rivalba_molo", sfuma: 0.8, primoPiano: false }, { fino: 99, fuoco: "terra", sfuma: 0.6, primoPiano: false }],
@@ -29,4 +30,4 @@ export const regia = gira("s26", {
     return i.taglio.n ? [brenta] : [cervara(i), brenta];
   },
   cose: (i) => (i.taglio.n === 1 ? [qui(i.t).dietro, qui(i.t).davanti] : []),
-}, { gesti: [{ chi: "brenta", gesto: "malinconia", su: "la sua barca", dopo: 0.3 }] });
+}, { gesti: [{ chi: "brenta", gesto: "malinconia", su: "la sua barca", dopo: 0.3 }] }), { quanto: 0.3, senza: ["barca"] });

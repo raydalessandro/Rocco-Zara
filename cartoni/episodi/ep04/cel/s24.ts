@@ -6,6 +6,7 @@ import { passoZara } from "../../../cel/cast/zara/posa";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import type { Istante } from "../../../cel/motore/contratti";
 import { TAU } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { Y } from "./corte";
 import { gira, type Attore, linceFerma, roccoFermo, scena, zaraFerma } from "./comune";
 
@@ -15,7 +16,7 @@ const V = 95;
 const FILA = [["cervara", 1130, 0], ["lontra", 770, 2], ["lontra", 500, 5], ["lince", 130, 4], ["brenta", -200, 0], ["lince", -560, 6]] as const;
 const R = (t: number) => cammina(t, { da: -2, durata: durata + 5, passi: 17, yaw: 1.1 });
 
-export const regia = gira("s24", {
+export const regia = popola(gira("s24", {
   luogo: "coppelle",
   cielo: 4,
   tagli: [{ fino: 99, primoPiano: false }],
@@ -38,4 +39,4 @@ export const regia = gira("s24", {
       { chi: "zara", x: 2420 + d, y: Y + 40, posa: { ...zaraFerma(i, 1, [2.6]), yaw: 1.15, testaYaw: 0.95, testaPitch: 0.04, passo: passoZara(d / 0.91, 0) } },
     ];
   },
-});
+}), { quanto: 0.5 });

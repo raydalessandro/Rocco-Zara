@@ -7,6 +7,7 @@ import { FALCATA_ZOLLA, puntoA } from "../../../cel/cast/zolla";
 import { EP10 } from "../copione";
 import { alPasso, gira, rocco, tempi, va, zara, zampa, zoccoli, zolla } from "./comune";
 import { cammina } from "../../../cel/cast/rocco/moto";
+import { popola } from "../../../cel/vita";
 
 const T = tempi(EP10, "s08");
 const LEI = { x: 4040, y: 1330 };
@@ -29,7 +30,7 @@ function attori(i: Istante): Attore[] {
     zara(i, 2500 + z.d, 1560, { ...(z.vivo > 0 ? alPasso(z, 1.2) : { inPiedi: 1, ampiezza: 0, yaw: 1.15, testaYaw: 1 }), testaPitch: -0.05, gx: 0.35, pup: 0.6 + 0.12 * guarda }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "anguicorte_mercato",
   mondoDa: 173,
   tagli: [{ fino: ARRIVA + 0.5 }, { fino: T.su(1, "murata") + 0.4, primoPiano: false }, { fino: 99, primoPiano: false }],
@@ -47,4 +48,4 @@ export const regia: Regia = gira(T, {
     const w = Math.sin((i.t - SCOSTA) * 2.6);
     return [zampa({ chi: "proboscide", x: MEZZA.x + lerp(-520, 10 + 80 * w, c), y: MEZZA.y + lerp(-420, 10 - 50 * w, c), angolo: 2.2, alza: 1 - c, scala: 0.7 })];
   },
-}, { vita: { zolla: 0.3 } });
+}, { vita: { zolla: 0.3 } }), { quanto: 0.6, senza: ["fumo"] });

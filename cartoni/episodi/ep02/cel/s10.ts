@@ -5,6 +5,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { att, cenno, ciglia, frase, linceSta, luceLago, ombraDi, zaraSta } from "./vespro";
 
@@ -32,7 +33,7 @@ function piccola(i: Istante): { x: number; posa: PosaLince } {
   };
 }
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_molo",
     fondale: fondaleFilm("ep02", "s10"),
@@ -89,4 +90,4 @@ export const regia: Regia = recita(
       { chi: "zara", gesto: "malinconia", su: "ma no", dopo: 0.3 },
     ],
   },
-);
+));

@@ -3,6 +3,7 @@ import { MASSI, PIANO } from "../../../cel/luoghi/rivalba";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { balza, soloSotto, zara } from "./comune";
 
@@ -12,7 +13,7 @@ function attori(i: Istante): Attore[] {
   const s = salto(i);
   return [zara(i, s.x, s.y, { ...s.posa, testaYaw: 1.15, pup: 0.62, involto: 0 }, { appoggia: s.appoggia })];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "rivalba",
     fondale: fondaleFilm("ep03", "s23b"),
@@ -26,4 +27,4 @@ export const regia: Regia = recita(
     meteo: () => ({ vento: 0.06, nebbia: 0.25 }),
     attori,
   },
-);
+), { quanto: 0.3 });
