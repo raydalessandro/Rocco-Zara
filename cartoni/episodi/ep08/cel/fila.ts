@@ -11,13 +11,13 @@ const ORDINE: readonly { chi: Gente | "leonessa" | "zara" | "rocco"; seme: numbe
   { chi: "montanaro", seme: 1, dietro: 0 },
   { chi: "leonessa", seme: 1, dietro: 560 },
   { chi: "giurato", seme: 1, dietro: 960 },
-  { chi: "zara", seme: 7, dietro: 1300 },
-  { chi: "rocco", seme: 0, dietro: 1820 },
-  { chi: "capocava", seme: 1, dietro: 2330 },
-  { chi: "riccio", seme: 0, dietro: 2560 },
-  { chi: "stambecco", seme: 3, dietro: 2900 },
-  { chi: "giurato", seme: 4, dietro: 3290 },
-  { chi: "tasso", seme: 1, dietro: 3600 },
+  { chi: "zara", seme: 7, dietro: 1270 },
+  { chi: "rocco", seme: 0, dietro: 2060 },
+  { chi: "capocava", seme: 1, dietro: 2570 },
+  { chi: "riccio", seme: 0, dietro: 2800 },
+  { chi: "stambecco", seme: 3, dietro: 3140 },
+  { chi: "giurato", seme: 4, dietro: 3530 },
+  { chi: "tasso", seme: 1, dietro: 3840 },
 ];
 /**
  * La fila con in testa il Montanaro a `x`; `strada` è quanta ne ha fatta a questa scala, `vivo` quanto è pieno il passo.

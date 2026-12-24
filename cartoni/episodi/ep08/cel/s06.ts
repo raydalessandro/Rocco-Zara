@@ -12,10 +12,11 @@ import { fila } from "./fila";
 function attori(i: Istante): Attore[] {
   if (i.taglio.n === 0) return fila(i, 1980 + 85 * i.t, 85, { scala: 0.62 });
   const x = TAPPE.sole.x - 500;
-  const conta = 1.2 + 3.6 * da(i, "e le corna", 0, 3.6);
+  // gli anelli li fa vedere abbassando le corna; a contarli sono gli occhi, che salgono piano
+  const conta = da(i, "e le corna", 0, 3.6);
   const su = liscio(da(i, "Era uno stambecco", 0.4, 1));
   const guarda = liscio(da(i, "un inverno", 0.5, 1));
-  return [sta(i, "montanaro", 1, x, salita.terra?.(x) ?? 1230, { yaw: 0.7, testaYaw: tra(0.75, 0.6, su), testaPitch: tra(0.02, 0.16, su) - 0.3 * guarda, gx: 0.3, gy: tra(0.1, -0.5, guarda), conta, zoccoloSu: su, sorriso: 0.08 }, { bocca: "" })];
+  return [sta(i, "montanaro", 1, x, salita.terra?.(x) ?? 1230, { yaw: 0.7, testaYaw: tra(0.75, 0.6, su), testaPitch: tra(0.02, 0.5, su) - 0.62 * guarda, collo: -0.25 * su * (1 - guarda), gx: 0.3, gy: tra(tra(0.1, -0.7, su * conta), -0.5, guarda), sorriso: 0.08 }, { bocca: "" })];
 }
 export const regia: Regia = popola(recita(
   {

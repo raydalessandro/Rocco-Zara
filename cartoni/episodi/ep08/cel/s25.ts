@@ -22,8 +22,8 @@ function attori(i: Istante): Attore[] {
     sta(i, "orso", 1, SOLCO.da - 590 + o.strada - r.strada, SOLCO.y, {
       ritta: 0, fascia: 0, yaw, testaYaw: tra(yaw * 0.9, 0.35, fermo * (1 - volta)), testaPitch: 0.1 - 0.06 * fermo, passo: o.passo + r.passo, ampiezza: Math.max(1 - fermo, Math.sin(Math.PI * volta), rampa(volta, 0.8, 1)), sorriso: 0.12, triste: 0.15,
     }, { bocca: "giurato" }),
-    zara(i, 3080, 1425, { yaw: -0.8, testaYaw: tra(-0.9, -0.75, fermo), testaPitch: -0.05, chiuso: 0.45 * gente, sorriso: 0.25, gx: -0.35 }),
-    rocco(i, 3560, 1420, { yaw: -0.95, testaYaw: -0.9, testaPitch: 0.05 + 0.06 * gente, chiuso: 0.5 * gente, sorriso: 0.35, orecchie: [-0.15, 0], gx: -0.35 }),
+    zara(i, 2930, 1440, { yaw: -0.8, testaYaw: tra(-0.9, -0.75, fermo), testaPitch: -0.05, chiuso: 0.45 * gente, sorriso: 0.25, gx: -0.35 }),
+    rocco(i, 3610, 1420, { yaw: -0.95, testaYaw: -0.9, testaPitch: 0.05 + 0.06 * gente, chiuso: 0.5 * gente, sorriso: 0.35, orecchie: [-0.15, 0], gx: -0.35 }),
   ];
 }
 function cose(i: Istante): Cosa[] {
