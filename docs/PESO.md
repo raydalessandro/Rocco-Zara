@@ -7,10 +7,12 @@
 
 - **In una scena**: `peso: true` nella regia. Le `ombre` scritte a mano sotto le figure non si disegnano più.
 - **Per guardare soltanto**: `--peso` su `gira.ts`; i file escono con `_peso` nel nome.
-- **Chi sta a terra** si capisce da solo: `y` vicina al terreno del luogo e niente `finoA`. Su un gradino alto o un masso
-  si scrive `appoggia: true` sull'attore; su una cosa che non è terreno, `appoggia: false`.
+- **Chi sta a terra** si capisce da solo: niente `finoA`, e `y` vicina al terreno del luogo: fino a 150 px più in alto, fino a 330 più
+  avanti verso di noi (150 se è nell'acqua, `posa.acqua`). Su un gradino alto o un masso si scrive `appoggia: true` sull'attore; su una cosa che non è terreno, `appoggia: false`.
 - **Un luogo** dice di che cosa è fatto con `suolo: { tipo: "erba" }` (`duro`, `erba`, `sabbia`, `fango`, `neve`, `acqua`), anche
   diverso da punto a punto. Senza, è duro. `cede` (0…1) corregge quanto affonda.
+- **Un luogo che finisce davanti** (un molo, una terrazza) dice dove con `orlo(x)`: oltre non cade nessuna ombra, e `--sonde` elenca chi
+  ci mette una zampa. L'esempio è `luoghi/forterocca/comune/molo.ts`.
 - **Un pupazzo** dice dove ha le zampe in `cast/<id>/appoggi.ts`. Senza, il palco le trova dal bordo basso della sagoma:
   ombre sì, impronte e correzione del passo no.
 
