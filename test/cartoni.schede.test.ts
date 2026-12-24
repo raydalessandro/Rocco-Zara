@@ -13,9 +13,12 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Penna, PosaBase, Pupazzo } from "../cartoni/cel/motore/contratti";
+import type * as Inchiostro from "../cartoni/cel/motore/inchiostro";
 import { LUCI } from "../cartoni/cel/motore/luci";
+import type { P, Terna } from "../cartoni/cel/motore/numeri";
 import { GIRI, SCHEDE } from "../cartoni/cel/schede/index";
 
+type Occhio = Parameters<typeof Inchiostro.occhio>[5];
 const CEL = join(__dirname, "../cartoni/cel");
 const FIRME = join(CEL, "schede/visti.json");
 /** Hanno il loro reparto e i loro fogli: qui si controlla il disegno, non la firma. */
@@ -53,6 +56,16 @@ const base: Record<string, unknown> = {
 };
 /** La tela che non dipinge. È una sola, anche per le tele di servizio: il motore se le tiene da un disegno all'altro. */
 const finta = new Proxy(base, { get: (o, k: string) => (k in o ? o[k] : () => {}), set: (o, k: string, v) => ((o[k] = v), true) });
+
+// L'occhio e le palpebre sono del motore, uguali per tutti: qui conta dove il personaggio li mette e quanto li chiude.
+// Così una palpebra ritoccata non chiede di riguardare trentacinque fogli.
+vi.mock("../cartoni/cel/motore/inchiostro", async (vero) => ({
+  ...(await vero<typeof Inchiostro>()),
+  occhio: (_: Penna, T: Terna, p: P, u: P, v: P, o: Occhio) => {
+    for (const q of [p, p.map((n, i) => n + u[i]), p.map((n, i) => n + v[i])]) ora.segni.push(...T.pro(q).slice(0, 2));
+    ora.segni.push(...[o.chiuso, o.gx, o.gy, o.rabbia].map((n) => (n ?? 0) * 100));
+  },
+}));
 
 const pupazzi: Record<string, Pupazzo> = {};
 const nomi = readdirSync(join(CEL, "cast"));
