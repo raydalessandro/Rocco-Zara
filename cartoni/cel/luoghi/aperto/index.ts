@@ -37,8 +37,8 @@ export const luogo: Luogo = {
         const c = contesto(k);
         verde(c, l, PRIMAVERA, { da: 0, a: W, alto: (x) => 1010 + Math.sin(x * 0.0013 + 1) * 26, fondo: 1500, seme: 5203, velo: 0.16, scala: 1.2 });
         // le due spalle dei monti: la porta da cui si guarda
-        montagna(c, l, { pts: [[-60, 60], [260, 240], [520, 330], [800, 560], [1050, 800], [1330, 1020], [1500, 1150]], base: 1420, seme: 5207, velo: 0.1, neve: -1, scala: 1.7, ombra: "#6c6a72", sole: "#d0c0a4" });
-        montagna(c, l, { pts: [[3720, 1150], [3900, 1010], [4150, 800], [4380, 520], [4700, 330], [W + 60, 90]], base: 1420, seme: 5209, velo: 0.1, neve: -1, scala: 1.7, ombra: "#6c6a72", sole: "#d0c0a4" });
+        montagna(c, l, { pts: [[-60, 60], [260, 240], [520, 330], [800, 560], [1050, 800], [1330, 1020], [1500, 1150], [1660, 1270], [1880, 1420]], base: 1420, seme: 5207, velo: 0.1, neve: -1, scala: 1.7, ombra: "#6c6a72", sole: "#d0c0a4" });
+        montagna(c, l, { pts: [[3340, 1420], [3560, 1270], [3720, 1150], [3900, 1010], [4150, 800], [4380, 520], [4700, 330], [W + 60, 90]], base: 1420, seme: 5209, velo: 0.1, neve: -1, scala: 1.7, ombra: "#6c6a72", sole: "#d0c0a4" });
         return k;
       },
       vivo: (pn, f) => nebbia(pn, f, { da: -200, a: W + 200, y: 1080, h: 150, seme: 5211, forza: 0.5 }),
