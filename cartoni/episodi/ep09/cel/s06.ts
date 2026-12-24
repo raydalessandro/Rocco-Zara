@@ -5,6 +5,7 @@ import { lerp, rampa } from "../../../cel/motore/numeri";
 import { FALCATA_BUE } from "../../../cel/cast/bue";
 import { FALCATA_BUFALO } from "../../../cel/cast/bufalo";
 import { FALCATA_MULO } from "../../../cel/cast/mulo";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { EP09 } from "../copione";
 import { bestia, gira, marcia, rocco, tempi, zoccoli } from "./comune";
@@ -35,7 +36,7 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "aperto_via",
   mondoDa: 160,
   tagli: [{ fino: T.su(0, "vennero") }, { fino: 99, fuoco: "terra", primoPiano: false }],
@@ -45,4 +46,4 @@ export const regia: Regia = gira(T, {
   },
   luce: () => PICCO,
   attori,
-});
+}));

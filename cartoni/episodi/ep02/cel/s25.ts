@@ -3,6 +3,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { ACQUA, QUI, accosto, ombreQui, roccoA, terra } from "./approdo";
 import { VOGATA, att, brentaSta, cenno, frase, inBarca, luceLago, quando, zaraSta } from "./vespro";
@@ -15,7 +16,7 @@ const barca = (i: Istante) => {
   return inBarca(i, { x: 1060 - 26 * u, y: ACQUA - 130 - 5 * u, scala: 0.5 - 0.012 * u, yaw: -2.0, carico: 0.12, onda: 0.6, fase: u / VOGATA });
 };
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_approdo",
     fondale: fondaleFilm("ep02", "s25"),
@@ -72,4 +73,4 @@ export const regia: Regia = recita(
       { chi: "zara", gesto: "tenerezza", su: "una storia vera", dopo: 0.6 },
     ],
   },
-);
+), { senza: ["barca"] });

@@ -4,6 +4,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { alPasso, cervara, va, zara } from "./comune";
 
@@ -21,7 +22,7 @@ function attori(i: Istante): Attore[] {
     zara(i, x, sentiero(x) + 74, { ...passo, involto: 0, testaYaw: lerp(1, 0.75, g), testaPitch: -0.04 * g, gx: 0.4 * g, gy: -0.15 * g, sorriso: lerp(0.1, 0.3, rampa(t, due.a - 2, due.a)) }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "rivalba_sentiero",
     fondale: fondaleFilm("ep03", "s25"),
@@ -37,4 +38,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "zara", gesto: "tenerezza", su: "Non lo era", dopo: 0.3, forza: 0.7 }] },
-);
+), { quanto: 0.5 });

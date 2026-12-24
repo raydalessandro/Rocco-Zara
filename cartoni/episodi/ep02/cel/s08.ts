@@ -6,6 +6,7 @@ import type { Istante, Regia } from "../../../cel/motore/contratti";
 import type { PosaCustode } from "../../../cel/cast/custode/posa";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { att, ciglia, frase, luceLago, ombraDi, quando, zaraSta } from "./vespro";
 
@@ -33,7 +34,7 @@ function custode(i: Istante): PosaCustode {
   };
 }
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_riva",
     fondale: fondaleFilm("ep02", "s08"),
@@ -77,4 +78,4 @@ export const regia: Regia = recita(
       { chi: "rocco", gesto: "allerta", su: "si attraversa", dopo: 0.7, forza: 0.6 },
     ],
   },
-);
+));

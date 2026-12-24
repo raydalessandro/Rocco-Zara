@@ -35,7 +35,8 @@ const VISTA = { w: W, h: H, or: OR, riva: 1510 };
 export const luogo: Luogo = {
   id: "soglia",
   misura: { w: W, h: H, cx: 1500, cy: 860, z0: 0.66, zMin: 0.645 },
-  terra: () => TERRA,
+  // a sinistra e a destra il dosso scende
+  terra: (x) => Math.max(TERRA, alto(x) + 34),
   suolo: { tipo: "erba" },
   strati: [
     { id: "cielo", p: 0.12, dipingi: (l) => dipingiCielo(l, { w: W, h: H, or: OR }) },

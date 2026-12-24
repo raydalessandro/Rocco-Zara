@@ -6,6 +6,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { ANDATURA, brentaSta, equipaggio, inBarca, luceLago, quando, roccoFermo, zaraSta } from "./vespro";
 
@@ -53,7 +54,7 @@ function lui(i: Istante): Attore | null {
   return m(p.x, p.y, { yaw: -0.5, testaYaw: lerp(-0.7, 0.75, via) - 1.2 * barato * (1 - rampa(t, i.durata - 2.3, i.durata - 2)), testaPitch: lerp(0.35, -0.3, via) + 0.5 * barato, testaRoll: 0.25 * scrolla * Math.sin(t * 38), resp: Math.sin(t * 5), bagnato: 1 }, 1.35);
 }
 
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   luogo: "vespro_largo",
   fondale: fondaleFilm("ep02", "s13"),
   peso: true,
@@ -91,4 +92,4 @@ export const regia: Regia = recita({
     const B = buco(i);
     return [b.dietro, b.davanti, { tipo: "tuffo", dati: { ...B, u, scala: 1.05 } }, { tipo: "tuffo", dati: { x: B.x - 20, y: B.y - 4, u: u - 0.95, scala: 0.5 } }];
   },
-});
+}), { senza: ["barca"] });

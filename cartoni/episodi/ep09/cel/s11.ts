@@ -3,6 +3,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { FALCATA_BUE } from "../../../cel/cast/bue";
 import { FALCATA_BUFALO } from "../../../cel/cast/bufalo";
+import { popola } from "../../../cel/vita";
 import { EP09 } from "../copione";
 import { bestia, gira, sempre, tempi, zoccoli } from "./comune";
 
@@ -21,7 +22,7 @@ function attori(i: Istante): Attore[] {
     bestia(i, "bufalo", x + 1250, 1440, { ...zoccoli(va(1.5), 1.25, FALCATA_BUFALO), seme: 5, ...via, testaYaw: 1.8, gx: 0.6 }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "aperto_via",
   mondoDa: 270,
   cielo: 5,
@@ -36,4 +37,4 @@ export const regia: Regia = gira(T, {
     return respiro(camTra(a, b, i.taglio.u, true), i.mondo);
   },
   attori,
-}, { vita: 0.3 });
+}, { vita: 0.3 }), { quanto: 0.2 });

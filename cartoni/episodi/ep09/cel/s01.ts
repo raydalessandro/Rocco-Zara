@@ -2,6 +2,7 @@
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { EP09 } from "../copione";
 import { gira, rocco, tempi, zara } from "./comune";
 
@@ -18,7 +19,7 @@ function attori(i: Istante): Attore[] {
     rocco(i, xr, y + 10, { ...SPALLE, testaYaw: 2.6 - 0.25 * rampa(i.t, 2, 5) }, { scala: s }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "aperto",
   mondoDa: 10,
   cielo: 1,
@@ -30,4 +31,4 @@ export const regia: Regia = gira(T, {
   ]), i.mondo),
   velo: (i) => ({ colore: "#12100e", forza: 1 - rampa(i.t, 0.1, 2) }),
   attori,
-});
+}), { quanto: 0.6 });

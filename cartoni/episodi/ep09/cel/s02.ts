@@ -3,6 +3,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { FALCATA_BUE } from "../../../cel/cast/bue";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { EP09 } from "../copione";
 import { alPasso, bestia, gira, marcia, rocco, sempre, tempi, zara, zoccoli } from "./comune";
@@ -30,7 +31,7 @@ function attori(i: Istante): Attore[] {
   const z = { d: (i.t - ENTRA) * 160 + 1600, vivo: 1 };
   return [...chi, zara(i, m.x - 640, 1450, { ...alPasso(z, 1.25), testaPitch: 0.05, orecchie: [0.4, 0.4] }), rocco(i, m.x, m.y, { ...m.posa, sorriso: 0, pena: 0.35 }, { scala: m.scala })];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "aperto_via",
   mondoDa: 40,
   tagli: [{ fino: T.da(1) - 0.5 }, { fino: T.a(2) + 0.15, fuoco: "figure", primoPiano: false }, { fino: 99 }],
@@ -40,4 +41,4 @@ export const regia: Regia = gira(T, {
   // il sole alle loro spalle: l'ombra va avanti
   luce: (i) => ({ ...luceFilm("ep09", "s02"), ...(i.taglio.n < 2 ? {} : { lato: -1, portata: { lunga: 1.35, forza: 0.5, morbida: 0.2 } }) }),
   attori,
-}, { vita: { bue: 0.6 } });
+}, { vita: { bue: 0.6 } }), { quanto: 0.6 });

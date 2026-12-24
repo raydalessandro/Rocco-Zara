@@ -6,6 +6,7 @@ import { TAGLI } from "../../../cel/luoghi/guado_piccolo";
 import { FALCATA_MERCANTE } from "../../../cel/cast/mercante";
 import { FALCATA_MULO } from "../../../cel/cast/mulo";
 import { cammina } from "../../../cel/cast/rocco/moto";
+import { popola } from "../../../cel/vita";
 import { EP09 } from "../copione";
 import { alPasso, bestia, gira, rocco, tempi, va, zara, zoccoli } from "./comune";
 
@@ -30,7 +31,7 @@ function attori(i: Istante): Attore[] {
     bestia(i, "mercante", 440 + m.d, Y + 10, { ...(m.vivo > 0 ? zoccoli(m, 1.1, FALCATA_MERCANTE) : { yaw: 1.1 }), testaYaw: 1, testaPitch: lerp(0, 0.34, legge), collo: -0.45 * legge, gy: 0.5 * legge, carico: 1, mastica: (1 - legge) * (0.5 + 0.5 * Math.sin(t * 4)) }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "guado_piccolo",
   mondoDa: 540,
   tagli: [{ fino: T.su(0, "due tagli") - 0.3 }, { fino: T.a(1) - 1.3, sfuma: 0.8, primoPiano: false }, { fino: T.a(1) + 0.2, primoPiano: false }, { fino: 99, primoPiano: false }],
@@ -42,4 +43,4 @@ export const regia: Regia = gira(T, {
   ]), i.mondo),
   meteo: () => ({ vento: 0.15, luccichii: 0.3 }),
   attori,
-});
+}), { quanto: 0.6 });

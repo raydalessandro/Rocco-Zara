@@ -6,6 +6,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { respiro } from "../../../cel/motore/camera";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { batti, clamp, lerp, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { RIVA_Y, R_RIVA, TRA_LE_CANNE, Z_RIVA, att, ombre, roccoSta, zaraSta } from "./tempesta";
@@ -62,7 +63,7 @@ function iDue(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = rigira(dopoAttesa("s21", {
+export const regia: Regia = popola(rigira(dopoAttesa("s21", {
   luogo: "soglia_riva",
   fondale: "albaLavata",
   cielo: 1,
@@ -92,4 +93,4 @@ export const regia: Regia = rigira(dopoAttesa("s21", {
   ombre: (i) => (i.taglio.n === INVOLTO ? [] : ombre(R_RIVA, RIVA_Y, Z_RIVA)),
 }), [
   { chi: "zara", gesto: "allerta", su: "poi l'involto" },
-]);
+]));
