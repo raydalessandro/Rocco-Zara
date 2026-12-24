@@ -5,7 +5,7 @@
 
 import type { Occhio, Penna } from "./contratti";
 import { contesto, tela } from "./inchiostro";
-import { type P, clamp, liscio } from "./numeri";
+import { type P, type Terna, clamp, liscio, terna } from "./numeri";
 
 /** Quanto è affiorato: 0 finché `v` non supera `da`, 1 da `a` in poi. */
 export const affiora = (v: number, da: number, a: number): number => liscio(clamp((v - da) / (a - da)));
@@ -35,6 +35,23 @@ export const vistoDa = (o: Occhio, [x, y, z]: P): [number, number, number] => {
   const k = o.lontana / Math.max(o.lontana * 0.12, o.lontana - z);
   return [o.lato + (x - o.lato) * k, -o.alto + (y + o.alto) * k, k];
 };
+
+/**
+ * Una testa vista dalla camera del set: si inclina attorno a dove guarda, e si vede da sopra o da sotto per davvero.
+ * `posto` è dove poggia il corpo nel quadro, `centro` il centro della testa (già voltato con lo yaw), `scala` quanto è grande rispetto al corpo.
+ */
+export function ternaNelSet(o: Occhio, posto: { x: number; y: number; s: number }, centro: P, { yaw, pitch, roll }: { yaw: number; pitch: number; roll: number }, scala: number): Terna {
+  const inclina = terna([0, 0, 0], { pitch, roll }).gira;
+  const volta = terna([0, 0, 0], { yaw }).gira;
+  const R = (p: P) => volta(inclina(p));
+  const D = daOcchio(o, centro);
+  const pro = (p: P) => {
+    const q = R(p).map((v, j) => centro[j] + v * scala);
+    const [a, b, k] = vistoDa(o, q);
+    return [posto.x + a * posto.s, posto.y + b * posto.s, q[2] * posto.s, k * posto.s * scala];
+  };
+  return { pro, gira: (p) => D.gira(R(p)), s: pro([0, 0, 0])[3] };
+}
 
 const tele = new WeakMap<HTMLCanvasElement, CanvasRenderingContext2D[]>();
 /** quanti veli sono aperti adesso, uno dentro l'altro: ognuno ha la sua tela */

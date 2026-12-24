@@ -4,7 +4,7 @@
 import type { Occhio, Penna } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp, palla, type Terna, terna } from "../../motore/numeri";
-import { affiora, cambio, daOcchio, passa, velo, vistoDa } from "../../motore/passaggio";
+import { affiora, cambio, passa, ternaNelSet, velo } from "../../motore/passaggio";
 import type { Colori } from "./colori";
 import { type Striscia, Toppa, ciuffo, dritto, pezzoNascente } from "./pelle";
 import type { PosaZara } from "./posa";
@@ -142,19 +142,11 @@ export interface Capo {
 }
 /** La testa vista dalla camera del set: si inclina attorno a dove guarda, e si vede da sopra o da sotto per davvero. */
 function nelSet(occhio: Occhio, { x, y, s, nuca, yaw }: PostoTesta, o: { yaw: number; pitch: number; roll: number }): Capo {
-  const inclina = terna([0, 0, 0], { pitch: o.pitch, roll: o.roll }).gira;
-  const volta = terna([0, 0, 0], { yaw: o.yaw }).gira;
-  const R = (p: P) => volta(inclina(p));
   const n = terna([0, 0, 0], { yaw }).gira(nuca);
-  const c = R([0, -58, 24]).map((v, j) => n[j] + v * TESTA);
-  const D = daOcchio(occhio, c);
-  const pro = (p: P) => {
-    const q = R(p).map((v, j) => c[j] + v * TESTA);
-    const [a, b, k] = vistoDa(occhio, q);
-    return [x + a * s, y + b * s, q[2] * s, k * s * TESTA];
-  };
-  const m = pro([0, 0, 0]);
-  return { H: { pro, gira: (p) => D.gira(R(p)), s: m[3] }, cerchio: [m[0], m[1], 96 * m[3]] };
+  const c = terna([0, 0, 0], { yaw: o.yaw }).gira(terna([0, 0, 0], { pitch: o.pitch, roll: o.roll }).gira([0, -58, 24])).map((v, j) => n[j] + v * TESTA);
+  const H = ternaNelSet(occhio, { x, y, s }, c, o, TESTA);
+  const m = H.pro([0, 0, 0]);
+  return { H, cerchio: [m[0], m[1], 96 * m[3]] };
 }
 /** Dove poggia Zara nel quadro, la sua nuca (nelle sue misure) e quanto è girato il corpo. */
 interface PostoTesta {
