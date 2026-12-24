@@ -1327,7 +1327,7 @@ const SCENE: Inquadratura[] = [
       { da: 10.8, a: 16.2, pagina: 17, testo: "Dietro il suo passò quello di Cervara, dritto e perfetto come il primo giorno." },
       { da: 17, a: 20.9, pagina: 17, testo: "Solo che adesso Zara sapeva cosa costava, quel dritto." },
     ],
-    ambiente: { vento: 0.05, lago: 0.3 },
+    ambiente: { vento: 0.12, lago: 0.3 },
     ...quadri([q39, [[0, 0], [10.9, 9.2]]], [q40, [[10.9, 0], [17.3, 7.8], [22.7, 12.2]]]),
   },
   {
@@ -1339,7 +1339,7 @@ const SCENE: Inquadratura[] = [
       { da: 0.4, a: 4.8, pagina: 17, testo: "Restò a guardare i due riflessi, e la domanda le salì da sola:" },
       { da: 5.6, a: 8.5, pagina: 17, testo: "chi delle due, veramente, era lo specchio?" },
     ],
-    ambiente: { vento: 0.04, lago: 0.25 },
+    ambiente: { vento: 0.12, lago: 0.25 },
     ...quadri([q41, [[0, 0], [5.9, 5.3], [12.9, 11.2]]]),
   },
   {
