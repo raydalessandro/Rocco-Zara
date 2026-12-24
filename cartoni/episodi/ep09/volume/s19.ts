@@ -19,7 +19,7 @@ const VOLTA = T.su(3, "e tornò") - 0.9;
 const [QUI, VIA, CARICO] = [-1.5, 1.45, Math.atan2(1800 - SODO[0], 600 - SODO[1])];
 function attori(i: Istante): Attore[] {
   const { t } = i;
-  // piano: è vecchio, e quella cosa non la chiede. Smette solo quando si alza
+  // la testa va a metà strada, il resto lo fanno gli occhi. Piano: è vecchio, e quella cosa non la chiede. Smette solo quando si alza
   const guarda = rampa(t, T.su(2, "guardò") - 0.3, T.su(2, "guardò") + 1.5) - rampa(t, T.da(3), T.da(3) + 1.2);
   const alza = rampa(t, T.da(3) - 0.2, T.da(3) + 1.2);
   // si volta a piccoli passi, dalla parte da cui lo vediamo
@@ -27,13 +27,13 @@ function attori(i: Istante): Attore[] {
   const m = va(t, VOLTA + 1.5, T.durata - VOLTA, 1900);
   const giri = 2.2 * volta;
   const yaw = lerp(QUI, VIA, volta);
-  const testa = lerp(lerp(-1.45, -1.45 + 0.8 * angolo(CARICO + 1.45), guarda), VIA, rampa(t, VOLTA - 0.2, VOLTA + 1.2));
+  const testa = lerp(lerp(-1.45, -1.45 + 0.42 * angolo(CARICO + 1.45), guarda), VIA, rampa(t, VOLTA - 0.2, VOLTA + 1.2));
   return [
     zara(i, ...ZARA, { yaw: 1.3, testaYaw: 1.35, orecchie: [0.15, 0.15], sorriso: 0.05 }),
     rocco(i, ...ROCCO, { yaw: 1.3, testaYaw: 1.45, testaPitch: 0.02, gx: 0.05, pena: 0.25, sorriso: lerp(-0.05, 0.12, rampa(t, T.da(1), T.a(1))), orecchie: [0.05, 0.05], pup: 0.55 }),
     sodo(i, SODO[0] + m.d, SODO[1], {
       passo: volta > 0 ? passoDi(m.d, FALCATA_BUFALO) + giri * Math.PI : 0, ampiezza: Math.max(m.vivo, 0.45 * Math.sin(Math.PI * volta)),
-      accucciato: 1 - alza, yaw, testaYaw: testa, testaPitch: 0.1, collo: lerp(-0.1, -0.35, volta), gx: 0, gy: 0.1 * guarda, triste: 0.3,
+      accucciato: 1 - alza, yaw, testaYaw: testa, testaPitch: 0.1, collo: lerp(-0.1, -0.35, volta), gx: 0.75 * guarda, gy: 0.1 * guarda, triste: 0.3,
     }),
   ];
 }

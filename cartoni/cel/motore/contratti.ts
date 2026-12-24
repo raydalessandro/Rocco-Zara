@@ -80,8 +80,8 @@ export interface Attore<Posa extends PosaBase = PosaBase> {
   ombraAddosso?: { x: number; forza: number; colore?: string };
   /** la luce che prende lui, dove non è quella di tutti (accanto a un fuoco) */
   luce?: Partial<Luce>;
-  /** la notte e il fuoco addosso: i colori per cui si moltiplica la figura, da sinistra a destra, a schermo */
-  lume?: { da: number; a: number; tinte: readonly string[] };
+  /** la notte e il fuoco addosso: i colori per cui si moltiplica la figura, da sinistra a destra, a schermo; e quanto si accende un pelo nero, che moltiplicato resterebbe nero */
+  lume?: { da: number; a: number; tinte: readonly string[]; accende?: readonly string[] };
   /**
    * fin dove si disegna: la quota y del mondo sotto la quale non si vede (chi sta in una barca o
    * nell'acqua). Il taglio è dritto: davanti ci va qualcosa che lo copre

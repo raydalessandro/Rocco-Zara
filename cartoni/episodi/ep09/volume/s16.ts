@@ -19,7 +19,8 @@ function attori(i: Istante): Attore[] {
   const siede = rampa(t, T.su(4, "si sedette") - 0.3, T.su(4, "si sedette") + 1.4);
   const sfoga = rampa(t, T.a(1), T.a(1) + 1.2);
   return [
-    zara(i, ...ZARA, { yaw: 1.3, testaYaw: 1.4, testaPitch: -0.04, gx: 0.1, orecchie: [0.1, 0.1], pup: 0.62 }),
+    // da dietro la spalla di Rocco lei starebbe tagliata sul bordo: lì sta fuori
+    zara(i, ZARA[0], ZARA[1] + (i.taglio.n === 0 ? -500 : 0), { yaw: 1.3, testaYaw: 1.4, testaPitch: -0.04, gx: 0.1, orecchie: [0.1, 0.1], pup: 0.62 }),
     rocco(i, ...ROCCO, { ...seduto, yaw: 1.3, testaYaw: 1.5, pup: 0.56, gx: 0, gy: 0.05 }),
     sodo(i, SODO[0] + VIA - m.d, SODO[1], {
       ...(m.vivo > 0 && m.d > 0 ? { passo: passoDi(m.d, FALCATA_BUFALO), ampiezza: m.vivo } : {}),

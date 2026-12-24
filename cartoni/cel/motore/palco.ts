@@ -457,7 +457,7 @@ export class Palco {
   }
 
   /** La notte e il fuoco addosso alla figura, moltiplicati sui suoi colori. */
-  private lume({ da, a, tinte }: NonNullable<Attore["lume"]>): void {
+  private lume({ da, a, tinte, accende }: NonNullable<Attore["lume"]>): void {
     const { figura: F, filo: R } = this;
     R.setTransform(1, 0, 0, 1, 0, 0);
     R.globalCompositeOperation = "copy";
@@ -465,11 +465,15 @@ export class Palco {
     R.globalCompositeOperation = "source-over";
     F.save();
     this.schermo(F);
-    const g = F.createLinearGradient(da, 0, a, 0);
-    tinte.forEach((t, i) => g.addColorStop(i / (tinte.length - 1), t));
-    F.globalCompositeOperation = "multiply";
-    F.fillStyle = g;
-    F.fillRect(0, 0, W, H);
+    const passa = (come: GlobalCompositeOperation, colori: readonly string[]) => {
+      const g = F.createLinearGradient(da, 0, a, 0);
+      colori.forEach((t, i) => g.addColorStop(i / (colori.length - 1), t));
+      F.globalCompositeOperation = come;
+      F.fillStyle = g;
+      F.fillRect(0, 0, W, H);
+    };
+    passa("multiply", tinte);
+    if (accende) passa("color-dodge", accende);
     // fuori dalla figura non resta niente
     F.setTransform(1, 0, 0, 1, 0, 0);
     F.globalCompositeOperation = "destination-in";

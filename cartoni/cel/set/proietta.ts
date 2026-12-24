@@ -88,7 +88,9 @@ export function giraPosa<P extends PosaBase>(p: P, giro: number, occhio?: Occhio
 }
 
 /** Il fuoco addosso a una figura larga da `da` ad `a` nel quadro: la parte voltata verso di lui è chiara, l'altra è notte. */
-function alLume(l: Lume, o: Obiettivo, x: number, z: number, da: number, a: number): Pick<Attore, "luce" | "lume"> {
+/** Chi ha il pelo nero: accanto al fuoco i suoi toni si accendono, o naso e bocca si perdono. Quanto, al massimo. */
+const NERI: Record<string, readonly [number, number, number]> = { bufalo: [0.33, 0.28, 0.22] };
+function alLume(chi: string, l: Lume, o: Obiettivo, x: number, z: number, da: number, a: number): Pick<Attore, "luce" | "lume"> {
   const [dx, dz] = [l.x - x, l.z - z];
   const d = Math.hypot(dx, dz) || 1;
   const [c, s] = [Math.cos(o.giro), Math.sin(o.giro)];
@@ -96,13 +98,12 @@ function alLume(l: Lume, o: Obiettivo, x: number, z: number, da: number, a: numb
   const lato = (dx * c - dz * s) / d;
   const qua = (dx * s + dz * c) / d;
   const e = arriva(l, x, z);
-  const tinte = [-80, -48, -16, 16, 48, 80].map((g) => {
-    const n = (g * Math.PI) / 180;
-    // un corpo tondo: a sinistra guarda a sinistra, in mezzo guarda noi
-    const prende = clamp((lato * Math.sin(n) + qua * Math.cos(n) + 0.7) / 1.6);
-    return `rgb(${tinge(l, e * prende).map((v) => Math.round(255 * clamp(v))).join(",")})`;
-  });
-  return { luce: { lato, filo: { colore: l.filo, forza: clamp(e * 1.5) * lerp(1, 0.45, clamp(qua)) } }, lume: { da, a, tinte } };
+  // un corpo tondo: a sinistra guarda a sinistra, in mezzo guarda noi
+  const prende = [-80, -48, -16, 16, 48, 80].map((g) => (g * Math.PI) / 180).map((n) => e * clamp((lato * Math.sin(n) + qua * Math.cos(n) + 0.7) / 1.6));
+  const rgb = (v: readonly number[]) => `rgb(${v.map((q) => Math.round(255 * clamp(q))).join(",")})`;
+  const tinte = prende.map((q) => rgb(tinge(l, q)));
+  const accende = NERI[chi] && prende.map((q) => rgb(NERI[chi].map((v) => v * (1 - Math.exp(-6 * q)))));
+  return { luce: { lato, filo: { colore: l.filo, forza: clamp(e * 1.5) * lerp(1, 0.45, clamp(qua)) } }, lume: { da, a, tinte, ...(accende ? { accende } : {}) } };
 }
 
 export interface RegiaGiro extends Omit<Regia, "camera" | "luce" | "luogo" | "attori"> {
@@ -158,7 +159,7 @@ export function proietta({ obiettivo, sole, sfoca, massi = [], luogo = "giro_pro
           const { quota = 0, mano = 1, ...a } = intero;
           const s = SCALA[a.chi] * (a.scala ?? 1);
           const occhio: Occhio = { lontana: v.d / s, alto: (o.alta - quota) / s, lato: -(v.x - 960) / v.k / s, mano };
-          return { ...a, ...(fuoco ? alLume(fuoco, o, a.x, a.y, ...largo(intero)) : {}), x: 960 + (v.x - 960) / Z, y: 540 + (v.y - 540) / Z, scala: ((a.scala ?? 1) * v.k) / Z, posa: giraPosa(a.posa, o.giro, occhio) };
+          return { ...a, ...(fuoco ? alLume(a.chi, fuoco, o, a.x, a.y, ...largo(intero)) : {}), x: 960 + (v.x - 960) / Z, y: 540 + (v.y - 540) / Z, scala: ((a.scala ?? 1) * v.k) / Z, posa: giraPosa(a.posa, o.giro, occhio) };
         });
     },
     cose(i): Cosa[] {

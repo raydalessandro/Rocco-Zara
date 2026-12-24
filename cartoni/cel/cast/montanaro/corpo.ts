@@ -390,7 +390,8 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
     const so = sorriso - 0.7 * triste;
     for (const d of !set && Math.abs(diLato) > 0.85 ? [-lon] : [-1, 1]) tratto(pn.c, [[0, 20, mz + 19], [d * 8, 24, mz + 12], [d * mx, 21 - so * 5, mz - 4], [d * mx * 1.08, 18 - so * 9, mz - 14]].map(pro), w * 1.1 * (set && d === lon ? 1 - affiora(Math.abs(diLato), 0.7, 0.92) : 1), K.ink, [0.7, 0.1]);
   };
-  const barbaDavanti = passa(cambio(guarda, -0.35, -0.15, -0.25, set));
+  // sul set la barba pende sempre da dietro il mento: davanti al muso, di fronte e di tre quarti, pare un secondo naso
+  const barbaDavanti = passa(set ? 0 : guarda >= -0.25 ? 1 : 0);
   // sul set corno e orecchio di un lato passano davanti alla testa insieme; nelle scene di sempre ognuno ha la sua soglia
   const lati = [lon, -lon].map((d) => {
     const v = vede([d, 0, -0.3]);
