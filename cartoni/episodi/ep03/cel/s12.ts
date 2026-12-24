@@ -14,6 +14,8 @@ const YAW = -1.15;
 const FERMO = 4.1;
 const CAMMINO = { da: -0.6, durata: FERMO + 0.6, passi: 10, yaw: YAW };
 const QUI = 2880;
+/** Quanto sta indietro sulle assi, in cammino e poi di spalle: girandosi, la zampa di dietro finiva oltre il bordo, sull'acqua. */
+const INDENTRO = [30, 42] as const;
 function attori(i: Istante): Attore[] {
   const { t } = i;
   const m = cammina(t, CAMMINO);
@@ -29,7 +31,7 @@ function attori(i: Istante): Attore[] {
   const guarda = rampa(t, 1.6, 2.4) - rampa(t, FERMO + 1.6, FERMO + 2.6);
   return [
     zara(i, POSTO, MOLO.y + 0.6 * giu, { yaw: -2.75, testaYaw: lerp(-2.7, -3.75, guarda), testaPitch: 0.08 - 0.06 * verso, testaRoll: 0.03 * verso, orecchie: [0.2, 0.2] }),
-    rocco(i, QUI - fine + m.dx - 190 * gira, MOLO.y + giu, {
+    rocco(i, QUI - fine + m.dx - 190 * gira, MOLO.y - lerp(...INDENTRO, gira) + giu, {
       ...m.posa,
       // si gira coi passi, piano: un giro intero di zampe
       passo: m.posa.passo! + TAU * gira,

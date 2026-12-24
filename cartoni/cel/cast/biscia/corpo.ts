@@ -3,6 +3,7 @@
 import type { Appoggio, Penna, PosaBase, Posto } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, lerp, mix, palla, terna } from "../../motore/numeri";
+import { voltaOcchio } from "../lontra/attacchi";
 import { Tubo, pezzoNascente, sfera, vista, zona } from "../zara/pelle";
 
 export interface PosaSerpe extends PosaBase {
@@ -61,7 +62,8 @@ function spina(posa: PosaSerpe, K: Serpe, t: number): number[][] {
       const v = i / spira;
       const a = v * TAU * 2.1 - 1.2;
       const R = lerp(62, 27, v) * K.lunga;
-      q = [Math.cos(a) * R, -r - v * 27 * g, Math.sin(a) * R * 0.95];
+      // il primo giro è tutto a terra, il secondo gli sale sopra
+      q = [Math.cos(a) * R, -r - 27 * g * Math.pow(clamp((v - 0.42) / 0.58), 0.8), Math.sin(a) * R * 0.95];
     } else {
       // il collo: a esse, verso l'alto e poi avanti
       const v = (i - spira) / (n - spira);
@@ -97,17 +99,18 @@ export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serp
   const n = C.length - 1;
   const base: Pezzo = { base: K.pelle, w, ink: K.ink, ombra: "rgb(186,166,170)", luce: [4 * s, -5 * s] };
   const SU: P = [0, -1, 0];
-  const tratti = 9;
+  const tratti = striscia > 0.5 ? 9 : 18; // arrotolata gira stretta: un pezzo lungo sfumerebbe anche dove torna indietro
   const passo = n / tratti;
   /** un pezzo di corpo, dal più basso al più alto; l'attacco sfuma sull'altro */
+  const via = striscia > 0.5 && Math.cos(yaw) < 0; // se ne va: la coda è davanti, e si disegna dalla testa indietro
   const corpo = (k: number) => {
-    const da = Math.max(0, Math.round(k * passo) - 2);
-    const a = Math.min(n, Math.round((k + 1) * passo));
+    const da = Math.max(0, Math.round(k * passo) - (via ? 0 : 2));
+    const a = Math.min(n, Math.round((k + 1) * passo) + (via ? 2 : 0));
     const Q = C.slice(da, a + 1);
     const Z = new Tubo(Q, SU, 3);
     const F = new Forma().catena(Z.C.map((q) => sfera(V, q)));
     const o: Pezzo = { ...base, deco: (c) => {
-      const collo = k >= tratti - 3 && striscia < 0.5;
+      const collo = k >= tratti * 0.67 && striscia < 0.5;
       // il ventre: sul collo alzato guarda avanti
       if (!collo) zona(V, Z, 0, 1, () => 2.2, () => TAU - 2.2, 14, 6).colora(c, K.ventre);
       else {
@@ -135,7 +138,8 @@ export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serp
         }
       });
     } };
-    if (k === 0) return pezzo(pn, F, o);
+    if (k === (via ? tratti - 1 : 0)) return pezzo(pn, F, o);
+    if (via) return pezzoNascente(pn, F, o, V.pro(C[a]), V.pro(C[Math.max(0, a - 3)]));
     pezzoNascente(pn, F, o, V.pro(C[da]), V.pro(C[Math.min(n, da + 3)]));
   };
   // la testa va dietro al collo solo se guarda via da noi
@@ -146,7 +150,7 @@ export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serp
   const vede = (p: P) => H.gira(p)[2];
   const guarda = vede([0, 0, 1]);
   const ordine = [...Array(tratti)].map((_, k) => k);
-  if (striscia > 0.5 && Math.cos(yaw) < 0) ordine.reverse();
+  if (via) ordine.reverse();
   const L = K.larga;
   const testa = () => {
     if (sacca > 0.5) {
@@ -166,16 +170,15 @@ export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serp
     } });
     pezzo(pn, new Forma().gusci([h(0, -2, -4, 20), h(-9 - 6 * L, 3, -4, 15), h(9 + 6 * L, 3, -4, 15), h(0, 4, 27, lerp(11.5, 9, L))]), { ...base, base: K.testa, luce: [4 * s, -5 * s], deco: (c) => {
       c.fillStyle = K.orlo ?? K.ventre;
-      c.fill(new Forma().gusci([h(-13 - 5 * L, 15, 0, 8), h(0, 15, 28, 8), h(13 + 5 * L, 15, 0, 8), h(0, 20, 5, 12)]).p);
+      if (guarda > -0.4) c.fill(new Forma().gusci([h(-13 - 5 * L, 15, 0, 8), h(0, 15, 28, 8), h(13 + 5 * L, 15, 0, 8), h(0, 20, 5, 12)]).p);
       if (K.collare) for (const d of [-1, 1]) if (vede([d * 0.8, 0, -0.2]) > -0.35) {
         tratto(c, [[d * 7, -17, -15], [d * 19, -6, -13], [d * 22, 10, -10]].map(pro), 9 * s, K.collare, [0.4, 0.5]);
         tratto(c, [[d * 5, -18, -21], [d * 18, -7, -21], [d * 21, 9, -18]].map(pro), 5 * s, K.macchie, [0.4, 0.5]);
       }
     } });
-    if (guarda < -0.15) return;
     const so = sorriso - 0.6 * triste;
     const lon = Math.sin(testaYaw) < 0 ? -1 : 1;
-    for (const d of Math.abs(Math.sin(testaYaw)) > 0.9 ? [-lon] : [-1, 1]) {
+    for (const d of guarda < -0.05 ? [] : Math.abs(Math.sin(testaYaw)) > 0.9 ? [-lon] : [-1, 1]) {
       tratto(c, [[0, 11, 38], [d * 11, 12, 29], [d * 20, 10 - so * 4, 10], [d * (22 + 4 * L), 6 - so * 9, 0]].map(pro), w * 1.2, K.ink, [0.7, 0.1]);
       const p = pro([d * 4, 0, 37]);
       c.fillStyle = K.ink;
@@ -186,10 +189,11 @@ export function serpe(pn: Penna, { x, y, s, t }: Posto, posa: PosaSerpe, K: Serp
     for (const d of [lon, -lon]) {
       const a = 0.85;
       const r = 10.5;
-      occhio(pn, H, [d * 15, -5, 12], [Math.cos(a) * r, 0, -d * Math.sin(a) * r], [0, r, 2], { chiuso: Math.max(chiuso, 0.2), gx, gy, iride: K.iride, iride2: K.iride2, pup: K.fessura ? 0.3 : (posa.pup ?? 0.52), pelle: mix(K.testa, K.ink, 0.1), ink: K.ink, w: w * 0.9, irr: 0.94, felice, rabbia: rabbia + 0.12 - triste });
+      occhio(pn, H, [d * 15, -5, 12], [Math.cos(a) * r, 0, -d * Math.sin(a) * r], [0, r, 2], { chiuso: Math.max(chiuso, 0.2, voltaOcchio(vede, d, a)), gx, gy, iride: K.iride, iride2: K.iride2, pup: K.fessura ? 0.3 : (posa.pup ?? 0.52), pelle: mix(K.testa, K.ink, 0.1), ink: K.ink, w: w * 0.9, irr: 0.94, felice, rabbia: rabbia + 0.12 - triste });
     }
   };
-  const girata = guarda < -0.2;
+  // chi alza il collo ha la testa in cima: anche di spalle sta sopra. Va dietro solo se striscia via da noi
+  const girata = guarda < -0.2 && (striscia > 0.5 || alzata < 0.25);
   if (girata) testa();
   for (const k of ordine) corpo(k);
   if (!girata) testa();
