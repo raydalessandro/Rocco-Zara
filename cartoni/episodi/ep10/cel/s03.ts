@@ -29,9 +29,9 @@ function attori(i: Istante): Attore[] {
   };
   const xr = DA + v;
   return [
-    altro("mercante", 1750, -60, 0, FALCATA_MERCANTE, { carico: 1, collo: 0 }),
-    altro("bue", 1080, -20, 2, FALCATA_BUE),
-    altro("mulo", 560, 40, 3, FALCATA_MULO, { basto: 1 }),
+    altro("mercante", 2090, -60, 0, FALCATA_MERCANTE, { carico: 1, collo: 0 }),
+    altro("bue", 1420, -20, 2, FALCATA_BUE),
+    altro("mulo", 900, 40, 3, FALCATA_MULO, { basto: 1 }),
     rocco(i, xr, y(xr) + r.dy, r.posa, { scala: r.scala }),
     zara(i, xr - 520, y(xr - 520) + 40, { ...alPasso({ d: v + 440, vivo: 1 }, 1.25), testaPitch: 0.16, orecchie: [0.4, 0.4], sorriso: -0.15, gy: 0.2 }),
     altro("bue", -1120, 0, 5, FALCATA_BUE),

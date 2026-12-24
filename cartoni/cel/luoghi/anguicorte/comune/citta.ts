@@ -8,23 +8,27 @@ import type { Quota } from "../../soglia/comune/natura";
 import { TAVOLOZZE, tono } from "../../soglia/comune/tavolozza";
 import { LUCE_GELO } from "../../forterocca/comune/fuochi";
 import { type Muro, eNotte, muro } from "../../forterocca/comune/pietra";
+import { lastra } from "./lastre";
 
 type C = CanvasRenderingContext2D;
 export { LUCE_GELO };
 /** Il grigio della città, quello del palazzo, e la pietra antica, più calda. */
 export const GRIGIA = ["#5d616a", "#92959d", "#d3d3ce"] as const;
 export const NOBILE = ["#747680", "#b0b0b4", "#efebdf"] as const;
+/** I frammenti murati: la stessa pietra antica, ingrigita dagli anni nel muro. */
+export const MURATA = [0, 1, 2].map((i) => mix(GRIGIA[i], ["#75644e", "#b7a07b", "#ecdcb4"][i], 0.24)) as [string, string, string];
 export const ANTICA = ["#75644e", "#b7a07b", "#ecdcb4"] as const;
 /** Di notte e con le albe fredde la brina è già dipinta. */
 export const gelata = (l: NomeLuce): number => (eNotte(l) ? 0.6 : l === "albaLavata" || l === "albaFredda" ? 0.9 : 0);
 
 export const muraglia = (c: C, l: NomeLuce, o: Omit<Muro, "vecchio">): void => muro(c, l, { tinta: [...GRIGIA], gelo: gelata(l) * 0.8, ...o, vecchio: 0.03 });
 
-/** Il selciato: lastre tutte uguali, file dritte fino in fondo. `liscio` 0…1: dove i passi l'hanno consumato. */
+/** Il selciato: file dritte fino in fondo, lastre larghe ognuna a modo suo. `liscio` 0…1: dove i passi l'hanno consumato. */
 export function selciato(c: C, l: NomeLuce, o: { da: number; a: number; alto: Quota; fondo: number; seme: number; prima?: number; ultima?: number; gelo?: number; tinta?: readonly [string, string, string]; liscio?(x: number, y: number): number; perde?: number; tiene?: P }): void {
   // `perde`: negli ultimi tot px le lastre si diradano, e sotto resta quello che c'è già dipinto; `tiene`: la lastra sotto quel punto resta
   const rada = o.perde ?? 0;
   const s0 = dado(o.seme + 1);
+  const sw = dado(o.seme + 2);
   const t = tono(l);
   const r = dado(o.seme);
   const T = o.tinta ?? GRIGIA;
@@ -44,8 +48,9 @@ export function selciato(c: C, l: NomeLuce, o: { da: number; a: number; alto: Qu
   const tot = o.fondo - y0;
   for (let j = 0; s < tot + 200; j++) {
     const h = lerp(p, u, clamp(s / tot));
-    const w = h * 3.4;
-    for (let x = o.da - w * (j % 2 ? 0.5 : 0); x < o.a; x += w) {
+    let w = 0;
+    for (let x = o.da - h * 3 * sw(); x < o.a; x += w) {
+      w = h * (2 + sw() * 2.3);
       const cx = x + w / 2;
       const y = o.alto(clamp(cx, o.da, o.a)) + s;
       // l'ultima lastra di ogni fila è intera: mai un taglio dritto
@@ -65,14 +70,17 @@ export function selciato(c: C, l: NomeLuce, o: { da: number; a: number; alto: Qu
         c.fillRect(x - 1, y - 1, w + 2, h + 2);
       }
       c.fillStyle = t(col);
-      c.fillRect(x + m, y + m, w - 2 * m, h - 2 * m);
-      const n = Math.min(16, 3 + Math.round((w * h) / 1500));
+      c.beginPath();
+      c.roundRect(x + m, y + m, w - 2 * m, h - 2 * m, [0, 1, 2, 3].map(() => h * (0.05 + sw() * 0.2)));
+      c.fill();
+      const n = Math.min(22, 4 + Math.round((w * h) / 900));
       for (let i = 0; i < n; i++) {
-        const pw = Math.min(w * 0.5, 80);
-        pennellata(c, x + m + pw * 0.55 + r() * Math.max(0, w - 2 * m - pw * 1.1), y + h * (0.24 + r() * 0.52), pw, Math.min(12, h * 0.26), 0, t(mix(col, r() < 0.5 ? T[2] : T[0], 0.25 + r() * 0.2)), r, 0.4);
+        // macchie corte e storte: le righe lunghe sembrano legno
+        const pw = Math.min(w * 0.24, h * 0.7, 44);
+        pennellata(c, x + m + pw * 0.7 + r() * Math.max(0, w - 2 * m - pw * 1.4), y + h * (0.28 + r() * 0.44), pw, Math.min(16, h * 0.26), (r() - 0.5) * 0.9, t(mix(col, r() < 0.5 ? T[2] : T[0], 0.25 + r() * 0.2)), r, 0.4);
       }
       c.fillStyle = t(mix(col, "#ffffff", 0.3));
-      c.fillRect(x + m, y + m, w - 2 * m, Math.max(1, h * 0.05));
+      c.fillRect(x + m + h * 0.2, y + m, w - 2 * m - h * 0.4, Math.max(1, h * 0.05));
       if (o.gelo) for (let i = 0; i < (w / 18) * o.gelo * (1 - L * 0.6); i++) pennellata(c, x + r() * w, y + (r() < 0.6 ? r() * h * 0.2 : r() * h), 26 + r() * 40, 3 + r() * h * 0.08, 0, mix(t("#eef4fa"), F, 0.2), r, 0.6);
       c.restore();
     }
@@ -110,21 +118,21 @@ export function crepa(c: C, l: NomeLuce, pts: readonly P[], g: number): void {
 
 export type Segno = "spirale" | "nuvola" | "onda";
 /** Un segno antico, a conche: la stessa mano delle Coppelle e delle Pietre Incise. In −1…1, scalato da `R`. */
-export function segno(c: C, l: NomeLuce, che: Segno, R: number, forza = 1): void {
+export function segno(c: C, l: NomeLuce, che: Segno, R: number, forza = 1, tinte: readonly [string, string, string] = ["#fff3d0", "#5e4e40", "#806a52"]): void {
   const t = tono(l);
   const conca = (x: number, y: number, g: number) => {
     const s = g * R;
-    c.fillStyle = t("#fff3d0");
+    c.fillStyle = t(tinte[0]);
     c.globalAlpha = 0.75 * forza;
     c.beginPath();
     c.ellipse(x * R + s * 0.16, y * R + s * 0.24, s, s, 0, 0, 7);
     c.fill();
     c.globalAlpha = forza;
-    c.fillStyle = t("#5e4e40");
+    c.fillStyle = t(tinte[1]);
     c.beginPath();
     c.ellipse(x * R, y * R, s, s, 0, 0, 7);
     c.fill();
-    c.fillStyle = t("#806a52");
+    c.fillStyle = t(tinte[2]);
     c.beginPath();
     c.ellipse(x * R + s * 0.18, y * R + s * 0.24, s * 0.68, s * 0.66, 0, 0, 7);
     c.fill();
@@ -149,7 +157,7 @@ export function segno(c: C, l: NomeLuce, che: Segno, R: number, forza = 1): void
     for (let j = 0; j < 3; j++)
       for (let i = 0; i < 6 - (j % 2); i++) {
         const [x, y] = [(-0.55 + (i + (j % 2) * 0.5) * 0.22) * R, (0.16 + j * 0.27) * R];
-        for (const [d, g, col] of [[0.012, 0.062, "#fff3d0"], [0, 0.05, "#5e4e40"]] as const) {
+        for (const [d, g, col] of [[0.012, 0.062, tinte[0]], [0, 0.05, tinte[1]]] as const) {
           c.strokeStyle = t(col);
           c.lineWidth = g * R;
           c.lineCap = "round";
@@ -162,24 +170,22 @@ export function segno(c: C, l: NomeLuce, che: Segno, R: number, forza = 1): void
   } else for (let j = 0; j < 3; j++) for (let i = 0; i < 13; i++) conca(-0.9 + i * 0.15, -0.36 + j * 0.36 + Math.sin(i * 1.05) * 0.1, 0.05);
   c.restore();
 }
-/** Un frammento murato: la pietra antica tagliata netta, col segno. `capovolto` com'è in città. */
+/** Un frammento murato: la pietra antica tagliata netta, grigia come il muro, col segno. `capovolto` com'è in città. */
 export function frammento(c: C, l: NomeLuce, o: { x: number; y: number; w: number; h: number; che: Segno; seme: number; capovolto?: boolean; R?: number; dx?: number; dy?: number }): void {
   const t = tono(l);
   const r = dado(o.seme);
   const { x, y, w, h } = o;
   c.save();
-  c.fillStyle = t("#3e3c44");
-  c.fillRect(x - w / 2 - 5, y - h / 2 - 5, w + 10, h + 10);
+  // la malta attorno, come tra gli altri blocchi, e la pietra dentro il muro
+  const g = clamp(h * 0.022, 3, 13);
+  c.fillStyle = t("#4a4a54");
   c.beginPath();
-  c.rect(x - w / 2, y - h / 2, w, h);
-  c.clip();
-  c.fillStyle = t(ANTICA[1]);
-  c.fillRect(x - w / 2, y - h / 2, w, h);
-  const g = Math.min(14, h * 0.12);
-  for (let i = 0; i < Math.min(900, (w * h) / 130 + 20); i++) pennellata(c, x + (r() - 0.5) * w, y + (r() - 0.5) * h, Math.min(80, w * 0.24), g, (r() - 0.5) * 0.3, t(mix(ANTICA[0], ANTICA[2], 0.32 + r() * 0.6)), r, 0.42);
+  c.roundRect(x - w / 2 - g, y - h / 2 - g, w + 2 * g, h + 2 * g, g);
+  c.fill();
+  c.clip(lastra(c, l, { x: x - w / 2, y: y - h / 2, w, h, usura: 0.4, tinta: MURATA, chiaro: 0.54 }, r));
   c.translate(x + (o.dx ?? 0), y + (o.dy ?? 0));
   if (o.capovolto !== false) c.rotate(Math.PI);
-  segno(c, l, o.che, o.R ?? h * 0.46);
+  segno(c, l, o.che, o.R ?? h * 0.46, 1, ["#f1efe8", "#4b4850", "#6b6669"]);
   c.restore();
 }
 /** Una soglia: la lastra davanti a una porta. `rango` 0 l'ultima della città … 1 il palazzo. */

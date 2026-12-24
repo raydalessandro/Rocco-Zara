@@ -54,7 +54,8 @@ const SULLE_ASSI = { x: 2110, y: Y + 8 };
 /** Il salto: dal molo al suo posto, un arco solo; atterra in corsa, assorbe, e solo dopo si siede e si gira. */
 function lei(i: Istante): Attore {
   const E = zaraSta(i, [3.9, 6.6, 11.4, 16.9, 20.6]);
-  const salto: Salto = { stacco: quando(i, "fu un salto") - 0.45, da: SULLE_ASSI, a: barca(i).posto(POSTI.zara, -30, 0), alto: 120 };
+  const posto = barca(i).posto(POSTI.zara, -30, 0);
+  const salto: Salto = { stacco: quando(i, "fu un salto") - 0.45, da: SULLE_ASSI, a: posto, alto: 120 };
   const s = salta(i.t, salto);
   const u = s.toccato;
   const siede = rampa(u, 0.45, 1.25);
@@ -71,7 +72,8 @@ function lei(i: Istante): Attore {
     inPiedi: 1 - siede,
     sorriso: 0.25 * siede,
   };
-  const dove = { x: s.x, y: s.y };
+  // una volta dentro, lo scafo la copre fin sotto l'orlo: se no le zampe spuntano nell'acqua
+  const dove = { x: s.x, y: s.y, ...(u > 0 ? { finoA: posto.finoA } : {}) };
   if (u >= 0.75) return att("zara", dove, posa, { appoggia: false });
   // dalla posa del salto a quella di sempre, un poco alla volta: mai da un disegno all'altro
   // il fondo della barca sta sotto il bordo: se si piega troppo sparisce
@@ -99,6 +101,7 @@ export const regia: Regia = popola(recita(
     luogo: "vespro_molo",
     fondale: fondaleFilm("ep02", "s12"),
     peso: true,
+    terreno: true,
     inerzia: true,
     cielo: 2,
     tagli: [
@@ -115,7 +118,7 @@ export const regia: Regia = popola(recita(
           { da: [1850, 930, 0.74], a: [1800, 925, 0.78] },
           { da: [1560, 960, 0.86], a: [1600, 960, 0.92] },
           { da: [1180, 910, 0.72], a: [1180, 925, 0.82] },
-          { da: [r.x - 60, r.y - 400, 1.35], a: [r.x - 80, r.y - 430, 1.6] },
+          { da: [r.x - 105, r.y - 400, 1.35], a: [r.x - 105, r.y - 430, 1.6] },
         ]),
         i.mondo,
       );
@@ -128,7 +131,7 @@ export const regia: Regia = popola(recita(
       if (!aBordo(i)) {
         const r = lui(i);
         const brenta = att("brenta", b.posto(0.56, 0, 0), { ...B, yaw: 0.8, testaYaw: 0.95, testaPitch: -0.12, testaRoll: B.testaRoll! + 0.1 * rampa(i.t, 5.5, 6.2), gx: 0.4, gy: -0.2 });
-        return [brenta, lei(i), att("rocco", { x: r.x, y: Y - 4 }, r.posa, { scala: r.scala })];
+        return [brenta, lei(i), att("rocco", { x: r.x, y: Y - 18 }, r.posa, { scala: r.scala })];
       }
       // non si muove niente: solo gli occhi, e un orecchio
       const muove = frase(i, "Era il muoversi");
@@ -146,7 +149,7 @@ export const regia: Regia = popola(recita(
     ombre(i) {
       if (aBordo(i)) return [];
       const z = lei(i);
-      return [...ombraSotto(lui(i).x, Y - 4, YAW), ...(z.x > 1980 ? [ombraDi(z.x, Y + 8, 200)] : [])];
+      return [...ombraSotto(lui(i).x, Y - 18, YAW), ...(z.x > 1980 ? [ombraDi(z.x, Y + 8, 200)] : [])];
     },
   },
   {

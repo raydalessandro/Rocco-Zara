@@ -7,7 +7,7 @@ import { viva } from "../../ep09/cel/comune";
 export { alPasso, bestia, gira, marcia, rocco, sempre, tempi, uccello, va, zara, zoccoli } from "../../ep09/cel/comune";
 
 /** Dove sta ferma Zolla nel mercato vecchio, e chi le va davanti. */
-export const POSTI = { zolla: 3150, rocco: 1830, zara: 1290, y: 1360 } as const;
+export const POSTI = { zolla: 3150, rocco: 1680, zara: 1290, y: 1360 } as const;
 export const zolla = (i: Istante, x: number, y: number, posa: PosaZolla & { chiuso?: number } = {}, altro: Partial<Attore> = {}): Attore => ({
   chi: "zolla", x, y, appoggia: true,
   posa: { ...viva(i, 17), yaw: -0.95, testaYaw: -0.85, testaPitch: 0.12, pup: 0.5, sorriso: 0, resp: Math.sin(i.t * 1.1), bocca: i.bocca("elefantessa"), ...posa }, ...altro,
