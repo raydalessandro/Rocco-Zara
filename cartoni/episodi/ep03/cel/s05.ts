@@ -6,6 +6,7 @@ import { MOLO } from "../../../cel/luoghi/rivalba_molo";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { alPasso, cervara, rocco, soloSotto, va, zara } from "./comune";
 
@@ -29,7 +30,7 @@ function attori(i: Istante): Attore[] {
     cervara(i, 2830 + x + g.d, Y, { ...alPasso(g, 1.2), testaPitch: -0.06 }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "rivalba_molo",
     fondale: fondaleFilm("ep03", "s05"),
@@ -53,4 +54,4 @@ export const regia: Regia = recita(
     attori,
     cose: (i) => [nave(i).dietro, nave(i).davanti],
   },
-);
+));

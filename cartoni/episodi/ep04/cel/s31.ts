@@ -4,6 +4,7 @@ import { luogo as rivalba } from "../../../cel/luoghi/rivalba";
 import { passoZara } from "../../../cel/cast/zara/posa";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { batti, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { gira, type Attore, pausa, portatrice, quando, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s31");
@@ -17,7 +18,7 @@ const V = 118;
 const X0 = 4150;
 const DIETRO = [["lince", 4], ["lince", 2], ["lince", 6], ["lince", 3], ["lince", 5]] as const;
 
-export const regia = gira("s31", {
+export const regia = popola(gira("s31", {
   luogo: "rivalba",
   cielo: 6,
   tagli: [{ fino: SECONDA, primoPiano: false }, { fino: TUTTI, primoPiano: false }, { fino: MARMOTTA, primoPiano: false }, { fino: 99, luogo: "altura", sfuma: 1, primoPiano: false }],
@@ -43,4 +44,4 @@ export const regia = gira("s31", {
     return [...gli.reverse(), cervara, zara];
   },
   cose: (i) => (i.taglio.n === 3 ? FIATI.map((a) => ({ tipo: "fiato", dati: { x: VEDETTA.x - 46, y: VEDETTA.y - 168, u: (i.t - a) / 1.3, verso: -1, grande: 0.45 } })) : []),
-}, { gesti: [{ chi: "cervara", gesto: "fierezza", su: "seconda", dopo: 0.3 }] });
+}, { gesti: [{ chi: "cervara", gesto: "fierezza", su: "seconda", dopo: 0.3 }] }), { quanto: 0.8 });

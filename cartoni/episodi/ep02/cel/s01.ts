@@ -4,6 +4,7 @@ import type { Regia } from "../../../cel/motore/contratti";
 import { lerp, liscio, clamp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { ACQUA } from "../../../cel/luoghi/vespro_largo";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { att, cenno, ciglia, luceLago, quando } from "./vespro";
 
@@ -11,7 +12,7 @@ const X = 2280;
 /** Il verso viene prima delle parole che lo raccontano. */
 const chiama = (t: number, da: number) => Math.max(cenno(t, da, 0.6), cenno(t, da + 0.75, 0.7));
 
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   luogo: "vespro_largo",
   fondale: fondaleFilm("ep02", "s01"),
   peso: true,
@@ -32,4 +33,4 @@ export const regia: Regia = recita({
     const sente = rampa(i.t, ancora - 0.5, ancora + 0.1);
     return [att("folaga", { x: X + ondeggia(i.mondo * 0.3, 2) * 10, y: ACQUA + 40 }, { yaw: 0.95, testaYaw: lerp(0.7, 1.15, sente), testaPitch: -0.08 * c, chiama: c, chiuso: ciglia(i, "folaga", [6.2, 9.4]) })];
   },
-});
+}));

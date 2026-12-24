@@ -6,6 +6,7 @@ import { FALCATA_MERCANTE } from "../../../cel/cast/mercante";
 import { FALCATA_MULO } from "../../../cel/cast/mulo";
 import { cammina } from "../../../cel/cast/rocco/moto";
 import { ULTIMA } from "../../../cel/luoghi/anguicorte";
+import { popola } from "../../../cel/vita";
 import { EP10 } from "../copione";
 import { alPasso, bestia, gira, rocco, sempre, tempi, zampa, zara, zoccoli } from "./comune";
 import { FERMA, PIETRA } from "./s06";
@@ -29,7 +30,7 @@ function attori(i: Istante): Attore[] {
     zara(i, 1720 + 150 * t, 1450, { ...alPasso(z, 1.2), testaPitch: -0.06 }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "anguicorte",
   mondoDa: 405,
   tagli: [{ fino: POSA }, { fino: 99, sfuma: 1, luogo: "anguicorte_cerchio", primoPiano: false }],
@@ -45,4 +46,4 @@ export const regia: Regia = gira(T, {
       { tipo: "filo_fumo", dati: { x: PIETRA.x + 18, y: PIETRA.y + 10, alto: 420, largo: 46, forza } },
     ];
   },
-});
+}), { quanto: 0.6, senza: ["fumo"] });

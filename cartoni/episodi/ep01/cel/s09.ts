@@ -5,6 +5,7 @@ import { luogo } from "../../../cel/luoghi/soglia_aperto";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { lerp, liscio, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { ciglia, quando } from "./incontro";
 import { VEDETTA, VENTO, inCammino } from "./lontano";
 import { ombra, vita, zara } from "./zara_sola";
@@ -42,7 +43,7 @@ function lui(i: Istante, t: number): Attore & { posa: PosaRocco } {
   return inCammino(t, c, X - fine, posa);
 }
 
-export const regia: Regia = rigira({
+export const regia: Regia = popola(rigira({
   luogo: "soglia_aperto",
   cielo: 3,
   tagli: [
@@ -77,4 +78,4 @@ export const regia: Regia = rigira({
 }, [
   { chi: "rocco", gesto: "imbarazzo", su: "girava la testa", dopo: 0.3 },
   { chi: "zara", gesto: "dubbio", su: "non vuole mostrare", dopo: -0.4 },
-]);
+]));

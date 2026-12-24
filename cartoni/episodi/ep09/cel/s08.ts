@@ -5,6 +5,7 @@ import { LUCI } from "../../../cel/motore/luci";
 import { rampa } from "../../../cel/motore/numeri";
 import { SEGNO } from "../../../cel/luoghi/abbeveratoio";
 import { DA_PICCOLO, cammina, incide } from "../../../cel/cast/rocco/moto";
+import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { EP09 } from "../copione";
 import { alPasso, gestoCheIncide, gira, rocco, tempi, va, zara } from "./comune";
@@ -31,7 +32,7 @@ function attori(i: Istante): Attore[] {
     zara(i, 60 + z.d, Y + 30, { ...(z.vivo > 0 ? alPasso(z, 1.2) : { inPiedi: 1, yaw: 1.2, ampiezza: 0, testaYaw: 1 }), testaPitch: -0.12 * vede, gy: -0.3 * vede, orecchie: [0.15, 0.15] }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "abbeveratoio",
   mondoDa: 220,
   cielo: 3,
@@ -44,4 +45,4 @@ export const regia: Regia = gira(T, {
   luce: (i) => (i.taglio.n === 2 ? LUCI.tardoPomeriggio : luceFilm("ep09", "s08")),
   velo: (i) => (i.taglio.n === 2 ? { colore: "#fff0cc", forza: 0.14 } : null),
   attori,
-});
+}), { quanto: 0.6 });

@@ -3,6 +3,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { cammina } from "../../../cel/cast/rocco/moto";
+import { popola } from "../../../cel/vita";
 import { EP10 } from "../copione";
 import { POSTI, gira, rocco, tempi, zara, zolla } from "./comune";
 import { ASCOLTA } from "./s04";
@@ -24,7 +25,7 @@ function attori(i: Istante): Attore[] {
     zara(i, 1130, 1420, { yaw: 1.05, testaYaw: 0.95, testaPitch: -0.12, gx: 0.3, pup: 0.65 }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "anguicorte_mercato",
   mondoDa: 111,
   tagli: [{ fino: T.a(0) + 0.1 }, { fino: 99, fuoco: "figure", primoPiano: false }],
@@ -36,4 +37,4 @@ export const regia: Regia = gira(T, {
   attori,
   // il fascio: lo porta lui, basso, e resta lì
   cose: (i) => (i.t > POSA + 0.8 ? [{ tipo: "fascio_erba", dati: { x: 2380, y: 1410, scala: 1, gira: 0.1 } }] : []),
-});
+}), { quanto: 0.6, senza: ["fumo"] });

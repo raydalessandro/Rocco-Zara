@@ -4,6 +4,7 @@ import { luogo } from "../../../cel/luoghi/soglia_aperto";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { VEDETTA, VENTO, inCammino } from "./lontano";
@@ -21,7 +22,7 @@ function masso(i: Istante, t: number) {
   return { ...a, y: luogo.terra(a.x) - (n ? 44 : 78) };
 }
 
-export const regia: Regia = rigira(dopoAttesa("s08", {
+export const regia: Regia = popola(rigira(dopoAttesa("s08", {
   luogo: "soglia_aperto",
   cielo: 3,
   tagli: [{ fino: 3.1 }, { fino: 99, primoPiano: false }],
@@ -49,4 +50,4 @@ export const regia: Regia = rigira(dopoAttesa("s08", {
   },
 }), [
   { chi: "zara", gesto: "allerta", su: "un masso grigio" },
-]);
+]));

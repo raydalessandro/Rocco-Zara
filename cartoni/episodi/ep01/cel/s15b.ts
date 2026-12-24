@@ -4,6 +4,7 @@ import { passoZara } from "../../../cel/cast/zara/posa";
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { FINE_PASSI, RIVA, canneAttorno, ombraZara, quando, rocco, roccoSta, zara, zaraSta } from "./incontro";
 import { luceDi, rigira } from "./rigiro";
 
@@ -141,7 +142,7 @@ function inFila(i: Istante): Attore[] {
   ];
 }
 
-export const regia: Regia = rigira({
+export const regia: Regia = popola(rigira({
   luogo: "soglia_riva",
   cielo: 1,
   mondoDa: 103,
@@ -194,4 +195,4 @@ export const regia: Regia = rigira({
   { chi: "rocco", gesto: "imbarazzo", su: "offese", forza: 0.6 },
   { chi: "rocco", gesto: "capisce", su: "passi tu", dopo: 0.5, forza: 0.6 },
   { chi: "zara", gesto: "tenerezza", su: "forse due", dopo: 0.3 },
-]);
+]));
