@@ -31,3 +31,4 @@ seme/.pytest_cache/
 cartoni/out/
 cartoni/dist/
 test/film_finto/out/
+storie/*/out/

@@ -1,6 +1,6 @@
 // Il prato della prova a 360 gradi. Non ha strati piatti: terreno, orizzonte ed erba li dipingono, dal punto di vista
 // della camera, il fondo del set (set/fondo.ts, pittura in mondo.ts). Vedi prove/giro/.
-import type { Luogo } from "../../motore/contratti";
+import type { Luogo } from "../../../motore/contratti";
 
 export const luogo: Luogo = {
   id: "giro_prova",

@@ -86,18 +86,22 @@ dove sta la prosa, come si chiama chi parla, di chi sono i passi, i titoli di co
 
 Una **storia** è una cartella fatta come `cartoni/`: `film/film.ts`, `cel/{cast,luoghi,inserti}/`, `episodi/`, e se ci sono `cast/voci.ts`,
 `voce/voce.json`, `brani/`. Tutti gli attrezzi (`gira`, `suona`, `narra`, `nuovo`, `monta`, `unisci`, `coda`) prendono `--storia <cartella>`; senza, girano questa.
-Quello che esce va in `<cartella>/out/`.
+Quello che esce va in `<cartella>/out/`. Un film nuovo sta in `storie/<nome>/`: i test ne guardano i personaggi e git non ne prende i video.
 
 ```bash
-npx tsx cartoni/render/nuovo.ts --storia altro_film --episodio ep01              # lo scheletro, dalla prosa
-npx tsx cartoni/cel/gira.ts --storia altro_film --episodio ep01 --controlla      # si può girare? (senza browser)
-npx tsx cartoni/cel/gira.ts --storia altro_film --episodio ep01-ep12 --monta --film
-npx tsx cartoni/film/unisci.ts --storia altro_film --uscita film.mp4
+npx tsx cartoni/render/nuovo.ts --storia storie/altro --episodio ep01              # lo scheletro, dalla prosa
+npx tsx cartoni/cel/gira.ts --storia storie/altro --episodio ep01 --controlla      # si può girare? (senza browser)
+npx tsx cartoni/cel/gira.ts --storia storie/altro --episodio ep01-ep12 --monta --film
+npx tsx cartoni/film/unisci.ts --storia storie/altro --uscita film.mp4
 ```
 
 **Gli attrezzi del disegno** sono in `cartoni/cel/attrezzi/`, e valgono per ogni storia: `mondo/` (i colori in ogni luce, cieli, prato, erba, canne, acqua,
 massi, alberi, vento, tempesta, fumo) e `corpo/` (la pelle sulle ossa, come nasce un arto). La vita dietro le scene si accende dando a `popolaCon`
 chi abita nei luoghi nuovi (`docs/VITA.md`).
+
+**I personaggi nuovi si guardano e si firmano** come i nostri: le schede in `cel/schede/index.ts` della storia, le pagine `prova.ts` e `moto.ts` accanto (una riga
+l'una, si copiano dal film finto), poi `STORIA=storie/altro VISTI=nome npx vitest run test/cartoni.schede.test.ts`. Il banco del set è lo stesso:
+`CHI=nome npx tsx cartoni/cel/gira.ts --storia storie/altro --prova cartoni/cel/prove/giro/banco.ts`. I luoghi di prova sono del motore, in `cartoni/cel/prove/luoghi/`.
 
 Il film più piccolo che c'è è `test/film_finto/` (una palla in un cortile): lo gira `test/cartoni.nuovo.test.ts` a ogni controllo, e da lì si può
 partire. `--controlla` stampa anche l'impronta di ogni scena: se prima e dopo una modifica al motore è la stessa, l'immagine è la stessa.

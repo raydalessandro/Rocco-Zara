@@ -1,16 +1,9 @@
 // cartoni/cel/schede/index.ts — la scheda di ogni personaggio: le pose in cui si guarda prima che entri in scena.
 //
 // Ogni cartella di cast/ ha qui la sua riga, o i test sono rossi (docs/CEL.md, «Come si costruisce un personaggio»).
-// La pagina che le mostra è prova.ts: ogni posa da otto lati, due pose per foglio.
-import type { PosaBase } from "../motore/contratti";
+// Le pagine che le mostrano sono prova.ts e moto.ts: ogni posa da otto lati, due pose per foglio.
+import type { Scheda } from "../prove/schede";
 
-export interface Scheda {
-  /** quanto è alto e quanto è lungo di profilo, a grandezza sua: serve solo a impaginarlo */
-  alto: number;
-  lungo: number;
-  /** le pose che le scene usano davvero: fermo, passo, seduto, e i gesti suoi */
-  pose: Readonly<Record<string, PosaBase & Record<string, unknown>>>;
-}
 /** Le pose comuni alla sua famiglia, più i gesti che sono solo suoi. */
 const con = (s: Scheda, pose: Scheda["pose"]): Scheda => ({ ...s, pose: { ...s.pose, ...pose } });
 /** Due momenti del passo: una zampa avanti, una in volo. */
@@ -71,11 +64,3 @@ export const SCHEDE: Readonly<Record<string, Scheda>> = {
   bissa: serpe(420, 600),
   aspide: serpe(300, 500),
 };
-
-/** I otto lati: quasi di profilo, tre quarti, di fronte, tre quarti, profilo, di spalle a metà, di spalle. */
-export const GIRI = [-1.35, -0.7, 0, 0.8, 1.57, 1.9, 2.4, 3.14] as const;
-/** I fogli, in ordine: due pose per foglio. */
-export const FOGLI: readonly { chi: string; pose: string[] }[] = Object.entries(SCHEDE).flatMap(([chi, s]) => {
-  const p = Object.keys(s.pose);
-  return Array.from({ length: Math.ceil(p.length / 2) }, (_, i) => ({ chi, pose: p.slice(i * 2, i * 2 + 2) }));
-});
