@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { balza, cervara, lince, quando, rocco, soloSotto, zara } from "./comune";
 
@@ -44,7 +45,7 @@ function attori(i: Istante): Attore[] {
     cervara(i, s.x, s.y, { ...posa, testaPitch: 0.14 * cenno + (seduta > 0 ? 0 : (s.posa.testaPitch ?? 0)) }, { appoggia: s.appoggia }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "rivalba",
     fondale: fondaleFilm("ep03", "s04"),
@@ -69,4 +70,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "zara", gesto: "dubbio", su: "Non seppe", dopo: 0.4 }] },
-);
+));

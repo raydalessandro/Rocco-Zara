@@ -1,9 +1,10 @@
 // s28 · Coda (p.17): il lago fermo all'alba, e il titolo.
 import type { Regia } from "../../../cel/motore/contratti";
 import { camTra } from "../../../cel/motore/camera";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 
-export const regia: Regia = {
+export const regia: Regia = popola({
   luogo: "vespro_largo",
   fondale: fondaleFilm("ep03", "s28"),
   cielo: 2,
@@ -13,4 +14,4 @@ export const regia: Regia = {
   luce: (i) => luceFilm("ep03", "s28", i.t / i.durata),
   meteo: () => ({ vento: 0.06, nebbia: 0.35 }),
   attori: () => [],
-};
+}, { quanto: 0.5 });

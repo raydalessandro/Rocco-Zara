@@ -3,6 +3,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { alPasso, cervara, va, zara } from "./comune";
 import { FACCIA, SPALLE } from "./s17";
@@ -27,7 +28,7 @@ function attori(i: Istante): Attore[] {
     cervara(i, SPALLE.lei, SPALLE.y, { ...STORTA, yaw: 2.85, testaYaw: 2.8 + 0.2 * sente, orecchie: [0.3 - 0.35 * sente, 0.2 * sente] }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "coppelle",
     fondale: fondaleFilm("ep03", "s19"),
@@ -42,4 +43,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "cervara", gesto: "malinconia", su: "e nessuno", dopo: 0.5 }] },
-);
+), { quanto: 0.3 });

@@ -5,6 +5,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { ACQUA, cammina, roccoA, terra } from "./approdo";
 import { VOGATA, att, brentaSta, frase, inBarca, luceLago, ombraDi, zaraSta } from "./vespro";
@@ -24,7 +25,7 @@ const dove = (t: number) => {
   return { T, s: T.scala, x, y, xz: 2950 - T.dx, yz: y + 26 * T.scala };
 };
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_approdo",
     fondale: fondaleFilm("ep02", "s26"),
@@ -58,4 +59,4 @@ export const regia: Regia = recita(
       { chi: "zara", gesto: "allerta", su: "tante voci", dopo: 0.4, forza: 0.6 },
     ],
   },
-);
+), { senza: ["barca"] });

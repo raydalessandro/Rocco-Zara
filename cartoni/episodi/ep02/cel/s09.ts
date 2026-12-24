@@ -7,6 +7,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { att, brentaSta, ciglia, frase, luceLago, ombraDi, ormeggio, quando, zaraSta } from "./vespro";
 
@@ -51,7 +52,7 @@ function lei(i: Istante): PosaBrenta {
   };
 }
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_molo",
     fondale: fondaleFilm("ep02", "s09"),
@@ -102,4 +103,4 @@ export const regia: Regia = recita(
       { chi: "rocco", gesto: "sollievo", su: "disse di sì", dopo: 0.4 },
     ],
   },
-);
+));

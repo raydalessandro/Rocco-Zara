@@ -2,6 +2,7 @@
 import { passoCustode } from "../../../cel/cast/custode/posa";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { batti, lerp, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { Y } from "./corte";
 import { gira, type Attore, pausa, quando, scena } from "./comune";
 
@@ -16,7 +17,7 @@ const V = 46;
 const strada = (t: number) => V * Math.min(t, FERMO) + 14 * (1 - Math.exp(-3 * Math.max(0, t - FERMO)));
 const C = { x: 1500, y: 860 };
 
-export const regia = gira("s32", {
+export const regia = popola(gira("s32", {
   luogo: "coppelle",
   cielo: 6,
   tagli: [{ fino: NODI, primoPiano: false }, { fino: LUI, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "terra", primoPiano: false }],
@@ -39,4 +40,4 @@ export const regia = gira("s32", {
           { tipo: "primo_nodo", dati: { x: C.x, y: C.y + 170, stretta: 1 } },
           { tipo: "nodino", dati: { x: C.x + 520, y: C.y + 385, scala: 1.1 } },
         ],
-}, { gesti: [{ chi: "custode", gesto: "tenerezza", su: "lo salutò", dopo: 0.4 }] });
+}, { gesti: [{ chi: "custode", gesto: "tenerezza", su: "lo salutò", dopo: 0.4 }] }), { quanto: 0.3 });

@@ -5,6 +5,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { TAU, lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { rocco, soloSotto, zara } from "./comune";
 import { POSTO } from "./s11a";
@@ -40,7 +41,7 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "rivalba_molo",
     fondale: fondaleFilm("ep03", "s12"),
@@ -55,4 +56,4 @@ export const regia: Regia = recita(
     meteo: () => ({ vento: 0.08, nebbia: 0.18, luccichii: 0.8 }),
     attori,
   },
-);
+), { quanto: 0.3, senza: ["barca"] });

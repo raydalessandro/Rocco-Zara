@@ -5,6 +5,7 @@ import type { Attore, Regia } from "../../../cel/motore/contratti";
 import { mescolaLuce } from "../../../cel/motore/luci";
 import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { FERMA, att, brentaSta, centro, equipaggio, inMezzo, linceSta, luceLago, ombraDi, quando, roccoFermo, zaraSta } from "./vespro";
 
@@ -13,7 +14,7 @@ const RICORDO = 2500;
 const RIVA = 1270;
 const MUSI = [1, 4, 2, 6, 3, 5].map((seme, k) => ({ x: RICORDO - 800 + k * 320, seme }));
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_largo",
     fondale: fondaleFilm("ep02", "s20"),
@@ -80,4 +81,4 @@ export const regia: Regia = recita(
       { chi: "zara", gesto: "sollievo", su: "se ne andò", dopo: 0.2 },
     ],
   },
-);
+), { quanto: 0.4 });

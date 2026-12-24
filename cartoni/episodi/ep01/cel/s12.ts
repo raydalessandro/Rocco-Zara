@@ -3,6 +3,7 @@ import { POSE } from "../../../cel/cast/rocco/moto";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
 import { clamp, lerp, rampa, scatto } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { CIELO, MONDO, RAMO, X_ROCCO, X_ZARA, ombreDeiDue, quando, rocco, roccoSta, zara, zaraSta } from "./incontro";
 import { luceDi, rigira } from "./rigiro";
 
@@ -106,7 +107,7 @@ function lei(i: Istante) {
   return E;
 }
 
-export const regia: Regia = rigira({
+export const regia: Regia = popola(rigira({
   luogo: "soglia",
   cielo: CIELO,
   mondoDa: MONDO,
@@ -154,4 +155,4 @@ export const regia: Regia = rigira({
 }, [
   { chi: "zara", gesto: "sollievo", su: "agli uccelli", dopo: 0.3 },
   { chi: "rocco", gesto: "imbarazzo", su: "e un po'", dopo: 0.3, forza: 0.7 },
-]);
+]), { senza: ["uccelli"] });
