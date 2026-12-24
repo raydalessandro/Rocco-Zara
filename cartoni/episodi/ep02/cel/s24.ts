@@ -6,7 +6,7 @@ import { ombraSotto } from "../../../cel/cast/rocco/moto";
 import { recita } from "../../../cel/recitazione";
 import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
-import { QUI, accosto, cammina, ombreQui, roccoA, terra } from "./approdo";
+import { ACQUA, QUI, accosto, cammina, ombreQui, roccoA, terra } from "./approdo";
 import { att, brentaSta, luceLago, ombraDi, zaraSta } from "./vespro";
 
 /** Quando le zampe di dietro lasciano il legno. */
@@ -45,9 +45,11 @@ export const regia: Regia = popola(recita(
       // il muso va di là, e gli occhi con lui
       const di = rampa(i.t, 2.4, 2.9);
       return [
-        att("rocco", { x, y: terra(x) - (1 - rampa(i.t, 0, GIU)) * 30 }, { ...roccoA(i, 1.2, [2]), ...T.posa }),
+        // le zampe di dietro sono ancora sul legno: sotto lo scafo non si vede niente
+        // metà sul legno e metà a riva: il motore non lo pende sul terreno, e sotto lo scafo non si vede niente
+        att("rocco", { x, y: terra(QUI.rocco) - (1 - rampa(i.t, GIU - 0.3, GIU + 0.5)) * 20, finoA: ACQUA }, { ...roccoA(i, 1.2, [2]), ...T.posa }, { appoggia: false }),
         att("brenta", b.poppa, { ...B, yaw: b.yaw, testaYaw: lerp(1.0, 1.25, di), testaPitch: -0.16 * di, gx: 0.6, gy: -0.2 * di }),
-        att("zara", { x: QUI.zara + 220, y: terra(QUI.zara) + 20 }, { ...Z, yaw: -0.6, testaYaw: -0.6 }),
+        att("zara", { x: QUI.zara + 220, y: terra(QUI.zara) + 20 }, { ...Z, coda: 0.4, yaw: -0.6, testaYaw: -0.6 }),
       ];
     },
     ombre: (i) => (i.taglio.n === 2 ? ombreQui(2.55, -210, 200) : [...ombraSotto(Math.max(1990, xRocco(i.q)), terra(2000), 1.2), ombraDi(QUI.zara + 220, terra(QUI.zara) + 20)]),
@@ -58,4 +60,5 @@ export const regia: Regia = popola(recita(
       { chi: "zara", gesto: "allerta", su: "le voci si fanno", dopo: 0.5, forza: 0.6 },
     ],
   },
-));
+// il fumo no: qui esce dietro la testa di Zara
+), { senza: ["fumo"] });

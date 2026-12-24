@@ -60,7 +60,7 @@ export const regia: Regia = popola(recita(
       return [
         att("rocco", { x: QUI.rocco, y: terra(QUI.rocco) }, rocco),
         att("brenta", b.poppa, { ...B, ...(b.voga()), yaw: b.yaw, testaYaw: via ? -0.75 : 0.95, testaPitch: via ? 0 : -0.05, gx: via ? 0.3 : 0.4, sorriso: 0.4 + 0.4 * (via ? 1 : ride), felice: via ? 0.4 : 0.35 * ride }, { bordo: 0.9 * b.poppa.scala }),
-        att("zara", { x: QUI.zara, y: terra(QUI.zara) + 20 }, via ? { ...Z, yaw: -2.5, testaYaw: -2.1, coda: 0.4 } : { ...Z, yaw: -0.6, testaYaw: -0.7, testaPitch: -0.1 * cerca, gx: -0.4, gy: -0.3 * cerca }),
+        att("zara", { x: QUI.zara, y: terra(QUI.zara) + 20 }, via ? { ...Z, yaw: -2.5, testaYaw: -2.1, coda: 0.4 } : { ...Z, coda: 0.4, yaw: -0.6, testaYaw: -0.7, testaPitch: -0.1 * cerca, gx: -0.4, gy: -0.3 * cerca }),
       ];
     },
     ombre: (i) => ombreQui(i.taglio.n === VIA ? -2.5 : -0.7),
@@ -73,4 +73,5 @@ export const regia: Regia = popola(recita(
       { chi: "zara", gesto: "tenerezza", su: "una storia vera", dopo: 0.6 },
     ],
   },
-), { senza: ["barca"] });
+// il fumo no: qui esce dietro la testa di Zara
+), { senza: ["barca", "fumo"] });

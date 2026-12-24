@@ -339,6 +339,13 @@ export const DIMORE: Readonly<Record<string, Dimora>> = {
       { ...CIELO, p: 0.6, y: 500, volo: "gracchi", quanti: 3 },
     ],
   },
+  // a breccia chiusa i gracchi tornano
+  argine_via_chiuso: {
+    cx: 2600, cy: 900, z0: 0.66,
+    chi: [
+      { ...CIELO, p: 0.6, y: 500, volo: "gracchi", quanti: 3 },
+    ],
+  },
   orlo: {
     cx: 2500, cy: 900, z0: 0.64,
     chi: [
@@ -497,6 +504,12 @@ export const DIMORE: Readonly<Record<string, Dimora>> = {
     ],
   },
   argine: {
+    cx: 2900, cy: 900, z0: 0.66,
+    chi: [
+      { ...CIELO, p: 0.2, y: 390, volo: "gracchi", quanti: 3 },
+    ],
+  },
+  argine_chiuso: {
     cx: 2900, cy: 900, z0: 0.66,
     chi: [
       { ...CIELO, p: 0.2, y: 390, volo: "gracchi", quanti: 3 },

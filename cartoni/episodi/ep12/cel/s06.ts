@@ -12,8 +12,8 @@ const USO = T.quando("È l'uso") - 0.35;
 const CHI = T.quando("Chi resta") - 0.4;
 const CORNO = T.quando("E il corno") - 0.3;
 const PESO = T.quando("Rocco mise") - 0.4;
-const FIATO = T.quando("Il fiato") - 0.25;
-const FRONTE = T.quando("La fronte") - 0.25;
+const FIATO = T.quando("Il fiato") - 0.5;
+const FRONTE = T.quando("La fronte");
 const FUORI = T.quando("Il corno lo lasciò") - 0.2;
 
 function attori(i: Istante): Attore[] {

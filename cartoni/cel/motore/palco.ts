@@ -416,6 +416,7 @@ export class Palco {
     F.globalCompositeOperation = "source-over";
     X.setTransform(1, 0, 0, 1, 0, 0);
     X.drawImage(F.canvas, 0, 0);
+    if (f.luce.alone.forza > 0) this.scopri();
   }
 
   /** Il terreno che cede, prima delle figure: le impronte e le conche. */
@@ -534,17 +535,44 @@ export class Palco {
   }
 
   private cose(f: Fotogramma, L: Luogo, w: number, piano: "lontano" | "dietro" | "tra" | "davanti", daP = 0, aP = 1, dopo = 0): void {
+    const X = this.X;
     for (const cosa of f.cose) {
       if ((cosa.piano ?? "davanti") !== piano || (piano === "tra" && cosa.dopo !== dopo)) continue;
       const p = piano === "lontano" ? (cosa.p ?? 0.5) : 1;
       if (piano === "lontano" && !(p >= daP && p < aP)) continue;
       const ins = this.disegni.inserti[cosa.tipo];
       if (!ins) throw new Error(`cosa sconosciuta: ${cosa.tipo}`);
-      this.X.save();
-      this.mondo(this.X, f.camera, L, p);
-      ins.disegna(this.penna(this.X, f.luce, w), cosa.dati, f);
-      this.X.restore();
+      const dipingi = (c: CanvasRenderingContext2D) => {
+        c.save();
+        this.mondo(c, f.camera, L, p);
+        ins.disegna(this.penna(c, f.luce, w), cosa.dati, f);
+        c.restore();
+      };
+      dipingi(X);
+      if ((piano === "tra" || piano === "davanti")) this.copre(f, dipingi);
     }
+  }
+
+  /**
+   * Quello che passa davanti alle figure le copre anche per l'alone: se no la sagoma di chi sta seduto in barca
+   * resta stampata sullo scafo. Si ridisegna da solo su una tela pulita, e si toglie dalle figure.
+   */
+  private copre(f: Fotogramma, dipingi: (c: CanvasRenderingContext2D) => void): void {
+    if (!(f.luce.alone.forza > 0 && f.attori.length)) return;
+    const F = this.figura;
+    F.setTransform(1, 0, 0, 1, 0, 0);
+    F.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    F.save();
+    dipingi(F);
+    F.restore();
+    this.scopri();
+  }
+  /** Toglie dalla sagoma delle figure quello che c'è sulla tela di servizio. */
+  private scopri(): void {
+    const S = this.alone!.figure;
+    S.globalCompositeOperation = "destination-out";
+    S.drawImage(this.figura.canvas, 0, 0, ALONE.w, ALONE.h);
+    S.globalCompositeOperation = "source-over";
   }
 
   disegna(f: Fotogramma): void {
@@ -636,6 +664,10 @@ export class Palco {
       this.mondo(X, f.camera, L);
       L.vivo(this.penna(X, f.luce, w), f);
       X.restore();
+      this.copre(f, (c) => {
+        this.mondo(c, f.camera, L);
+        L.vivo!(this.penna(c, f.luce, w), f);
+      });
     }
 
     this.schermo(X);
@@ -644,14 +676,19 @@ export class Palco {
       const o = (f.camera.x - (L.misura.cx - 100)) * 0.35;
       const sw = Math.sin((f.mondo - f.t + f.q) * 1.4) * 14;
       const q = vicino ? 1 : 0.8;
-      X.globalAlpha = 0.96;
-      X.drawImage(ciuffi, -260 - o * 0.6 + sw, H - 300 * q, 900 * q, 520 * q);
-      X.save();
-      X.translate(W + 230 - o * 0.6 + sw, 0);
-      X.scale(-1, 1);
-      X.drawImage(ciuffi, 0, H - 250 * q, 900 * q, 520 * q);
-      X.restore();
-      X.globalAlpha = 1;
+      const dipingi = (c: CanvasRenderingContext2D) => {
+        this.schermo(c);
+        c.globalAlpha = 0.96;
+        c.drawImage(ciuffi, -260 - o * 0.6 + sw, H - 300 * q, 900 * q, 520 * q);
+        c.save();
+        c.translate(W + 230 - o * 0.6 + sw, 0);
+        c.scale(-1, 1);
+        c.drawImage(ciuffi, 0, H - 250 * q, 900 * q, 520 * q);
+        c.restore();
+        c.globalAlpha = 1;
+      };
+      dipingi(X);
+      this.copre(f, dipingi);
     }
 
     if (L.aria) {

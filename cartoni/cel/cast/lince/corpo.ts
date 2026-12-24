@@ -168,7 +168,10 @@ export function lince(pn: Penna, { x: x0, y, s, t }: Posto, posa: PosaLince, M: 
       deco: (c) => {
         const cr = lo ? mix(chiaro, "#8a7462", 0.32) : chiaro;
         const dentro = -z.d;
-        zona(V, Z, z.davanti ? 0 : lerp(0.4, 0.72, siede), 0.96, (u) => dentro * (z.davanti ? lerp(0.3, 1.2, clamp(u / 0.42)) : 1.2), () => dentro * 2.1, 16, 6).colora(c, cr);
+        // di fianco l'interno della zampa vicina non si vede: senza questo, dove la zampa si piega ne spunta una scheggia chiara
+        const coperto = clamp((dentro * sinY - 0.45) / 0.35);
+        const orlo = (u: number) => dentro * (z.davanti ? lerp(0.3, 1.2, clamp(u / 0.42)) : 1.2);
+        if (coperto < 1) zona(V, Z, z.davanti ? 0 : lerp(0.4, 0.72, siede), 0.96, orlo, (u) => lerp(dentro * 2.1, orlo(u), coperto), 16, 6).colora(c, cr);
         strisce(V, Z, macchie(M.seme * 7 + (z.davanti ? 3 : 5) + z.d, z.davanti ? 13 : 15, 0.2, 0.82, 1.5, 6.5).map(([P, l, k]) => [P.map(([u, a]) => [u, z.d * (a * 0.8 + 1.15)]), l, k] as Striscia)).colora(c, lo ? mix(macchia, "#4a3b30", 0.2) : macchia);
         const q = sfera(V, z.punta);
         c.fillStyle = mix(cr, lo ? lontano : pelo, 0.35);

@@ -386,7 +386,8 @@ async function monta(wav: string, pronte: Pronta[], intero: boolean, sfumaAudio:
   const [tratti] = await Promise.all([
     inFila(pronte, LAVORATORI, async (p, i) => {
       const { file, filtri } = tratto(pronte, i, intero);
-      const codifica = ["-c:v", "libx264", "-crf", "18", "-preset", "medium", "-threads", "3", "-pix_fmt", "yuv420p"];
+      // con questo disegno "medium" ci mette il triplo e non si vede meglio
+      const codifica = ["-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-threads", "3", "-pix_fmt", "yuv420p"];
       const chiave = impronta(filtri, ...codifica, ...file.map((f) => leggiImpronta(f)?.chiave ?? ""));
       const t = join(cartella, `${p.scena.id}.mp4`);
       if (leggiImpronta(t)?.chiave === chiave) return t;

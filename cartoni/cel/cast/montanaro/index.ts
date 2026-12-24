@@ -6,7 +6,7 @@
 // guardano prima il cielo e poi te. `conta: n` porta lo zoccolo sull'anello n (con `zoccoloSu` 0…1).
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, pezzo, tratto } from "../../motore/inchiostro";
-import { palla, type Terna } from "../../motore/numeri";
+import { lerp, palla, type Terna } from "../../motore/numeri";
 import { type RazzaZoccoli, falcata, zoccoli } from "./corpo";
 import { type Corna, anello, corno } from "./corna";
 import type { PosaZoccoli } from "./posa";
@@ -52,8 +52,13 @@ export const pupazzo: Pupazzo<PosaMontanaro> = {
   id: "montanaro",
   scala: STAMBECCO.scala,
   disegna: (pn: Penna, posto: Posto, posa: PosaMontanaro) => {
-    // per contare, il collo si raccoglie e la testa si piega verso lo zoccolo
+    // per contare è la testa che va alla zampa: si abbassa, si volta dal nostro lato e si china di fianco.
+    // Così la zampa resta lunga com'è e passa accanto al collo, senza coprire il muso
     const k = posa.conta === undefined ? 0 : (posa.zoccoloSu ?? 1);
-    zoccoli(pn, posto, { ...posa, zoccoloSu: posa.conta === undefined ? posa.zoccoloSu : k, testaPitch: (posa.testaPitch ?? 0) + 0.75 * k, collo: (posa.collo ?? 0) - 0.42 * k }, STAMBECCO);
+    if (!k) return zoccoli(pn, posto, posa.conta === undefined ? posa : { ...posa, zoccoloSu: 0 }, STAMBECCO);
+    const { yaw = 0.7, testaYaw = yaw * 0.9 } = posa;
+    const mano = posa.occhio?.mano ?? (yaw > 0 ? -1 : 1);
+    const verso = yaw - Math.max(-1.35, Math.min(1.35, yaw * 1.25));
+    zoccoli(pn, posto, { ...posa, zoccoloSu: k, testaYaw: lerp(testaYaw, verso, k), testaRoll: (posa.testaRoll ?? 0) + 0.5 * mano * k, testaPitch: (posa.testaPitch ?? 0) + 0.28 * k, collo: (posa.collo ?? 0) - 0.72 * k }, STAMBECCO);
   },
 };

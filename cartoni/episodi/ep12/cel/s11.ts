@@ -10,9 +10,9 @@ import { ASPETTA, FUORI, MX, RX, Y, artiglio, cammino, gira, davanti, lui, rocco
 import { tempi } from "../../ep11/cel/tempi";
 
 const T = tempi("ep12", "s11");
-const FIATI = T.quando("Tre cariche") - 0.4;
+const FIATI = T.quando("Tre cariche") - 1.7;
 const ALTO = T.quando("Ne mancava") - 0.2;
-const LEI = T.quando("ed era quella") - 0.1;
+const LEI = T.quando("ed era quella") + 0.4;
 
 function attori(i: Istante): Attore[] {
   const { t } = i;

@@ -13,7 +13,8 @@ function attori(i: Istante): Attore[] {
   const cosa = alla(i, "non sapeva cosa");
   const guarda = rampa(t, detta(i, "TROVATA").a + 0.5, detta(i, "TROVATA").a + 1) * (1 - rampa(t, detta(i, "Ho trovato").da - 0.5, detta(i, "Ho trovato").da));
   const fiero = rampa(t, detta(i, "Ho trovato").da - 0.3, detta(i, "Ho trovato").da + 0.3);
-  return [fagotto(i, X, PIAZZA.y - 70, { ritta: 1, sacca: su, yaw: 1, testaYaw: 0.3 + guarda * 0.7 * Math.sin((t - cosa) * 2.6), testaPitch: -0.08, coda: lerp(0.5, 1, su), ciuffo: 0.7, sorpresa: 0.5 * guarda, sorriso: 0.8 * fiero }, { appoggia: true })];
+  // il muso quasi di profilo: più frontale, il braccio alzato gli copre un occhio
+  return [fagotto(i, X, PIAZZA.y - 70, { ritta: 1, sacca: su, yaw: 1, testaYaw: 1.05 + guarda * 0.2 * Math.sin((t - cosa) * 2.6), testaPitch: -0.08, coda: lerp(0.5, 1, su), ciuffo: 0.7, sorpresa: 0.5 * guarda, sorriso: 0.8 * fiero }, { appoggia: true })];
 }
 export const regia: Regia = recita(
   {

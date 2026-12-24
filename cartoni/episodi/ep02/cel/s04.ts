@@ -4,6 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { att, cenno, ciglia, linceSta, luceLago, ombraDi, quando, zaraVa } from "./vespro";
 
@@ -20,10 +21,11 @@ const lei = (i: Istante) => {
   return { x: 1500 + w.dx, w };
 };
 
-export const regia: Regia = recita({
+export const regia: Regia = popola(recita({
   luogo: "vespro_riva",
   fondale: fondaleFilm("ep02", "s04"),
   peso: true,
+  terreno: true,
   inerzia: true,
   cielo: 1,
   tagli: [{ fino: 3.55, primoPiano: false }, { fino: 5.55, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
@@ -54,4 +56,4 @@ export const regia: Regia = recita({
     ];
   },
   ombre: (i) => (i.taglio.n === 1 ? [ombraDi(LINCE, 1268)] : [...ombraSotto(lui(i).x, Y - 14, YAW), ombraDi(lei(i).x, Y + 16, 215), ombraDi(LINCE, 1268), ...(i.taglio.n === 0 ? [ombraDi(PRIMA, 1240)] : [])]),
-});
+}));
