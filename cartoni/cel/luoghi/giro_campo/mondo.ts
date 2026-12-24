@@ -19,7 +19,7 @@ import { massoTondo } from "../vespro/comune/sassi";
 const NOTTE = "notteLuna";
 const T = TAVOLOZZE[NOTTE];
 /** la notte di LUCE_TORCE, che nella versione a strati vela tutto il quadro: qui la prende solo l'orizzonte */
-const VELO = [[0, "#8892ba"], [0.75, "#b9adc4"], [1, "#a99cb4"]] as const;
+const VELO = [[0, "#7484b8"], [0.7, "#8e9cc8"], [1, "#a09cbc"]] as const;
 /** La luna sta dietro il fuoco, un poco a destra, guardando dalla Via (verso −z). */
 const LUNA = Math.PI - 0.13;
 
@@ -53,7 +53,7 @@ function dipingiOrizzonte(): HTMLCanvasElement {
   foschia(c, NOTTE, PW, OR + 6, 110, 150);
   // dove il cielo tocca la terra c'è aria, non una riga
   const a = c.createLinearGradient(0, OR - 60, 0, OR + 110);
-  for (const [q, v] of [[0, 0], [0.38, 0.55], [1, 0]]) a.addColorStop(q, rgba(T.foschia.colore, v));
+  for (const [q, v] of [[0, 0], [0.38, 0.42], [1, 0]]) a.addColorStop(q, rgba(T.foschia.colore, v));
   c.fillStyle = a;
   c.fillRect(0, OR - 60, PW, 170);
   const g = c.createLinearGradient(0, 0, 0, OR);
