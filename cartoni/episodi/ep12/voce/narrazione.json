@@ -1,0 +1,242 @@
+{
+ "voce": "sibilia",
+ "stato": "definitiva",
+ "impronta": "e1bf9f8a",
+ "clip": {
+  "s01/0/0": {
+   "testo": "Il valico del Ducato era un taglio tra due rocce, largo quanto serve e non di più.",
+   "durata": 4,
+   "file": "s01-0-0.ogg"
+  },
+  "s01/1/0": {
+   "testo": "E nel taglio, fermo, c'era il Mastino.",
+   "durata": 2.24,
+   "file": "s01-1-0.ogg"
+  },
+  "s01/2/0": {
+   "testo": "Rocco lo guardò da lontano e contò quel che c'era da contare. Uno.",
+   "durata": 3.52,
+   "file": "s01-2-0.ogg"
+  },
+  "s01/3/0": {
+   "testo": "Bastava.",
+   "durata": 0.624,
+   "file": "s01-3-0.ogg"
+  },
+  "s02/0/0": {
+   "testo": "Un valico con un guardiano solo è più chiuso di cento porte: le porte non hanno un onore da difendere.",
+   "durata": 5.36,
+   "file": "s02-0-0.ogg"
+  },
+  "s02/3/0": {
+   "testo": "Artiglio non aveva fretta — che è il modo peggiore di avere fretta.",
+   "durata": 3.12,
+   "file": "s02-3-0.ogg"
+  },
+  "s03/0/0": {
+   "testo": "Rocco guardò il valico, poi il cielo, poi Zara. E fece la cosa che cambiò la giornata: si mosse. Avanti. Solo.",
+   "durata": 7.646,
+   "file": "s03-0-0.ogg"
+  },
+  "s03/2/0": {
+   "testo": "Guardarlo andare, stavolta, era il suo modo di andargli accanto.",
+   "durata": 3.436,
+   "file": "s03-2-0.ogg"
+  },
+  "s03/3/0": {
+   "testo": "Rocco camminava contando i passi, perché contare teneva dritto. Dieci. Venti.",
+   "durata": 4.56,
+   "file": "s03-3-0.ogg"
+  },
+  "s05/0/0": {
+   "testo": "Davanti al passo, la neve era battuta in un cerchio largo, dura come pietra vecchia.",
+   "durata": 4.8,
+   "file": "s05-0-0.ogg"
+  },
+  "s05/1/0": {
+   "testo": "Generazioni di sfide l'avevano calcato, e il bordo sud non aveva mai visto un'orma uscire.",
+   "durata": 4.878,
+   "file": "s05-1-0.ogg"
+  },
+  "s05/2/0": {
+   "testo": "Rocco toccò il limite. Ed entrò.",
+   "durata": 2.24,
+   "file": "s05-2-0.ogg"
+  },
+  "s06/3/0": {
+   "testo": "Rocco mise in fila quello che aveva. Il peso. Il fiato. La fronte.",
+   "durata": 3.44,
+   "file": "s06-3-0.ogg"
+  },
+  "s06/4/0": {
+   "testo": "Il corno lo lasciò fuori dalla fila.",
+   "durata": 2,
+   "file": "s06-4-0.ogg"
+  },
+  "s07/1/0": {
+   "testo": "Solo quello. Come si sputa via un difetto.",
+   "durata": 2.181,
+   "file": "s07-1-0.ogg"
+  },
+  "s08/0/0": {
+   "testo": "Una.",
+   "durata": 0.64,
+   "file": "s08-0-0.ogg"
+  },
+  "s08/1/0": {
+   "testo": "Rocco tenne.",
+   "durata": 0.96,
+   "file": "s08-1-0.ogg"
+  },
+  "s09/0/0": {
+   "testo": "L'ombra di Rocco attraversava la neve battuta: l'unico riparo in un posto fatto apposta per non averne.",
+   "durata": 5.6,
+   "file": "s09-0-0.ogg"
+  },
+  "s09/1/0": {
+   "testo": "Il Mastino ci passò attraverso. Non la guardò.",
+   "durata": 2.4,
+   "file": "s09-1-0.ogg"
+  },
+  "s10/0/0": {
+   "testo": "Due.",
+   "durata": 0.64,
+   "file": "s10-0-0.ogg"
+  },
+  "s10/1/0": {
+   "testo": "La seconda dice il vero, e il vero del Mastino pesava.",
+   "durata": 3.12,
+   "file": "s10-1-0.ogg"
+  },
+  "s10/2/0": {
+   "testo": "Rocco arretrò d'un passo. Uno. E il passo finì dentro la sua stessa ombra, e lì si piantò.",
+   "durata": 5.12,
+   "file": "s10-2-0.ogg"
+  },
+  "s11/0/0": {
+   "testo": "Il Mastino tornò al suo lato più piano di prima.",
+   "durata": 2.101,
+   "file": "s11-0-0.ogg"
+  },
+  "s11/1/0": {
+   "testo": "Tre cariche. Ne mancava una, ed era quella per cui esistevano le altre due.",
+   "durata": 4.24,
+   "file": "s11-1-0.ogg"
+  },
+  "s12/0/0": {
+   "testo": "Tre.",
+   "durata": 0.629,
+   "file": "s12-0-0.ogg"
+  },
+  "s12/1/0": {
+   "testo": "E Rocco smise di tenere il fiato, e restò fermo.",
+   "durata": 2.64,
+   "file": "s12-1-0.ogg"
+  },
+  "s12/2/0": {
+   "testo": "L'urto non arrivò.",
+   "durata": 1.12,
+   "file": "s12-2-0.ogg"
+  },
+  "s13/0/0": {
+   "testo": "Il Mastino si era fermato a un palmo.",
+   "durata": 1.709,
+   "file": "s13-0-0.ogg"
+  },
+  "s13/1/0": {
+   "testo": "Nessuno, alla terza, era mai rimasto in piedi.",
+   "durata": 3.2,
+   "file": "s13-1-0.ogg"
+  },
+  "s13/2/0": {
+   "testo": "E nessuno, mai, a memoria di valico, aveva rinunciato al corno.",
+   "durata": 3.84,
+   "file": "s13-2-0.ogg"
+  },
+  "s15/1/0": {
+   "testo": "Ma lo disse come si ripete una consegna vecchia, per sentire se tiene ancora.",
+   "durata": 3.778,
+   "file": "s15-1-0.ogg"
+  },
+  "s15/2/0": {
+   "testo": "Scegliere gli prese il tempo che prendono le cose che si fanno una volta sola nella vita.",
+   "durata": 4.48,
+   "file": "s15-2-0.ogg"
+  },
+  "s16/3/0": {
+   "testo": "Ed era un congedo.",
+   "durata": 1.2,
+   "file": "s16-3-0.ogg"
+  },
+  "s17/0/0": {
+   "testo": "Per la prima volta a memoria di valico, delle orme entrarono nel cerchio da un lato e ne uscirono dall'altro.",
+   "durata": 5.84,
+   "file": "s17-0-0.ogg"
+  },
+  "s18/0/0": {
+   "testo": "Alla prima discesa l'odore cambiò.",
+   "durata": 1.84,
+   "file": "s18-0-0.ogg"
+  },
+  "s18/1/0": {
+   "testo": "Acqua larga, da qualche parte davanti, che ancora non si vedeva e già si sentiva nel naso.",
+   "durata": 5.68,
+   "file": "s18-1-0.ogg"
+  },
+  "s19/0/0": {
+   "testo": "Fu sulla piana, mezz'ora dopo, che Rocco cominciò a tremare.",
+   "durata": 2.88,
+   "file": "s19-0-0.ogg"
+  },
+  "s19/1/0": {
+   "testo": "Un tremito lungo, di quelli che il corpo si tiene da parte per dopo, quando il dopo arriva.",
+   "durata": 4.4,
+   "file": "s19-1-0.ogg"
+  },
+  "s19/2/0": {
+   "testo": "Zara gli camminò accanto per tutta l'ora, zitta, il passo sul suo passo.",
+   "durata": 3.92,
+   "file": "s19-2-0.ogg"
+  },
+  "s19/3/0": {
+   "testo": "Non ne parlarono mai.",
+   "durata": 1.36,
+   "file": "s19-3-0.ogg"
+  },
+  "s20/0/0": {
+   "testo": "Il Gran Fiume apparve al tramonto: l'acqua più larga del mondo, grigia e lenta, da una riva a non-si-vede.",
+   "durata": 5.76,
+   "file": "s20-0-0.ogg"
+  },
+  "s21/1/0": {
+   "testo": "Sull'acqua, il falco non ha appigli.",
+   "durata": 1.894,
+   "file": "s21-1-0.ogg"
+  },
+  "s21/2/0": {
+   "testo": "Zara si sistemò nell'ombra di Rocco: al riparo dal vento, e dagli occhi in alto.",
+   "durata": 4.88,
+   "file": "s21-2-0.ogg"
+  },
+  "s22/0/0": {
+   "testo": "La notte venne dal fiume, insieme al suo suono.",
+   "durata": 2.48,
+   "file": "s22-0-0.ogg"
+  },
+  "s22/1/0": {
+   "testo": "Era un parlare largo, senza fretta: l'acqua che raccontava tutto quello che aveva attraversato per arrivare fin lì.",
+   "durata": 5.384,
+   "file": "s22-1-0.ogg"
+  },
+  "s22/2/0": {
+   "testo": "Rocco chiuse gli occhi.",
+   "durata": 1.52,
+   "file": "s22-2-0.ogg"
+  },
+  "s23/0/0": {
+   "testo": "Il Ducato finiva lì. Il fiume lo stava già raccontando.",
+   "durata": 3.2,
+   "file": "s23-0-0.ogg"
+  }
+ }
+}
