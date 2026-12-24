@@ -175,6 +175,13 @@ export function felino(pn: Penna, { x, y, s, t }: Posto, posa: PosaFelino, M: Ma
       deco: (c) => {
         const cr = lo ? mix(chiaro, M.scuro, 0.32) : chiaro;
         const dentro = -z.d;
+        // il chiaro del petto scende a punta sulla spalla, come in zara/index.ts; sulla zampa alzata si ritira, se no sale sul braccio
+        if (z.davanti && modo === "nasce") {
+          // in piedi, di fianco, sarebbe una striscia lungo la pancia
+          const giu = lerp(lerp(0.42, 0.34, siede), 0.95, Math.max(z.d === vicina ? zs : 0, Math.max(1 - siede, posa.sporge ?? 0) * clamp((Math.abs(sinY) - 0.4) / 0.35)));
+          const punta = (u: number) => lerp(Math.PI, pancia(u), Math.sqrt(clamp((u - giu) / 0.28)));
+          zona(V, CORPO, giu, 1, punta, (u) => TAU - punta(u), 30, 14).colora(c, cr);
+        }
         // di fianco l'interno della zampa vicina non si vede: senza questo, dove la zampa si piega ne spunta una scheggia chiara
         const coperto = clamp((dentro * sinY - 0.45) / 0.35);
         const orlo = (u: number) => dentro * (z.davanti ? lerp(0.35, 1.25, clamp(u / 0.42)) : 1.2);

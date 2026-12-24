@@ -184,7 +184,14 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
         // la crema dentro la zampa
         const dentro = -z.d;
         if (z.davanti) zona(V, Z, 0, 0.96, (u) => dentro * lerp(0.1, 1.15, clamp(u / 0.42)), () => dentro * 2.1, 20, 7).colora(c, crema); // continua quella del petto
-        else zona(V, Z, lerp(0.4, 0.72, siede), 0.96, () => dentro * 1.15, () => dentro * 2.1, 14, 5).colora(c, crema);
+        // e quella del petto scende a punta sulla spalla: senza, il petto finiva dritto dove la zampa affiora
+        if (z.davanti && modo === "nasce") {
+          // in piedi, di fianco, sarebbe una striscia lungo la pancia
+          const giu = lerp(lerp(0.42, 0.34, siede), 0.95, (1 - siede) * clamp((Math.abs(sinY) - 0.4) / 0.35));
+          const punta = (u: number) => lerp(Math.PI, pancia(u), Math.sqrt(clamp((u - giu) / 0.28)));
+          zona(V, CORPO, giu, 1, punta, (u) => TAU - punta(u), 30, 14).colora(c, crema);
+        }
+        if (!z.davanti) zona(V, Z, lerp(0.4, 0.72, siede), 0.96, () => dentro * 1.15, () => dentro * 2.1, 14, 5).colora(c, crema);
         strisce(V, Z, ZAMPE[`${z.davanti ? "davanti" : "dietro"}${z.d}`].map(([P, l]) => [P.map(([u, a]) => [u, a * z.d]), l] as Striscia)).colora(c, K.striscia);
         // la punta del piede chiara, sfumata a ciuffetti nel manto
         const q = sfera(V, z.punta);
