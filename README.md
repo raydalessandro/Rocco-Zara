@@ -60,7 +60,7 @@ saga/                 IL CANONE (worldbuilding, fonte di verità narrativa)
   voce/               CARTA_VOCE (§4 machine-block) + METAFORE
   lessico/            MAPPATURA (reale → nostro, boundary-safe)
   serializzatore/     MOTORE: saga → Seed + PCG + audit (TS, testato)
-web/                  sala di regia statica (index.html + app.js + data/) → deploy Vercel
+web/                  sito statico: app dei bambini (index.html + mondo/) e sala di regia (regia/ + data/) → deploy Vercel
 lib/                  harness Scrivia (engine deterministico, comandi, ai/, images/, tipi)
 .claude/agents/       gli agenti: orchestratrice + 5 corsie tecniche + 2 autoriali
 docs/                 doc-compagni degli agenti (BACKEND, AI_LAYER, SCENOGRAFO, …)
