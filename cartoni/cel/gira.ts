@@ -45,7 +45,7 @@ import { conLeVoci } from "../player/cartone";
 import type { Appoggi, Fotogramma, Luogo, Molle, Prova, Punti, Pupazzo, Regia } from "./motore/contratti";
 import { MEMORIA, type Molli, conInerzia } from "./motore/inerzia";
 import { colpi } from "./motore/passi";
-import { type Terreno, conPeso, malferme, scivolate } from "./motore/peso";
+import { type Terreno, conPeso, malferme, scivolate, sporgenze } from "./motore/peso";
 import { FPS, type Scena, difetti, fotogrammi, scene } from "./motore/ripresa";
 import { type Corpi, scatti } from "./motore/sonde";
 import { Lavoratore, type Lavoro, accosta, copia, ffmpeg, giraTutte, inFila, lancia, leggiImpronta, quantiLavoratori, scriviImpronta, spartisci, uguale } from "./officina";
@@ -145,7 +145,7 @@ async function disegni(tutti: Fotogramma[]): Promise<string> {
 // ------------------------------------------------------------------ il peso --
 /** Le zampe dei personaggi e il terreno dei luoghi di questi fotogrammi, dalle cartelle. */
 async function terreno(ff: Fotogramma[]): Promise<Terreno> {
-  const T = { piedi: {} as Record<string, Terreno["piedi"][string]>, terra: {} as Record<string, Terreno["terra"][string]>, tratti: {} as Record<string, NonNullable<Terreno["tratti"]>[string]> };
+  const T = { piedi: {} as Record<string, Terreno["piedi"][string]>, terra: {} as Record<string, Terreno["terra"][string]>, tratti: {} as Record<string, NonNullable<Terreno["tratti"]>[string]>, orlo: {} as Record<string, NonNullable<Terreno["orlo"]>[string]> };
   const tutti = ff.flatMap((f) => (f.uscente ? [f, f.uscente.quadro] : [f]));
   const carica = async <M>(p: string) => (await import(pathToFileURL(join(RADICE, "cartoni/cel", p)).href)) as M;
   for (const chi of new Set(tutti.flatMap((f) => f.attori.map((a) => a.chi)))) {
@@ -158,6 +158,7 @@ async function terreno(ff: Fotogramma[]): Promise<Terreno> {
     const { luogo } = await carica<{ luogo: Luogo }>(`luoghi/${l}/index.ts`);
     T.terra[l] = (x) => luogo.terra(x);
     T.tratti[l] = luogo.tratti;
+    T.orlo[l] = luogo.orlo && ((x) => luogo.orlo!(x));
   }
   return T;
 }
@@ -454,7 +455,9 @@ async function sonda(s: Scena, regia: Regia): Promise<void> {
   for (const v of via) console.log(`${s.id}  ${v.da.toFixed(2)}–${v.a.toFixed(2)}s  ${v.chi} scivola: ${v.zampa} ${v.px} px`);
   const mal = R.terreno ? malferme(ff, R, T) : [];
   for (const v of mal) console.log(`${s.id}  ${v.t.toFixed(2)}s  ${v.chi} ${v.che === "vuoto" ? "regge sul vuoto" : v.che}: ${v.zampa} ${v.px} px`);
-  if (!salti.length && !via.length && !mal.length) console.log(`${s.id}  pulita`);
+  const oltre = sporgenze(ff, R, T);
+  for (const v of oltre) console.log(`${s.id}  ${v.t.toFixed(2)}s  ${v.chi} oltre il bordo: ${v.zampa} ${v.px} px`);
+  if (!salti.length && !via.length && !mal.length && !oltre.length) console.log(`${s.id}  pulita`);
 }
 
 async function main(): Promise<void> {

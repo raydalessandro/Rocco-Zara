@@ -8,7 +8,7 @@
 
 import type { Appoggi, Appoggio, Attore, Fotogramma, Orma, PesoFigura, Regia } from "./contratti";
 import { TAU, clamp } from "./numeri";
-import { posata } from "./pianta";
+import { posata, vicino } from "./pianta";
 import { DISEGNI, type Scena, fotogrammaA } from "./ripresa";
 
 /** Quello che serve sapere di chi è in scena e di dov'è, per nome. */
@@ -19,10 +19,10 @@ export interface Terreno {
   terra: Readonly<Record<string, ((x: number) => number) | undefined>>;
   /** dove si può posare, nei luoghi che hanno dei vuoti (`luogo.tratti`) */
   tratti?: Readonly<Record<string, readonly { da: number; a: number }[] | undefined>>;
+  /** dove il suolo finisce davanti, nei luoghi che hanno un bordo (`luogo.orlo`) */
+  orlo?: Readonly<Record<string, ((x: number) => number) | undefined>>;
 }
 
-/** Oltre questa distanza dal terreno del luogo non è a terra: sta su un ramo, in barca, in volo. */
-const VICINO = 150;
 /** Su quanto terreno si misura la pendenza sotto una figura. */
 const PASSO = 130;
 /** Quante impronte si tengono in un fotogramma: le ultime. */
@@ -35,7 +35,7 @@ function figura(a: Attore, f: Fotogramma, T: Terreno): PesoFigura {
   const gia = POSATE.get(a);
   if (gia) return gia;
   const terra = T.terra[f.luogo];
-  const aTerra = a.appoggia ?? (a.finoA === undefined && !a.riflesso?.solo && !!terra && Math.abs(a.y - terra(a.x)) < VICINO);
+  const aTerra = a.appoggia ?? (a.finoA === undefined && !a.riflesso?.solo && !!terra && vicino(a.y - terra(a.x), a.posa));
   if (!aTerra) return { aTerra: false, inclina: 0, appoggi: [] };
   // chi ha già la salita nella sua posa si arrangia da solo
   const m = !terra || "salita" in a.posa ? 0 : (terra(a.x + PASSO) - terra(a.x - PASSO)) / (2 * PASSO);
@@ -332,5 +332,22 @@ export function malferme(ff: readonly Fotogramma[], regia: Pick<Regia, "tagli">,
       }
     });
   });
+  return [...peggio.values()].sort((a, b) => a.t - b.t);
+}
+
+/** Chi posa una zampa oltre il bordo del luogo (`luogo.orlo`), sui fotogrammi già pesati: il punto peggiore, taglio per taglio. */
+export function sporgenze(ff: readonly Fotogramma[], regia: Pick<Regia, "tagli">, T: Terreno, tolleranza = 8): Omit<Malferma, "che">[] {
+  const peggio = new Map<string, Omit<Malferma, "che">>();
+  for (const f of ff) {
+    const orlo = T.orlo?.[f.luogo];
+    if (!orlo) continue;
+    f.peso?.figure.forEach((p, j) => {
+      for (const q of p.appoggi ?? []) {
+        const px = Math.round(q.y - orlo(q.x));
+        const id = `${taglioA(regia as Regia, f.t)}/${j}/${q.zampa}`;
+        if (q.zampa && q.carico > 0.999 && px > tolleranza && px > (peggio.get(id)?.px ?? 0)) peggio.set(id, { t: f.t, chi: f.attori[j].chi, zampa: q.zampa, px });
+      }
+    });
+  }
   return [...peggio.values()].sort((a, b) => a.t - b.t);
 }

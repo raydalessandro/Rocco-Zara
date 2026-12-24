@@ -336,6 +336,7 @@ export class Palco {
       for (const v of p.appoggi) contatto(O, v);
     });
     if (f.peso!.terreno) this.senzaOmbra(L);
+    this.oltreLOrlo(L);
     this.tingiOmbre(coloreOmbra(f.luce));
     this.schermo(X);
     X.save();
@@ -369,6 +370,23 @@ export class Palco {
         O.lineTo(a, -4000);
         O.fill();
       }
+    }
+    O.restore();
+  }
+
+  /** Oltre il bordo del suolo (un molo) c'è l'acqua, più in basso: l'ombra di chi sta sopra non ci arriva. */
+  private oltreLOrlo({ orlo, misura }: Luogo): void {
+    if (!orlo) return;
+    const O = this.ombre!;
+    O.save();
+    O.globalCompositeOperation = "destination-out";
+    O.fillStyle = "rgba(0,0,0,0.5)";
+    for (const sotto of [0, 4, 8, 12, 16]) {
+      O.beginPath();
+      O.moveTo(0, 9000);
+      for (let x = 0; x <= misura.w; x += 20) O.lineTo(x, orlo(x) + sotto);
+      O.lineTo(misura.w, 9000);
+      O.fill();
     }
     O.restore();
   }
