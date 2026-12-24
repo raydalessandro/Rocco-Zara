@@ -3,12 +3,13 @@
 
 import type { Fotogramma, Luogo, Penna } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { mix, rgba } from "../../motore/numeri";
+import { dado, mix, rgba } from "../../motore/numeri";
+import { pennellata } from "../../motore/pittura";
 import { nebbia } from "../soglia/comune/lago";
 import { stendiErba } from "../soglia/comune/natura";
 import { colorePrato, prateria } from "../soglia/comune/prateria";
 import { erbaTranne } from "../soglia/comune/suolo";
-import { TAVOLOZZE } from "../soglia/comune/tavolozza";
+import { TAVOLOZZE, tono } from "../soglia/comune/tavolozza";
 import { aria } from "../soglia/comune/tempesta";
 import { INVERNO, distesa, verde, via } from "../aperto/comune/distesa";
 import { gelata, mura, profiloDiCitta, selciato } from "./comune/citta";
@@ -67,8 +68,15 @@ export const luogo: Luogo = {
         const c = contesto(k);
         const g = gelata(l);
         stendiErba(c, { w: W, h: H, alto: () => 1120, colore: colorePrato(l, W, INVERNO), seme: 6011 });
-        via(c, l, { da: ULTIMA.x, a: W, alto: 1210, fondo: 1530, seme: 6013, gelo: g * 0.6 + 0.1 });
-        selciato(c, l, { da: -300, a: ULTIMA.x, alto: () => 1204, fondo: 1536, seme: 6015, prima: 40, ultima: 74, gelo: g * 0.7 + 0.1 });
+        via(c, l, { da: -20, a: W, alto: 1210, fondo: 1530, seme: 6013, gelo: g * 0.6 + 0.1 });
+        selciato(c, l, { da: -300, a: ULTIMA.x + 160, alto: () => 1218, fondo: 1518, seme: 6015, prima: 40, ultima: 74, gelo: g * 0.7 + 0.1, perde: 900, tiene: [ULTIMA.x, ULTIMA.y] });
+        // la terra della Via viene sopra le ultime lastre, e ne mangia gli spigoli
+        const t = tono(l);
+        const r = dado(6017);
+        for (let i = 0; i < 420; i++) {
+          const u = r() ** 0.7;
+          pennellata(c, ULTIMA.x - 860 + u * 1060, 1226 + r() * 284, 50 + r() * 90, 5 + r() * 9, (r() - 0.5) * 0.06, t(mix("#b3a68c", "#dccfb2", r())), r, 0.25 + 0.35 * u);
+        }
         return k;
       },
       vivo(pn, f) {
