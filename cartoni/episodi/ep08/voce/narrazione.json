@@ -1,0 +1,197 @@
+{
+ "voce": "sibilia",
+ "stato": "definitiva",
+ "impronta": "e1bf9f8a",
+ "clip": {
+  "s01/0/0": {
+   "testo": "All'alba il Giurato si aggiustò la fascia di cuoio della scorta. Poi prese la Via del tributo, e non si voltò.",
+   "durata": 5.52,
+   "file": "s01-0-0.ogg"
+  },
+  "s02/0/0": {
+   "testo": "Ogni estate il comune sale alle Pietre Incise, dove i giuramenti si rinnovano tutti insieme.",
+   "durata": 5.04,
+   "file": "s02-0-0.ogg"
+  },
+  "s03/0/0": {
+   "testo": "Alla porta mancava un suono.",
+   "durata": 1.6,
+   "file": "s03-0-0.ogg"
+  },
+  "s03/1/0": {
+   "testo": "Il doppio passo dell'orso di guardia c'era da così tanto che il comune ci dormiva dentro.",
+   "durata": 4.446,
+   "file": "s03-1-0.ogg"
+  },
+  "s03/2/0": {
+   "testo": "Torna, pensò Rocco, a metà tra il pensiero e l'augurio.",
+   "durata": 3.14,
+   "file": "s03-2-0.ogg"
+  },
+  "s04/0/0": {
+   "testo": "Al pozzo grande, Zara si fermò davanti a un blocco del muro.",
+   "durata": 2.887,
+   "file": "s04-0-0.ogg"
+  },
+  "s04/3/0": {
+   "testo": "Qualcosa le fece il solletico nella memoria, e non si fermò a grattarlo.",
+   "durata": 3.92,
+   "file": "s04-3-0.ogg"
+  },
+  "s05/0/0": {
+   "testo": "A mezzogiorno calò il falco. Si posò sul palo della piazza come si posa un timbro.",
+   "durata": 4.64,
+   "file": "s05-0-0.ogg"
+  },
+  "s06/0/0": {
+   "testo": "Si salì l'indomani, in fila lunga, dietro il Montanaro delle incisioni.",
+   "durata": 4.16,
+   "file": "s06-0-0.ogg"
+  },
+  "s06/1/0": {
+   "testo": "Era uno stambecco vecchio quanto le sue corna, e le corna facevano anelli: un anello, un inverno.",
+   "durata": 5.6,
+   "file": "s06-1-0.ogg"
+  },
+  "s07/2/0": {
+   "testo": "Il comune obbediva, perché in montagna si obbedisce a chi guarda prima il cielo.",
+   "durata": 3.76,
+   "file": "s07-2-0.ogg"
+  },
+  "s08/0/0": {
+   "testo": "Al canalone del passo la fila si fermò: un salto di roccia, e sotto il vuoto.",
+   "durata": 4.56,
+   "file": "s08-0-0.ogg"
+  },
+  "s08/1/0": {
+   "testo": "Rocco non aspettò che glielo chiedessero. Fece da ponte.",
+   "durata": 2.96,
+   "file": "s08-1-0.ogg"
+  },
+  "s09/1/0": {
+   "testo": "Era il massimo che si potesse dire, e infatti lo dissero in tanti.",
+   "durata": 3.68,
+   "file": "s09-1-0.ogg"
+  },
+  "s10/0/0": {
+   "testo": "La sera, ai fuochi alti, un giurato giovane chiese a Zara del suo tratto di corda.",
+   "durata": 4.56,
+   "file": "s10-0-0.ogg"
+  },
+  "s10/3/0": {
+   "testo": "Il giovane cominciò a contare i suoi cordoni, e finì che raccontò lui tutta la sera.",
+   "durata": 4.24,
+   "file": "s10-3-0.ogg"
+  },
+  "s11/2/0": {
+   "testo": "Zara non rispose. Certe domande si lasciano intere, come i nodi degli altri.",
+   "durata": 4.32,
+   "file": "s11-2-0.ogg"
+  },
+  "s12/0/0": {
+   "testo": "Le Pietre Incise stavano in cima come stanno le cose che non aspettano nessuno.",
+   "durata": 4.08,
+   "file": "s12-0-0.ogg"
+  },
+  "s12/1/0": {
+   "testo": "E sopra, dappertutto, segni: cerchi dentro cerchi, conche tonde, linee che salivano e non finivano.",
+   "durata": 6.16,
+   "file": "s12-1-0.ogg"
+  },
+  "s13/0/0": {
+   "testo": "La lastra grande, all'ombra, era tiepida. Nessuno lo disse.",
+   "durata": 3.92,
+   "file": "s13-0-0.ogg"
+  },
+  "s14/0/0": {
+   "testo": "I giuramenti, rinnovati tutti insieme, fanno un rumore bellissimo: nessuno.",
+   "durata": 4.56,
+   "file": "s14-0-0.ogg"
+  },
+  "s15/0/0": {
+   "testo": "Ma il nodo dei forestieri restava sospeso, e al terzo giorno il sospeso prese fuoco.",
+   "durata": 4.72,
+   "file": "s15-0-0.ogg"
+  },
+  "s16/2/0": {
+   "testo": "Le parole le uscirono più affilate di come le aveva pensate, e non tornarono più indietro.",
+   "durata": 4.8,
+   "file": "s16-2-0.ogg"
+  },
+  "s17/0/0": {
+   "testo": "Zara fece tre passi verso la discesa. Tre. E si fermò da sola.",
+   "durata": 3.52,
+   "file": "s17-0-0.ogg"
+  },
+  "s17/1/0": {
+   "testo": "Restarono così, a un litigio di distanza, mentre il vento tra le lastre faceva finta di niente.",
+   "durata": 5.92,
+   "file": "s17-1-0.ogg"
+  },
+  "s18/0/0": {
+   "testo": "Fu allora che comparve, dal basso, un punto bruno sulla salita.",
+   "durata": 3.464,
+   "file": "s18-0-0.ogg"
+  },
+  "s18/1/0": {
+   "testo": "La fila dei rinnovi si fermò da sola, come si ferma un respiro quando torna un suono di casa.",
+   "durata": 4.48,
+   "file": "s18-1-0.ogg"
+  },
+  "s20/1/0": {
+   "testo": "Il nome che tutti pensavano non lo disse nessuno.",
+   "durata": 2.56,
+   "file": "s20-1-0.ogg"
+  },
+  "s21/0/0": {
+   "testo": "Il dito del Montanaro passò dalle corna alla pietra, e contava anelli che non erano suoi.",
+   "durata": 4.56,
+   "file": "s21-0-0.ogg"
+  },
+  "s22/0/0": {
+   "testo": "Poi la Leonessa sciolse dal proprio cordone un nodo solo, vecchio, lucido d'anni.",
+   "durata": 4.306,
+   "file": "s22-0-0.ogg"
+  },
+  "s23/1/0": {
+   "testo": "Poi cercò gli occhi di Rocco. E Rocco fece di sì col capo, di quel sì che chiude i litigi meglio delle scuse.",
+   "durata": 5.6,
+   "file": "s23-1-0.ogg"
+  },
+  "s24/0/0": {
+   "testo": "E annodò il secondo, stretto, attorno alla promessa mantenuta della Conca.",
+   "durata": 4.32,
+   "file": "s24-0-0.ogg"
+  },
+  "s24/1/0": {
+   "testo": "L'evviva salì corto e fiero, e l'eco lo ribatté: anche la montagna, quel giorno, giurò due volte.",
+   "durata": 4.913,
+   "file": "s24-1-0.ogg"
+  },
+  "s25/0/0": {
+   "testo": "Quando il comune arrivò alla porta, il doppio passo c'era già.",
+   "durata": 2.8,
+   "file": "s25-0-0.ogg"
+  },
+  "s25/2/0": {
+   "testo": "E la Conca, da quella sera, tornò a dormire dentro quel passo.",
+   "durata": 3.04,
+   "file": "s25-2-0.ogg"
+  },
+  "s26/0/0": {
+   "testo": "Alto sopra le Pietre Incise, un falco volava verso sud, senza curve. E quando un esattore vola dritto, sta portando un conto.",
+   "durata": 7.2,
+   "file": "s26-0-0.ogg"
+  },
+  "s27/0/0": {
+   "testo": "Ma prima di scendere, Zara si era voltata un'ultima volta verso i segni.",
+   "durata": 4,
+   "file": "s27-0-0.ogg"
+  },
+  "s28/1/0": {
+   "testo": "Che era il suo modo di non rispondere.",
+   "durata": 1.85,
+   "file": "s28-1-0.ogg"
+  }
+ }
+}
