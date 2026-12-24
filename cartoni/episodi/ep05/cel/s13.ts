@@ -34,6 +34,7 @@ export const regia: Regia = popola(recita(
     cielo: 7,
     mondoDa: 380,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 99, primoPiano: false }],
     camera: () => ({ x: 2280, y: 910, z: 0.615 }),
     luce: (i) => luceFilm("ep05", "s13", i.t / i.durata),

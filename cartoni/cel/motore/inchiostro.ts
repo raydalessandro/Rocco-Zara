@@ -105,8 +105,19 @@ export interface Pezzo {
   forza?: number;
 }
 
+const piccole = new Map<string, CanvasRenderingContext2D>();
+/** Una tela di servizio che contiene w×h, scelta tra poche misure e riusata. `uso`: chi ne tiene due insieme le vuole diverse. */
+export function piccola(w: number, h: number, uso = "ombra"): CanvasRenderingContext2D {
+  const misura = (v: number) => Math.max(64, 2 ** Math.ceil(Math.log2(v)));
+  const [L, A] = [misura(w), misura(h)];
+  const nome = `${uso} ${L}x${A}`;
+  let c = piccole.get(nome);
+  if (!c) piccole.set(nome, (c = contesto(tela(L, A))));
+  return c;
+}
+
 export function pezzo(pn: Penna, F: Forma, o: Pezzo): void {
-  const { c, maschera: mc } = pn;
+  const { c } = pn;
   const { base, ombra = "rgb(190,158,164)", luce = [14, -16], ink = "#3b2820", w = pn.w, deco = null, sfuma = null, forza = 1 } = o;
   c.save();
   c.lineJoin = "round";
@@ -136,19 +147,21 @@ export function pezzo(pn: Penna, F: Forma, o: Pezzo): void {
     const [b0, b1] = [Math.min(x0 * m.b, x1 * m.b), Math.max(x0 * m.b, x1 * m.b)];
     const X0 = Math.max(0, Math.floor(x0 * m.a + m.e) - 4);
     const Y0 = Math.max(0, Math.floor(y0 * m.d + b0 + m.f) - 4);
-    const X1 = Math.min(mc.canvas.width, Math.ceil(x1 * m.a + m.e) + 4);
-    const Y1 = Math.min(mc.canvas.height, Math.ceil(y1 * m.d + b1 + m.f) + 4);
+    const X1 = Math.min(c.canvas.width, Math.ceil(x1 * m.a + m.e) + 4);
+    const Y1 = Math.min(c.canvas.height, Math.ceil(y1 * m.d + b1 + m.f) + 4);
     if (X1 > X0 && Y1 > Y0) {
+      // su una tela piccola: usarla come figura ne costa una copia intera, e i pezzi sono decine a fotogramma
+      const mc = piccola(X1 - X0, Y1 - Y0);
       mc.save();
       mc.setTransform(1, 0, 0, 1, 0, 0);
       mc.beginPath();
-      mc.rect(X0, Y0, X1 - X0, Y1 - Y0);
+      mc.rect(0, 0, X1 - X0, Y1 - Y0);
       mc.clip();
       mc.globalCompositeOperation = "source-over";
-      mc.clearRect(X0, Y0, X1 - X0, Y1 - Y0);
+      mc.clearRect(0, 0, X1 - X0, Y1 - Y0);
       mc.fillStyle = ombraIn(ombra, pn.luce.ombra);
-      mc.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
-      mc.setTransform(m);
+      mc.fillRect(0, 0, X1 - X0, Y1 - Y0);
+      mc.setTransform(m.a, m.b, m.c, m.d, m.e - X0, m.f - Y0);
       mc.translate(luce[0] * pn.luce.lato, luce[1]);
       mc.globalCompositeOperation = "destination-out";
       mc.fillStyle = "#000";
@@ -157,7 +170,7 @@ export function pezzo(pn: Penna, F: Forma, o: Pezzo): void {
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.globalCompositeOperation = "multiply";
       c.globalAlpha = forza;
-      c.drawImage(mc.canvas, X0, Y0, X1 - X0, Y1 - Y0, X0, Y0, X1 - X0, Y1 - Y0);
+      c.drawImage(mc.canvas, 0, 0, X1 - X0, Y1 - Y0, X0, Y0, X1 - X0, Y1 - Y0);
     }
   }
   c.restore();

@@ -10,6 +10,7 @@ import { att, cenno, ciglia, linceSta, luceLago, ombraDi, quando, zaraVa } from 
 const YAW = 1.1;
 const Y = 1272;
 const LINCE = 3140;
+const PRIMA = 2720;
 const lui = (i: Istante) => {
   const w = cammina(i.t, { da: -1.2, durata: 9.6, passi: 20, yaw: YAW });
   return { x: 760 + w.dx, w };
@@ -41,7 +42,8 @@ export const regia: Regia = recita({
     // lei lo vede: lo sguardo di lato, le orecchie su, e un mezzo sorriso
     const visto = rampa(i.t, 5.5, 6.1);
     const gente = [
-      att("lince", { x: 2440, y: 1240 }, { ...linceSta(i, 3, [2]), yaw: -0.5, testaYaw: -0.6 }),
+      // la prima sta più in là: nessuna finisce dietro il muso di Zara, né tra lei e Rocco
+      ...(i.taglio.n === 0 ? [att("lince", { x: PRIMA, y: 1240 }, { ...linceSta(i, 3, [2]), yaw: -0.5, testaYaw: -0.6 })] : []),
       att("lince", { x: LINCE, y: 1268 }, { ...linceSta(i, 4, [3.7, 6.8]), yaw: -0.75, testaYaw: -0.75, testaPitch: 0.36 * c, gx: -0.3, gy: -0.25 * c, chiuso: 0.35 * c }),
     ];
     if (i.taglio.n === 1) return gente;
@@ -51,5 +53,5 @@ export const regia: Regia = recita({
       att("zara", { x: z.x, y: Y + 16 }, { ...z.w.posa, testaYaw: lerp(1.0, 0.7, visto), testaPitch: -0.06, gx: 0.5, gy: -0.2, sorriso: 0.25 * visto, pup: 0.55, resp: Math.sin(i.mondo * 2.4), chiuso: ciglia(i, "zara", [1.4, 6.5]) }),
     ];
   },
-  ombre: (i) => (i.taglio.n === 1 ? [ombraDi(LINCE, 1268)] : [...ombraSotto(lui(i).x, Y - 14, YAW), ombraDi(lei(i).x, Y + 16, 215), ombraDi(LINCE, 1268), ombraDi(2440, 1240)]),
+  ombre: (i) => (i.taglio.n === 1 ? [ombraDi(LINCE, 1268)] : [...ombraSotto(lui(i).x, Y - 14, YAW), ombraDi(lei(i).x, Y + 16, 215), ombraDi(LINCE, 1268), ...(i.taglio.n === 0 ? [ombraDi(PRIMA, 1240)] : [])]),
 });

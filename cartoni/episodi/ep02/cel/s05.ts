@@ -13,7 +13,7 @@ const buio = (i: Istante) => rampa(i.t, 0.8, 6.6);
 /** Rocco la guarda addormentarsi, e intanto gli scendono le palpebre. */
 const lui = (i: Istante) => {
   const g = rampa(i.t, 4.6, 6.8);
-  const [a, b] = [fermo(i.mondo, 0.85), dorme(i.mondo, 0.85)];
+  const [a, b] = [fermo(i.mondo, 0.85), { ...dorme(i.mondo, 0.85), fiato: 0 }];
   return { ...a, testaYaw: 0.72, testaPitch: lerp(0.2, 0.4, g), gx: 0.4, gy: 0.5, sorriso: 0.2, chiuso: Math.max(ciglia(i, "rocco", [2.2, 3.9]), 0.72 * g), orecchie: [lerp(a.orecchie[0], b.orecchie![0], 0.6 * g), lerp(a.orecchie[1], b.orecchie![1], 0.6 * g)] as [number, number] };
 };
 

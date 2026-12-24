@@ -180,8 +180,8 @@ export interface Luce {
   tinta: { alto: string; mezzo: string; basso: string; forza: number };
   /** quanto colore resta nel quadro, dopo tinta e alone: 1 (o niente) tutto, 0 grigio. Il chiaro e lo scuro non cambiano */
   satura?: number;
-  /** il chiarore del sole basso, a schermo */
-  alone: { x: number; y: number; raggio: number; colore: string; forza: number };
+  /** il chiarore del sole basso, a schermo. Sta dietro alle figure: `addosso` è quanto ne arriva su di loro (0…1, se non c'è un quarto) */
+  alone: { x: number; y: number; raggio: number; colore: string; forza: number; addosso?: number };
   /**
    * l'ombra portata a terra (solo con `peso`): `lunga` quanto è alta la figura per uno, `forza` 0…1, `morbida` 0…1.
    * Cade dalla parte opposta a `lato`, verso di noi
@@ -243,6 +243,11 @@ export interface Luogo {
    * da sinistra a destra. Tra l'uno e l'altro è vuoto. Senza: si posa dappertutto
    */
   tratti?: readonly { da: number; a: number }[];
+  /**
+   * fin dove il suolo viene avanti, verso di noi, dove davanti c'è un bordo (un molo, una terrazza): la y oltre la quale
+   * non si posa più niente. Oltre non cade nessuna ombra, e `--sonde` dice chi ci mette una zampa. Senza: non finisce
+   */
+  orlo?(x: number): number;
   /** di che cosa è fatto lì dove si cammina (default: duro). Lo sentono le zampe, con `peso` */
   suolo?: Suolo | ((x: number, y: number) => Suolo);
   strati: readonly Strato[];

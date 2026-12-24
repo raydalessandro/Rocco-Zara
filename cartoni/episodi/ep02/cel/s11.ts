@@ -1,14 +1,15 @@
 // s11 · Il riflesso (p.7): nell'acqua il cielo e le canne sono netti, lei no. Una foglia la rompe; si ricompone, sempre sfumata.
 // Il muso non arriva MAI netto: è la cosa che l'episodio lascia aperta.
-import { BORDO } from "../../../cel/luoghi/vespro_specchio";
+import { MOLO } from "../../../cel/luoghi/vespro_molo";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
 import { fondaleFilm } from "../../../film/colori";
-import { att, frase, luceLago, zaraSta } from "./vespro";
+import { att, frase, luceLago, ombraDi, zaraSta } from "./vespro";
 
 const X = 1800;
+const X_MOLO = 2620;
 /** Dove sta il muso nell'acqua, visto con i suoi occhi. */
 const MUSO = { x: X, y: 1290 };
 /** La foglia tocca l'acqua dopo «le facce di tutti». */
@@ -22,7 +23,8 @@ export const regia: Regia = recita(
     inerzia: true,
     cielo: 2,
     tagli: [
-      { fino: 4.2, primoPiano: false },
+      // prima lei, dal lago: sul bordo del molo, che guarda giù; poi quello che vede
+      { fino: 4.2, luogo: "vespro_molo", primoPiano: false },
       { fino: 9.3, primoPiano: false, sfuma: 0.8 },
       { fino: 14.1, primoPiano: false },
       { fino: 18.6, primoPiano: false, sfuma: 1.2 },
@@ -31,7 +33,8 @@ export const regia: Regia = recita(
     camera: (i) =>
       respiro(
         perTaglio(i, [
-          { da: [X, 800, 0.72], a: [X, 850, 0.84], morbida: true },
+          // arriva dove comincia il taglio dopo: il muso sfuma nel suo riflesso, allo stesso posto
+          { da: [X_MOLO, 985, 1.0], a: [X_MOLO, MOLO.y + 12 - 400, 1.6], morbida: true },
           { da: [MUSO.x, MUSO.y - 400, 1.6], a: [MUSO.x, MUSO.y - 365, 1.85] },
           { da: [MUSO.x, MUSO.y - 350, 2.0], a: [MUSO.x, MUSO.y - 355, 1.9] },
           { da: [2350, 1130, 0.95], a: [2560, 1090, 0.95], morbida: true },
@@ -44,8 +47,9 @@ export const regia: Regia = recita(
     attori(i): Attore[] {
       const Z = zaraSta(i, [3.4, 9.3, 25.6]);
       if (i.taglio.n === 0) {
+        // si sporge, e il muso va giù con gli occhi
         const s = rampa(i.t, 0.3, 1.9);
-        return [att("zara", { x: X, y: BORDO + 4 }, { ...Z, yaw: 0.95, testaYaw: 0.8, sporge: s, gy: 0.7 * s, gx: 0.2, coda: 0.3, involto: 1 }, { scala: 0.7, riflesso: { y: BORDO + 6, sfuma: 0.6, onda: 0.35 } })];
+        return [att("zara", { x: X_MOLO, y: MOLO.y + 12 }, { ...Z, yaw: 0.12, testaYaw: 0.1, testaPitch: 0.36 * s, collo: 0.2 * s, gx: 0, gy: s, pup: 0.55, coda: 0.3, sorriso: -0.05 })];
       }
       if (i.taglio.n === 3) return [];
       // la foglia lo rompe di colpo; si ricompone piano, e resta incerto
@@ -62,6 +66,7 @@ export const regia: Regia = recita(
         ),
       ];
     },
+    ombre: (i) => (i.taglio.n === 0 ? [ombraDi(X_MOLO, MOLO.y + 12, 190)] : []),
     cose: (i: Istante) => (i.taglio.n === 2 ? [{ tipo: "foglia", dati: { x: MUSO.x + 60, y: MUSO.y - 270, t: i.t - TOCCA } }] : []),
   },
   {

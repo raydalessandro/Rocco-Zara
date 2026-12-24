@@ -270,6 +270,7 @@ export function creaMolo(o: { id: string; stato: "intero" | "rotto" | "nuovo" | 
     id: o.id,
     misura: { w: MW, h: MH, cx: 2700, cy: 900, z0: 0.66, zMin: 0.61 },
     terra: (x) => (x < MOLO.riva ? 1240 : MOLO.piedi),
+    orlo: (x) => (x < MOLO.riva ? 1306 : MOLO.y),
     strati: [...dietroLaConca({ w: MW, h: MH, seme: 9, citta: CITTA }), conca],
     aria,
   };

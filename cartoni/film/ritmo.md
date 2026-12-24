@@ -126,6 +126,34 @@ Quanto durano nero e dissolvenze: `docs/REGIA_FILM.md`, «I passaggi».
 | 23 → 24 | i tre passi insieme; dissolvenza lunga; la nota del vento |
 | 24 → coda | la pietra, tenuta 12 secondi; nero; silenzio; poi la canzone |
 
+## Dove la camera gira
+
+Ray ha chiesto la camera a 360 gradi dentro la rigenerazione del primo film (23/12/2026). Qui c'è **dove**; **come** sta nella guida della
+cinepresa, che arriva col set in tre dimensioni. Nove scene in tre luoghi, circa due minuti e quaranta su un'ora e venti: tutto il resto
+resta dipinto. Se la camera girasse spesso, a ep12 non se ne accorgerebbe più nessuno.
+
+Il giro lento attorno a due che si guardano torna tre volte, e segna tre passi della stessa storia: si sceglie di partire insieme (ep01),
+si resta con chi se n'è andato (ep09), si resta fermi davanti a chi carica (ep12).
+
+| Ordine | Scena | Che cosa fa la camera | Quando |
+|---|---|---|---|
+| 1 | ep09 s16 | un giro piccolo e lento attorno al fuoco | mentre Sodo si siede, e nessuno parla; si ferma prima della battuta dopo |
+| 1 | ep09 s17 | campo e controcampo fermi, poi un avvicinamento solo, il più lento | su «aveva una faccia sola» |
+| 1 | ep09 s19 | ferma su Rocco, stacco fermo su Sodo, poi la gru che sale | quando Sodo torna nel buio; in alto resta ferma due secondi, e si passa all'alba |
+| 2 | ep12 s06 | un giro lento attorno ai due che si misurano, poi i tre primi piani fermi | il giro sta prima delle parole |
+| 2 | ep12 s10 | un carrello basso accanto alla zampa che scivola e si pianta | si ferma quando la zampa si ferma |
+| 2 | ep12 s12 | Rocco di fronte, ci si avvicina piano | dal respiro lasciato andare al bianco |
+| 2 | ep12 s13 | **niente**: due fronti, un palmo d'aria | tutto il movimento di prima serve a questa scena ferma |
+| 3 | ep01 s23 | ferma, da sopra la spalla di Zara | tutta la scena |
+| 3 | ep01 s24 | un giro lento mentre Rocco decide | finisce prima di «vengo anch'io», detto a camera ferma |
+
+- **Un movimento per scena al massimo**, dove nessuno parla o sulla frase che conta. Mai lo stesso in due scene vicine.
+- **Due scene di fila nello stesso posto hanno lo stesso aspetto.** Prima di girarle si mettono accanto un fermo dipinto e uno in volume: se si
+  vede la differenza, si gira in volume anche la scena in mezzo (ep09 s18; ep12 s07, s08, s09, s11), con la camera ferma.
+- **Il litigio di ep08 resta dipinto** (s15-s17, s23). È fatto di stacchi duri e di due quadri separati: un giro li legherebbe.
+- **Ep10 resta fermo.** È l'episodio più povero, e viene subito dopo il fuoco.
+- Una scena in volume che non è pronta, o non passa dal critico, esce nella versione dipinta. Il film non aspetta.
+
 ## Le canzoni
 
 Circa cinque minuti cantati dentro la storia: ep01 (partenza), ep02 (ninna-nanna intera), ep13 («La tempesta», in due pezzi), ep15 (ninna-nanna
@@ -149,4 +177,12 @@ questa stagione» (ep24 p.1) e «d'estate» (ep16 p.16, che si gira nella stessa
 
 | Ep | Obiettivo | Vera |
 |---|---|---|
-| 01 | — | 7:02 (23/12/2026, coi passaggi più lenti; Ray deve ancora vederlo) |
+| 01 | — | 7:02 |
+| 02 | — | 6:55 |
+| 03 | — | 7:04 |
+| 04 | — | 7:13 |
+| 05 | — | 6:22 |
+| 07 | — | 6:33 |
+| 11 | — | 5:14 |
+
+Sono le versioni per il film del 23/12/2026, senza titoli né coda; cambiano poco con la rigenerazione.

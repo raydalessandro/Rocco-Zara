@@ -35,6 +35,7 @@ export const regia: Regia = recita(
     cielo: 1,
     mondoDa: 680,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 3.8, primoPiano: false }, { fino: 9.1, fuoco: "terra", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, [{ da: [2600, 900, 0.76], a: [2600, 900, 0.76] }, { da: [NOCCA.x + 190, NOCCA.y - 250, 1.38], a: [NOCCA.x + 190, NOCCA.y - 250, 1.38] }, { da: [2540, 920, 0.88], a: [2540, 920, 0.9] }]), i.mondo),
     luce: (i) => luceFilm("ep05", "s22", i.t / i.durata),
