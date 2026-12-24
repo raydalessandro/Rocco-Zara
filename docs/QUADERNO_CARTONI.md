@@ -14,6 +14,7 @@
 | 04 | 33 | 7′22″ | Rivalba, le rive basse, le Coppelle, l'Altura, Rocco, Zara, le linci, Cervara, il Custode, Brénta, le lontre, la marmotta, la barca | il primo nodo che si chiude, la frana della tana, la cesta sul tetto, i passi in fila sui massi | circa 28′ (4 scene insieme), più 8 di montaggio | — |
 | 05 | 27 | 6′29″ | la Leonessa, il tasso, l'orso, i caprioli, le voci, i brani di Suno a tagli, la grammatica delle inquadrature, i volti, il peso | Forterocca e la Conca, il molo che si siede e si rifà | circa 40′, più 5 di montaggio | circa un'ora di regia e montaggio; 1 giro di correzioni |
 | 07 | 30 | 6′40″ | Rocco, Zara, tasso, ricci, orso, gli altri animali, l'Argine e i suoi punti, brani, rumori | le pose di Rocco nella breccia (gancio, brina, pietra), la corda tesa, lo specchio fra s13 e s16 | circa 30′, più 6 di montaggio | circa 5 ore di regia insieme a ep08, prima delle voci; all'arrivo delle voci un solo giro di riallineo |
+| 08 | 29 | 7′02″ | Rocco, Zara, la Leonessa, l'orso col doppio passo, tasso, ricci, caprioli, il falco, la piazza e la porta di Forterocca | il Montanaro, le Pietre Incise, la salita in fila (`cel/fila.ts`), il cerchio attorno alla lastra (`cel/cerchio.ts`), il nodo delle creste | non ancora girato intero: entra nel render unico del film | circa 5 ore di regia insieme a ep07, prima delle voci; all'arrivo delle voci un solo giro di riallineo, più 1 di correzioni sui fogli |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
 
