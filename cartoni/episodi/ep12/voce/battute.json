@@ -1,0 +1,186 @@
+{
+ "voci": {
+  "mastino": {
+   "voce": "fenrir-mastino",
+   "stato": "provino",
+   "impronta": "5617ced5"
+  },
+  "artiglio": {
+   "voce": "michael-artiglio",
+   "stato": "provino",
+   "impronta": "4e0af5fd"
+  },
+  "zara": {
+   "voce": "qwen-zara",
+   "stato": "definitiva",
+   "impronta": "713fd32c"
+  },
+  "rocco": {
+   "voce": "qwen-rocco",
+   "stato": "definitiva",
+   "impronta": "ef0eea6e"
+  }
+ },
+ "clip": {
+  "s02/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Un dente solo,",
+   "durata": 1.051,
+   "file": "s02-1-0.ogg",
+   "bocca": "478887688880375332676554300"
+  },
+  "s02/2/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "E il cane è il dente.",
+   "durata": 1.603,
+   "file": "s02-2-0.ogg",
+   "bocca": "06888750268888887225777775377766600443100"
+  },
+  "s03/1/0": {
+   "chi": "zara",
+   "voce": "qwen-zara",
+   "testo": "Aspetta—",
+   "durata": 0.815,
+   "file": "s03-1-0.ogg",
+   "bocca": "376441088720068651000"
+  },
+  "s04/0/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "Voi.",
+   "durata": 0.584,
+   "file": "s04-0-0.ogg",
+   "bocca": "037888877765410"
+  },
+  "s04/1/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "Fermatevi. Nessuno passa. Il mio valico, il mio onore.",
+   "durata": 3.798,
+   "file": "s04-1-0.ogg",
+   "bocca": "07856788884078568778756577874047875355552654320000577888886558888676102787666777666666665544210"
+  },
+  "s04/2/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "A viso aperto, se ne avete. Oppure tornate, e nessuno saprà.",
+   "durata": 4.475,
+   "file": "s04-2-0.ogg",
+   "bocca": "0454688658882078884105754376766645877401554200000037500178788503884577777760056555566664444266665443650054542100"
+  },
+  "s04/3/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Passo,",
+   "durata": 0.452,
+   "file": "s04-3-0.ogg",
+   "bocca": "788777766410"
+  },
+  "s04/4/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "A viso aperto.",
+   "durata": 0.913,
+   "file": "s04-4-0.ogg",
+   "bocca": "48748875788506531001210"
+  },
+  "s06/0/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "Tre cariche,",
+   "durata": 1.079,
+   "file": "s06-0-0.ogg",
+   "bocca": "048888503788887776104654200"
+  },
+  "s06/1/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "È l'uso. La prima misura. La seconda dice il vero. La terza decide.",
+   "durata": 4.975,
+   "file": "s06-1-0.ogg",
+   "bocca": "06777888755887788304788888778765577775654310000576455740478887885477505567765348887656553455630078863034564565015535543232100"
+  },
+  "s06/2/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "Chi resta in piedi, parla. Chi cade, torna. E il corno usalo: a viso aperto vale tutto.",
+   "durata": 6.236,
+   "file": "s06-2-0.ogg",
+   "bocca": "007868886622888860458887677205787635666520236124788875774004888753565543000000004787510558885788877888765776566545545776568730577420375577656501365300023310"
+  },
+  "s07/0/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "Storto,",
+   "durata": 0.737,
+   "file": "s07-0-0.ogg",
+   "bocca": "0110888762067765300"
+  },
+  "s14/0/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "Storto,",
+   "durata": 0.737,
+   "file": "s14-0-0.ogg",
+   "bocca": "0110888762067765300"
+  },
+  "s14/1/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "E non l'hai usato.",
+   "durata": 1.364,
+   "file": "s14-1-0.ogg",
+   "bocca": "07878887888888887557877651025543100"
+  },
+  "s15/0/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "Nessuno passa,",
+   "durata": 1.292,
+   "file": "s15-0-0.ogg",
+   "bocca": "067732368788625877764111055432100"
+  },
+  "s15/3/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "Il campo è vostro.",
+   "durata": 1.556,
+   "file": "s15-3-0.ogg",
+   "bocca": "076304788776068888655787764430043544210"
+  },
+  "s16/0/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "Il tuo valico,",
+   "durata": 0.84,
+   "file": "s16-0-0.ogg",
+   "bocca": "466335888688655224420"
+  },
+  "s16/1/0": {
+   "chi": "rocco",
+   "voce": "qwen-rocco",
+   "testo": "resta tuo.",
+   "durata": 0.658,
+   "file": "s16-1-0.ogg",
+   "bocca": "67877268458777641"
+  },
+  "s16/2/0": {
+   "chi": "mastino",
+   "voce": "fenrir-mastino",
+   "testo": "A viso aperto,",
+   "durata": 1.306,
+   "file": "s16-2-0.ogg",
+   "bocca": "056558776688850388875410056554210"
+  },
+  "s21/0/0": {
+   "chi": "artiglio",
+   "voce": "michael-artiglio",
+   "testo": "Registrato—",
+   "durata": 1.24,
+   "file": "s21-0-0.ogg",
+   "bocca": "2668875567755107687773036664320"
+  }
+ }
+}
