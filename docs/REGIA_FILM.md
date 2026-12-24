@@ -67,6 +67,10 @@ copione si segnano con `solo` (`docs/CEL.md`); poi `gira.ts --episodio epNN --mo
 Il film intero lo fa `cartoni/film/unisci.ts`: prende le versioni film degli episodi, mette i passaggi qui sotto, porta tutto allo stesso
 volume e aggiunge i titoli di coda (`cartoni/film/coda.ts`). `monta.ts --film 1` accosta gli stessi file senza passaggi, per una prova svelta.
 
+La cartella del progetto non accetta file sopra i 500 MB, e il film intero a piena qualità ne pesa 2.900. Da guardare si consegnano
+quindi il film intero a 720p e le parti in alta definizione, una per volume. A piena qualità restano gli episodi: da lì il film si
+riunisce in mezz'ora.
+
 ## I passaggi: quando si sfuma e quando si stacca
 
 Ray, 23/12/2026, dopo aver visto ep01: «alcune transizioni soprattutto quando cambia un po scena posso essere più lente e avere una
