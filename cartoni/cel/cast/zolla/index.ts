@@ -10,6 +10,7 @@ import { type P, type Terna, clamp, curva, curva3, dado, lerp, palla } from "../
 import { voltaOcchio } from "../lontra/attacchi";
 import { type Banco, type RazzaZoccoli, falcata, zoccoli } from "../montanaro/corpo";
 import type { PosaZoccoli, Punto } from "../montanaro/posa";
+import { pezzoNascente } from "../zara/pelle";
 
 export interface PosaZolla extends PosaZoccoli {
   proboscide?: Punto;
@@ -54,18 +55,21 @@ function testa(b: Banco, H: Terna, soloCranio = false): Forma {
   };
   const zanna = (d: number) => {
     const rotta = d > 0;
-    const Q = (rotta ? [[17, 22, 30], [20, 34, 41], [21, 41, 49]] : [[17, 22, 30], [21, 40, 44], [23, 52, 62], [21, 52, 82]]).map(([x, y, z]) => pro([d * x, y, z]));
-    const cap: [number, number] = [0.9, rotta ? 0.95 : 0.35];
-    tratto(c, Q, (u) => lerp(11, rotta ? 10 : 4, u) * s + w * 1.8, K.ink, cap);
-    tratto(c, Q, (u) => lerp(11, rotta ? 10 : 4, u) * s, rotta ? "#e4ddcd" : K.zanna, cap);
-    tratto(c, Q.map((q) => [q[0] - 1.5 * s, q[1] + 2 * s]), 3 * s, "rgba(120,104,84,.35)", [0.4, 0.2]);
+    const Q = (rotta ? [[19.5, 28, 34], [20, 32, 39], [22, 43, 51], [23, 49, 59]] : [[19.5, 28, 34], [20, 34, 41], [23, 52, 62], [21, 52, 82]]).map(([x, y, z], i) => h(d * x, y, z, rotta ? [5.6, 5.5, 5, 4.6][i] : [5.6, 5.2, 3.6, 1.6][i]));
+    const F = new Forma().arto(rotta ? Q.slice(0, 3) : Q);
     if (rotta) {
-      const q = Q[2];
-      c.fillStyle = "#f4efe2";
-      c.beginPath();
-      c.ellipse(q[0], q[1] + 1 * s, 4 * s, 3.4 * s, 0.4, 0, 7);
-      c.fill();
+      // il moncone finisce a schegge, una più lunga delle altre
+      const [p, q] = [Q[2], Q[3]];
+      const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+      const [ux, uy] = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
+      const r = p[2];
+      F.poli([[0, -1], [0.7, -0.96], [0.95, -0.5], [0.55, -0.22], [1.75, 0.22], [1.05, 0.52], [1.3, 0.8], [0, 1]].map(([v, e]) => [p[0] + ux * v * r * 1.25 - uy * e * r, p[1] + uy * v * r * 1.25 + ux * e * r]));
     }
+    pezzo(pn, F, { ...base, base: rotta ? "#ddd5c4" : K.zanna, w: w * 0.9, luce: [2.5 * s, -2.5 * s], deco: (c) => tratto(c, Q.slice(1).map((q) => [q[0] - 1.2 * s, q[1] + 1.4 * s]), 1.6 * s, "rgba(120,104,84,.4)", [0.2, 0.1]) });
+    // la radice sta nella guancia: un labbro di pelle la copre
+    const L = [h(d * 17, 14, 23, 7.6), h(d * 19.5, 26, 32, 7.2)];
+    const S = new Forma().gusci(L);
+    pezzoNascente(pn, S, { ...base, luce: [1.5 * s, -2 * s] }, [L[0][0], L[0][1]], [L[1][0], L[1][1]]);
   };
   /** la proboscide: appesa dal muso, o tesa verso un punto del corpo */
   const naso = () => {

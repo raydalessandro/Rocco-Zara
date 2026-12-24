@@ -127,8 +127,11 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
           if (nasce && dorme > 0.5 && u * nC < da + 6) continue;
           for (const k of [-1, 1]) anelli.push([[[u, 0], [u + 0.012 * k, k * 1.3], [u, k * 2.9]], l, [1, 0.25]]);
         }
+        // la punta scura comincia a ciuffi, lunghi e corti: con l'orlo dritto, avvolta davanti alle zampe pareva un oggetto
+        for (const [a, u] of [[0, 0.79], [0.75, 0.825], [1.5, 0.78], [2.3, 0.83], [3.1, 0.8], [3.9, 0.825], [4.7, 0.785], [5.5, 0.83]])
+          anelli.push([[[0.885, a], [lerp(0.885, u, 0.5), a + 0.05], [u, a + 0.16]], 11, [1, 0.05]]);
         strisce(V, CODA, anelli).colora(c, K.striscia);
-        zona(V, CODA, 0.81, 1, () => 0, () => TAU, 8, 14).colora(c, K.striscia, 2);
+        zona(V, CODA, 0.87, 1, () => 0, () => TAU, 8, 14).colora(c, K.striscia, 2);
         const p = sfera(V, CODA.C[nC]);
         c.fillStyle = K.striscia;
         c.beginPath();

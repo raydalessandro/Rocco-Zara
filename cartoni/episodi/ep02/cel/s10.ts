@@ -11,6 +11,8 @@ import { att, cenno, ciglia, frase, linceSta, luceLago, ombraDi, zaraSta } from 
 
 const Y = MOLO.y + 6;
 const X_ZARA = 2620;
+/** Lei in mezzo alla fila: la prima lince deve stare ancora sulle assi. */
+const FILA = 2960;
 const PICCOLA = 2980;
 const MADRE = 3400;
 /** I musi che conta: tutti la guardano, e tutti sono quasi il suo. */
@@ -53,7 +55,7 @@ export const regia: Regia = popola(recita(
           { da: [2970, 1000, 1.0], a: [3000, 1000, 1.06] },
           // si passa davanti ai musi come li conta lei: dal basso, uno alla volta
           { da: [2260, 975, 1.65], a: [3300, 975, 1.65], morbida: true },
-          { da: [X_ZARA, 1010, 1.35], a: [X_ZARA, 965, 0.92], morbida: true },
+          { da: [FILA, 1010, 1.35], a: [FILA, 965, 0.92], morbida: true },
         ]),
         i.mondo,
       ),
@@ -71,8 +73,8 @@ export const regia: Regia = popola(recita(
         const dritta = rampa(t, conta.a - 0.2, conta.a + 0.7);
         const lato = (x: number, seme: number, d: 1 | -1, scala: number, y = Y - 22): Attore => ({ ...att("lince", { x, y }, { ...linceSta(i, seme, [14 + seme * 0.3]), inPiedi: 1, yaw: 0.95 * d, testaYaw: 0.8 * d, testaPitch: 0.2, gy: 0.4 }), scala });
         return [
-          lato(X_ZARA - 760, 1, 1, 1.12), lato(X_ZARA + 760, 4, -1, 1.12), lato(X_ZARA - 420, 2, 1, 1.18), lato(X_ZARA + 430, 6, -1, 1.18),
-          att("zara", { x: X_ZARA, y: Y + 26 }, { ...E, inPiedi: 1, yaw: 0.25, testaYaw: 0.1 + 0.22 * g, testaPitch: -0.05 - 0.08 * dritta, gx: 0.6 * g, gy: -0.15, collo: 0.3 + 0.6 * dritta, orecchie: [E.orecchie[0] + 0.35 * (1 - dritta), E.orecchie[1] + 0.35 * (1 - dritta)], sorriso: -0.15, coda: 0.2 }),
+          lato(FILA - 870, 1, 1, 1.12), lato(FILA + 870, 4, -1, 1.12), lato(FILA - 520, 2, 1, 1.18), lato(FILA + 530, 6, -1, 1.18),
+          att("zara", { x: FILA, y: Y + 6 }, { ...E, inPiedi: 1, yaw: 0.25, testaYaw: 0.1 + 0.22 * g, testaPitch: -0.05 - 0.08 * dritta, gx: 0.6 * g, gy: -0.15, collo: 0.3 + 0.6 * dritta, orecchie: [E.orecchie[0] + 0.35 * (1 - dritta), E.orecchie[1] + 0.35 * (1 - dritta)], sorriso: -0.15, coda: 0.2 }),
         ];
       }
       const p = piccola(i);
@@ -83,7 +85,7 @@ export const regia: Regia = popola(recita(
         { ...att("lince", { x: p.x, y: Y + 14 }, p.posa), scala: 0.6 },
       ];
     },
-    ombre: (i) => (i.taglio.n === 2 ? MUSI.map((m) => ombraDi(m.x, Y, 190)) : i.taglio.n === 3 ? [-760, -420, 0, 430, 760].map((d) => ombraDi(X_ZARA + d, d ? Y - 22 : Y + 26, d ? 220 : 190)) : [ombraDi(X_ZARA, Y + 8, 210), ombraDi(PICCOLA, Y + 14, 115), ombraDi(MADRE, Y - 12, 215)]),
+    ombre: (i) => (i.taglio.n === 2 ? MUSI.map((m) => ombraDi(m.x, Y, 190)) : i.taglio.n === 3 ? [-870, -520, 0, 530, 870].map((d) => ombraDi(FILA + d, d ? Y - 22 : Y + 6, d ? 220 : 190)) : [ombraDi(X_ZARA, Y + 8, 210), ombraDi(PICCOLA, Y + 14, 115), ombraDi(MADRE, Y - 12, 215)]),
   },
   {
     gesti: [

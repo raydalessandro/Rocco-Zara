@@ -175,7 +175,10 @@ export function felino(pn: Penna, { x, y, s, t }: Posto, posa: PosaFelino, M: Ma
       deco: (c) => {
         const cr = lo ? mix(chiaro, M.scuro, 0.32) : chiaro;
         const dentro = -z.d;
-        zona(V, Z, z.davanti ? 0 : lerp(0.4, 0.72, siede), 0.96, (u) => dentro * (z.davanti ? lerp(0.35, 1.25, clamp(u / 0.42)) : 1.2), () => dentro * 2.1, 16, 6).colora(c, cr);
+        // di fianco l'interno della zampa vicina non si vede: senza questo, dove la zampa si piega ne spunta una scheggia chiara
+        const coperto = clamp((dentro * sinY - 0.45) / 0.35);
+        const orlo = (u: number) => dentro * (z.davanti ? lerp(0.35, 1.25, clamp(u / 0.42)) : 1.2);
+        if (coperto < 1) zona(V, Z, z.davanti ? 0 : lerp(0.4, 0.72, siede), 0.96, orlo, (u) => lerp(dentro * 2.1, orlo(u), coperto), 16, 6).colora(c, cr);
         // gomiti e garretti più scuri: si vedono di fianco, sull'orlo di dietro
         const fianco = clamp((Math.abs(sinY) - 0.55) / 0.3);
         if (fianco > 0) {

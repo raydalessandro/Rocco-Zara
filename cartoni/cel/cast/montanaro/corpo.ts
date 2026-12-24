@@ -242,19 +242,25 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
       let meta: P | undefined = posa.zoccoloA;
       const suTesta = K.segnoTesta?.(posa, vicina);
       if (alto > 0 && suTesta) {
-        // dal muso torna nel corpo: si inverte la vista
-        const q = H.pro(suTesta);
-        const [X, Yv] = [(q[0] - x) / s, (q[1] - y) / s];
-        const zc = 0.95 * L + K.collo * 0.55;
-        meta = [Math.abs(cosY) > 0.3 ? (X - sinY * zc) / cosY : d * 20, Yv, zc];
+        // il punto del corno, riportato nello spazio del corpo: la zampa ci va davvero, in avanti
+        const q = terna([0, 0, 0], o).gira(suTesta).map((v, j) => nuca[j] + (su[j] * NS + v * NS) / N[3]);
+        meta = [0, 1, 2].map((j) => {
+          const asse = terna([0, 0, 0], { yaw }).gira([0, 1, 2].map((k) => (k === j ? 1 : 0)));
+          return q[0] * asse[0] + q[1] * asse[1] + q[2] * asse[2];
+        });
       }
       if (meta && alto > 0) F = F.map((v, j) => lerp(v, meta![j], alto) + (j === 2 ? Math.sin(Math.PI * alto) * 14 : 0));
       // a riposo la zampa è quasi dritta
       const lz = ((Math.abs(Y) - 8) * 0.5 - (dav ? 8 : 5) * g) * (dav ? 1.02 : 1.05);
-      // lo zoccolo portato alle corna: il gomito pende in fuori, o la zampa sarebbe un'asta
+      // lo zoccolo portato alle corna: il gomito pende in giù e l'avambraccio sale, accanto al collo
       const alCorno = suTesta ? alto : 0;
-      const osso = Math.max(lz, alCorno * 0.57 * Math.hypot(F[0] - A[0], F[1] - A[1], F[2] - A[2]));
-      const mezzo = dueOssa(A, F, osso, osso, [d * (0.05 + (dav ? 0.6 : 0.36) * accucciato + 0.7 * alCorno), alCorno, dav ? 1 : -1]);
+      const osso = lz * lerp(1, 1.06, alCorno);
+      // la zampa ha la sua lunghezza: se il segno è più lontano, lo zoccolo si ferma dove arriva
+      if (alCorno > 0) {
+        const troppo = Math.hypot(F[0] - A[0], F[1] - A[1], F[2] - A[2]) / (osso * 1.86);
+        if (troppo > 1) F = F.map((v, j) => A[j] + (v - A[j]) / lerp(1, troppo, alCorno));
+      }
+      const mezzo = dueOssa(A, F, osso, osso, [d * (0.05 + (dav ? 0.6 : 0.36) * accucciato + 0.1 * alCorno), 1.6 * alCorno, dav ? lerp(1, 0.25, alCorno) : -1]);
       /** quanto sta dalla nostra parte del tronco, 0…1 */
       const qua = cambio(-d * sinY + (dav ? 0.35 : -0.35) * cosY, -0.08, 0.08, 0, set);
       // il garretto: dietro la zampa fa la sua zeta
@@ -276,8 +282,15 @@ export function zoccoli(pn: Penna, { x, y, s, t }: Posto, posa: PosaZoccoli, K: 
         // piegata sotto di sé: il ginocchio non è un tondo appoggiato sul fianco, affiora scendendo
         const alta = Math.min(q[1], m[1]) - giunti[0][3] * s;
         if (nasce && accucciato >= 0.6) pezzoNascente(pn, S, oo, [q[0], lerp(alta, V.pro(F)[1], 0.3)], [q[0], lerp(alta, V.pro(F)[1], 0.95)]);
-        else if (nasce) pezzoNascente(pn, S, oo, [q[0], q[1] - 6 * s], [lerp(q[0], m[0], 0.8), lerp(q[1], m[1], 0.8)]);
+        else if (nasce) pezzoNascente(pn, S, oo, [q[0], q[1] - 6 * s], [lerp(q[0], m[0], lerp(0.8, 0.45, alCorno)), lerp(q[1], m[1], lerp(0.8, 0.45, alCorno))]);
         else pezzo(pn, S, oo);
+        // piegata del tutto, l'avambraccio torna su davanti al braccio: è un pezzo suo, che nasce dal gomito
+        const torna = nasce ? clamp((alCorno - 0.35) / 0.3) : 0;
+        if (torna > 0) {
+          const f = V.pro(F);
+          const AV = new Tubo([[...mezzo, 11.5 * fine], [...F.map((v, j) => lerp(mezzo[j], v, 0.5)), 8.6 * fine], [...F, 8.4 * fine]], [0, 0, 1], 5);
+          velo(pn, torna, (pn) => pezzoNascente(pn, AV.sagoma(V), { ...oo, base: calze, deco: undefined }, [m[0], m[1]], [lerp(m[0], f[0], 0.35), lerp(m[1], f[1], 0.35)]));
+        }
         // di spalle lo zoccolo di dietro sta sotto di sé, dall'altra parte della coscia
         if (nasce && !dav && accucciato >= 0.6 && cosY < -0.3) return;
         // lo zoccolo: a terra è piatto

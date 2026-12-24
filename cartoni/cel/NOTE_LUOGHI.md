@@ -66,7 +66,7 @@ In questi luoghi `piena` muove la cosa che cambia nella scena. Si anima piano, c
 * `anguicorte`: la città dalla Via. Con `meteo.nebbia` a 1 non si vede, a 0.3 è scoperta. `ULTIMA` è l'ultima pietra della città: a sinistra selciato, a destra terra.
 * `anguicorte_porta`: la porta nord (`VANO`).
 * `anguicorte_mercato`: il mercato vecchio. `MURO` è dove sta ferma Zolla, `RAMI` dove si posano le gazze, `MEZZA` la mezza spirale, `CREPA` la crepa che fuma, `CERCHIO` le pietre lise.
-* `anguicorte_crepa`: la crepa da vicino; la punta del corno va a `BOCCA`. `anguicorte_cerchio`: il cerchio dall'alto, le tre zampe a `ZAMPE`.
+* `anguicorte_crepa`: la crepa da vicino; la punta del corno va a `BOCCA`. `anguicorte_cerchio`: il cerchio dall'alto, le tre zampe a `ZAMPE`. Le lastre sono in `anguicorte/comune/lastre.ts`: due stanno ferme al loro posto, quella delle tre zampe e quella che Rocco tocca in ep10 s06 e s21.
 * `anguicorte_vie`: la strada lunga che sale, da `SOGLIE[0]` a `PALAZZO`. I due primi piani sono `anguicorte_soglia` e `anguicorte_lastra`.
 
 ## Ep11
@@ -130,7 +130,7 @@ Si mettono tra le `cose` dell'inquadratura. Dove non è detto altro `(x, y)` è 
 * `mucchio {x, y, quante, s}`: `y` è la terra. Il pezzo dopo la virgola fa scendere la prossima pietra al suo posto.
 * `fascia {x, y, s, posa}`: su `PIANO.fascia` di `pietre_incise_lastra`.
 * `nodo_vecchio {x, y, s, sciolto, corda}`: su `PIANO.nodo`. `corda` da 0 a 1 in cinque o sei secondi: prima arriva la
-  corda da sinistra, poi tre giri, poi stringe.
+  corda da sinistra, poi due giri che passano davanti e dietro, poi il capo di traverso, poi stringe.
 
 **Ep06**
 

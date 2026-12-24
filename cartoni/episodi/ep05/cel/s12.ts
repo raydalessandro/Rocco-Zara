@@ -11,7 +11,7 @@ import { SUL_MOLO, alla, detta, muto, quadro, rocco, roccoVa, testa, zara } from
 
 const Y = MOLO.piedi + 8;
 const R = { x: 3910, y: SUL_MOLO };
-/** I tre stanno di là dal palo: così il corno di Rocco arriva al palo, e non in faccia a loro. */
+/** I tre stanno di là dal palo: così il corno di Rocco arriva al palo, e non in faccia a loro. Larghi: più vicini paiono un corpo con tre teste. */
 const X = MAESTRO.x - 140;
 /** Quanto pende l'impalcatura: cede a scatti, e trema. */
 export const pende = (i: Istante): number => 0.05 + 0.05 * rampa(i.t, alla(i, "Un palo"), alla(i, "Un palo") + 1.6) + 0.05 * rampa(i.t, alla(i, "vide la fatica"), alla(i, "vide la fatica") + 2) + 0.003 * Math.sin(i.t * 19) * rampa(i.t, alla(i, "Un palo"), alla(i, "Un palo") + 0.4);
@@ -19,8 +19,9 @@ const parte = (i: Istante) => alla(i, "se la dimenticò") - 0.1;
 function attori(i: Istante): Attore[] {
   const { t } = i;
   const fatica = rampa(t, alla(i, "Un palo") - 0.2, alla(i, "Un palo") + 1);
-  const tre = [0, 1, 2].map((n) =>
-    muto(i, X - n * 88, Y - 16 + n * 13, { seme: n + 1, yaw: -1.25, testaYaw: -1.1, spinge: 0.35 + 0.65 * fatica, testaPitch: 0.1 + 0.2 * fatica + 0.03 * Math.sin(t * 11 + n * 2), chiuso: 0.5 * fatica, sorpresa: 0.3 * (1 - fatica), sorriso: -0.5 * fatica, orecchie: [0.6 * fatica, 0.6 * fatica] }),
+  // nell'ultima inquadratura il terzo sarebbe solo una coda al bordo
+  const tre = (i.taglio.n === 3 ? [0, 1] : [0, 1, 2]).map((n) =>
+    muto(i, X - n * 290, Y - 16 + n * 13, { seme: n + 1, yaw: -1.25, testaYaw: -1.1, spinge: 0.35 + 0.65 * fatica, testaPitch: 0.1 + 0.2 * fatica + 0.03 * Math.sin(t * 11 + n * 2), chiuso: 0.5 * fatica, sorpresa: 0.3 * (1 - fatica), sorriso: -0.5 * fatica, orecchie: [0.6 * fatica, 0.6 * fatica] }),
   );
   const v = parte(i);
   if (i.taglio.n === 3) {
@@ -35,7 +36,7 @@ function attori(i: Istante): Attore[] {
     })];
   }
   const teso = rampa(t, alla(i, "vide il palo"), alla(i, "vide il palo") + 0.8);
-  return [...tre, ...(i.taglio.n === 0 ? [zara(i, 1720, Y, { yaw: 0.7, testaYaw: 0.8, testaPitch: -0.2 })] : []), rocco(i, R.x, R.y, { yaw: -1, testaYaw: -0.88, testaPitch: lerp(0.14, 0.02, teso), gx: lerp(-0.3, -0.6, teso), gy: -0.25 * teso, pena: 0.6 * teso, pup: lerp(0.52, 0.62, teso), sorriso: -0.15 * teso, orecchie: [0, 0] })];
+  return [...tre, ...(i.taglio.n === 0 ? [zara(i, 1570, Y, { yaw: 0.7, testaYaw: 0.8, testaPitch: -0.2 })] : []), rocco(i, R.x, R.y, { yaw: -1, testaYaw: -0.88, testaPitch: lerp(0.14, 0.02, teso), gx: lerp(-0.3, -0.6, teso), gy: -0.25 * teso, pena: 0.6 * teso, pup: lerp(0.52, 0.62, teso), sorriso: -0.15 * teso, orecchie: [0, 0] })];
 }
 export const regia: Regia = popola(recita(
   {
@@ -50,7 +51,7 @@ export const regia: Regia = popola(recita(
       respiro(
         perTaglio(i, [
           { da: [2760, 900, 0.64], a: [2780, 900, 0.66], morbida: true },
-          { da: [X - 60, Y - 260, 1.35], a: [X - 70, Y - 265, 1.45], morbida: true },
+          { da: [X - 260, Y - 260, 1.22], a: [X - 270, Y - 265, 1.31], morbida: true },
           quadro("coraggio", [testa("rocco", R.x, R.y)], { verso: -1, stringe: 1.25 }),
           { da: [3290, 900, 0.84], a: [3290, 900, 0.84] },
         ]),

@@ -30,14 +30,10 @@ export function frase(i: Istante, parole: string): Battuta {
 /** A che secondo della scena si sentono queste parole. */
 export const quando = (i: Istante, parole: string): number => aCheSecondo(frase(i, parole), parole);
 
-/**
- * La luce del film in questa scena, con l'alone del sole abbassato: all'alba e al tramonto sta sopra alle figure, e chi
- * è da quella parte perde il colore. Zara è l'accento, e deve restare arancione.
- */
+/** La luce del film in questa scena. Nel silenzio il colore cala, ma non fino a spegnere Zara, che è l'accento. */
 export function luceLago(i: Istante, scena: string): Luce {
   const l = luceFilm("ep02", scena, i.t / i.durata);
-  // nel silenzio il colore cala, ma non fino a spegnere lei
-  return { ...l, ...(l.satura === undefined ? {} : { satura: Math.max(0.82, l.satura) }), alone: { ...l.alone, forza: 0.4 * l.alone.forza } };
+  return l.satura === undefined ? l : { ...l, satura: Math.max(0.82, l.satura) };
 }
 
 type Pose = { rocco: PosaRocco; zara: PosaZara; brenta: PosaBrenta; lince: PosaLince; custode: PosaCustode; folaga: PosaFolaga };

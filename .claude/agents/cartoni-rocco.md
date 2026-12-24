@@ -17,7 +17,7 @@ Rocco è pesante, tenero e un po' goffo: si deve sentire il peso.
 
 ## Sempre
 
-- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi la scheda, `docs/STILE_CARTONI.md` e, in `docs/CEL.md`, «Come nasce un arto», «Prima di consegnare» e «Trappole».
+- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi la scheda, `docs/STILE_CARTONI.md` e, in `docs/CEL.md`, «Come nasce un arto», «Come si costruisce un personaggio», «Prima di consegnare» e «Trappole».
   Il resto solo se serve. I tuoi file sono in `docs/REPARTI_CARTONI.md`.
 - Un personaggio, o una posa nuova, entra in scena solo dopo la verifica del metodo («I cancelli»).
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
