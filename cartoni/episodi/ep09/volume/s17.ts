@@ -32,7 +32,7 @@ const MOSSE = [
   lui(0.3),
   rocco3[2],
   A_TERRA.campo("quiete", { tra: 0.42, testa: 0.3, sopra: 90, alto: 0.44, lente: 1750 }),
-  A_TERRA.controcampo("vergogna", 1, { testa: 0.36, posto: 0.55, stringe: 1.32, alto: 0.46, sopra: 10, fuori: 24 }),
+  A_TERRA.controcampo("vergogna", 1, { testa: 0.36, posto: 0.55, stringe: 1.24, alto: 0.46, sopra: 10, fuori: 24 }),
 ];
 export const regia: Regia = sulSet(T, {
   mondoDa: 430,

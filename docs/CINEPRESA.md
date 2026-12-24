@@ -51,7 +51,15 @@ La grandezza della testa, il posto nel quadro e quanto ci si avvicina li dà `EM
 7. **Il corno.** Prima di ep07 s29 Rocco non sta mai di fronte, al centro, col corno in piena luce (`docs/INQUADRATURE.md`): il `controcampo` su di lui sta almeno 30 gradi di lato, e un giro non gli passa davanti.
 8. **Zara a sinistra e Rocco a destra** quando si apre una scena, come sempre.
 
-Le regole 2, 3, 4 e 5 le controlla `difettiMosse(tagli, L.due)`: ogni scena sul set le mette in un test. Le altre le guarda chi dirige.
+Le regole 1, 2 e 5 le controlla da sé `test/cartoni.volume.test.ts`, fotogramma per fotogramma, su ogni scena in `volume/`; la 3 e la 4 le dà `difettiMosse(tagli, L.due)`. Le altre le guarda chi dirige.
+
+## Dove sta una scena sul set
+
+`cartoni/episodi/<ep>/volume/<scena>.ts`, accanto a quella a strati in `cel/`, che **resta** come riserva: stessi tempi, stesse voci, stessa recitazione. `gira.ts` prende quella in `volume/` quando c'è; con `--dipinte` gira l'altra, per confrontarle. Il primo caso vero è il fuoco di ep09 (`ep09/volume/`): i posti nel mondo, la linea fra i due e la luce stanno in `comune.ts`, una volta per tutte e tre le scene.
+
+Un **luogo in volume** è solo la sua pittura: un file di dati (`luoghi/<nome>/mondo.ts`, tipo `Volume`: terra, piante, oggetti, cielo) e il suo nome in `set/mondi.ts`. Se c'è un fuoco, la regia passa `lume`: il chiarore sta fermo nel mondo, e ogni figura è chiara dalla parte del fuoco da qualunque lato la si guardi. Il fuoco non fa ombre lunghe: solo il buio sotto la pancia.
+
+Si evita, finché i pupazzi non crescono: Zara molto vicina vista da dietro (l'orecchio si sforma) e una testa scura girata oltre il profilo.
 
 ## Quando no
 
