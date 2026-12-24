@@ -53,7 +53,7 @@ function attori(i: Istante): Attore[] {
   const m = cammino("mercante", t, SUD.da, SUD.durata, strada);
   const z = va(t, SUD.da, SUD.durata, strada);
   return [
-    mercante(i, 2950 + m.dx, SULLA_VIA - 20, { yaw: 1.25, testaYaw: 1.2, ...m.posa }),
+    mercante(i, 3130 + m.dx, SULLA_VIA - 20, { yaw: 1.25, testaYaw: 1.2, ...m.posa }),
     rocco(i, 1900 + r.dx, SULLA_VIA + r.dy, { ...r.posa, testaYaw: 1.15, testaPitch: 0.22 + (r.posa.testaPitch ?? 0), collo: 15, pena: 0.35, sorriso: 0, orecchie: [0.2, 0.2] }, { scala: r.scala }),
     zara(i, 2560 + z.d, SULLA_VIA + 70, { ...alPasso(z, 1.25), orecchie: [0.15, 0.15] }),
   ];

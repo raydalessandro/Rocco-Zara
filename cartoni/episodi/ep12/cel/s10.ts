@@ -43,7 +43,7 @@ export const regia: Regia = recita(
     // come s08, più vicino e più basso
     camera: (i) => scossa(respiro(perTaglio(i, [
       { da: [R + 330, 985, 0.88], a: [R + 330, 985, 0.88] },
-      { da: [R - 60, 1160, 1.55], a: [R - 90, 1165, 1.6], morbida: true },
+      { da: [R - 230, 1300, 1.95], a: [R - 260, 1300, 2], morbida: true },
       { da: [FUORI.x + 500, 1080, 0.95], a: [FUORI.x + 500, 1080, 0.95] },
     ]), i.mondo), i.t, URTO, 20),
     luce: (i) => sole("s10", i, 2.3),

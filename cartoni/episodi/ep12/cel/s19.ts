@@ -45,7 +45,7 @@ export const regia: Regia = popola(recita(
     tagli: [{ fino: DUE, primoPiano: false }, { fino: 99, primoPiano: false, sfuma: 1 }],
     // al loro passo, senza tagli
     camera: (i) => respiro(i.taglio.n === 0
-      ? { x: dove(i.t) + 60, y: suolo(dove(i.t)) - 210, z: 1.35 }
+      ? { x: dove(i.t) + 60, y: suolo(dove(i.t)) - 390, z: 1.08 }
       : { ...camTra([0, 960, 0.84], [0, 960, 0.7], i.taglio.u, true), x: dove(i.t) + 130 }, i.mondo),
     luce: (i) => luceFilm("ep12", "s19", i.t / i.durata),
     meteo: () => ({ vento: 0.25 }),

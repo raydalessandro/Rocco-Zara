@@ -48,7 +48,7 @@ export const regia: Regia = recita(
     tagli: [{ fino: OCCHI, primoPiano: false }, { fino: LARGO, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false, sfuma: 0.8 }],
     camera: (i) => respiro(perTaglio(i, [
       { da: [3790, 870, 1.15], a: [3790, 870, 1.15] },
-      { da: [POSTI.mastino - 270, 780, 1.7], a: [POSTI.mastino - 270, 780, 1.7] },
+      { da: [POSTI.mastino - 140, 750, 2.2], a: [POSTI.mastino - 140, 750, 2.2] },
       { da: [3760, 940, 0.64], a: [3760, 940, 0.64] },
     ]), i.mondo),
     luce: (i) => sole("s13", i, 2.4),

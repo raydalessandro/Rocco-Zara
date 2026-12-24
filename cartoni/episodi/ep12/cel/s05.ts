@@ -38,8 +38,9 @@ export const regia: Regia = recita(
     tagli: [{ fino: LIMITE, primoPiano: false }, { fino: LUI, primoPiano: false, luogo: "valico", sfuma: 0.8 }, { fino: 99, primoPiano: false, luogo: "valico" }],
     camera: (i) => respiro(perTaglio(i, [
       { da: [...DALL_ALTO], a: [...DALL_ALTO] },
-      { da: [2960, 1180, 1.35], a: [2990, 1180, 1.35], morbida: true },
-      { da: [5010, 1180, 1.35], a: [5000, 1180, 1.35], morbida: true },
+      // solo le zampe: il muso resta fuori dal quadro
+      { da: [2800, 1295, 1.95], a: [2830, 1295, 1.95], morbida: true },
+      { da: [4960, 1295, 1.95], a: [4950, 1295, 1.95], morbida: true },
     ]), i.mondo),
     luce: (i) => luceFilm("ep12", "s05", i.t / i.durata),
     meteo: () => ({ vento: 0.2 }),
