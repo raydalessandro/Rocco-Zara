@@ -1,10 +1,10 @@
 // s20 · Una piccola luna per ogni segno (p.16): l'alba lavata, la zampa sulla pietra tiepida, l'acqua tonda nelle conche.
 import type { Attore, Cosa, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { CONCA, att, ombre, roccoSta, zaraSta } from "./tempesta";
+import { luceDi, rigira } from "./rigiro";
 
 const LEI = 1290;
 const LUI = 2130;
@@ -53,7 +53,7 @@ function cose(i: Istante): Cosa[] {
   return [{ tipo: "pietra", piano: "dietro", dati: { ...TAVOLA, acqua: 1, bagnata: 0.8, vapore: 0.5, brina: 0 } }];
 }
 
-export const regia: Regia = dopoAttesa("s20", {
+export const regia: Regia = rigira(dopoAttesa("s20", {
   luogo: "soglia_conca",
   fondale: "albaLavata",
   cielo: 6,
@@ -69,9 +69,11 @@ export const regia: Regia = dopoAttesa("s20", {
       i.mondo,
     );
   },
-  luce: () => LUCI.albaLavata,
+  luce: luceDi("s20"),
   meteo: () => ({ vento: 0.12, nebbia: 0.3, luccichii: 0.6 }),
   attori,
   cose,
   ombre: (i) => (i.taglio.n === MACRO ? [] : ombre(LUI, CONCA, LEI)),
-});
+}), [
+  { chi: "zara", gesto: "tenerezza", su: "Si lascia", dopo: 0.3 },
+]);

@@ -267,6 +267,13 @@ const CAMMINO = { appoggio: 0.62, lunga: 85, alta: 24, sfasi: [0, 0.25, 0.5, 0.7
 const LEGGERO = { appoggio: 0.78, lunga: 62.4, alta: 27, sfasi: [0, 0.25, 0.5, 0.75] };
 const CORSA = { appoggio: 0.34, lunga: 150, alta: 42, sfasi: [0, 0.46, 0.1, 0.58] };
 
+/** Il passo di chi va tra il cammino e la corsa (0…1): un'andatura sola, con la falcata di `passoZara`. */
+function andatura(fase: number, n: number, k: number): ReturnType<typeof piede> {
+  const appoggio = lerp(CAMMINO.appoggio, CORSA.appoggio, k);
+  const falcata = lerp(CAMMINO.lunga / CAMMINO.appoggio, CORSA.lunga / CORSA.appoggio, k);
+  return piede(fase - lerp(CAMMINO.sfasi[n], CORSA.sfasi[n], k), appoggio, falcata * appoggio, lerp(CAMMINO.alta, CORSA.alta, k));
+}
+
 /** Quanto può restare indietro la punta (unità di Zara), e quanto si può storcere un osso (in parti della sua lunghezza). */
 const TIRA = 70;
 const PIEGA = 0.75;
@@ -375,13 +382,16 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
     // chi dorme tiene le zampe raccolte dentro la ciambella
     if (kd > 0) piede0 = piu(piede0, davanti ? [26 * kd, 0, 0] : [-26 * kd, 0, 0]);
     if (kt > 0) piede0 = piu(piede0, STORTE[n], kt);
+    // posata davvero (`piante`): tra cammino e corsa l'andatura è una sola, non due mescolate che strisciano
+    const una = posa.piante && kc > 0 && kc < 1;
     const pc = piede(fase - CAMMINO.sfasi[n], CAMMINO.appoggio, CAMMINO.lunga, CAMMINO.alta);
     const pl = piedeLeggero(fase - LEGGERO.sfasi[n], LEGGERO);
     const w = { z: lerp(pc.z, pl.z, kl) * (1 - kf), y: lerp(pc.y, pl.y, kl), aria: lerp(pc.aria, pl.aria, kl) };
     const r = piede(fase - CORSA.sfasi[n], CORSA.appoggio, CORSA.lunga, CORSA.alta);
-    const dz = lerp(w.z, r.z + (davanti ? 16 : -4), kc) * va;
-    const dy = lerp(w.y, r.y, kc) * va;
-    const aria = lerp(w.aria, r.aria, kc) * va;
+    const m = una ? andatura(fase, n, kc) : undefined;
+    const dz = (m ? m.z + (davanti ? 16 : -4) * kc : lerp(w.z, r.z + (davanti ? 16 : -4), kc)) * va;
+    const dy = (m ? m.y : lerp(w.y, r.y, kc)) * va;
+    const aria = (m ? m.aria : lerp(w.aria, r.aria, kc)) * va;
     let F = piu(piede0, [0, dy, dz]);
     F = piu(F, davanti ? [d * 4 * frena, 0, 52 * frena] : [d * 5 * frena, 0, 44 * frena]);
     F[0] = lerp(F[0], F[0] * 0.8, va * (1 - kc));
@@ -406,6 +416,9 @@ export function scheletro(posa: PosaZara, t: number): Scheletro {
       F = F.map((v, j) => lerp(v, Q[j], kz));
       F[1] -= lerp(6, 16, sopra) * Math.sin(Math.PI * kz);
     }
+    // dove la vuole il terreno
+    const via = posa.piante?.[`${davanti ? "a" : "d"}${d > 0 ? "s" : "d"}`];
+    if (via) F = piu(F, [...via]);
     const av: V = [0, Math.sin(giu), Math.cos(giu)];
     if (davanti) {
       const polso = piu(F, [0, lerp(-24, -20, aria), lerp(-5, -13, clamp(aria + su))]);

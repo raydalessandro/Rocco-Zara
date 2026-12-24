@@ -71,8 +71,10 @@ export const ombreRiparo = (): OmbraATerra[] => [...ombraSotto(PIANTATO, CONCA, 
 
 // ---- la mattina sulla riva, sotto il ramo della gazza
 export const RIVA_Y = 1262;
-export const Z_RIVA = 2760;
+export const Z_RIVA = 2690;
 export const R_RIVA = 3450;
+/** Le zampe dietro di Rocco stanno tra le canne del bordo: l'ombra delle zampe cadrebbe sulle canne. */
+export const TRA_LE_CANNE: Partial<Attore> = { appoggia: false };
 
 // ---- attorno alla pietra, nella luce piena
 export const Z_PIETRA = 1210;

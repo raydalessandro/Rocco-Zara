@@ -9,6 +9,7 @@ import { lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { ombraZara } from "./incontro";
 import { att, roccoSta, zaraSta } from "./tempesta";
+import { diFianco, rigira } from "./rigiro";
 
 const terra = luogo.terra;
 const PIETRA = 1;
@@ -28,7 +29,7 @@ const DALLA_PIETRA = 10.4;
 /** Dove arriva la camera: da qui riparte la coda. */
 export const FINE = [2560, 880, 0.62] as const;
 
-const passo = (t: number) => cammina(t, { da: -1, durata: 26, passi: Math.round(26 * RITMO), yaw: YAW });
+const passo = (t: number) => diFianco(cammina(t, { da: -1, durata: 26, passi: Math.round(26 * RITMO), yaw: YAW }));
 const dolce = (i: Istante) => rampa(i.t, i.taglio.a - 1.5, i.taglio.a - 0.7);
 
 function vicini(i: Istante): Attore[] {
@@ -101,7 +102,7 @@ function cose(i: Istante): Cosa[] {
   ];
 }
 
-export const regia: Regia = dopoAttesa("s25", {
+export const regia: Regia = rigira(dopoAttesa("s25", {
   luogo: "soglia_aperto",
   fondale: "tramonto",
   cielo: 3,
@@ -125,4 +126,6 @@ export const regia: Regia = dopoAttesa("s25", {
     const [r, z] = vicini({ ...i, t: i.q });
     return [...ombraSotto(r.x, r.y, YAW), ...ombraZara(z.x, z.y)];
   },
-});
+}), [
+  { chi: "zara", gesto: "malinconia", su: "i regni", forza: 0.6 },
+]);

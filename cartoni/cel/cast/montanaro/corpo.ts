@@ -110,7 +110,10 @@ function dovePosa(posa: PosaZoccoli, K: RazzaZoccoli): number[][] {
     const riposo = dav ? [d * 18 * g, -8, 0.78 * L] : [d * 20 * g, -8, -1.14 * L];
     let F = [riposo[0] * lerp(1, 0.8, cammina), riposo[1] - cammina * alza * (dav ? 0.2 : 0.15) * G, riposo[2] + cammina * passoZ * G - spinge * (dav ? 0.42 : 0.3) * G * (dav ? -1 : -0.6)];
     if (dav && inchino > 0) F = F.map((v, j) => lerp(v, (d === vicina ? [d * 17 * g, -8, 1.5 * L] : [d * 19 * g, -8, 0.42 * L])[j], inchino));
-    return F.map((v, j) => lerp(v, (dav ? [d * 26 * g, -9, 1.05 * L] : [d * 34 * g, -9, -0.55 * L])[j], accucciato));
+    F = F.map((v, j) => lerp(v, (dav ? [d * 26 * g, -9, 1.05 * L] : [d * 34 * g, -9, -0.55 * L])[j], accucciato));
+    // dove la vuole il terreno (`piante`)
+    const via = posa.piante?.[`${dav ? "a" : "d"}${d > 0 ? "s" : "d"}`];
+    return via ? [F[0] + via[0], F[1] + via[1], F[2] + via[2]] : F;
   });
 }
 /** Dove tocca terra uno con gli zoccoli: le quattro suole, e il ventre quando sta giù. Per gli `appoggi.ts`. */
@@ -125,9 +128,10 @@ export function appoggiZoccoli({ x, y, s }: Posto, posa: PosaZoccoli, K: RazzaZo
     const gesto = dav && d === vicina ? clamp(posa.zoccoloSu ?? (posa.zoccoloA ? 1 : 0)) : 0;
     const G = posa.zoccoloA && gesto > 0 ? F.map((v, j) => lerp(v, posa.zoccoloA![j], gesto)) : F;
     // senza un punto suo, il gesto porta lo zoccolo al muso
-    const alta = Math.max(0, -9 - G[1]) + (posa.zoccoloA ? 0 : gesto * 40);
+    const vera = -9 - G[1] + (posa.zoccoloA ? 0 : gesto * 40);
+    const alta = Math.max(0, vera);
     const q = V.pro([G[0], suola, G[2]]);
-    return { zampa: `${dav ? "a" : "d"}${d > 0 ? "s" : "d"}`, x: q[0], y: q[1], r: r * 1.45 * q[3], carico: clamp(1 - alta / 14) };
+    return { zampa: `${dav ? "a" : "d"}${d > 0 ? "s" : "d"}`, x: q[0], y: q[1], r: r * 1.45 * q[3], carico: clamp(1 - alta / 14), alta: vera * q[3] };
   });
   const giu = clamp(posa.accucciato ?? 0);
   if (giu > 0.05) for (const z of [0.45, -0.25, -0.95]) {

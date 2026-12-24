@@ -13,9 +13,10 @@ export const appoggi: Appoggi<PosaRocco> = (posto, posa) => {
   const out: Appoggio[] = S.ossa.map((o) => {
     const piegata = o.davanti ? Math.max(posa.ginocchio ?? 0, posa.sdraiato ?? 0) : 0;
     const p = piegata > 0.5 ? o.caviglia : o.piede([0, 0, 14]);
-    const alta = piegata > 0.5 ? 0 : Math.max(0, suolo(p[2]) - p[1] - 4);
+    const vera = piegata > 0.5 ? 0 : suolo(p[2]) - p[1] - 4;
+    const alta = Math.max(0, vera);
     const q = S.terra.pro([p[0], suolo(p[2]), p[2]]);
-    return { zampa: o.zampa, x: q[0], y: q[1], r: 60 * q[3], carico: clamp(1 - alta / STACCO) };
+    return { zampa: o.zampa, x: q[0], y: q[1], r: 60 * q[3], carico: clamp(1 - alta / STACCO), alta: vera * q[3] };
   });
   const giu = Math.max(posa.siede ?? 0, posa.sdraiato ?? 0);
   if (giu > 0.05) {

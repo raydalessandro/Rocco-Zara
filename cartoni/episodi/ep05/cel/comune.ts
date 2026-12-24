@@ -20,12 +20,16 @@ import type { PosaTasso } from "../../../cel/cast/tasso";
 import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import { type Scelte, type Testa, quadro } from "../../../cel/inquadrature";
 import { testaDi } from "../../../cel/inquadrature/teste";
+import { MOLO } from "../../../cel/luoghi/conca_molo";
 import type { Attore, Battuta, Istante, Luce } from "../../../cel/motore/contratti";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { clamp, liscio, ondeggia } from "../../../cel/motore/numeri";
 import { quando } from "../../ep01/cel/incontro";
 
 export { quando };
+
+/** Dove poggia Rocco sul molo: le assi sono profonde 86 px, e più in basso di così le zampe davanti cadono fuori dal bordo. */
+export const SUL_MOLO = MOLO.piedi - 18;
 
 // ------------------------------------------------------------------- luci --
 /** Il mattino nella valle: fresco, con la foschia. */

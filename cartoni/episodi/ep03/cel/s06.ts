@@ -3,9 +3,10 @@
 import { PIANO } from "../../../cel/luoghi/rivalba";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { alPasso, cervara, ombreDi, quando, va, zara } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { alPasso, cervara, quando, soloSotto, va, zara } from "./comune";
 
 const YAW = -1.15;
 function attori(i: Istante): Attore[] {
@@ -27,29 +28,35 @@ function attori(i: Istante): Attore[] {
     // mette le zampe dove le ha messe l'altra; l'asse canta, la zampa scivola, si rimette dritta
     const s = conta.da + 1.9;
     const m = va(t, i.taglio.da - 1, 6.2, -420);
-    const scivola = rampa(t, s, s + 0.14) - rampa(t, s + 0.45, s + 1);
+    const scivola = rampa(t, s, s + 0.2) - rampa(t, s + 0.45, s + 1);
     return [zara(i, 5560 + m.d, PIANO + 5 * scivola, { ...alPasso(m, YAW), testaYaw: lerp(-1, -0.7, scivola), testaRoll: -0.14 * scivola, testaPitch: 0.24 - 0.1 * scivola, gy: 0.6, acquattata: 0.5 * scivola, sorpresa: 0.6 * scivola, orecchie: [0.15 + 0.5 * scivola, 0.15 + 0.5 * scivola] })];
   }
   const via = rampa(t, smise.da - 0.2, smise.da + 0.9);
   return [zara(i, 5200, PIANO, { yaw: -0.6, testaYaw: lerp(-0.75, -0.2, via), testaPitch: lerp(-0.02, 0.12, via), gx: lerp(-0.5, 0.1, via), gy: lerp(-0.1, 0.55, via), orecchie: [0.4 * via, 0.4 * via], sorriso: -0.15 * via })];
 }
-export const regia: Regia = {
-  luogo: "rivalba",
-  cielo: 1,
-  mondoDa: 150,
-  tagli: [{ fino: 5.7, primoPiano: false }, { fino: 12, fuoco: "figure", primoPiano: false }, { fino: 17.3, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
-  camera: (i) =>
-    respiro(
-      perTaglio(i, [
-        { da: [5270, 900, 0.86], a: [5000, 900, 0.92] },
-        { da: [5380, 860, 1.12], a: [5080, 850, 1.2] },
-        { da: [5360, 950, 1.25], a: [5120, 940, 1.32] },
-        { da: [5190, PIANO - 370, 1.6], a: [5190, PIANO - 380, 1.8], morbida: true },
-      ]),
-      i.mondo,
-    ),
-  luce: () => LUCI.giorno,
-  meteo: () => ({ vento: 0.25, nebbia: 0.12, luccichii: 0.5 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "rivalba",
+    fondale: fondaleFilm("ep03", "s06"),
+    cielo: 1,
+    mondoDa: 150,
+    tagli: [{ fino: 5.7, primoPiano: false }, { fino: 12, fuoco: "figure", primoPiano: false }, { fino: 17.3, primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+    camera: (i) =>
+      respiro(
+        perTaglio(i, [
+          { da: [5270, 900, 0.86], a: [5000, 900, 0.92] },
+          { da: [5380, 860, 1.12], a: [5080, 850, 1.2] },
+          { da: [5360, 950, 1.25], a: [5120, 940, 1.32] },
+          { da: [5190, PIANO - 370, 1.6], a: [5190, PIANO - 380, 1.8], morbida: true },
+        ]),
+        i.mondo,
+      ),
+    luce: (i) => soloSotto(luceFilm("ep03", "s06", i.t / i.durata)),
+    peso: true,
+    terreno: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.25, nebbia: 0.12, luccichii: 0.5 }),
+    attori,
+  },
+  { gesti: [{ chi: "zara", gesto: "malinconia", su: "Smise", dopo: 0.5 }] },
+);

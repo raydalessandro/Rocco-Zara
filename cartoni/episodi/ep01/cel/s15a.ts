@@ -2,10 +2,10 @@
 import { cammina, ombraSotto } from "../../../cel/cast/rocco/moto";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro, scossa } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { dopoAttesa } from "../attese";
 import { FINE_PASSI, RIVA, canneAttorno, ombraZara, rocco, roccoSta, zara, zaraSta } from "./incontro";
+import { luceDi, rigira } from "./rigiro";
 
 const YAW = -1.1;
 /** I tre passi cadono sui tre schianti del copione: a questi punti della prima voce. */
@@ -68,7 +68,7 @@ function lei(i: Istante): Attore {
   );
 }
 
-export const regia: Regia = dopoAttesa("s15a", {
+export const regia: Regia = rigira(dopoAttesa("s15a", {
   luogo: "soglia_riva",
   cielo: 1,
   mondoDa: 90,
@@ -84,8 +84,11 @@ export const regia: Regia = dopoAttesa("s15a", {
     );
     return [0, 1, 2].reduce((k, n) => scossa(k, i.t, schianto(i, n), 7, 0.45), c);
   },
-  luce: () => LUCI.giorno,
+  luce: luceDi("s15a"),
   attori: (i) => (i.taglio.n === 1 ? [lui(i)] : [lei(i), lui(i)]),
   ombre: (i) => [...ombraSotto(strada(i, i.q).x, RIVA, YAW), ...(i.taglio.n === 1 ? [] : ombraZara(Z, RIVA))],
   cose: (i) => canneAttorno(petto(i, i.q)),
-});
+}), [
+  { chi: "rocco", gesto: "capisce", su: "non ci fu più", dopo: 0.4, forza: 0.5 },
+  { chi: "zara", gesto: "tenerezza", su: "Al canneto", dopo: 0.3 },
+]);

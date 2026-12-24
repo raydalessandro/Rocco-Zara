@@ -3,9 +3,10 @@
 import { MASSI, PIANO } from "../../../cel/luoghi/rivalba";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { cervara, diSasso, inBalzo, lince, ombreDi, quando, rocco, zara } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { balza, cervara, lince, quando, rocco, soloSotto, zara } from "./comune";
 
 const ZARA = 5190;
 const ROCCO = 5720;
@@ -33,33 +34,39 @@ function attori(i: Istante): Attore[] {
   const su = rampa(t, vide.da - 0.2, vide.da + 0.5);
   if (i.taglio.n === 3) return [zara(i, ZARA, PIANO, { yaw: -0.55, testaYaw: -0.5, testaPitch: -0.05, gx: -0.5, gy: lerp(-0.2, -0.45, su) + 0.55 * rampa(t, vide.a - 0.9, vide.a - 0.2), pup: lerp(0.45, 0.6, su), testaRoll: 0.1 * rampa(t, quando(vide, "Non"), vide.a) })];
   // scende: quattro sassi senza fretta
-  const s = diSasso(t, [MASSI[3], MASSI[4], MASSI[5], QUI], 1.1, 0.62, 0.42, 46);
+  const s = balza(t, [MASSI[3], MASSI[4], MASSI[5], QUI], 1.1, 0.54, 0.5, 50, 1.15);
   const seduta = rampa(t, 4.5, 5.1);
-  const posa = seduta > 0 ? { inPiedi: 1 - seduta, yaw: lerp(1.15, 0.7, seduta), testaYaw: lerp(1, 0.75, seduta) } : inBalzo(s, 1.15, 0.45);
+  const posa = seduta > 0 ? { inPiedi: 1 - seduta, yaw: lerp(1.15, 0.7, seduta), testaYaw: lerp(1, 0.75, seduta) } : s.posa;
   const cenno = rampa(t, qui.da - 0.5, qui.da - 0.25) - rampa(t, qui.da - 0.2, qui.da + 0.2);
   return [
     rocco(i, ROCCO, PIANO, { testaPitch: 0.12 + 0.12 * cenno, gx: -0.5, gy: 0.35, sorriso: 0.4 }),
     zara(i, ZARA, PIANO, { yaw: -0.7, testaYaw: -0.75, gx: -0.4, gy: -0.15, sorriso: 0.1 }),
-    cervara(i, s.x, s.y, { ...posa, testaPitch: 0.14 * cenno }),
+    cervara(i, s.x, s.y, { ...posa, testaPitch: 0.14 * cenno + (seduta > 0 ? 0 : (s.posa.testaPitch ?? 0)) }, { appoggia: s.appoggia }),
   ];
 }
-export const regia: Regia = {
-  luogo: "rivalba",
-  cielo: 1,
-  mondoDa: 70,
-  tagli: [{ fino: 7.8, primoPiano: false }, { fino: 13, primoPiano: false }, { fino: 21.9, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
-  camera: (i) =>
-    respiro(
-      perTaglio(i, [
-        { da: [4050, 870, 0.64], a: [5080, 820, 0.69], morbida: true },
-        { da: [2110, 900, 0.86], a: [2110, 890, 0.94], morbida: true },
-        { da: [QUI.x + 10, QUI.y - 340, 1.35], a: [QUI.x + 10, QUI.y - 400, 1.72], morbida: true },
-        { da: [ZARA - 20, PIANO - 370, 1.6], a: [ZARA - 20, PIANO - 385, 1.8], morbida: true },
-      ]),
-      i.mondo,
-    ),
-  luce: () => LUCI.giorno,
-  meteo: () => ({ vento: 0.25, nebbia: 0.12, luccichii: 0.5 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i).filter((a) => a.chi !== "cervara" || i.taglio.n > 0 || i.t > 4.4)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "rivalba",
+    fondale: fondaleFilm("ep03", "s04"),
+    cielo: 1,
+    mondoDa: 70,
+    tagli: [{ fino: 7.8, primoPiano: false }, { fino: 13, primoPiano: false }, { fino: 21.9, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+    camera: (i) =>
+      respiro(
+        perTaglio(i, [
+          { da: [4050, 870, 0.64], a: [5080, 820, 0.69], morbida: true },
+          { da: [2110, 900, 0.86], a: [2110, 890, 0.94], morbida: true },
+          { da: [QUI.x + 10, QUI.y - 340, 1.35], a: [QUI.x + 10, QUI.y - 400, 1.72], morbida: true },
+          { da: [ZARA - 20, PIANO - 370, 1.6], a: [ZARA - 20, PIANO - 385, 1.8], morbida: true },
+        ]),
+        i.mondo,
+      ),
+    luce: (i) => soloSotto(luceFilm("ep03", "s04", i.t / i.durata)),
+    peso: true,
+    terreno: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.25, nebbia: 0.12, luccichii: 0.5 }),
+    attori,
+  },
+  { gesti: [{ chi: "zara", gesto: "dubbio", su: "Non seppe", dopo: 0.4 }] },
+);

@@ -3,7 +3,9 @@ import { ALTO, MASSI } from "../../../cel/luoghi/rivalba";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
-import { MATTINO, cervara, ombreDi, quando, zara } from "./comune";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm, luceFilm } from "../../../film/colori";
+import { cervara, quando, soloSotto, zara } from "./comune";
 
 const SOTTO = MASSI[2];
 function attori(i: Istante): Attore[] {
@@ -28,22 +30,27 @@ function attori(i: Istante): Attore[] {
     }),
   ];
 }
-export const regia: Regia = {
-  luogo: "rivalba",
-  fondale: "albaLavata",
-  cielo: 2,
-  mondoDa: 424,
-  tagli: [{ fino: 10, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
-  camera: (i) =>
-    respiro(
-      perTaglio(i, [
-        { da: [ALTO.x + 10, ALTO.y - 330, 1.2], a: [ALTO.x + 10, ALTO.y - 390, 1.6], morbida: true },
-        { da: [SOTTO.x - 10, SOTTO.y - 375, 1.5], a: [SOTTO.x, SOTTO.y - 390, 1.78], morbida: true },
-      ]),
-      i.mondo,
-    ),
-  luce: () => MATTINO,
-  meteo: () => ({ vento: 0.12, nebbia: 0.3, luccichii: 0.45 }),
-  attori,
-  ombre: (i) => ombreDi(attori(i)),
-};
+export const regia: Regia = recita(
+  {
+    luogo: "rivalba",
+    fondale: fondaleFilm("ep03", "s14"),
+    cielo: 2,
+    mondoDa: 424,
+    tagli: [{ fino: 10, fuoco: "figure", primoPiano: false }, { fino: 99, fuoco: "figure", primoPiano: false }],
+    camera: (i) =>
+      respiro(
+        perTaglio(i, [
+          { da: [ALTO.x + 10, ALTO.y - 330, 1.2], a: [ALTO.x + 10, ALTO.y - 390, 1.6], morbida: true },
+          { da: [SOTTO.x - 10, SOTTO.y - 375, 1.5], a: [SOTTO.x, SOTTO.y - 390, 1.78], morbida: true },
+        ]),
+        i.mondo,
+      ),
+    luce: (i) => soloSotto(luceFilm("ep03", "s14", i.t / i.durata)),
+    peso: true,
+    terreno: true,
+    inerzia: true,
+    meteo: () => ({ vento: 0.12, nebbia: 0.3, luccichii: 0.45 }),
+    attori,
+  },
+  { gesti: [{ chi: "cervara", gesto: "fierezza", su: "Belli", dopo: 0.1, forza: 0.7 }, { chi: "cervara", gesto: "esita", su: "io lo so fare", dopo: 0.8 }, { chi: "zara", gesto: "dubbio", su: "Non era una risposta", dopo: 0.4, forza: 0.6 }] },
+);
