@@ -3,9 +3,8 @@ import { POSE, nellAcqua } from "../../../cel/cast/rocco/moto";
 import type { PosaRocco } from "../../../cel/cast/rocco/posa";
 import { VARCO } from "../../../cel/luoghi/rive_basse";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Regia } from "../../../cel/motore/contratti";
 import { batti, lerp, liscio, ondeggia, rampa } from "../../../cel/motore/numeri";
-import { type Attore, MASSI, NOTTE_FONDA, linceFerma, pausa, pelo, portatrice, quando, scena } from "./comune";
+import { gira, type Attore, MASSI, linceFerma, pausa, pelo, portatrice, quando, scena } from "./comune";
 
 const { durata, b } = scena("s17");
 const [alto, quasi] = b;
@@ -19,9 +18,8 @@ const FERME = [
   { m: 1, seme: 4, porta: "cucciolo" },
 ] as const;
 
-export const regia: Regia = {
+export const regia = gira("s17", {
   luogo: "rivalba_alto",
-  fondale: "notteTempesta",
   tagli: [
     { fino: NEL_VARCO, primoPiano: false },
     { fino: SUI_MASSI, luogo: "rive_basse", sfuma: 1, primoPiano: false },
@@ -36,7 +34,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => NOTTE_FONDA,
   meteo: () => ({ vento: 0.12, piena: PIENA }),
   attori(i): Attore[] {
     const { t } = i;
@@ -54,4 +51,4 @@ export const regia: Regia = {
       return { ...a, posa: { ...a.posa, corsa: 0, ampiezza: 1 - fermo, testaYaw: lerp(1, 0.7, fermo), orecchie: [0.3 * fermo, 0.3 * fermo], ...(fermo >= 1 ? { ...linceFerma(i, 1, f.seme, []), yaw: 1.15, testaYaw: 0.7, porta: f.porta, orecchie: [0.3, 0.3] as [number, number], passo: a.posa.passo, ampiezza: 0 } : {}) } };
     });
   },
-};
+}, { vita: 0.5 });

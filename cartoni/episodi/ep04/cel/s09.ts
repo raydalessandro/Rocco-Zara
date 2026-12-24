@@ -1,10 +1,11 @@
 // s09 · Il peso prima (p.6): la piccola col fratellino in bocca; Zara fa il passo sul posto; la zampa si posa.
 import { passoLince } from "../../../cel/cast/lince/posa";
 import { passoZara } from "../../../cel/cast/zara/posa";
+import { luogo as rivalba } from "../../../cel/luoghi/rivalba";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
-import type { Istante, Regia } from "../../../cel/motore/contratti";
+import type { Istante } from "../../../cel/motore/contratti";
 import { TAU, lerp, rampa } from "../../../cel/motore/numeri";
-import { type Attore, MASSI, NOTTE, PIANO, linceFerma, ombra, pausa, scena, zaraFerma } from "./comune";
+import { gira, type Attore, MASSI, PIANO, linceFerma, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s09");
 const [trema, peso, zampa, provo] = b;
@@ -22,13 +23,11 @@ function piccola(i: Istante): Attore {
   const ok = rampa(t, zampa.da + 0.6, zampa.a); // smette di tremare mentre Zara parla
   const va = rampa(t, PROVA + 0.5, POSA);
   const x = lerp(XP, M.x - 60, va);
-  const volo = Math.sin(Math.PI * va);
-  const y = lerp(PIANO, M.y, va) - 46 * volo;
   const verso = rampa(t, ACCANTO + 1.3, ACCANTO + 1.9) * (1 - rampa(t, zampa.a, zampa.a + 0.5));
   return {
     chi: "lince",
     x,
-    y,
+    y: rivalba.terra(x),
     scala: 0.6,
     posa: {
       ...linceFerma(i, 1, 8, [3.3, 7.2, zampa.a + 0.3]),
@@ -49,7 +48,7 @@ function piccola(i: Istante): Attore {
 function zara(i: Istante): Attore {
   const { t } = i;
   const arriva = rampa(t, ACCANTO - 0.4, ACCANTO + 1.3);
-  const x = lerp(XZ - 420, XZ, arriva);
+  const x = lerp(XZ - 270, XZ, arriva);
   const cammina = arriva > 0 && arriva < 1;
   // il passo sul posto: lento, due volte, alle parole
   const sul = rampa(t, PARLA + 0.2, PARLA + 0.7) * (1 - rampa(t, zampa.a - 0.5, zampa.a + 0.2));
@@ -75,9 +74,8 @@ function zara(i: Istante): Attore {
   };
 }
 
-export const regia: Regia = {
+export const regia = gira("s09", {
   luogo: "rivalba",
-  fondale: "notteTempesta",
   cielo: 5,
   tagli: [
     { fino: ACCANTO, fuoco: "terra", primoPiano: false },
@@ -97,8 +95,6 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => NOTTE,
   meteo: () => ({ vento: 0.35, piena: 0.93 }),
   attori: (i) => (i.taglio.n === 0 ? [piccola(i)] : [piccola(i), zara(i)]),
-  ombre: (i) => [ombra(XP, PIANO, 110, 0.4 * (1 - rampa(i.q, PROVA + 0.5, POSA))), ...(i.taglio.n ? [ombra(XZ, PIANO + 12, 200)] : [])],
-};
+}, { gesti: [{ chi: "zara", gesto: "tenerezza", su: "tremava", dopo: 1.6 }, { chi: "lince", gesto: "sollievo", su: "Il masso non disse", dopo: 0.8 }, { chi: "zara", gesto: "sollievo", su: "Il masso non disse", dopo: 1.4 }] });

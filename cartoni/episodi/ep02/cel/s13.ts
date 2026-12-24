@@ -4,9 +4,10 @@ import type { PosaMartin } from "../../../cel/cast/martin/posa";
 import { ACQUA } from "../../../cel/luoghi/vespro_largo";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa } from "../../../cel/motore/numeri";
-import { ANDATURA, brentaSta, equipaggio, inBarca, quando, roccoFermo, zaraSta } from "./vespro";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm } from "../../../film/colori";
+import { ANDATURA, brentaSta, equipaggio, inBarca, luceLago, quando, roccoFermo, zaraSta } from "./vespro";
 
 const X0 = 1500;
 const xBarca = (i: Istante) => X0 + ANDATURA * i.t;
@@ -26,7 +27,7 @@ function lui(i: Istante): Attore | null {
   const { t } = i;
   const K = tuffo(i);
   const B = buco(i);
-  const m = (x: number, y: number, posa: PosaMartin, scala = 1.15): Attore => ({ chi: "martin", x, y, posa, scala });
+  const m = (x: number, y: number, posa: PosaMartin, scala = 1.15): Attore => ({ chi: "martin", x, y, posa, scala, appoggia: false });
   if (t < K) {
     // li accompagna: basso sull'acqua, più svelto di loro; poi su, e giù a capofitto
     const u = clamp((t - 1.2) / (K - 1.2));
@@ -52,8 +53,11 @@ function lui(i: Istante): Attore | null {
   return m(p.x, p.y, { yaw: -0.5, testaYaw: lerp(-0.7, 0.75, via) - 1.2 * barato * (1 - rampa(t, i.durata - 2.3, i.durata - 2)), testaPitch: lerp(0.35, -0.3, via) + 0.5 * barato, testaRoll: 0.25 * scrolla * Math.sin(t * 38), resp: Math.sin(t * 5), bagnato: 1 }, 1.35);
 }
 
-export const regia: Regia = {
+export const regia: Regia = recita({
   luogo: "vespro_largo",
+  fondale: fondaleFilm("ep02", "s13"),
+  peso: true,
+  inerzia: true,
   cielo: 3,
   tagli: [
     { fino: 4.5, primoPiano: false },
@@ -65,7 +69,7 @@ export const regia: Regia = {
     const p = X0 + ANDATURA * i.t;
     return respiro(perTaglio(i, [{ da: [x + 200, 890, 0.61], a: [x + 240, 900, 0.66] }, { da: [p + 700, 1010, 0.9], a: [p + 700, 1030, 0.98], morbida: true }, { da: [p + 340, ACQUA - 330, 1.05], a: [p + 400, ACQUA - 345, 1.16] }]), i.mondo);
   },
-  luce: () => LUCI.giorno,
+  luce: (i) => luceLago(i, "s13"),
   meteo: () => ({ vento: 0.15, nebbia: 0.25, luccichii: 0.5 }),
   attori(i) {
     const b = barca(i);
@@ -87,4 +91,4 @@ export const regia: Regia = {
     const B = buco(i);
     return [b.dietro, b.davanti, { tipo: "tuffo", dati: { ...B, u, scala: 1.05 } }, { tipo: "tuffo", dati: { x: B.x - 20, y: B.y - 4, u: u - 0.95, scala: 0.5 } }];
   },
-};
+});

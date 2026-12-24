@@ -50,3 +50,20 @@ Dentro le scene che stanno in due posti (s06, s17, s29) sfuma il taglio (`Taglio
 Tagli e gesti seguono le parole (`scena()` in `cel/comune.ts`). I `suoni` del copione invece sono secondi scritti: vanno
 rimessi sui momenti che le scene esportano (`FISCHI` s03, `PRESA` s06, `CROLLA` s07, `POSA` s09, `COLPO` s13, `CICLO` s16,
 `SU` s25, `MORSO` e `POGGIA` s27, `CHIUDE` s28, `FIATI` s31).
+
+## Per la rigenerazione unica (23/12/2026)
+
+La versione vista da Ray è la prima. Le regie qui hanno già le migliorie e aspettano il giro finale di tutto il film. Stesse voci, stessi tagli, stessi 441,7 secondi. Le regole nuove stanno in un posto solo, `gira(...)` in `cel/comune.ts`:
+
+- **colori** dalla mappa del film, con un 30% di luna in più di notte perché i musi si leggano; s03, s21 e s22 passano da un'ora all'altra;
+- **volti** con `recita`, e un gesto per scena agganciato a una parola; in s17, s18, s23 e s30 la vita del volto è abbassata, lì si sta fermi;
+- **peso** a terra; sull'argine delle rive basse `appoggia: true`;
+- **zampe sul terreno** (`terreno: true`, docs/PESO.md) in tutte le scene di rivalba: la regia dà solo la strada, `y: rivalba.terra(x)`.
+  Nelle rive basse è spento finché la quota del luogo non è quella dipinta (s07 è l'altra scena dove servirebbe).
+
+Dalla critica del film: s14 finisce prima che si veda il bordo dell'acqua (L2), in s20 i nasi non si toccano più (I2), l'ombra rimasta in s27
+(S2) è sparita con le ombre scritte a mano.
+
+Inquadrature: restano quelle di prima; la grammatica di `docs/INQUADRATURE.md` le conferma dove le ho confrontate (s07, s18, s20, s23).
+
+`--sonde` segnala zampe che scivolano nei giri sul posto (s03, s12) e nelle scene dove le zampe sono sott'acqua (s11, s13, s23): guardate, non si vedono.

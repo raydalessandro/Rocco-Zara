@@ -4,13 +4,16 @@ import { dorme, ombraSotto } from "../../../cel/cast/rocco/moto";
 import { FUORI, TANA } from "../../../cel/luoghi/vespro_tana";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Regia } from "../../../cel/motore/contratti";
-import { LUCI } from "../../../cel/motore/luci";
 import { ondeggia } from "../../../cel/motore/numeri";
-import { att, dormeZara, ombraDi } from "./vespro";
+import { recita } from "../../../cel/recitazione";
+import { fondaleFilm } from "../../../film/colori";
+import { att, dormeZara, luceLago, ombraDi } from "./vespro";
 
-export const regia: Regia = {
+export const regia: Regia = recita({
   luogo: "vespro_tana",
-  fondale: "notteLuna",
+  fondale: fondaleFilm("ep02", "s06"),
+  peso: true,
+  inerzia: true,
   tagli: [
     { fino: 10.2, fuoco: "terra", primoPiano: false },
     { fino: 18.6, primoPiano: false, sfuma: 2 },
@@ -31,7 +34,7 @@ export const regia: Regia = {
       ]),
       i.mondo,
     ),
-  luce: () => LUCI.notteLuna,
+  luce: (i) => luceLago(i, "s06"),
   meteo: () => ({ vento: 0.1, nebbia: 0.25, luccichii: 0.4 }),
   attori(i) {
     const z = dormeZara(i, 1);
@@ -40,4 +43,4 @@ export const regia: Regia = {
     return [...(i.taglio.n > 2 ? [att("rocco", { x: FUORI.x, y: 1260 }, dorme(i.mondo, 0.85))] : []), att("zara", { x: TANA.bocca.x, y: 1252 }, { ...z, orecchie: [0.3 + sente, 0.35], sorriso: i.taglio.n === 4 ? 0.35 : 0.15 })];
   },
   ombre: (i) => [...(i.taglio.n > 2 ? ombraSotto(FUORI.x, 1260, 0.85) : []), ombraDi(TANA.bocca.x, 1252, 240)],
-};
+});

@@ -1,17 +1,17 @@
 // s26 · La fronte sul palo (p.16): sotto la luna, solo, la fronte e il corno contro il legno. Poi la tana, e Zara che c'è già.
 import { dove } from "../../../cel/cast/rocco/moto";
-import { MAESTRO, MOLO } from "../../../cel/luoghi/conca_molo_nuovo";
+import { MAESTRO } from "../../../cel/luoghi/conca_molo_nuovo";
 import { LUCE_TORCE } from "../../../cel/luoghi/forterocca/comune/fuochi";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
-import { alla, detta, rocco, roccoVa, zara } from "./comune";
+import { SUL_MOLO, alla, detta, rocco, roccoVa, zara } from "./comune";
 import { TIENE } from "./s20";
 
 const FRONTE = { ...TIENE, acqua: 0, bagnato: 0, pianta: 0, spinta: 0, testaPitch: 0.2, collo: 14 };
-const R = { x: MAESTRO.x + 20 - dove(FRONTE, "base").x, y: MOLO.piedi + 40 };
+const R = { x: MAESTRO.x + 20 - dove(FRONTE, "base").x, y: SUL_MOLO };
 const TANA = 10.4;
 const Z = { x: 1980, y: 1330 };
 function attori(i: Istante): Attore[] {
@@ -25,7 +25,7 @@ function attori(i: Istante): Attore[] {
   const guarda = rampa(t, taceva.da + 0.4, taceva.da + 1);
   const giu = rampa(t, alla(i, "lei non chiese") - 0.2, alla(i, "lei non chiese") + 0.8);
   return [
-    zara(i, Z.x, Z.y, { yaw: 0.6, testaYaw: lerp(0.4, 0.85, guarda) - 0.35 * giu, testaPitch: lerp(0.05, -0.12, guarda) + 0.16 * giu, sorriso: 0.35 * guarda, gx: 0.4 * guarda * (1 - giu), chiuso: 0.35 * giu }),
+    zara(i, Z.x, Z.y, { yaw: 0.6, testaYaw: lerp(0.4, 0.85, guarda) - 0.35 * giu, testaPitch: lerp(0.05, -0.12, guarda) + 0.16 * giu, sorriso: 0.35 * guarda + 0.15 * giu, gx: 0.4 * guarda * (1 - giu), chiuso: 0.08 * giu }),
     roccoVa(i, 3560, Z.y + 26, { da: TANA - 0.6, durata: 3.4, passi: 6, yaw: -1.1 }, { fiato: 0, sorriso: 0.2, orecchie: [0.1, 0.1] }),
   ];
 }

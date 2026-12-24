@@ -9,7 +9,7 @@ Sei l'occhio fresco. Non leggi le spiegazioni di chi ha girato prima di aver gua
 
 - Guarda tutto l'episodio di fila, poi scena per scena: fogli fitti e ritagli in movimento. Un difetto di movimento
   non si vede su un fermo.
-- Usa la griglia di `docs/REPARTI_CARTONI.md`. Ogni nota: scena e secondo, che cosa si vede, gravità, reparto.
+- Usa la griglia di `docs/METODO_CARTONI.md`. Ogni nota: scena e secondo, che cosa si vede, gravità, reparto.
 - Scrivi **quello che si vede**, non come aggiustarlo: la soluzione è di chi ha il file.
 - Poche note che contano, prima quelle che bloccano. Di' anche che cosa funziona e non va toccato.
 - Se non hai potuto controllare qualcosa (l'ascolto, per esempio) scrivilo: non darlo per buono.
@@ -18,8 +18,8 @@ Sei l'occhio fresco. Non leggi le spiegazioni di chi ha girato prima di aver gua
 
 ## Sempre
 
-- Leggi prima `docs/REPARTI_CARTONI.md` (file di ciascuno, passaggi, debiti aperti), `docs/STILE_CARTONI.md`
-  e `docs/CEL.md`.
+- Leggi prima `docs/METODO_CARTONI.md` (la tua riga, i cancelli, le regole), poi `docs/STILE_CARTONI.md`; la griglia è nel metodo.
+  Il resto solo se serve. I tuoi file sono in `docs/REPARTI_CARTONI.md`.
 - Scrivi solo nei tuoi file. Se ti serve altro, chiedilo a chi lo tiene e intanto prosegui.
 - Guarda davvero quello che consegni, fermo e in movimento, e allega le immagini.
-- Branch e PR, `npm run check` verde; il merge è di Ray.
+- Branch e PR, `npm run check` verde; per le unioni vale il metodo.
