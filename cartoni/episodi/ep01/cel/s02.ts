@@ -3,6 +3,7 @@ import { type PosaZara, passoZara } from "../../../cel/cast/zara/posa";
 import { luogo } from "../../../cel/luoghi/soglia_laghi";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, liscio } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { dopoAttesa } from "../attese";
 import { VELOCE, ombra, vita, zara } from "./zara_sola";
 import { luceDi, rigira } from "./rigiro";
@@ -32,7 +33,7 @@ function lei(i: Istante, t: number): { x: number; y: number; posa: PosaZara } {
   };
 }
 
-export const regia: Regia = rigira(dopoAttesa("s02", {
+export const regia: Regia = popola(rigira(dopoAttesa("s02", {
   luogo: "soglia_laghi",
   cielo: 2,
   tagli: [{ fino: 2.7 }, { fino: 4.4, fuoco: "figure" }, { fino: 99 }],
@@ -56,4 +57,4 @@ export const regia: Regia = rigira(dopoAttesa("s02", {
     const { x, y } = lei(i, i.q);
     return ombra(x, y, 240, 0.5);
   },
-}));
+})));

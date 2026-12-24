@@ -10,6 +10,7 @@
 import type { Appoggio, Attore, Camera, Fotogramma, Inserto, Luce, Luogo, OmbraATerra, Penna, PesoFigura, Pupazzo, Riflesso, Strato, Suolo, TitoloInQuadro } from "./contratti";
 import { FONT } from "../../motore/didascalie";
 import { contesto, tela } from "./inchiostro";
+import { ADDOSSO } from "./luci";
 import { TAU, clamp, dado, lerp, mix, rgba } from "./numeri";
 import { Colori, affonda, coloreOmbra, contatto, orma, perColore, piediDallaSagoma, portata, sotto, sottoIlCorpo } from "./terreno";
 
@@ -21,6 +22,8 @@ const SCHIACCIA = 0.9;
 const OMBRE = { w: 640, h: 360 };
 /** la sagoma di una figura per la sua ombra: vede il doppio del quadro, così chi è a metà fuori ha l'ombra intera */
 const SAGOMA = { w: 720, h: 405, largo: 2 };
+/** l'alone della luce si fa a metà misura: è tutto sfumato */
+const ALONE = { w: 960, h: 540 };
 const DURO: Suolo = { tipo: "duro" };
 
 /** Una figura a terra, pronta da posare: la sua sagoma e dove tocca. */
@@ -28,7 +31,10 @@ interface Posata {
   sagoma: CanvasRenderingContext2D;
   /** quanto è alta (px del mondo) */
   alta: number;
+  /** dove sta sulla tela, col margine per l'inchiostro e il filo di luce: x, y, larga, alta (px veri) */
+  dove: Riquadro;
 }
+type Riquadro = readonly [number, number, number, number];
 
 /** I disegni che servono, per nome (li mette insieme gira.ts, dalle cartelle). */
 export interface Disegni {
@@ -63,6 +69,8 @@ export class Palco {
   /** la maschera delle sagome, della loro misura: i pupazzi si fidano che le due tele siano uguali */
   private mascherina?: CanvasRenderingContext2D;
   private readonly tinte = new Map<Dipinto, Colori>();
+  /** l'alone, e la sagoma di tutte le figure del quadro: si fanno solo se la luce ha un alone */
+  private alone?: { velo: CanvasRenderingContext2D; figure: CanvasRenderingContext2D };
   /** il quadro che esce in una dissolvenza: si fa solo se serve */
   private uscente?: CanvasRenderingContext2D;
   private readonly dipinti = new Map<string, Dipinto[]>();
@@ -231,10 +239,32 @@ export class Palco {
       if (p.inclina) S.transform(1, p.inclina, 0, 1, 0, -p.inclina * a.x);
       pu.disegna({ c: S, maschera: (this.mascherina ??= contesto(tela(SAGOMA.w, SAGOMA.h))), luce: f.luce, w }, { x: a.x, y: a.y, s: pu.scala * (a.scala ?? 1), t: f.q }, a.posa);
       S.restore();
-      const visti = piediDallaSagoma(S.getImageData(0, 0, SAGOMA.w, SAGOMA.h).data, SAGOMA.w, SAGOMA.h);
+      const px = S.getImageData(0, 0, SAGOMA.w, SAGOMA.h).data;
+      const visti = piediDallaSagoma(px, SAGOMA.w, SAGOMA.h);
       p.appoggi ??= visti.appoggi.map((q) => ({ x: (q.x - ox) / k, y: (q.y - oy) / k, r: q.r / k, carico: q.carico }));
-      return { sagoma: S, alta: visti.alto / k };
+      return { sagoma: S, alta: visti.alto / k, dove: this.riquadro(px, f.camera.z) };
     });
+  }
+
+  /** Il riquadro della figura sulla tela vera, letto dalla sagoma: fuori di lì non c'è niente da ricalcare. */
+  private riquadro(px: Uint8ClampedArray, z: number): Riquadro {
+    let [x0, y0, x1, y1] = [SAGOMA.w, SAGOMA.h, -1, -1];
+    for (let y = 0, i = 3; y < SAGOMA.h; y++)
+      for (let x = 0; x < SAGOMA.w; x++, i += 4)
+        if (px[i]) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          y1 = y;
+        }
+    const { width: pw, height: ph } = this.canvas;
+    // la sagoma vede `largo` volte il quadro, col centro nello stesso punto
+    const q = (SAGOMA.largo * pw) / SAGOMA.w;
+    const og = 2 * q + (8 + z * 4) * this.k;
+    const X = (v: number) => (v - SAGOMA.w / 2) * q + pw / 2;
+    const Y = (v: number) => (v - SAGOMA.h / 2) * q + ph / 2;
+    const [a, b] = [Math.max(0, Math.floor(X(x0) - og)), Math.max(0, Math.floor(Y(y0) - og))];
+    return [a, b, Math.max(0, Math.min(pw, Math.ceil(X(x1 + 1) + og)) - a), Math.max(0, Math.min(ph, Math.ceil(Y(y1 + 1) + og)) - b)];
   }
 
   private suolo(L: Luogo, x: number, y: number): Suolo {
@@ -429,8 +459,22 @@ export class Palco {
   private attore(a: Attore, f: Fotogramma, L: Luogo, w: number, strati: readonly Dipinto[], p?: PesoFigura, q?: Posata | null): void {
     this.figurina(a, f, L, w, undefined, p?.inclina);
     const { figura: F, filo: R, X } = this;
-    if (p && q) this.addosso(a, p, q.alta, f, L, strati);
     const { width: pw, height: ph } = this.canvas;
+    // le passate sulla figura intera si fermano al suo riquadro
+    const dove = q?.dove ?? [0, 0, pw, ph];
+    if (!dove[2] || !dove[3]) return;
+    const dentro = (c: CanvasRenderingContext2D) => {
+      c.save();
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.beginPath();
+      c.rect(...dove);
+      c.clip();
+    };
+    if (p && q) {
+      dentro(F);
+      this.addosso(a, p, q.alta, f, L, strati);
+      F.restore();
+    }
     this.schermo(F);
     if (a.ombraAddosso) {
       const o = a.ombraAddosso;
@@ -450,6 +494,7 @@ export class Palco {
     const forza = (a.bordo ?? 0.9) * f.luce.filo.forza;
     if (forza > 0) {
       const d = (3.2 + f.camera.z * 3.2) * this.k;
+      dentro(R);
       R.globalCompositeOperation = "copy";
       R.drawImage(F.canvas, 0, 0);
       R.globalCompositeOperation = "destination-out";
@@ -464,6 +509,7 @@ export class Palco {
       R.globalCompositeOperation = "source-in";
       R.fillStyle = f.luce.filo.colore;
       R.fillRect(0, 0, pw, ph);
+      R.restore();
     }
     // la zampa affonda dopo che la luce ha trovato i suoi bordi: dove la copre il terreno non c'è un filo da accendere
     if (p && q && L.suolo)
@@ -473,22 +519,23 @@ export class Palco {
         affonda(c, p.appoggi ?? [], (v) => this.suolo(L, v.x, v.y));
         c.restore();
       }
-    X.setTransform(1, 0, 0, 1, 0, 0);
+    dentro(X);
     X.drawImage(F.canvas, 0, 0);
     if (forza > 0) {
       X.globalAlpha = clamp(forza);
       X.drawImage(R.canvas, 0, 0);
-      X.globalAlpha = 1;
     }
+    X.restore();
+    if (f.luce.alone.forza > 0) this.alone?.figure.drawImage(F.canvas, 0, 0, ALONE.w, ALONE.h);
   }
 
   private penna(c: CanvasRenderingContext2D, luce: Luce, w: number): Penna {
     return { c, maschera: this.maschera, luce, w };
   }
 
-  private cose(f: Fotogramma, L: Luogo, w: number, piano: "lontano" | "dietro" | "davanti", daP = 0, aP = 1): void {
+  private cose(f: Fotogramma, L: Luogo, w: number, piano: "lontano" | "dietro" | "tra" | "davanti", daP = 0, aP = 1, dopo = 0): void {
     for (const cosa of f.cose) {
-      if ((cosa.piano ?? "davanti") !== piano) continue;
+      if ((cosa.piano ?? "davanti") !== piano || (piano === "tra" && cosa.dopo !== dopo)) continue;
       const p = piano === "lontano" ? (cosa.p ?? 0.5) : 1;
       if (piano === "lontano" && !(p >= daP && p < aP)) continue;
       const ins = this.disegni.inserti[cosa.tipo];
@@ -573,10 +620,14 @@ export class Palco {
     X.restore();
 
     this.cose(f, L, w, "dietro");
+    if (f.luce.alone.forza > 0) {
+      this.alone ??= { velo: contesto(tela(ALONE.w, ALONE.h)), figure: contesto(tela(ALONE.w, ALONE.h)) };
+      this.alone.figure.clearRect(0, 0, ALONE.w, ALONE.h);
+    }
     f.attori.forEach((a, n) => {
-      if (a.riflesso?.solo) return;
       const p = f.peso?.figure[n];
-      this.attore(a, f, L, w, strati, p, posate[n]);
+      if (!a.riflesso?.solo) this.attore(a, f, L, w, strati, p, posate[n]);
+      this.cose(f, L, w, "tra", 0, 1, n);
     });
     this.cose(f, L, w, "davanti");
     if (!vicino && L.vivo && f.peso && this.suolo(L, f.camera.x, f.attori[0]?.y ?? f.camera.y).tipo === "erba") this.erbaInOmbra(f, L, strati, w);
@@ -701,13 +752,22 @@ export class Palco {
       X.fillRect(0, 0, W, H);
     }
     if (alone.forza > 0) {
-      const h = X.createRadialGradient(alone.x, alone.y, 20, alone.x, alone.y, alone.raggio);
+      const { velo: V, figure } = this.alone!;
+      V.setTransform(ALONE.w / W, 0, 0, ALONE.h / H, 0, 0);
+      const h = V.createRadialGradient(alone.x, alone.y, 20, alone.x, alone.y, alone.raggio);
       h.addColorStop(0, rgba(alone.colore, 1));
       h.addColorStop(1, rgba(alone.colore, 0));
+      V.globalCompositeOperation = "copy";
+      V.fillStyle = h;
+      V.fillRect(0, 0, W, H);
+      // la luce sta dietro alle figure: addosso ne arriva poca, se no sbiadiscono nel cielo
+      V.globalCompositeOperation = "destination-out";
+      V.globalAlpha = 1 - clamp(alone.addosso ?? ADDOSSO);
+      V.drawImage(figure.canvas, 0, 0, W, H);
+      V.globalAlpha = 1;
       X.globalCompositeOperation = "screen";
       X.globalAlpha = clamp(alone.forza);
-      X.fillStyle = h;
-      X.fillRect(0, 0, W, H);
+      X.drawImage(V.canvas, 0, 0, W, H);
     }
     if (satura < 1) {
       X.globalCompositeOperation = "saturation";

@@ -97,6 +97,17 @@ Ogni luogo dice già di che cosa è fatto, punto per punto; chi non dice niente 
 * I luoghi visti dall'alto non dicono niente: lì le ombre sotto le zampe non hanno senso.
 * Chi sta in barca o su un masso: `appoggia` sull'attore, come dice `docs/PESO.md`.
 
+## Dove si posa la zampa (`terra` e `tratti`)
+
+`terra(x)` è la quota dipinta davvero, in pixel del mondo, sulla linea dove si cammina. `tratti` dice dove una zampa si può posare: tra un tratto e l'altro c'è il vuoto. È la stessa geometria per il peso e per la camera a 360 gradi, che ci aggiunge solo la profondità.
+
+* Senza `tratti` il terreno è tutto buono. Li hanno `rivalba` (passerelle e sassi), `vespro_molo` e `rivalba_molo` (assi, un sasso, la riva), i `conca_molo*` (banchina e assi; in `rotto` resta la prima campata), `forterocca_piazza` (i due gradini della pedana), `canalone` (gli orli e il gradino).
+* `orlo(x)` (facoltativo) è il bordo davanti: oltre, l'ombra non cade. Lo hanno i moli e le passerelle di `rivalba`.
+* Le passerelle non sono tirate col righello: cedono qualche pixel tra un palo e l'altro. Chi ne dipinge una nuova passa la stessa `assiVive(…)` a `passerella({ giu })` e alla `terra`.
+* `rive_basse`: la `terra` è la cima dell'argine, che nel varco scende al fondo. Chi è nell'acqua vuole `appoggia: false`, come chi sta in barca.
+* `forterocca_piazza`: la `terra` non ha profondità. Chi attraversa la piazza davanti alla pedana ci salirebbe sopra: `appoggia: false`, oppure una strada che non le passa davanti.
+* Dopo aver messo in scena una camminata: `npx tsx cartoni/cel/gira.ts --episodio epNN --scena sXX --sonde --terreno`. «Regge sul vuoto» vuol dire che lì sotto non c'è dipinto niente.
+
 ## Gli oggetti (`inserti/`), dati e misure
 
 Si mettono tra le `cose` dell'inquadratura. Dove non è detto altro `(x, y)` è il centro, `gira` è in radianti e
@@ -104,7 +115,7 @@ Si mettono tra le `cose` dell'inquadratura. Dove non è detto altro `(x, y)` è 
 
 **Ep05**
 
-* `cestino {x, y, w, gira, piena, seme}`: `(x, y)` è il centro del fondo; `piena` è "pesce", "corde", "castagne" o "niente".
+* `cestino {x, y, w, gira, piena, seme}`: `(x, y)` è il centro del fondo; `piena` è "pesce", "corde", "castagne" o "niente" (vuota: si vede la bocca, anche quando rotola).
 * `travetto {x, y, lunga, gira, seme}`.
 * `palo_steso {x, y, lunga, seme}`: `y` è dove tocca terra; di suo è lungo 1900, come il palo maestro in piedi.
 * `sassetto {x0, y0, punti, u}`: `u` sono i **secondi dal lancio**. Tocca a 0,62, a 1,12 e a 1,51 (`tocca(i)`, per i
@@ -115,7 +126,7 @@ Si mettono tra le `cose` dell'inquadratura. Dove non è detto altro `(x, y)` è 
 **Ep07 e ep08**
 
 * `pietra_dritta {x, y, s, gira}`: 420 per 300.
-* `funi {tratti: [[x1, y1, x2, y2], …], tesa, grossa}`: `puntoFune(tratto, u, tesa, t, n)` dice dove passa la corda, per le zampe.
+* `funi {tratti: [[x1, y1, x2, y2], …], curve: [[[x, y], …], …], tesa, grossa}`: ogni voce di `curve` è una corda sola che passa per più punti, senza giunture (una cinghia attorno a un corpo); `puntoFune(tratto, u, tesa, t, n)` dice dove passa la corda, per le zampe.
 * `mucchio {x, y, quante, s}`: `y` è la terra. Il pezzo dopo la virgola fa scendere la prossima pietra al suo posto.
 * `fascia {x, y, s, posa}`: su `PIANO.fascia` di `pietre_incise_lastra`.
 * `nodo_vecchio {x, y, s, sciolto, corda}`: su `PIANO.nodo`. `corda` da 0 a 1 in cinque o sei secondi: prima arriva la
@@ -151,3 +162,4 @@ Si mettono tra le `cose` dell'inquadratura. Dove non è detto altro `(x, y)` è 
 * `filo_fumo {x, y, alto, largo, forza}`: il fiato della crepa. Con `forza` cresce, da niente a pieno.
 * `coda_serpe {x, y, u, scala}`: su `anguicorte_lastra` al centro del luogo, `u` da 0 a 1 in sei o sette secondi. Il corpo sale
   oltre il bordo alto del quadro, così la testa non si vede mai: la camera deve stare a z 0,8 o più vicina.
+* `canne {…, acqua: true}`: quando stanno nell'acqua, col riflesso e un cerchio al piede.

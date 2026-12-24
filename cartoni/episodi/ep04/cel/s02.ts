@@ -22,7 +22,7 @@ export const regia = gira("s02", {
       return { chi: "rana", x, y: y - sale(i.t) * 0.5, posa };
     }),
   cose: (i) => [
-    { tipo: "canne", piano: "dietro", dati: { da: 1500, a: 2260, y: 1232, quante: 34, seme: 41, alte: 520 } },
+    { tipo: "canne", piano: "dietro", dati: { da: 1500, a: 2260, y: 1232, quante: 34, seme: 41, alte: 520, acqua: true } },
     { tipo: "canna_nell_acqua", dati: { x: 1660, y: 1345 - sale(i.t), alta: 420, segno: 1345 } },
   ],
 });

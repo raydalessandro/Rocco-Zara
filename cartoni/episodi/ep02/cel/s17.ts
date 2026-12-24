@@ -4,13 +4,14 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { FERMA, brentaSta, centro, equipaggio, inMezzo, luceLago, quando, roccoFermo, zaraSta } from "./vespro";
 
 /** Alla fine, da lontano: attorno a loro c'è solo acqua. */
 const barca = (i: Istante) => inMezzo(i, i.taglio.n === 2 ? { y: ACQUA - 130, scala: 0.38 } : {});
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_largo",
     fondale: fondaleFilm("ep02", "s17"),
@@ -47,4 +48,4 @@ export const regia: Regia = recita(
       { chi: "zara", gesto: "esita", su: "Ma via", dopo: 0.2 },
     ],
   },
-);
+), { senza: ["barca"] });

@@ -4,6 +4,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { batti, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { quando, soloSotto, zara } from "./comune";
 
@@ -15,7 +16,7 @@ function attori(i: Istante): Attore[] {
   const sospiro = rampa(i.t, s - 0.4, s + 0.5) - rampa(i.t, s + 0.5, s + 1.9);
   return [zara(i, POSTO, MOLO.y, { yaw: -0.75, testaYaw: -0.8, testaPitch: 0.08 - 0.06 * sospiro + 0.05 * rampa(i.t, s + 0.6, s + 2), resp: 2.2 * sospiro, gx: -0.2, gy: 0.55, pup: 0.55, chiuso: batti(i.t, [9.2, s + 0.7]), orecchie: [0.35, 0.35], sorriso: -0.12 })];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "rivalba_molo",
     fondale: fondaleFilm("ep03", "s11a"),
@@ -31,4 +32,4 @@ export const regia: Regia = recita(
     attori,
   },
   { gesti: [{ chi: "zara", gesto: "malinconia", su: "quasi bene", dopo: 0.5, forza: 0.7 }] },
-);
+), { quanto: 0.4 });

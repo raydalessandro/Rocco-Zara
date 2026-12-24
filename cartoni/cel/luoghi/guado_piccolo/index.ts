@@ -3,7 +3,7 @@
 
 import type { Luogo, NomeLuce } from "../../motore/contratti";
 import { contesto, tela } from "../../motore/inchiostro";
-import { clamp, dado, lerp, mix } from "../../motore/numeri";
+import { clamp, dado, lerp, liscio, mix } from "../../motore/numeri";
 import { pennellata } from "../../motore/pittura";
 import { acquaViva, nebbia } from "../soglia/comune/lago";
 import { stendiErba } from "../soglia/comune/natura";
@@ -47,7 +47,8 @@ function taglio(c: CanvasRenderingContext2D, l: NomeLuce, x: number, y: number):
 export const luogo: Luogo = {
   id: "guado_piccolo",
   misura: { w: W, h: H, cx: 2400, cy: 930, z0: 0.7, zMin: 0.61 },
-  terra: () => TERRA,
+  // nel guado il fondo è un palmo più giù della via
+  terra: (x) => TERRA + 34 * liscio(clamp((x - bordo(TERRA, -1)) / 160)) * liscio(clamp((bordo(TERRA, 1) - x) / 160)),
   suolo: (x, y) => (x > bordo(y, -1) && x < bordo(y, 1) ? ACQUA_BASSA : nuda(x, y) ? DURO : ERBA),
   strati: [
     ...distesa({ w: W, h: H, or: 760, seme: 11, nubi: 1, vie: [[-100, 80, 3, W + 100, 60, 3]], mandrie: true }),

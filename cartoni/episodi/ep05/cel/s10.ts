@@ -35,6 +35,7 @@ export const regia: Regia = popola(recita(
     cielo: 7,
     mondoDa: 310,
     peso: true,
+    terreno: true,
     tagli: [{ fino: STACCO, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(perTaglio(i, [{ da: [CESTA.x + 90, Y - 150, 1.9], a: [CESTA.x + 90, Y - 150, 1.9] }, quadro("intesa", [testa("giurato", 1700, Y), testa("rocco", R.x, R.y)], { stringe: 1.04 })]), i.mondo),

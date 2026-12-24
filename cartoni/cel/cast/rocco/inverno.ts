@@ -1,6 +1,6 @@
 // cartoni/cel/cast/rocco/inverno.ts — la notte nella breccia (ep07): la brina, le pelli, il fumo, la pietra sul corno.
 import type { Penna } from "../../motore/contratti";
-import { Forma, pezzo, tratto } from "../../motore/inchiostro";
+import { Forma, palpebra, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, dado, lerp, liscio, mix, ondeggia, palla } from "../../motore/numeri";
 import { INK } from "./colori";
 import type { Osso, Scheletro, Spazio } from "./scheletro";
@@ -78,7 +78,7 @@ export function cigliaGelate({ c, w }: Penna, H: Spazio, quanta: number, chiusoD
     for (let i = 0; i < 6; i++) {
       const u = d * lerp(-0.55, 1.12, i / 5);
       // dov'è adesso il bordo della palpebra (come lo disegna `occhio`)
-      const v = chiuso > 0.92 ? 0.25 + 0.42 * (1 - u * u) : (lerp(-1.02, 0.8, chiuso) * Math.sqrt(Math.max(0.05, 1.22 - u * u))) / 1.1 + chiuso * 0.12;
+      const v = chiuso > 0.92 ? 0.25 + 0.42 * (1 - u * u) : palpebra(clamp(u * d, -1.08, 1.08), chiuso);
       const lungo = 0.24 + 0.1 * (i % 2);
       tratto(c, [occhio(u, v), occhio(u + d * lungo * 0.5, v - lungo * (chiuso > 0.6 ? -0.6 : 1))], w * 1.5, col, [1, 0.1]);
     }

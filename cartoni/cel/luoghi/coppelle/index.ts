@@ -47,7 +47,8 @@ const MISURA: Luogo["misura"] = { w: W, h: H, cx: 2200, cy: 900, z0: 0.66, zMin:
 export const luogo: Luogo = {
   id: "coppelle",
   misura: MISURA,
-  terra: () => TERRA,
+  // ai due capi il prato scende verso l'acqua
+  terra: (x) => Math.max(TERRA, alto(x) + 34),
   suolo: erbaTranne(libero),
   strati: [
     ...fondoDelLago({ misura: MISURA, w: W, h: H, or: OR, seme: 8, nubi: 8, luna: { x: 2760, y: 330, r: 58 } }),
