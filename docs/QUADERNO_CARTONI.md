@@ -13,12 +13,18 @@
 | 03 | 32 | 7′11″ | Rocco, Zara, le voci scelte, i rumori, la partitura della prima versione da riadattare | Cervara e le linci, il camoscio, la barca di Brénta, Rivalba e le Coppelle, il riflesso nell'acqua | circa 28′, più 6 di montaggio | circa 2 ore e mezza di regia e montaggio; 4 correzioni in un giro. Rigirato con volti, peso, balzi e colori: 43′ di render, 13 di montaggio per le due versioni |
 | 04 | 33 | 7′22″ | Rivalba, le rive basse, le Coppelle, l'Altura, Rocco, Zara, le linci, Cervara, il Custode, Brénta, le lontre, la marmotta, la barca | il primo nodo che si chiude, la frana della tana, la cesta sul tetto, i passi in fila sui massi | circa 28′ (4 scene insieme), più 8 di montaggio | — |
 | 05 | 27 | 6′29″ | la Leonessa, il tasso, l'orso, i caprioli, le voci, i brani di Suno a tagli, la grammatica delle inquadrature, i volti, il peso | Forterocca e la Conca, il molo che si siede e si rifà | circa 40′, più 5 di montaggio | circa un'ora di regia e montaggio; 1 giro di correzioni |
+| 06 | 25 | 5′13″ | Rocco, Zara, i mercanti e gli animali di ep05, i tempi sulle parole | l'Orlo in quattro punti, lo stambecco, le sacche, la slitta, il mercato quasi senza parole (s04-s13) | nel render unico del film | — |
 | 07 | 30 | 6′40″ | Rocco, Zara, tasso, ricci, orso, gli altri animali, l'Argine e i suoi punti, brani, rumori | le pose di Rocco nella breccia (gancio, brina, pietra), la corda tesa, lo specchio fra s13 e s16 | circa 30′, più 6 di montaggio | circa 5 ore di regia insieme a ep08, prima delle voci; all'arrivo delle voci un solo giro di riallineo |
-| 08 | 29 | 7′02″ | Rocco, Zara, la Leonessa, l'orso col doppio passo, tasso, ricci, caprioli, il falco, la piazza e la porta di Forterocca | il Montanaro, le Pietre Incise, la salita in fila (`cel/fila.ts`), il cerchio attorno alla lastra (`cel/cerchio.ts`), il nodo delle creste | non ancora girato intero: entra nel render unico del film | circa 5 ore di regia insieme a ep07, prima delle voci; all'arrivo delle voci un solo giro di riallineo, più 1 di correzioni sui fogli |
+| 08 | 29 | 7′02″ | Rocco, Zara, la Leonessa, l'orso col doppio passo, tasso, ricci, caprioli, il falco, la piazza e la porta di Forterocca | il Montanaro, le Pietre Incise, la salita in fila (`cel/fila.ts`), il cerchio attorno alla lastra (`cel/cerchio.ts`), il nodo delle creste | nel render unico del film | circa 5 ore di regia insieme a ep07, prima delle voci; all'arrivo delle voci un solo giro di riallineo, più 1 di correzioni sui fogli |
+| 09 | 21 | 6′09″ | Rocco, Zara, il mulo, i tempi sulle parole | l'Aperto e i guadi, il bufalo, il bue, il fuoco girato sul set (tre scene) | nel render unico del film | — |
+| 10 | 21 | 6′19″ | Rocco, Zara, i tempi sulle parole | l'Anguicorte in otto punti, Zolla, la Bissa, il Mastino, i dettagli dall'alto | nel render unico del film | — |
 | 11 | 20 | 5′20″ | l'Anguicorte, Rocco, Zara, i tempi sulle parole, i colori del film, i brani a tagli | Aspide e la fila delle scaglie, il mulo e lo stilo, un silenzio intero senza musica | circa 27′, più 4 di montaggio | regia sui tempi stimati, poi un giro sulle voci |
-| 12 | 23 | 6′26″ | Rocco, Zara, il falco, i tempi sulle parole, i colori del film, i brani a tagli, terreno e vita dei luoghi | il Mastino che carica (`cel/duello.ts`), il cerchio dall'alto, il bianco della terza carica, il Gran Fiume | non ancora girato intero: entra nel render unico del film | regia sui tempi stimati, poi un giro sulle voci; 1 giro di correzioni della critica |
+| 12 | 23 | 6′26″ | Rocco, Zara, il falco, i tempi sulle parole, i colori del film, i brani a tagli, terreno e vita dei luoghi | il Mastino che carica (`cel/duello.ts`), il cerchio dall'alto, il bianco della terza carica, il Gran Fiume | nel render unico del film | regia sui tempi stimati, poi un giro sulle voci; 1 giro di correzioni della critica |
+| **Film** | 317 | 78′34″ | tutto | nove scene con la camera che gira | un giro solo, in otto parti su più macchine; la prima versione intera si è saltata | dal motore al film finito, meno di un giorno |
 
-*Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio.
+*Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio. **Nel primo film non è successo**: contando
+personaggi, luoghi e oggetti mai usati prima, da ep01 a ep12 sono 21, 15, 7, 12, 25, 10, 16, 10, 15, 17, 12, 9. Gli strumenti si riusano; i regni no, perché ogni regno
+è un mondo nuovo. Chi scrive un film che deve costare poco torna negli stessi posti.
 
 Che cosa resta e che cosa si rifà per un altro film: `docs/METODO_CARTONI.md`, in fondo.
 
@@ -62,3 +68,7 @@ Che cosa resta e che cosa si rifà per un altro film: `docs/METODO_CARTONI.md`, 
   ma resta il nero vuoto: in ep11 erano sei secondi (ep11).
 - **All'arrivo delle voci si rileggono i silenzi e i tagli corti.** Le pause pensate sui tempi stimati si restringono, e un taglio può scendere
   sotto il secondo: un elenco delle durate lo mostra prima del render (ep11, ep12).
+- **Uno strumento che arriva a episodi girati costa due volte.** Volti, peso, terreno e vita sono entrati a metà film, e tutte le scene si sono rifatte. In un film
+  nuovo si accendono dal pilota.
+- **Provare un film finto trova i legami con la storia che a leggere non si vedono.** Il 24/12 ne sono usciti sette: per esempio un personaggio nuovo, sul
+  set, veniva preso per Zara.

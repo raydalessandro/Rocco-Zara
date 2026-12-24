@@ -54,25 +54,26 @@ Ordine, consegne, cancelli, regole tra reparti e griglia del critico sono in `do
 
 ## A che punto è il primo film
 
-Deciso da Ray la sera del 23/12/2026: niente prima versione montata, si rigenera **una volta sola** con tutte le migliorie, camera a 360 gradi compresa. Che cosa deve
-essere su `main` prima del via lo tiene la regia del film, nei file del progetto: `film-intero/rigenerazione.md`. I difetti trovati dal critico sono in
-`film-intero/critica/difetti-critico.md`.
+Finito il 24/12/2026: dodici episodi, 78′34″, nei file del progetto in `film-intero/`. I difetti per il prossimo giro, coi minuti del film, sono in
+`film-intero/critica/difetti-critico.md`. **Nessuna scena si rigira prima che Ray l'abbia visto.**
 
 ## Debiti aperti
 
-- **Critica**: ep02, ep04 ed ep05 non hanno `critica.md`; il critico li ha guardati nell'elenco del film. Ep06, ep08, ep10 ed ep12 sono visti solo sulle prove: vanno
-  guardati montati, nel film rigenerato. → `cartoni-critico`
-- **Luce sul set**: una luce ferma nel mondo ancora non c'è; oggi `lato` dice solo destra o sinistra. Il primo caso è il fuoco di ep09. → `cartoni-luce`
+- **Staccare la storia dal motore**, per poter fare un altro film: l'elenco è in `docs/METODO_CARTONI.md`, «Dove oggi ci si ferma». Le immagini non devono
+  cambiare. → `cartoni-motore`
+- **Attrezzi fuori posto**: colori, erba, massi, cieli e vento stanno in `cartoni/cel/luoghi/soglia/comune/`, gli attacchi degli arti in `cartoni/cel/cast/lontra/attacchi.ts`,
+  ma li usano tutti. Il loro posto è il motore. → `cartoni-motore`, con `cartoni-luoghi` e `cartoni-cast`
 - **Firma di Rocco e Zara**: il controllo dei personaggi non la chiede a loro due, che sono quelli che si vedono di più. → `cartoni-cast`, `cartoni-rocco`, `cartoni-zara`
-- **Banco del set** (`docs/CINEPRESA.md`): al 23/12/2026 passano Rocco e Zara; bufalo, orso, mastino e Cervara no, gli altri non sono provati. Serve solo a
+- **Banco del set** (`docs/CINEPRESA.md`): al 23/12/2026 passano Rocco e Zara; bufalo e mastino sono stati sistemati il 24/12/2026 per
+  le scene sul set; orso e Cervara no, gli altri non sono provati. Serve solo a
   chi sale sul set. → `cartoni-cast`
-- **Contatto col suolo**: lo strumento c'è (`terreno: true`, `docs/PESO.md`), le scene non lo chiedono ancora. Da accendere nella rigenerazione
+- **Contatto col suolo**: lo strumento c'è (`terreno: true`, `docs/PESO.md`), non tutte le scene lo chiedono. Dove manca si accende al prossimo giro:
   su sassi, gradini, passerelle e dove si vede camminare; i luoghi coi vuoti vogliono i loro `tratti`. → `cartoni-regia`, `cartoni-luoghi`
 - **Zara**: col pelo gonfio la testa si stacca dal collo: da ricontrollare nella revisione. → `cartoni-zara`
 - **Rocco e Zara**: colori e segni da riportare sulle schede. → `cartoni-rocco`, `cartoni-zara`
 - **`ciglia`** sta in `ep01/cel/incontro.ts` e la importano ep02 ed ep03; `quando` è riscritta in ep01, ep02 ed ep04, oltre a
   quella di `cartoni/cel/recitazione/`. Da tenere una volta sola. → `cartoni-motore`
-- **Confine**: `test/cartoni.confine.test.ts` non guarda ancora `cel/inquadrature/index.ts` e `cel/vita/index.ts`, che un altro film
+- **Confine**: `test/cartoni.confine.test.ts` non guarda ancora `cel/set/`, `cel/inquadrature/`, `cel/vita/` e `cel/gira.ts`, che un altro film
   riuserebbe. → `cartoni-motore`
 - **Recitazione**: `ciglio` lo disegnano solo Rocco, Zara, la Leonessa e l'orso; agli altri che parlano da vicino va aggiunto. → `cartoni-cast`
-- **Rane**: nel canneto di ep01 s15b si sentono soltanto; il pupazzo ora c'è. → `cartoni-regia`, nella rigenerazione
+- **Rane**: nel canneto di ep01 s15b si sentono soltanto; il pupazzo ora c'è. → `cartoni-regia`, al prossimo giro
