@@ -9,7 +9,7 @@ import { popola } from "../../../cel/vita";
 import { luceFilm } from "../../../film/colori";
 import { SUL_MOLO, alla, detta, muto, quadro, rocco, roccoVa, testa, zara } from "./comune";
 
-const Y = MOLO.piedi + 24;
+const Y = MOLO.piedi + 8;
 const R = { x: 3910, y: SUL_MOLO };
 /** I tre stanno di là dal palo: così il corno di Rocco arriva al palo, e non in faccia a loro. */
 const X = MAESTRO.x - 140;
@@ -20,14 +20,19 @@ function attori(i: Istante): Attore[] {
   const { t } = i;
   const fatica = rampa(t, alla(i, "Un palo") - 0.2, alla(i, "Un palo") + 1);
   const tre = [0, 1, 2].map((n) =>
-    muto(i, X - n * 88 - 14 * fatica, Y - 16 + n * 13, { seme: n + 1, yaw: -1.25, testaYaw: -1.1, spinge: 0.35 + 0.65 * fatica, testaPitch: 0.1 + 0.2 * fatica + 0.03 * Math.sin(t * 11 + n * 2), chiuso: 0.5 * fatica, sorpresa: 0.3 * (1 - fatica), sorriso: -0.5 * fatica, orecchie: [0.6 * fatica, 0.6 * fatica] }),
+    muto(i, X - n * 88, Y - 16 + n * 13, { seme: n + 1, yaw: -1.25, testaYaw: -1.1, spinge: 0.35 + 0.65 * fatica, testaPitch: 0.1 + 0.2 * fatica + 0.03 * Math.sin(t * 11 + n * 2), chiuso: 0.5 * fatica, sorpresa: 0.3 * (1 - fatica), sorriso: -0.5 * fatica, orecchie: [0.6 * fatica, 0.6 * fatica] }),
   );
   const v = parte(i);
   if (i.taglio.n === 3) {
     const su = rampa(t, alla(i, "E la nocca") - 0.4, alla(i, "E la nocca") + 0.3);
     const muove = rampa(t, v - 0.8, v);
-    if (t < v) return [...tre, rocco(i, R.x, R.y, { yaw: -1.2, testaYaw: lerp(-0.95, -1.08, muove), testaPitch: lerp(0.14, 0.35, muove), collo: 40 * muove, nocca: su * (1 - muove), zampaAlta: 0.75 * su * (1 - muove), avanti: 30 * su * (1 - muove), sorriso: -0.1, pup: 0.46 })];
-    return [...tre, roccoVa(i, R.x, R.y, { da: v, durata: 1.7, passi: 7, yaw: -1.2 }, { testaPitch: 0.22, collo: 40, sorriso: -0.15, pup: 0.42, orecchie: [0.5, 0.5] })];
+    // la zampa torna indietro ancora alta, e solo poi scende
+    const [torna, scende] = [rampa(t, v - 0.8, v - 0.35), rampa(t, v - 0.45, v)];
+    const alza = rampa(su, 0, 0.45);
+    // anche da fermo sta già nel passo che farà: così alla partenza le zampe non saltano
+    return [...tre, roccoVa(i, R.x, R.y, { da: v, durata: 1.7, passi: 7, yaw: -1.2 }, {
+      testaPitch: lerp(0.01, 0.22, muove), collo: 40 * muove, nocca: su * (1 - torna), zampaAlta: 0.75 * alza * (1 - scende), avanti: 30 * su * (1 - torna), sorriso: -0.12, pup: 0.44, orecchie: [0.5 * muove, 0.5 * muove],
+    })];
   }
   const teso = rampa(t, alla(i, "vide il palo"), alla(i, "vide il palo") + 0.8);
   return [...tre, ...(i.taglio.n === 0 ? [zara(i, 1720, Y, { yaw: 0.7, testaYaw: 0.8, testaPitch: -0.2 })] : []), rocco(i, R.x, R.y, { yaw: -1, testaYaw: -0.88, testaPitch: lerp(0.14, 0.02, teso), gx: lerp(-0.3, -0.6, teso), gy: -0.25 * teso, pena: 0.6 * teso, pup: lerp(0.52, 0.62, teso), sorriso: -0.15 * teso, orecchie: [0, 0] })];
@@ -39,6 +44,7 @@ export const regia: Regia = popola(recita(
     cielo: 7,
     mondoDa: 360,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 2.55, primoPiano: false }, { fino: 5.1, primoPiano: false }, { fino: 7.45, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(

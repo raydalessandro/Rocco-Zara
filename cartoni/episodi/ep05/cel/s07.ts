@@ -50,6 +50,7 @@ export const regia: Regia = popola(recita(
     cielo: 4,
     mondoDa: 240,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 4.9, primoPiano: false }, { fino: 6.6, primoPiano: false }, { fino: 8.7, primoPiano: false }, { fino: 11.6, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
     camera: (i) =>
       respiro(

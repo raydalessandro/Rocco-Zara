@@ -35,6 +35,7 @@ export const regia: Regia = popola(recita(
     cielo: 3,
     mondoDa: 560,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 4.25, primoPiano: false }, { fino: 8.0, fuoco: "figure", primoPiano: false }, { fino: MOLO, primoPiano: false }, { fino: 99, luogo: "conca_molo_rotto", primoPiano: false, sfuma: 1.2 }],
     camera: (i) =>
       respiro(
