@@ -22,8 +22,8 @@ function attori(i: Istante): Attore[] {
   const w = va(t, RIPARTE + 0.2, 6, 900);
   return [
     lei,
-    bestia(i, "mercante", 3900 + V * t, 1350, { ...zoccoli(z, 1.2, FALCATA_MERCANTE), carico: 1 }),
-    bestia(i, "mulo", 4500 + V * t, 1340, { ...zoccoli(z, 1.2, FALCATA_MULO), seme: 1, basto: 1 }),
+    bestia(i, "mercante", 4130 + V * t, 1350, { ...zoccoli(z, 1.2, FALCATA_MERCANTE), carico: 1 }),
+    bestia(i, "mulo", 4760 + V * t, 1340, { ...zoccoli(z, 1.2, FALCATA_MULO), seme: 1, basto: 1 }),
     rocco(i, 3350 + m.dx, 1430 + m.dy, { ...m.posa, testaYaw: lerp(1.3, -0.35, volta), testaPitch: 0.02 + (m.posa.testaPitch ?? 0), gx: -0.5 * volta, gy: -0.1, sorriso: lerp(0, 0.45, rampa(t, T.a(1), T.a(1) + 1)), pena: 0.25, pup: 0.6 }, { scala: m.scala }),
     zara(i, 2900 + w.d, 1470, { ...(w.d > 0 ? alPasso(w, 1.2) : { inPiedi: 1, ampiezza: 0, yaw: 1.2, testaYaw: 1 }), testaYaw: lerp(1.05, -0.5, volta), sorriso: 0.3 * rampa(t, T.a(1), T.a(1) + 1), pup: 0.62 }),
   ];
