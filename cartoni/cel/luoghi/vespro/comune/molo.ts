@@ -47,7 +47,7 @@ export function creaMolo(o: { id: string; fondo: readonly Strato[]; luna?: numbe
     misura: MOLO_MISURA,
     terra,
     // davanti alle assi c'è l'acqua: lì non cade ombra
-    orlo: (x) => (x > MOLO.da && x < MOLO.a ? MOLO.y + GIU(x) + 14 : H),
+    orlo: (x) => (x > MOLO.da && x < MOLO.a ? MOLO.y + GIU(x) + 24 : 1800),
     // le assi, il sasso, la riva; dalla testa del molo in là c'è l'acqua
     tratti: [{ da: MOLO.da + 14, a: MOLO.a - 12 }, { da: SASSO.x - LARGO, a: SASSO.x + LARGO }, { da: SASSO.x + LARGO + 20, a: 1e5 }],
     strati: [
