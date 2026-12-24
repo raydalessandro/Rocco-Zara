@@ -15,8 +15,9 @@ function attori(i: Istante): Attore[] {
   const mastica = i.bocca("elefantessa") > 0.02 ? 0 : 0.14 * (0.5 + 0.5 * Math.sin(t * 2.6)) * (1 - guarda);
   return [
     zolla(i, POSTI.zolla, 1300, { yaw: -0.9, testaYaw: lerp(-0.75, -0.92, guarda), collo: -0.4, testaPitch: 0.18, chiuso: 0.24 - 0.14 * guarda, gx: -0.45 * guarda, gy: lerp(0.7, 0.3, guarda), bocca: Math.max(mastica, i.bocca("elefantessa")), pup: lerp(0.46, 0.58, guarda), sorriso: 0.2 * guarda, felice: 0.15 * guarda, orecchie: [0.08, 0.08] }),
-    rocco(i, 1900, 1400, { ...POSE.seduto, yaw: 1, testaYaw: 0.9, testaPitch: -0.06, gx: 0.35, gy: -0.35, pup: 0.6, sorriso: 0.05 + 0.2 * guarda, pena: 0.35 }),
-    zara(i, 1330, 1440, { yaw: 1.05, testaYaw: 1, testaPitch: -0.14, gx: 0.3, gy: -0.25, pup: 0.62 }),
+    // nel primo piano di lei gli altri due restano fuori: a metà sul bordo distraggono
+    ...(i.taglio.n === 2 ? [] : [rocco(i, 1900, 1400, { ...POSE.seduto, yaw: 1, testaYaw: 0.9, testaPitch: -0.06, gx: 0.35, gy: -0.35, pup: 0.6, sorriso: 0.05 + 0.2 * guarda, pena: 0.35 }),
+      zara(i, 1330, 1440, { yaw: 1.05, testaYaw: 1, testaPitch: -0.14, gx: 0.3, gy: -0.25, pup: 0.62 })]),
   ];
 }
 export const regia: Regia = popola(gira(T, {
