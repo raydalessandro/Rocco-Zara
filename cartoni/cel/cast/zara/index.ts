@@ -11,6 +11,7 @@
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, type Pezzo, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, TAU, clamp, curva, lerp } from "../../motore/numeri";
+import { affiora, cambio, daOcchio, velo } from "../../motore/passaggio";
 import { colori } from "./colori";
 import { type Striscia, Tubo, type Vista, ciuffo, dritto, pezzoNascente, sfera, strisce, vista, zona } from "./pelle";
 import type { PosaZara } from "./posa";
@@ -90,12 +91,14 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   const gonfia = (posa.gonfia ?? 0) * (1 - bagnato * 0.5);
   const K = colori(bagnato);
   const O = scheletro(posa, t);
-  const V: Vista = vista(x, y, s, yaw);
-  const cosY = Math.cos(yaw);
-  const sinY = Math.sin(yaw);
+  const { occhio } = posa;
+  const V: Vista = vista(x, y, s, yaw, occhio);
+  const yawVisto = yaw + daOcchio(occhio).yaw;
+  const cosY = Math.cos(yawVisto);
+  const sinY = Math.sin(yawVisto);
   const CORPO = new Tubo(O.tronco, [0, -0.7, -0.7]);
   const nuca = V.pro(O.nuca);
-  const T = capo(nuca, posa, O.cenno);
+  const T = capo(nuca, posa, O.cenno, occhio && { x, y, s, nuca: O.nuca, yaw });
   const dorme = posa.dorme ?? 0;
   const siede = 1 - clamp((posa.inPiedi ?? 0) + (posa.acquattata ?? 0) + (posa.sporge ?? 0));
   const base: Pezzo = { base: K.manto, w: ow, ink: K.ink };
@@ -105,7 +108,7 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   const piena = (i: number) => 1 + 0.3 * gonfia * Math.sin((Math.PI * i) / (O.coda.length - 1));
   const CODA = new Tubo(O.coda.map(([x, y, z, r], i) => [x, y, z, r * piena(i)]), [0, -1, 1], 7);
   const nC = CODA.C.length - 1;
-  const coda = (da: number, a: number, nasce: boolean) => {
+  const coda = (pn: Penna, da: number, a: number, nasce: boolean) => {
     if (a - da < 2) return;
     const F = new Forma().catena(CODA.C.slice(da, a + 1).map((q) => sfera(V, q)));
     // pochi ciuffi, sparsi e mai in fila: uno per striscia farebbe sembrare la coda fatta di anelli
@@ -139,16 +142,20 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
     pezzoNascente(pn, F, o, p, q);
   };
   // il pezzo di coda che passa davanti a noi si ridisegna sopra
-  const davantiCoda: [number, number][] = [];
+  const davantiCoda: [da: number, a: number, forza: number][] = [];
   {
-    const soglia = lerp(cosY < -0.2 ? 0 : 60, 26, siede) * s;
+    const soglia = lerp(60 * cambio(cosY, -0.4, 0, -0.2, occhio), 26, siede) * s;
     let da = -1;
+    let alto = 0;
     CODA.C.forEach((q, i) => {
-      const vicino = V.pro(q)[2] > soglia;
+      const z = V.pro(q)[2] - soglia;
+      const vicino = z > 0;
       if (vicino && da < 0) da = i;
+      if (vicino) alto = Math.max(alto, z);
       if ((!vicino || i === nC) && da >= 0) {
-        davantiCoda.push([Math.max(0, da - 2), i]);
+        davantiCoda.push([Math.max(0, da - 2), i, occhio ? affiora(alto, 0, 22 * s) : 1]);
         da = -1;
+        alto = 0;
       }
     });
   }
@@ -158,7 +165,8 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
     const p = z.giunti[3];
     F.gusci([sfera(V, p), sfera(V, z.punta)]);
   };
-  const zampa = (z: Zampa, modo: "dietro" | "nasce" | "lontana") => {
+  const zampa = (pn: Penna, z: Zampa, modo: "dietro" | "nasce" | "lontana") => {
+    const { c } = pn;
     const ossa = [...z.giunti];
     const Z = new Tubo(ossa, z.davanti ? [0, 0.1, 1] : [0, -0.3, 1], 6);
     const F = Z.sagoma(V);
@@ -193,7 +201,8 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
     } else pezzo(pn, F, o);
     // le dita
     const { punta, avanti } = z;
-    if (V.verso(avanti) > -0.1)
+    const dita = affiora(V.verso(avanti), -0.15, 0.25);
+    if (dita > 0)
       for (const k of [-0.36, 0.34]) {
         const P = [-0.35, 0.12, 0.62].map((v) => {
           const h = Math.sqrt(Math.max(0, 1 - k * k - v * v));
@@ -201,16 +210,17 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
           const giu = [0, avanti[2], -avanti[1]];
           return V.pro([0, 1, 2].map((j) => punta[j] + (avanti[j] * h + giu[j] * v + (j === 0 ? k : 0)) * punta[3]));
         });
-        tratto(c, P, ow * 0.85, K.ink, [0.2, 0.5]);
+        tratto(c, P, ow * 0.85 * dita, K.ink, [0.2, 0.5]);
       }
   };
   // quale sta davanti al tronco: conta il lato, e se è una zampa davanti o di dietro
   const davantiAlTronco = (z: Zampa) =>
-    dorme > 0.5 ? V.pro(z.giunti[3])[2] > 20 * s : -z.d * sinY + cosY * (z.davanti ? 0.72 : -0.5) > 0.02;
+    dorme > 0.5 ? (V.pro(z.giunti[3])[2] > 20 * s ? 1 : 0) : cambio(-z.d * sinY + cosY * (z.davanti ? 0.72 : -0.5), -0.03, 0.07, 0.02, occhio);
   const fondo = (z: Zampa) => V.pro(z.giunti[3])[2];
   const zampe = [...O.zampe].sort((a, b) => fondo(a) - fondo(b));
-  const dietro = zampe.filter((z) => !davantiAlTronco(z));
-  const sopra = zampe.filter(davantiAlTronco);
+  const dietro = zampe.filter((z) => davantiAlTronco(z) < 1);
+  const sopra = zampe.filter((z) => davantiAlTronco(z) > 0);
+  const affiorata = (z: Zampa, modo: "dietro" | "nasce") => velo(pn, davantiAlTronco(z), (pn) => zampa(pn, z, modo));
 
   // ---------------------------------------------------------------- il tronco
   // di spalle, se la testa è bassa, il corpo le sta davanti: si disegna prima
@@ -245,8 +255,9 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
         strisce(V, CORPO, SCHIENA).colora(c, K.striscia);
         // ciuffetti sul petto
         for (const [u, a] of [[0.83, 2.9], [0.77, 3.4], [0.7, 2.85], [0.65, 3.3], [0.88, 3.45]]) {
-          if (V.verso(CORPO.fuori(u, a)) < 0.2) continue;
-          tratto(c, [[u + 0.012, a - 0.2], [u - 0.02, a], [u + 0.008, a + 0.18]].map(([p, q]) => V.pro(CORPO.pelle(p, q, 1.01))), ow * 0.8, "rgba(130,92,58,.55)");
+          const f = affiora(V.verso(CORPO.fuori(u, a)), 0.05, 0.4);
+          if (f <= 0) continue;
+          tratto(c, [[u + 0.012, a - 0.2], [u - 0.02, a], [u + 0.008, a + 0.18]].map(([p, q]) => V.pro(CORPO.pelle(p, q, 1.01))), ow * 0.8 * f, "rgba(130,92,58,.55)");
         }
         // l'ombra della testa sul collo
         if (testaDietro) return;
@@ -275,8 +286,9 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
   const slacciato = posato > 0.5;
   const cordino = () => {
     let via: number[][] = [];
+    let prima: { p: number[]; v: number } | undefined;
     const chiudi = () => {
-      if (via.length > 2) {
+      if (via.length > 1) {
         tratto(c, via, ow * 2.5, K.ink, [0.85, 0.85]);
         tratto(c, via, ow * 1.35, "#b8935f", [0.85, 0.85]);
       }
@@ -284,22 +296,31 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
     };
     for (let i = 0; i <= 44; i++) {
       const [u, a] = giroCordino(i / 44);
-      if (V.verso(CORPO.fuori(u, a)) > -0.05) via.push(V.pro(CORPO.pelle(u, a, 1.03)).slice(0, 2));
+      const ora = { p: V.pro(CORPO.pelle(u, a, 1.03)).slice(0, 2), v: V.verso(CORPO.fuori(u, a)) + 0.05 };
+      // il punto esatto dove passa di là, fra un campione e l'altro
+      if (prima && prima.v > 0 !== ora.v > 0) {
+        const k = prima.v / (prima.v - ora.v);
+        via.push(prima.p.map((q, j) => lerp(q, ora.p[j], k)));
+      }
+      if (ora.v > 0) via.push(ora.p);
       else chiudi();
+      prima = ora;
     }
     chiudi();
   };
-  const foglie = () => {
+  // girando scivola dietro il fianco: prima si dipinge dietro al corpo, poi quello davanti affiora
+  const involtoDavanti = cambio(V.verso(CORPO.fuori(LEGA.u, LEGA.a)), -0.17, -0.05, -0.12, occhio);
+  const foglie = (pn: Penna) => {
+    const { c } = pn;
     const n = CORPO.fuori(LEGA.u, LEGA.a);
     const vis = slacciato ? 0.6 : V.verso(n);
-    if (vis < -0.12) return;
     const o = CORPO.pelle(LEGA.u, LEGA.a, 1.08);
     const p = V.pro(slacciato ? (O.daToccare ?? o) : o);
     if (slacciato) p[1] -= 10 * s;
     else p[1] += sbalzo * s;
     // a terra sta sdraiato, coi capi verso di lei
     const giace = slacciato ? (sinY < 0 ? 1 : -1) * 1.32 : 0;
-    const stretto = lerp(0.62, 1, clamp(vis * 1.4)); // di scorcio si assottiglia
+    const stretto = lerp(0.62, 1, clamp(Math.abs(vis) * 1.4)); // di scorcio si assottiglia
     const foglia = (an0: number, l: number, col: string, i: number) => {
       const an = Math.PI / 2 + giace + an0 * stretto * (slacciato ? 0.72 : 1) - (slacciato ? 0 : dondola * (1 + i * 0.12));
       const [dx, dy] = [Math.cos(an), Math.sin(an)];
@@ -332,15 +353,16 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
 
   // ------------------------------------------------------------ in che ordine
   if (testaDietro) testa(pn, T, posa, K, t);
-  coda(0, nC, false);
-  for (const z of dietro) zampa(z, "lontana");
-  for (const z of sopra) zampa(z, "dietro");
+  coda(pn, 0, nC, false);
+  if (involto > 0.5 && !slacciato && involtoDavanti < 1) foglie(pn);
+  for (const z of dietro) zampa(pn, z, "lontana");
+  for (const z of sopra) affiorata(z, "dietro");
   tronco();
   if (involto > 0.5 && !slacciato) cordino();
   const davantiCorpo = sopra.filter((z) => !z.davanti);
-  for (const z of davantiCorpo) zampa(z, "nasce");
-  const sullInvolto = (z: Zampa) => slacciato && z.davanti && z.d === (yaw > 0 ? -1 : 1);
-  for (const z of sopra.filter((z) => z.davanti && !sullInvolto(z))) zampa(z, "nasce");
+  for (const z of davantiCorpo) affiorata(z, "nasce");
+  const sullInvolto = (z: Zampa) => slacciato && z.davanti && z.d === (occhio?.mano ?? (yaw > 0 ? -1 : 1));
+  for (const z of sopra.filter((z) => z.davanti && !sullInvolto(z))) affiorata(z, "nasce");
   // le strisce della schiena passano anche sopra l'attacco: la pelle è una sola
   if (sopra.length) {
     c.save();
@@ -348,11 +370,11 @@ function zara(pn: Penna, { x, y, s, t }: Posto, posa: PosaZara): void {
     strisce(V, CORPO, SCHIENA).colora(c, K.striscia);
     c.restore();
   }
-  if (involto > 0.5 && !slacciato) foglie();
-  for (const [da, a] of davantiCoda) coda(da, a, true);
+  if (involto > 0.5 && !slacciato) velo(pn, involtoDavanti, foglie);
+  for (const [da, a, k] of davantiCoda) velo(pn, k, (pn) => coda(pn, da, a, true));
   if (slacciato) {
-    if (involto > 0.5) foglie();
-    for (const z of O.zampe.filter(sullInvolto)) zampa(z, "nasce");
+    if (involto > 0.5) foglie(pn);
+    for (const z of O.zampe.filter(sullInvolto)) zampa(pn, z, "nasce");
   }
   if (!testaDietro) testa(pn, T, posa, K, t);
 }

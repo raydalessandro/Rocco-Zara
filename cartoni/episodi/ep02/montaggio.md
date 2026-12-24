@@ -72,5 +72,8 @@ La mappa del film (`docs/COLORI_FILM.md`) con tre cose dell'episodio, scritte in
 | restano in quadro tutti e due quando si parla a tutti e due | s19, s22, s25 |
 | i due vanno via avvicinandosi, e le zampe di Zara non scivolano | s26 |
 | lo scafo visto da dietro | s14, corretto nell'inserto barca |
+| dal critico: Rocco che dorme senza la nuvoletta del fiato | s05, s06, s07 |
+| dal critico: nessuna lince dietro il muso di Zara | s04 |
+| dal critico: Zara sul molo vista dal lago, e il muso che sfuma nel suo riflesso allo stesso posto | s11 (prima era il molo dall'alto) |
 
 In barca Brénta, Zara e Rocco hanno `appoggia: false`: il pelo dell'acqua è vicino alla loro `y`, e il motore li crederebbe a terra.
