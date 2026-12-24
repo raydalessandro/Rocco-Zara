@@ -193,8 +193,8 @@ export interface Luce {
   tinta: { alto: string; mezzo: string; basso: string; forza: number };
   /** quanto colore resta nel quadro, dopo tinta e alone: 1 (o niente) tutto, 0 grigio. Il chiaro e lo scuro non cambiano */
   satura?: number;
-  /** il chiarore del sole basso, a schermo */
-  alone: { x: number; y: number; raggio: number; colore: string; forza: number };
+  /** il chiarore del sole basso, a schermo. Sta dietro alle figure: `addosso` è quanto ne arriva su di loro (0…1, se non c'è un quarto) */
+  alone: { x: number; y: number; raggio: number; colore: string; forza: number; addosso?: number };
   /**
    * l'ombra portata a terra (solo con `peso`): `lunga` quanto è alta la figura per uno, `forza` 0…1, `morbida` 0…1.
    * Cade dalla parte opposta a `lato`, verso di noi

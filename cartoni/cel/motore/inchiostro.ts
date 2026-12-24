@@ -5,7 +5,7 @@
 // colore, così resta solo attorno all'unione. Gira solo nel browser (Path2D, tele).
 
 import type { Penna } from "./contratti";
-import { type P, type Terna, TAU, clamp, curva, curva3, guscio, lerp, mix, rgba } from "./numeri";
+import { type P, type Terna, TAU, clamp, curva, curva3, guscio, lerp, mix, rampa, rgba } from "./numeri";
 
 export const tela = (w: number, h: number): HTMLCanvasElement => {
   const c = document.createElement("canvas");
@@ -105,8 +105,19 @@ export interface Pezzo {
   forza?: number;
 }
 
+const piccole = new Map<string, CanvasRenderingContext2D>();
+/** Una tela di servizio che contiene w×h, scelta tra poche misure e riusata. `uso`: chi ne tiene due insieme le vuole diverse. */
+export function piccola(w: number, h: number, uso = "ombra"): CanvasRenderingContext2D {
+  const misura = (v: number) => Math.max(64, 2 ** Math.ceil(Math.log2(v)));
+  const [L, A] = [misura(w), misura(h)];
+  const nome = `${uso} ${L}x${A}`;
+  let c = piccole.get(nome);
+  if (!c) piccole.set(nome, (c = contesto(tela(L, A))));
+  return c;
+}
+
 export function pezzo(pn: Penna, F: Forma, o: Pezzo): void {
-  const { c, maschera: mc } = pn;
+  const { c } = pn;
   const { base, ombra = "rgb(190,158,164)", luce = [14, -16], ink = "#3b2820", w = pn.w, deco = null, sfuma = null, forza = 1 } = o;
   c.save();
   c.lineJoin = "round";
@@ -136,19 +147,21 @@ export function pezzo(pn: Penna, F: Forma, o: Pezzo): void {
     const [b0, b1] = [Math.min(x0 * m.b, x1 * m.b), Math.max(x0 * m.b, x1 * m.b)];
     const X0 = Math.max(0, Math.floor(x0 * m.a + m.e) - 4);
     const Y0 = Math.max(0, Math.floor(y0 * m.d + b0 + m.f) - 4);
-    const X1 = Math.min(mc.canvas.width, Math.ceil(x1 * m.a + m.e) + 4);
-    const Y1 = Math.min(mc.canvas.height, Math.ceil(y1 * m.d + b1 + m.f) + 4);
+    const X1 = Math.min(c.canvas.width, Math.ceil(x1 * m.a + m.e) + 4);
+    const Y1 = Math.min(c.canvas.height, Math.ceil(y1 * m.d + b1 + m.f) + 4);
     if (X1 > X0 && Y1 > Y0) {
+      // su una tela piccola: usarla come figura ne costa una copia intera, e i pezzi sono decine a fotogramma
+      const mc = piccola(X1 - X0, Y1 - Y0);
       mc.save();
       mc.setTransform(1, 0, 0, 1, 0, 0);
       mc.beginPath();
-      mc.rect(X0, Y0, X1 - X0, Y1 - Y0);
+      mc.rect(0, 0, X1 - X0, Y1 - Y0);
       mc.clip();
       mc.globalCompositeOperation = "source-over";
-      mc.clearRect(X0, Y0, X1 - X0, Y1 - Y0);
+      mc.clearRect(0, 0, X1 - X0, Y1 - Y0);
       mc.fillStyle = ombraIn(ombra, pn.luce.ombra);
-      mc.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
-      mc.setTransform(m);
+      mc.fillRect(0, 0, X1 - X0, Y1 - Y0);
+      mc.setTransform(m.a, m.b, m.c, m.d, m.e - X0, m.f - Y0);
       mc.translate(luce[0] * pn.luce.lato, luce[1]);
       mc.globalCompositeOperation = "destination-out";
       mc.fillStyle = "#000";
@@ -157,7 +170,7 @@ export function pezzo(pn: Penna, F: Forma, o: Pezzo): void {
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.globalCompositeOperation = "multiply";
       c.globalAlpha = forza;
-      c.drawImage(mc.canvas, X0, Y0, X1 - X0, Y1 - Y0, X0, Y0, X1 - X0, Y1 - Y0);
+      c.drawImage(mc.canvas, 0, 0, X1 - X0, Y1 - Y0, X0, Y0, X1 - X0, Y1 - Y0);
     }
   }
   c.restore();
@@ -190,6 +203,18 @@ function chiudi(L: readonly (readonly number[])[]): Path2D {
   L.forEach((q, i) => (i ? f.lineTo(q[0], q[1]) : f.moveTo(q[0], q[1])));
   f.closePath();
   return f;
+}
+
+/** Quanto un occhio socchiuso è dolce, 0…1: a metà strada sì, quasi aperto o quasi chiuso no, e chi è arrabbiato mai. */
+const dolcezza = (chiuso: number, rabbia: number): number => rampa(chiuso, 0.12, 0.35) * (1 - rampa(chiuso, 0.7, 0.9)) * clamp(1 - 1.6 * Math.max(0, rabbia));
+
+/**
+ * Dov'è il bordo della palpebra di sopra, da −1 (occhio aperto) in giù. `x` va dall'angolo del naso (−1) a quello di fuori (1).
+ * A metà strada resta ad arco e scende dalla parte di fuori: una palpebra dritta, tenuta, sembra cattiva.
+ */
+export function palpebra(x: number, chiuso: number, rabbia = 0, largo = 1.22, alto = 1.1): number {
+  const arco = (lerp(-1.02, 0.8, chiuso) * Math.sqrt(Math.max(0, largo - x * x))) / alto + chiuso * 0.12;
+  return arco - rabbia * x * 0.35 + dolcezza(chiuso, rabbia) * (0.52 * x * x + 0.2 * x - 0.16);
 }
 
 /** Un occhio sulla pelle: centro p, assi u e v nello spazio della testa. */
@@ -269,17 +294,11 @@ export function occhio(pn: Penna, T: Terna, p: P, u: P, v: P, o: Occhio): void {
   c.arc(h2[0], h2[1], r * 0.42, 0, TAU);
   c.fill();
   // palpebre
+  const est = p[0] > 0 ? 1 : -1;
   const L: number[][] = [];
   for (let i = 0; i <= 12; i++) {
     const x = -1.15 + (i / 12) * 2.3;
-    L.push(
-      Q(
-        x,
-        (lerp(-1.02, 0.8, chiuso) * Math.sqrt(Math.max(0, 1.35 - x * x))) / 1.16 +
-          chiuso * 0.12 +
-          (o.rabbia || 0) * x * 0.35 * (p[0] > 0 ? -1 : 1),
-      ),
-    );
+    L.push(Q(x, palpebra(x * est, chiuso, o.rabbia, 1.35, 1.16)));
   }
   const up = [Q(1.4, -1.7), Q(-1.4, -1.7)];
   c.fillStyle = pelle;
@@ -307,21 +326,14 @@ export function occhio(pn: Penna, T: Terna, p: P, u: P, v: P, o: Occhio): void {
   const lid: number[][] = [];
   for (let i = 0; i <= 14; i++) {
     const x = -1.06 + (i / 14) * 2.12;
-    lid.push(
-      Q(
-        x,
-        (lerp(-1.02, 0.8, chiuso) * Math.sqrt(Math.max(0, 1.22 - x * x))) / 1.1 +
-          chiuso * 0.12 +
-          (o.rabbia || 0) * x * 0.35 * (p[0] > 0 ? -1 : 1),
-      ),
-    );
+    lid.push(Q(x, palpebra(x * est, chiuso, o.rabbia)));
   }
   tratto(c, lid, w * 2.3, ink, [0.15, 0.15]);
-  const est = p[0] > 0 ? 1 : -1;
+  const giu = 0.3 * dolcezza(chiuso, o.rabbia || 0);
   if (o.ciglia)
     for (const q of [0.82, 1.02]) {
-      const A = Q(q * est, -0.55 + chiuso * 0.9),
-        B = Q((q + 0.38) * est, -0.95 + chiuso * 1.1);
+      const A = Q(q * est, -0.55 + chiuso * 0.9 + giu),
+        B = Q((q + 0.38) * est, -0.95 + chiuso * 1.1 + giu);
       tratto(c, [A, [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 1], B], w * 1.2, ink, [1, 0]);
     }
   const lo: number[][] = [];

@@ -36,6 +36,7 @@ export const regia: Regia = recita(
     cielo: 4,
     mondoDa: 800,
     peso: true,
+    terreno: true,
     tagli: [{ fino: TANA, primoPiano: false }, { fino: 99, luogo: "forterocca_tana", primoPiano: false, sfuma: 1.5 }],
     camera: (i) => respiro(perTaglio(i, [{ da: [MAESTRO.x + 60, 850, 1.1], a: [MAESTRO.x + 60, 880, 0.78], morbida: true }, { da: [2440, 930, 0.9], a: [2440, 930, 0.93], morbida: true }]), i.mondo),
     luce: (i) => (i.taglio.n === 0 ? LUCI.notteLuna : LUCE_TORCE),
