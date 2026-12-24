@@ -9,6 +9,7 @@ import { type P, TAU, type Terna, clamp, curva, lerp, mix, palla, terna } from "
 import { Cranio, dueOssa } from "../lince/cranio";
 import { type Striscia, Tubo, type Vista, ciuffo, pezzoNascente, sfera, strisce, vista, zona } from "../zara/pelle";
 import { type Zampa, scheletro } from "../zara/scheletro";
+import { oltreIlDorso, voltaOcchio } from "../lontra/attacchi";
 import type { PosaFelino } from "./posa";
 
 export interface MantoFelino {
@@ -118,7 +119,10 @@ export function felino(pn: Penna, { x, y, s, t }: Posto, posa: PosaFelino, M: Ma
       },
     };
     if (!nasce) return pezzo(pn, F, o);
-    pezzoNascente(pn, F, o, V.pro(CODA.C[da]), V.pro(CODA.C[Math.min(a, da + (da ? 5 : 13))]));
+    const [p, q] = [V.pro(CODA.C[da]), V.pro(CODA.C[Math.min(a, da + (da ? 5 : 13))])];
+    // puntata verso di noi si vede in scorcio: niente da sfumare, è un tondo intero
+    if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 14 * s) return pezzo(pn, F, o);
+    pezzoNascente(pn, F, o, p, q);
   };
   const davantiCoda: [number, number][] = [];
   {
@@ -142,9 +146,12 @@ export function felino(pn: Penna, { x, y, s, t }: Posto, posa: PosaFelino, M: Ma
     let avanti = z0.avanti;
     if (z0.davanti && z0.d === vicina && zs > 0 && zampaA) {
       const piede = [0, 1, 2].map((j) => lerp(g[3][j], zampaA[j], zs) + (j === 2 ? Math.sin(Math.PI * zs) * 22 : 0));
-      const gomito = dueOssa(g[0], piede, 68, 72, [vicina * 0.5, 0.9, 0.1]);
-      g[1] = [...gomito, g[1][3]];
-      g[2] = [...[0, 1, 2].map((j) => lerp(gomito[j], piede[j], 0.78)), g[2][3]];
+      // tesa resta un po' piegata, e si assottiglia dal gomito al polso: dritta e tutta uguale è un tubo
+      const tira = Math.max(1, (Math.hypot(...[0, 1, 2].map((j) => piede[j] - g[0][j])) / 140) * 1.05);
+      const gomito = dueOssa(g[0], piede, 68 * tira, 72 * tira, [vicina * 0.5, 0.9, 0.1]);
+      g[0] = [...g[0].slice(0, 3), g[0][3] * lerp(1, 1.12, zs)];
+      g[1] = [...gomito, g[1][3] * lerp(1, 0.98, zs)];
+      g[2] = [...[0, 1, 2].map((j) => lerp(gomito[j], piede[j], 0.78)), g[2][3] * lerp(1, 0.84, zs)];
       g[3] = [...piede, g[3][3]];
       const via = piede.map((v, j) => v - gomito[j]);
       const l = Math.hypot(...via) || 1;
@@ -220,12 +227,13 @@ export function felino(pn: Penna, { x, y, s, t }: Posto, posa: PosaFelino, M: Ma
   const sopra = ordine.filter(davantiAlTronco);
 
   // ---- il tronco
+  const via = H.gira([0, 0, 1])[2] < -0.3 && cosY < 0;
   const pancia = (u: number) => lerp(3.0, 2.0, Math.pow(clamp((u - 0.1) / 0.9), 0.8));
-  const tronco = () => {
-    const F = CORPO.sagoma(V);
-    for (const [u, a, l] of [[0.93, 0, 7], [0.86, 0.6, 7], [0.86, -0.6, 7], [0.76, 2.9, 10], [0.7, -2.9, 10], [0.9, 1.5, 7], [0.9, -1.5, 7]])
+  const tronco = (fino = 1, su = pn) => {
+    const F = CORPO.sagoma(V, new Forma(), 0, fino);
+    if (fino === 1) for (const [u, a, l] of [[0.93, 0, 7], [0.86, 0.6, 7], [0.86, -0.6, 7], [0.76, 2.9, 10], [0.7, -2.9, 10], [0.9, 1.5, 7], [0.9, -1.5, 7]])
       F.poli(ciuffo(V.pro, CORPO.pelle(u, a, 0.9), CORPO.fuori(u, a), CORPO.lungo(u).map((v) => -v), 11, l * (1 - bagnato * 0.8)));
-    pezzo(pn, F, {
+    pezzo(su, F, {
       ...base,
       luce: [12 * s, -13 * s],
       deco: (c) => {
@@ -233,6 +241,7 @@ export function felino(pn: Penna, { x, y, s, t }: Posto, posa: PosaFelino, M: Ma
         strisce(V, CORPO, M.schiena).colora(c, M.striscia);
         for (const [u, a] of [[0.83, 2.9], [0.77, 3.4], [0.7, 2.85], [0.65, 3.3], [0.3, -1.3], [0.36, 1.2], [0.5, -1.1], [0.55, 1.4]])
           if (V.verso(CORPO.fuori(u, a)) > 0.2) tratto(c, [[u + 0.012, a - 0.16], [u - 0.02, a], [u + 0.008, a + 0.14]].map(([p, q]) => V.pro(CORPO.pelle(p, q, 1.01))), ow * 0.8, "rgba(120,92,64,.5)");
+        if (via) return; // la testa è di là: niente ombra sul dorso
         c.save();
         c.globalCompositeOperation = "multiply";
         c.fillStyle = "rgba(172,140,132,.55)";
@@ -261,13 +270,17 @@ export function felino(pn: Penna, { x, y, s, t }: Posto, posa: PosaFelino, M: Ma
     strisce(V, CORPO, M.schiena).colora(c, M.striscia);
     c.restore();
   }
-  for (const [da, a] of davantiCoda) coda(da, a, true);
   M.addosso?.(pn, V, CORPO, posa, t);
-  if (!dietro) testaFelina(pn, H, posa, M, { pelo, chiaro }, t);
+  if (!dietro) {
+    const sagoma = testaFelina(pn, H, posa, M, { pelo, chiaro }, t);
+    // di spalle la groppa sta davanti alla testa
+    if (via && dorme < 0.5) oltreIlDorso(pn, sagoma, (su) => tronco(0.58, su));
+  }
+  for (const [da, a] of davantiCoda) coda(da, a, true);
   for (const z of zampe.filter(inAria)) zampa(z, zampaA && V.pro(z.giunti[0])[2] < 0 && cosY < 0 ? "dietro" : "nasce");
 }
 
-function testaFelina(pn: Penna, H: Terna, posa: PosaFelino, M: MantoFelino, K: { pelo: string; chiaro: string }, t: number): void {
+function testaFelina(pn: Penna, H: Terna, posa: PosaFelino, M: MantoFelino, K: { pelo: string; chiaro: string }, t: number): Forma {
   const { c, w: ow } = pn;
   const { gx = 0, gy = 0, bocca = 0, orecchie = [0, 0], rabbia = 0, felice = 0, sorpresa = 0, dorme = 0, triste = 0, bagnato = 0 } = posa;
   const sorriso = (posa.sorriso ?? 0.08) - 0.75 * triste;
@@ -305,11 +318,32 @@ function testaFelina(pn: Penna, H: Terna, posa: PosaFelino, M: MantoFelino, K: {
   for (const d of [-1, 1])
     for (const [a, b, z, l, an] of [[88, 14, -8, 13, 0.5], [84, 38, -4, 17, 0.75], [68, 60, 0, 17, 1.0]])
       F.poli(ciuffo(pro, [d * a, b, z], [d * Math.cos(an - 0.3), Math.sin(an - 0.3), -0.15], [-d * Math.sin(an) * 0.3, 0.8, -0.1], 17, l * (1 - bagnato * 0.6)));
+  // oltre il profilo il naso e la bocca spuntano da dietro il muso: prima loro, poi la testa
+  const oltre = guarda < -0.05;
+  const musetto = () => {
+
+    // ---- bocca e naso
+    const ya = 53;
+    if (bocca > 0.05) {
+      const mo = bocca * 30;
+      pezzo(pn, new Forma().poli(curva([[-28, ya + 3, 104], [-12, ya + 6, 118], [0, ya, 123], [12, ya + 6, 118], [28, ya + 3, 104], [14, ya + 8 + mo, 106], [-14, ya + 8 + mo, 106]].map(pro), 7, true)), { base: "#6a2f2c", w: ow * 0.8, ink: M.ink, forza: 0, deco: (c) => {
+        const l = pro([0, ya + 16 + mo, 100]);
+        c.fillStyle = "#d9857a";
+        c.beginPath();
+        c.ellipse(l[0], l[1], 20 * s, 13 * s, 0, 0, TAU);
+        c.fill();
+      } });
+    }
+    for (const d of Math.abs(giro) > 1.0 ? [-lon] : [-1, 1]) tratto(c, [[0, ya - 3, 126], [d * 12, ya + 5, 122], [d * 26, ya + 5, 112], [d * 40, ya - 2 - sorriso * 14, 94]].map(pro), ow * 1.6, M.ink, [0.9, 0.1]);
+    tratto(c, [[0, 34, 127], [0, 43, 127], [0, ya - 2, 126]].map(pro), ow * 1.2, M.ink, [0.6, 0.6]);
+    pezzo(pn, new Forma().gusci([[-13, 18, 120, 7], [13, 18, 120, 7], [0, 15, 123, 6.5], [0, 31, 126, 5.5]].map(h)), { base: M.naso, w: ow * 0.8, ink: M.ink, luce: [2 * s, -4 * s] });
+  };
+  if (oltre) musetto();
   pezzo(pn, F, {
     base: K.pelo, w: ow, ink: M.ink, luce: [13 * s, -13 * s], ombra: "rgb(200,168,162)",
     deco: (c) => {
       CRANIO.sotto(H, BORDO, 76).colora(c, K.chiaro);
-      if (guarda > -0.1)
+      if (guarda > -0.45)
         for (const d of [-1, 1])
           if (vede([d * 0.5, -0.3, 0.8]) > 0.05) {
             c.fillStyle = K.chiaro;
@@ -336,30 +370,15 @@ function testaFelina(pn: Penna, H: Terna, posa: PosaFelino, M: MantoFelino, K: {
     },
   });
   for (const d of [lon, -lon]) if (nasce(d)) orecchio(d);
-  if (guarda < -0.05) return;
-
-  // ---- bocca e naso
-  const ya = 53;
-  if (bocca > 0.05) {
-    const mo = bocca * 30;
-    pezzo(pn, new Forma().poli(curva([[-28, ya + 3, 104], [-12, ya + 6, 118], [0, ya, 123], [12, ya + 6, 118], [28, ya + 3, 104], [14, ya + 8 + mo, 106], [-14, ya + 8 + mo, 106]].map(pro), 7, true)), { base: "#6a2f2c", w: ow * 0.8, ink: M.ink, forza: 0, deco: (c) => {
-      const l = pro([0, ya + 16 + mo, 100]);
-      c.fillStyle = "#d9857a";
-      c.beginPath();
-      c.ellipse(l[0], l[1], 20 * s, 13 * s, 0, 0, TAU);
-      c.fill();
-    } });
-  }
-  for (const d of Math.abs(giro) > 1.0 ? [-lon] : [-1, 1]) tratto(c, [[0, ya - 3, 126], [d * 12, ya + 5, 122], [d * 26, ya + 5, 112], [d * 40, ya - 2 - sorriso * 14, 94]].map(pro), ow * 1.6, M.ink, [0.9, 0.1]);
-  tratto(c, [[0, 34, 127], [0, 43, 127], [0, ya - 2, 126]].map(pro), ow * 1.2, M.ink, [0.6, 0.6]);
-  pezzo(pn, new Forma().gusci([[-13, 18, 120, 7], [13, 18, 120, 7], [0, 15, 123, 6.5], [0, 31, 126, 5.5]].map(h)), { base: M.naso, w: ow * 0.8, ink: M.ink, luce: [2 * s, -4 * s] });
+  if (!oltre) musetto();
+  else if (vede([-lon * 0.7, 0, 0.7]) > 0.2) tratto(c, [[-lon * 12, 58, 122], [-lon * 26, 58, 112], [-lon * 40, 51 - sorriso * 14, 94]].map(pro), ow * 1.6, M.ink, [0.1, 0.1]);
 
   // ---- gli occhi: meno grandi di quelli di Zara, da adulti
   for (const d of [lon, -lon]) {
     const a = 0.56;
     const k = 1 + sorpresa * 0.12;
     occhio(pn, H, [d * 41, -14, 66], [Math.cos(a) * 21.5 * k, d * lerp(-5, 4, triste), -d * Math.sin(a) * 21.5 * k], [d * 2, 18.5 * k, 5], {
-      chiuso, gx, gy, iride: M.iride, iride2: M.iride2, pup: posa.pup ?? M.pup, pelle: K.pelo, ink: "#231a14", w: ow * 1.12, rabbia: rabbia - 1.1 * triste, felice, sotto: felice * 0.4 + 0.08, irr: 0.92,
+      chiuso: Math.max(chiuso, voltaOcchio(vede, d, a)), gx, gy, iride: M.iride, iride2: M.iride2, pup: posa.pup ?? M.pup, pelle: K.pelo, ink: "#231a14", w: ow * 1.12, rabbia: rabbia - 1.1 * triste, felice, sotto: felice * 0.4 + 0.08, irr: 0.92,
     });
   }
   M.segni?.(c, H, ow, vede);
@@ -367,4 +386,5 @@ function testaFelina(pn: Penna, H: Terna, posa: PosaFelino, M: MantoFelino, K: {
     if (vede([d * 0.6, 0, 0.8]) < 0) continue;
     for (const [b, e, k] of [[40, 32, 0], [46, 52, 1], [51, 70, 2]]) tratto(c, [[d * 34, b, 104], [d * 72, (b + e) / 2 - 3, 96], [d * 112, e + Math.sin(t * 2 + k) * 2 + bagnato * 16, 72]].map(pro), ow * 0.55, "rgba(255,252,244,.9)", [0.9, 0]);
   }
+  return F;
 }

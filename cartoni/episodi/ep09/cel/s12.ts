@@ -32,14 +32,14 @@ export const regia: Regia = gira(T, {
   luogo: "gran_guado",
   mondoDa: 290,
   cielo: 2,
-  tagli: [{ fino: SENTE, fuoco: "figure", primoPiano: false }, { fino: T.da(1) - 0.05, luogo: "aperto_crocevia", primoPiano: false }, { fino: T.da(2) - 0.12, primoPiano: false }, { fino: T.a(3) + 0.15, fuoco: "figure", primoPiano: false }, { fino: T.a(4) + 0.25, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
+  tagli: [{ fino: SENTE, fuoco: "terra", primoPiano: false }, { fino: T.da(1) - 0.05, luogo: "aperto_crocevia", primoPiano: false }, { fino: T.da(2) - 0.12, primoPiano: false }, { fino: T.a(3) + 0.15, fuoco: "figure", primoPiano: false }, { fino: T.a(4) + 0.25, fuoco: "terra", primoPiano: false }, { fino: 99, primoPiano: false }],
   camera: (i) => respiro(perTaglio(i, [
     { da: [PALO.x + 40, 430, 1.7], a: [PALO.x + 40, 420, 1.9], morbida: true },
     { da: [4300, 1160, 1.6], a: [4300, 1170, 2.1], morbida: true },
-    { da: [2330, 980, 0.86], a: [2330, 990, 0.9], morbida: true },
+    { da: [2360, 900, 0.8], a: [2360, 900, 0.83], morbida: true },
     { da: [3130, 740, 1.02], a: [3110, 730, 1.08], morbida: true },
     { da: [PALO.x + 40, 430, 1.9], a: [PALO.x + 40, 430, 1.9] },
-    { da: [2330, 980, 0.88], a: [2330, 970, 0.86], morbida: true },
+    { da: [2360, 900, 0.82], a: [2360, 900, 0.8], morbida: true },
   ]), i.mondo),
   attori,
   // il Cordone è lì in mezzo, e quasi non si vede
