@@ -151,7 +151,7 @@ interface Giro extends Recitazione {
 }
 /**
  * Le regole di tutto l'episodio in un posto solo: fondale e luce dalla mappa del film, volti che ascoltano,
- * peso a terra, coda che resta indietro; a Rivalba le zampe cercano i massi e le passerelle. La scena dice solo quello che è suo.
+ * peso a terra, coda che resta indietro; le zampe cercano i massi, le passerelle, l'argine. La scena dice solo quello che è suo.
  */
 export function gira(id: string, regia: Omit<Regia, "luce">, { luce, ...recitazione }: Giro = {}): Regia {
   const fondale = fondaleFilm("ep04", id);
@@ -160,6 +160,5 @@ export function gira(id: string, regia: Omit<Regia, "luce">, { luce, ...recitazi
     const f = luceFilm("ep04", id, i.t / i.durata);
     return fondale === "notteTempesta" ? mescolaLuce(f, LUCI.notteLuna, 0.3) : f;
   };
-  const terreno = [regia.luogo, ...regia.tagli.map((q) => q.luogo)].includes("rivalba");
-  return recita({ fondale, peso: true, inerzia: true, terreno, ...regia, attori: (i) => regia.attori(i).map((a) => sta(a, regia.tagli[i.taglio.n].luogo ?? regia.luogo)), luce: luce ? (i) => luce(film(i), i) : film }, recitazione);
+  return recita({ fondale, peso: true, inerzia: true, terreno: true, ...regia, attori: (i) => regia.attori(i).map((a) => sta(a, regia.tagli[i.taglio.n].luogo ?? regia.luogo)), luce: luce ? (i) => luce(film(i), i) : film }, recitazione);
 }

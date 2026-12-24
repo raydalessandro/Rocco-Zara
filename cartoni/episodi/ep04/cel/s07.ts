@@ -53,7 +53,7 @@ export const regia = gira("s07", {
       const giu = rampa(t, forestiera.a - 2, forestiera.a - 0.8);
       const y1 = pelo(PIENA) + 4;
       return [
-        passa(2350, 250, 6, SOLA + 0.1, "cucciolo"),
+        passa(3010, 150, 6, SOLA - 0.6, "cucciolo"),
         { chi: "lontra", x: 3230 + 45 * (t - SOLA), y: y1, posa: { nuota: 1, seme: 1, yaw: 1, testaYaw: 0.9 } },
         { chi: "lontra", x: 4130 - 30 * (t - SOLA), y: y1, posa: { nuota: 1, seme: 3, yaw: -1, testaYaw: -0.9 } },
         { chi: "zara", x: X, y: y + 10, posa: { ...Z, testaYaw: lerp(0.2, 0.95, segue), testaPitch: 0.24 * giu, gy: 0.4 * giu, coda: 0.3 - 0.25 * giu, orecchie: [0.4 * giu, 0.35 * giu] } },
