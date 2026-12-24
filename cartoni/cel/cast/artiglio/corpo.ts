@@ -4,6 +4,7 @@ import type { Penna, Posto } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, type Terna, clamp, lerp, mix, palla, terna } from "../../motore/numeri";
 import { alaAperta } from "../cecca/ali";
+import { voltaOcchio } from "../lontra/attacchi";
 import type { PosaUccello } from "./posa";
 
 export interface Livrea {
@@ -188,7 +189,6 @@ export function uccello(pn: Penna, { x, y, s, t }: Posto, posa: PosaUccello, L: 
       if (L.mustacchi) for (const d of [-1, 1]) if (vede([d * 0.8, 0, 0.6]) > 0.05) tratto(c, [[d * 17, -2, 22], [d * 21, 10, 20], [d * 22, 24, 14]].map(pro), 9 * s, L.mustacchi, [0.9, 0.15]);
     } });
     if (guarda >= 0) becco();
-    if (guarda < -0.3) return;
     const lon = Math.sin(testaYaw) < 0 ? -1 : 1;
     for (const d of [lon, -lon]) {
       const a = 0.85;
@@ -203,7 +203,7 @@ export function uccello(pn: Penna, { x, y, s, t }: Posto, posa: PosaUccello, L: 
         i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]);
       }
       c.fill();
-      occhio(pn, H, p, [Math.cos(a) * r, 0, -d * Math.sin(a) * r], [0, r, 1], { chiuso, gx, gy, iride: L.iride, iride2: L.iride2, pup: posa.pup ?? L.pup, pelle: L.uncino > 0.5 ? L.contorno : L.testa, ink: L.ink, w: w * 0.9, irr: 0.97, felice, rabbia: rabbia + 0.45 * L.uncino - triste });
+      occhio(pn, H, p, [Math.cos(a) * r, 0, -d * Math.sin(a) * r], [0, r, 1], { chiuso: Math.max(chiuso, voltaOcchio(vede, d, a)), gx, gy, iride: L.iride, iride2: L.iride2, pup: posa.pup ?? L.pup, pelle: L.uncino > 0.5 ? L.contorno : L.testa, ink: L.ink, w: w * 0.9, irr: 0.97, felice, rabbia: rabbia + 0.45 * L.uncino - triste });
     }
   }
   pezzi.sort((p, q) => p.z - q.z).forEach((p) => p.fai());

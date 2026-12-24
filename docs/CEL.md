@@ -148,6 +148,28 @@ Lo fanno `attacca` ed `esce` in `cartoni/cel/cast/lontra/attacchi.ts` (esempi: l
 altro colore e niente spalle nella sagoma usa `spallaInVista` (esempio: `cast/orso/corpo.ts`). Un corpo nuovo si aggiunge a
 `cast/brenta/prova_attacchi.ts`, che mostra ognuno da quattro lati, e si guarda da vicino prima di consegnarlo.
 
+## Come si costruisce un personaggio
+
+Un personaggio non si giudica dalla sua posa più bella: si gira, cammina, si siede, dà le spalle. Quasi tutti i difetti trovati nel
+primo film stavano lì, dove nessuno aveva guardato.
+
+1. **Un corpo solo.** Tronco, spalle, anche e collo sono una sagoma unica, dello stesso colore; le macchie chiare le girano attorno.
+2. **Gli arti nascono dal corpo**, come sopra. Una zampa alzata si piega al gomito, si assottiglia verso il piede, e l'ombra corre
+   lungo l'arto: dritta e tutta larga uguale è un tubo.
+3. **Oltre il profilo** (`yaw` in radianti: 0 di fronte, ±1.57 di profilo, 3.14 di spalle) il muso non si spegne: naso, bocca e becco si
+   disegnano prima della testa, così spuntano da dietro la guancia, e l'occhio si chiude piano con `voltaOcchio`.
+4. **Di spalle** la testa sta dietro il corpo solo se il corpo la copre davvero (`oltreIlDorso`), e la coda nasce dal dorso (`coda`).
+   Niente tondi chiari su orecchie scure e niente righe orizzontali sulla nuca: sembrano occhi e bocca, un secondo muso.
+5. **Una riga in `cartoni/cel/schede/index.ts`**, con le pose che le scene usano davvero. Senza, il test è rosso.
+6. **Si guarda**: `cartone:cel -- --prova cartoni/cel/schede/prova.ts` dà ogni posa dagli otto lati, `schede/moto.ts` lo stesso
+   personaggio che si gira su sé stesso e cammina. Certi difetti si vedono solo in moto: un pezzo che sparisce di colpo, una zampa che scatta.
+7. **Si firma**: `VISTI=nome npx vitest run test/cartoni.schede.test.ts`. Il test controlla da solo che ogni posa si disegni e che le zampe
+   tocchino terra; il resto lo vede solo chi guarda. Un disegno cambiato, anche da un file comune, fa cadere la firma: si riguarda e si
+   rifirma. Rocco e Zara hanno i loro fogli e non chiedono la firma.
+
+Gli strumenti dei punti 2-4 sono in `cartoni/cel/cast/lontra/attacchi.ts`. In scena, chi si guarda a lungo tiene `testaYaw` entro 1.6: oltre,
+l'occhio è già nascosto ed è giusto così.
+
 ## Chi dipinge un luogo
 
 - Uno strato si dipinge una volta (`dipingi(luce, cielo)`); quello che si muove su di lui sta in `strato.vivo`, alla sua
@@ -166,8 +188,9 @@ altro colore e niente spalle nella sagoma usa `spallaInVista` (esempio: `cast/or
    un disegno all'altro e quali zampe scivolano oltre 40 px. Uno scatto voluto si dichiara nella regia,
    `voluti: [{ da: 9.2, a: 9.5, perche: "il crac del ramo" }]`: resta scritto, ma si sa che è giusto. Vede il corpo di chi ha
    `cast/<id>/punti.ts` (Rocco e Zara); degli altri vede solo se si spostano di colpo. Non vede le figure che si toccano.
-3. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
-4. `npm run check`.
+3. Se hai toccato un pupazzo: il suo foglio, e la firma (`test/cartoni.schede.test.ts`, «Come si costruisce un personaggio»).
+4. Il foglio della scena o la prova del pupazzo, **guardati davvero**, e un ritaglio in movimento.
+5. `npm run check`.
 
 ## Trappole
 

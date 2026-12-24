@@ -2,8 +2,8 @@
 
 import type { Penna, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, occhio, pezzo, tratto } from "../../motore/inchiostro";
-import { type P, TAU, curva, lerp, palla, terna } from "../../motore/numeri";
-import { attacca, esce } from "../lontra/attacchi";
+import { type P, TAU, clamp, curva, curva3, lerp, palla, terna } from "../../motore/numeri";
+import { attacca, coda as codaDi, esce, oltreIlDorso, voltaOcchio } from "../lontra/attacchi";
 import { Tubo } from "../zara/pelle";
 import type { PosaMarmotta } from "./posa";
 
@@ -29,17 +29,19 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
   const V = { pro: B.pro, verso, s };
   const pezzi: { z: number; fai: () => void }[] = [];
 
-  // coda folta, punta scura
-  pezzi.push({
-    z: verso([0, 0, -80]),
-    fai: () => {
-      const onda = Math.sin(t * 2.2) * 4 + f * 16;
-      const Q = curva([[0, -18, groppa[2] - 34], [6, -12 - onda * 0.3, groppa[2] - 62], [12, -14 - onda, groppa[2] - 96]].map((p) => B.pro(p)), 6);
-      const F = new Forma().catena(Q.map((q, i) => [q[0], q[1], lerp(12, 15, Math.sin((i / (Q.length - 1)) * Math.PI)) * s * (i === Q.length - 1 ? 0.6 : 1)]));
-      for (const i of [5, 8, 11]) F.gusci([[Q[i][0], Q[i][1], 10 * s], [Q[i][0] + (Q[i][0] - Q[i - 3][0]) * 0.9, Q[i][1] + 17 * s, 1.4 * s]]);
-      pezzo(pn, F, { base: MM.pelo, w, ink: MM.ink, luce: [4 * s, -5 * s], deco: (c) => { c.fillStyle = MM.scuro; c.fill(new Forma().catena(Q.slice(-5).map((q) => [q[0], q[1], 26 * s])).p); } });
+  // coda folta, punta scura: nasce dalla groppa
+  const onda = Math.sin(t * 2.2) * 4 + f * 16;
+  const Q = curva3([[0, -20, groppa[2] - 26], [2, -16, groppa[2] - 46], [6, -13 - onda * 0.3, groppa[2] - 66], [12, -14 - onda, groppa[2] - 96]], 6);
+  const C = Q.map((q, i) => [...q, lerp(13, 15, Math.sin((i / (Q.length - 1)) * Math.PI)) * lerp(1, 0.6, clamp((i / (Q.length - 1) - 0.8) * 5))]);
+  const laCoda = codaDi(pn, V, massa, C, {
+    base: MM.pelo, w, ink: MM.ink, luce: [4 * s, -5 * s],
+    deco: (c) => {
+      c.fillStyle = MM.scuro;
+      c.fill(new Forma().catena(C.slice(-6).map((q) => b(q, 26))).p);
     },
   });
+  pezzi.push({ z: Math.min(-1, verso([0, 0, -80])), fai: laCoda.sotto });
+  if (verso([0, 0, -80]) > 0) pezzi.push({ z: 60, fai: laCoda.sopra });
   // zampe dietro
   const dita = (c: CanvasRenderingContext2D, p: P, n = 3) => {
     for (let i = 0; i < n; i++) {
@@ -61,9 +63,7 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
       },
     });
   // tronco
-  pezzi.push({
-    z: 0,
-    fai: () => {
+  const tronco = (su = pn) => {
       const F = new Forma().gusci([b(groppa), b(vita)]).gusci([b(vita), b(petto)]).gusci([b(spalle[0])]).gusci([b(spalle[1])]);
       // i ciuffi sui fianchi
       for (const d of [-1, 1])
@@ -72,7 +72,7 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
           const q = B.pro([p[0], p[1], p[2]]);
           F.gusci([[q[0] + d * (p[3] - 9) * s, q[1], 9 * s], [q[0] + d * (p[3] + 5) * s, q[1] + 15 * s, 1.4 * s]]);
         }
-      pezzo(pn, F, {
+      pezzo(su, F, {
         base: MM.pelo,
         w,
         ink: MM.ink,
@@ -92,8 +92,8 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
           }
         },
       });
-    },
-  });
+  };
+  pezzi.push({ z: 0, fai: () => tronco() });
   // zampe davanti: a terra, o raccolte sul petto
   for (const [i, d] of [-1, 1].entries()) {
     const sp = spalle[i];
@@ -122,9 +122,12 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
   const no = B.pro([petto[0], petto[1] - lerp(24, 36, k) - f * 3, petto[2] + lerp(34, 10, k)]);
   const H = terna([no[0], no[1], no[2]], { yaw: testaYaw, pitch: testaPitch - f * 0.3, roll: testaRoll, s: s * 1.14 });
   const h = (px: number, py: number, pz: number, r: number) => palla(H, [px, py, pz], r);
-  const via = H.gira([0, 0, 1])[2] < -0.1;
+  const via = H.gira([0, 0, 1])[2] < -0.05;
+  const diSpalle = via && k < 0.5 && Math.cos(yaw) < 0;
+  let sagomaTesta: Forma | null = null;
+  if (diSpalle) pezzi.push({ z: 0.2, fai: () => oltreIlDorso(pn, sagomaTesta, tronco) });
   pezzi.push({
-    z: via ? Math.min(-1, no[2] / s) : 90,
+    z: diSpalle ? 0.1 : via && k < 0.5 ? -1 : 90,
     fai: () => {
       const orecchio = (d: number, giu: number) => {
         const F = new Forma().gusci([h(d * 26, -20 + giu * 6, -8, 11), h(d * 30, -26 + giu * 13, -10, 9)]);
@@ -134,6 +137,24 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
       const F = new Forma().gusci([h(0, -4, 0, 33), h(-15, 10, 4, 25), h(15, 10, 4, 25), h(0, 11, 30, 15.5)]);
       if (f > 0.05 || bocca > 0.05) F.gusci([h(0, 18 + Math.max(f, bocca) * 11, 22, 13), h(0, 14, 8, 24)]);
       for (const d of [-1, 1]) for (const [py, l] of [[14, 10], [25, 9]]) F.gusci([h(d * 30, py, 0, 8), h(d * (37 + l * 0.4), py + l, -4, 1.4)]);
+      sagomaTesta = F;
+      // oltre il profilo il naso e i denti spuntano da dietro il muso: prima loro, poi la testa
+      const musetto = () => {
+        // la bocca: il fischio è un tondo coi due denti
+        const ap = Math.max(f, bocca);
+        if (ap > 0.05) {
+          const M = new Forma().poli(curva([[-8, 21, 38], [0, 19, 41], [8, 21, 38], [9, 22 + ap * 9, 36], [0, 23 + ap * 15, 36], [-9, 22 + ap * 9, 36]].map((p) => H.pro(p)), 6, true));
+          pezzo(pn, M, { base: MM.bocca, w: w * 0.7, ink: MM.ink, forza: 0 });
+        } else {
+          tratto(c, [[-11, 21 - sorriso * 4, 35], [-5, 23, 39], [0, 20, 41], [5, 23, 39], [11, 21 - sorriso * 4, 35]].map((p) => H.pro(p)), w * 1.3, MM.ink, [0.1, 0.1]);
+        }
+        const D = [[-5, 20, 41], [5, 20, 41], [4.4, 28, 40.5], [-4.4, 28, 40.5]].map((p) => H.pro(p));
+        pezzo(pn, new Forma().poli(D), { base: MM.denti, w: w * 0.6, ink: MM.ink, forza: 0 });
+        tratto(c, [H.pro([0, 20, 41.5]), H.pro([0, 28, 41])], w * 0.8, MM.ink, [0.8, 0.8]);
+        const N = new Forma().poli(curva([[-8, 5, 40], [0, 3, 43], [8, 5, 40], [4, 12, 43], [0, 14, 43], [-4, 12, 43]].map((p) => H.pro(p)), 5, true));
+        pezzo(pn, N, { base: MM.naso, w: w * 0.7, ink: MM.ink, forza: 0, deco: (c) => { const q = H.pro([2, 6, 43]); c.fillStyle = "rgba(255,240,225,.7)"; c.beginPath(); c.ellipse(q[0], q[1], 2.6 * s, 1.4 * s, 0, 0, TAU); c.fill(); } });
+      };
+      if (via) musetto();
       pezzo(pn, F, {
         base: MM.pelo,
         w,
@@ -149,29 +170,16 @@ function marmotta(pn: Penna, { x, y, s, t }: Posto, posa: PosaMarmotta): void {
           // la calotta scura fino al naso, il muso chiaro
           c.fillStyle = MM.scuro;
           c.fill(new Forma().catena([h(0, -17, -10, 29), h(0, -15, 10, 22), h(0, -4, 32, 9)]).p);
-          if (via) return;
+          if (H.gira([0, 0, 1])[2] < -0.45) return;
           macchia([[-9, 0, 38], [9, 0, 38], [20, 14, 30], [17, 32, 20], [0, 38, 20], [-17, 32, 20], [-20, 14, 30]], MM.muso);
         },
       });
-      if (via) return;
       for (const d of testaYaw < 0 ? [-1, 1] : [1, -1]) {
         const T = 0.56;
         const R = 10.5 * (1 + sorpresa * 0.15);
-        occhio(pn, H, [d * 20, -6, 27], [Math.cos(T) * R, 0, -d * Math.sin(T) * R], [0, R * 1.12, 1], { chiuso: Math.max(chiuso, f * 0.45), gx, gy, iride: "#a06c3a", iride2: "#4a2d1b", pup, pelle: MM.scuro, w: w * 0.95, sotto: f * 0.5, irr: 0.9 });
+        occhio(pn, H, [d * 20, -6, 27], [Math.cos(T) * R, 0, -d * Math.sin(T) * R], [0, R * 1.12, 1], { chiuso: Math.max(chiuso, f * 0.45, voltaOcchio((n) => H.gira(n)[2], d, T)), gx, gy, iride: "#a06c3a", iride2: "#4a2d1b", pup, pelle: MM.scuro, w: w * 0.95, sotto: f * 0.5, irr: 0.9 });
       }
-      // la bocca: il fischio è un tondo coi due denti
-      const ap = Math.max(f, bocca);
-      if (ap > 0.05) {
-        const M = new Forma().poli(curva([[-8, 21, 38], [0, 19, 41], [8, 21, 38], [9, 22 + ap * 9, 36], [0, 23 + ap * 15, 36], [-9, 22 + ap * 9, 36]].map((p) => H.pro(p)), 6, true));
-        pezzo(pn, M, { base: MM.bocca, w: w * 0.7, ink: MM.ink, forza: 0 });
-      } else {
-        tratto(c, [[-11, 21 - sorriso * 4, 35], [-5, 23, 39], [0, 20, 41], [5, 23, 39], [11, 21 - sorriso * 4, 35]].map((p) => H.pro(p)), w * 1.3, MM.ink, [0.1, 0.1]);
-      }
-      const D = [[-5, 20, 41], [5, 20, 41], [4.4, 28, 40.5], [-4.4, 28, 40.5]].map((p) => H.pro(p));
-      pezzo(pn, new Forma().poli(D), { base: MM.denti, w: w * 0.6, ink: MM.ink, forza: 0 });
-      tratto(c, [H.pro([0, 20, 41.5]), H.pro([0, 28, 41])], w * 0.8, MM.ink, [0.8, 0.8]);
-      const N = new Forma().poli(curva([[-8, 5, 40], [0, 3, 43], [8, 5, 40], [4, 12, 43], [0, 14, 43], [-4, 12, 43]].map((p) => H.pro(p)), 5, true));
-      pezzo(pn, N, { base: MM.naso, w: w * 0.7, ink: MM.ink, forza: 0, deco: (c) => { const q = H.pro([2, 6, 43]); c.fillStyle = "rgba(255,240,225,.7)"; c.beginPath(); c.ellipse(q[0], q[1], 2.6 * s, 1.4 * s, 0, 0, TAU); c.fill(); } });
+      if (!via) musetto();
       for (const d of [-1, 1]) {
         if (H.gira([d * 0.6, 0, 0.8])[2] < 0) continue;
         for (const [py, e] of [[12, 6], [15, 15], [18, 24]]) tratto(c, [H.pro([d * 13, py, 37]), H.pro([d * 28, (py + e) / 2, 34]), H.pro([d * 45, e + 3, 24])], w * 0.6, "rgba(56,38,29,.75)", [0.8, 0]);

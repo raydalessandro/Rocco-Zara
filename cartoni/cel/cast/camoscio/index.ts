@@ -6,6 +6,7 @@ import type { Penna, PosaBase, Posto, Pupazzo } from "../../motore/contratti";
 import { Forma, type Pezzo, occhio, pezzo, tratto } from "../../motore/inchiostro";
 import { type P, lerp, liscio, mix, palla, terna } from "../../motore/numeri";
 import { dueOssa } from "../lince/cranio";
+import { coda, oltreIlDorso, voltaOcchio } from "../lontra/attacchi";
 import { Tubo, pezzoNascente, sfera, vista, zona } from "../zara/pelle";
 
 export interface PosaCamoscio extends PosaBase {
@@ -85,16 +86,19 @@ function camoscio(pn: Penna, { x, y, s, t }: Posto, posa: PosaCamoscio): void {
       if (!lontana) pezzi.push({ z: 60 + (dav ? 1 : 0), fai: fai(true) });
     }
   // ---- la coda, corta e scura
-  pezzi.push({ z: Math.cos(yaw) > 0 ? -60 : 40, fai: () => pezzo(pn, new Forma().arto([[0, -156, -104, 9], [0, -142, -118, 8], [0, -126, -122, 4]].map((p) => sfera(V, R(p)))), { ...base, base: K.nero, forza: 0.4 }) });
+  const laCoda = coda(pn, V, CORPO.C, new Tubo([[0, -156, -104, 9], [0, -142, -118, 8], [0, -126, -122, 4]].map(R), [0, -1, 0]).C, { ...base, base: K.nero, forza: 0.4 });
+  pezzi.push({ z: -60, fai: laCoda.sotto });
+  if (Math.cos(yaw) <= 0) pezzi.push({ z: 40, fai: laCoda.sopra });
   // ---- il tronco e il collo
-  pezzi.push({ z: 0, fai: () => pezzo(pn, CORPO.sagoma(V), { ...base, deco: (c) => {
+  const tronco = (fino = 1, su = pn) => pezzo(su, CORPO.sagoma(V, new Forma(), 0, fino), { ...base, deco: (c) => {
     zona(V, CORPO, 0.12, 0.6, () => 2.35, () => Math.PI * 2 - 2.35, 18, 8).colora(c, K.ventre);
     zona(V, CORPO, 0.78, 1, () => 2.3, () => Math.PI * 2 - 2.3, 10, 8).colora(c, K.faccia);
     zona(V, CORPO, 0, 1, () => -0.2, () => 0.2, 24, 3).colora(c, K.scuro);
     // qualche pennellata di pelo
     for (const [u, a] of [[0.2, 0.9], [0.32, 1.5], [0.45, 0.8], [0.55, 1.4], [0.68, 0.9]])
       for (const d of [-1, 1]) if (V.verso(CORPO.fuori(u, a * d)) > 0.15) tratto(c, [V.pro(CORPO.pelle(u, a * d)), V.pro(CORPO.pelle(u - 0.05, a * d * 1.06))], w, "rgba(60,44,32,.5)", [0.1, 0.1]);
-  } }) });
+  } });
+  pezzi.push({ z: 0, fai: () => tronco() });
 
   // ---- la testa
   const N = V.pro(T[6]);
@@ -119,10 +123,21 @@ function camoscio(pn: Penna, { x, y, s, t }: Posto, posa: PosaCamoscio): void {
     tratto(c, Q, (u) => lerp(11, 4, u) * s, "#3a2f28", [0.9, 0.3]);
     tratto(c, Q.slice(0, 4).map((q) => [q[0] + 1.6 * s, q[1]]), 2 * s, "rgba(214,190,160,.5)", [0.4, 0.2]);
   };
-  pezzi.push({ z: vede([0, 0, 1]) < -0.2 ? -90 : 90, fai: () => {
+  const guarda = vede([0, 0, 1]);
+  const diSpalle = guarda < 0 && Math.cos(yaw) < -0.2;
+  let sagomaTesta: Forma | null = null;
+  const testa = (soloCranio: boolean) => {
     for (const d of [lon, -lon]) if (vede([d, 0, -0.3]) < 0.1) orecchio(d);
     corno(lon);
-    pezzo(pn, new Forma().gusci([h(0, -4, -6, 28), h(0, 4, 22, 21), h(0, 13, 48, 14)]).gusci([h(0, 13, 48, 14), h(0, 15, 58, 11.5)]), { ...base, base: K.faccia, luce: [5 * s, -6 * s], deco: (c) => {
+    sagomaTesta = soloCranio ? new Forma().gusci([h(0, -4, -6, 28), h(0, 0, 4, 25)]) : new Forma().gusci([h(0, -4, -6, 28), h(0, 4, 22, 21), h(0, 13, 48, 14)]).gusci([h(0, 13, 48, 14), h(0, 15, 58, 11.5)]);
+    // oltre il profilo il naso spunta da dietro il muso: prima lui, poi la testa
+    const musetto = () => {
+      pezzo(pn, new Forma().gusci([h(-5, 9, 66, 5), h(5, 9, 66, 5), h(0, 14, 67, 4)]), { base: K.nero, w: w * 0.6, ink: K.ink, forza: 0 });
+      for (const d of Math.abs(Math.sin(testaYaw)) > 0.85 ? [-lon] : [-1, 1]) tratto(c, [[0, 19, 67], [d * 8, 23, 60], [d * 14, 21, 45]].map(pro), w * 1.1, K.ink, [0.7, 0.1]);
+    };
+    if (guarda < -0.05 && !soloCranio) musetto();
+    pezzo(pn, sagomaTesta, { ...base, base: soloCranio ? K.pelo : K.faccia, luce: [5 * s, -6 * s], deco: (c) => {
+      if (soloCranio) return;
       // la nuca bruna, e la fascia nera dalle corna al muso
       c.fillStyle = K.pelo;
       c.fill(new Forma().gusci([h(0, -20, -22, 25), h(0, -4, -30, 25)]).p);
@@ -130,14 +145,18 @@ function camoscio(pn: Penna, { x, y, s, t }: Posto, posa: PosaCamoscio): void {
     } });
     corno(-lon);
     for (const d of [lon, -lon]) if (vede([d, 0, -0.3]) >= 0.1) orecchio(d);
-    if (vede([0, 0, 1]) < -0.1) return;
-    pezzo(pn, new Forma().gusci([h(-5, 9, 66, 5), h(5, 9, 66, 5), h(0, 14, 67, 4)]), { base: K.nero, w: w * 0.6, ink: K.ink, forza: 0 });
-    for (const d of Math.abs(Math.sin(testaYaw)) > 0.85 ? [-lon] : [-1, 1]) tratto(c, [[0, 19, 67], [d * 8, 23, 60], [d * 14, 21, 45]].map(pro), w * 1.1, K.ink, [0.7, 0.1]);
+    if (soloCranio) return;
+    if (guarda >= -0.05) musetto();
     for (const d of [lon, -lon]) {
       const a = 0.95;
-      occhio(pn, H, [d * 21, -9, 16], [Math.cos(a) * 11, 0, -d * Math.sin(a) * 11], [0, 10.5, 1], { chiuso, gx, gy, iride: K.iride, iride2: K.iride2, pup: 0.55, pelle: K.nero, ink: K.ink, w: w * 0.9, irr: 0.96 });
+      occhio(pn, H, [d * 21, -9, 16], [Math.cos(a) * 11, 0, -d * Math.sin(a) * 11], [0, 10.5, 1], { chiuso: Math.max(chiuso, voltaOcchio(vede, d, a)), gx, gy, iride: K.iride, iride2: K.iride2, pup: 0.55, pelle: K.nero, ink: K.ink, w: w * 0.9, irr: 0.96 });
     }
-  } });
+  };
+  // proprio di spalle il muso è di là dal collo: prima tutta la testa, poi sopra solo il cranio
+  const dritto = diSpalle && guarda < -0.9;
+  if (dritto) pezzi.push({ z: -90, fai: () => testa(false) });
+  pezzi.push({ z: diSpalle ? 0.4 : guarda < -0.2 ? -90 : 90, fai: () => testa(dritto) });
+  if (diSpalle) pezzi.push({ z: 0.5, fai: () => oltreIlDorso(pn, sagomaTesta, (su) => tronco(0.62, su)) });
   pezzi.sort((a, b) => a.z - b.z).forEach((p) => p.fai());
 }
 export const pupazzo: Pupazzo<PosaCamoscio> = { id: "camoscio", scala: 1.5, disegna: camoscio };
