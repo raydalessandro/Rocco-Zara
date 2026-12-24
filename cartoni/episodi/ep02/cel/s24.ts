@@ -24,6 +24,7 @@ export const regia: Regia = recita(
     luogo: "vespro_approdo",
     fondale: fondaleFilm("ep02", "s24"),
     peso: true,
+    terreno: true,
     inerzia: true,
     cielo: 1,
     tagli: [{ fino: 2.2, primoPiano: false }, { fino: 4.1, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],

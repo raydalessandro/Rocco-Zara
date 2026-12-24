@@ -75,5 +75,7 @@ La mappa del film (`docs/COLORI_FILM.md`) con tre cose dell'episodio, scritte in
 | dal critico: Rocco che dorme senza la nuvoletta del fiato | s05, s06, s07 |
 | dal critico: nessuna lince dietro il muso di Zara | s04 |
 | dal critico: Zara sul molo vista dal lago, e il muso che sfuma nel suo riflesso allo stesso posto | s11 (prima era il molo dall'alto) |
+| le zampe posate sul terreno (`terreno`) | s02, s04, s12, s24 |
+| la vita dietro (`popola`), senza il fumo nelle tre scene della notte: accanto al muso di Rocco pareva il suo fiato | s04, s05, s06, s07, s11 |
 
 In barca Brénta, Zara e Rocco hanno `appoggia: false`: il pelo dell'acqua è vicino alla loro `y`, e il motore li crederebbe a terra.

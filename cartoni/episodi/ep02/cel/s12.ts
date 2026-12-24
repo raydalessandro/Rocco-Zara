@@ -98,6 +98,7 @@ export const regia: Regia = recita(
     luogo: "vespro_molo",
     fondale: fondaleFilm("ep02", "s12"),
     peso: true,
+    terreno: true,
     inerzia: true,
     cielo: 2,
     tagli: [

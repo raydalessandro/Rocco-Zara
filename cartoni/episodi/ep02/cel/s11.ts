@@ -5,6 +5,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, ondeggia, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { att, frase, luceLago, ombraDi, zaraSta } from "./vespro";
 
@@ -15,7 +16,7 @@ const MUSO = { x: X, y: 1290 };
 /** La foglia tocca l'acqua dopo «le facce di tutti». */
 const TOCCA = 10.6;
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_specchio",
     fondale: fondaleFilm("ep02", "s11"),
@@ -75,4 +76,4 @@ export const regia: Regia = recita(
       { chi: "zara", gesto: "malinconia", su: "una volta sola", dopo: 0.4 },
     ],
   },
-);
+), { quanto: 0.3 });

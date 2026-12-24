@@ -22,6 +22,7 @@ export const regia: Regia = recita({
   luogo: "vespro",
   fondale: fondaleFilm("ep02", "s02"),
   peso: true,
+  terreno: true,
   inerzia: true,
   cielo: 2,
   tagli: [{ fino: 99, primoPiano: false }],
