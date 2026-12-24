@@ -3,6 +3,7 @@ import { MASSI, PIANO } from "../../../cel/luoghi/rivalba";
 import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { alPasso, lince, soloSotto, va } from "./comune";
 
@@ -10,7 +11,7 @@ function attori(i: Istante): Attore[] {
   const m = va(i.t, -1, 9, 900);
   return [lince(i, 8, MASSI[0].x + 10, MASSI[0].y, { yaw: -0.6, testaYaw: -0.75, piccola: 1 }, { scala: 0.62 }), lince(i, 5, 300 + m.d, PIANO, alPasso(m, 1.1)), lince(i, 11, MASSI[1].x + 30, MASSI[1].y, { yaw: 0.7, testaYaw: 0.9 })];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "rivalba",
     fondale: fondaleFilm("ep03", "s01b"),
@@ -24,4 +25,4 @@ export const regia: Regia = recita(
     meteo: () => ({ vento: 0.25, nebbia: 0.3, luccichii: 0.4 }),
     attori,
   },
-);
+));

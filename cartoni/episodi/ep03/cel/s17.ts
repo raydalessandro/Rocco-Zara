@@ -3,6 +3,7 @@ import type { Attore, Istante, Regia } from "../../../cel/motore/contratti";
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { cervara } from "./comune";
 
@@ -13,7 +14,7 @@ import { cervara } from "./comune";
 export const SPALLE = { y: 1490, zara: 2010, lei: 2400 };
 export const FACCIA = { y: 1232, zara: 2440, lei: 2060 };
 const attori = (i: Istante): Attore[] => [cervara(i, SPALLE.lei, SPALLE.y, { yaw: 2.85, testaYaw: 2.75, male: 1, testaPitch: 0.15, ciuffi: [1, 0] })];
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "coppelle",
     fondale: fondaleFilm("ep03", "s17"),
@@ -32,4 +33,4 @@ export const regia: Regia = recita(
     meteo: () => ({ vento: 0.1, nebbia: 0.2 }),
     attori,
   },
-);
+), { quanto: 0.5 });

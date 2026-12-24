@@ -9,6 +9,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { clamp, lerp, rampa, scatto } from "../../../cel/motore/numeri";
 import { tra } from "../../../cel/prove/pose";
+import { popola } from "../../../cel/vita";
 import { CIELO, MONDO, NELL_OMBRA, RAMO, TERRA, X_ROCCO, X_ZARA, ombraZara, ombreDeiDue, quando, rocco, roccoSta, zara, zaraSta } from "./incontro";
 import { luceDi, rigira } from "./rigiro";
 
@@ -124,7 +125,7 @@ const Q = [
   quadro("quiete", [Z, R], { testa: 0.33 }),
 ];
 
-export const regia: Regia = rigira({
+export const regia: Regia = popola(rigira({
   luogo: "soglia",
   cielo: CIELO,
   mondoDa: MONDO + 28,
@@ -152,4 +153,4 @@ export const regia: Regia = rigira({
   { chi: "rocco", gesto: "capisce", su: "Sono giovane", dopo: 0.6, forza: 0.5 },
   { chi: "rocco", gesto: "esita", su: "e girò", dopo: 1 },
   { chi: "zara", gesto: "tenerezza", su: "Zara.", dopo: 0.6 },
-]);
+]));

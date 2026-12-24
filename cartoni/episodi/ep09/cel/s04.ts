@@ -4,6 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { FALCATA_MERCANTE } from "../../../cel/cast/mercante";
 import { cammina } from "../../../cel/cast/rocco/moto";
+import { popola } from "../../../cel/vita";
 import { EP09 } from "../copione";
 import { alPasso, bestia, gira, rocco, tempi, va, zara, zoccoli } from "./comune";
 
@@ -36,7 +37,7 @@ function attori(i: Istante): Attore[] {
     zara(i, POSTI.zara - 940 + z.d, Y + 20, { ...(z.vivo > 0 ? alPasso(z, 1.2) : { inPiedi: 1, yaw: 1.2, testaYaw: 0.9, ampiezza: 0 }), testaPitch: -0.12, gx: 0.4, gy: -0.3, orecchie: [0.2, 0.2], sorriso: -0.1 }),
   ];
 }
-export const regia: Regia = gira(T, {
+export const regia: Regia = popola(gira(T, {
   luogo: "aperto_crocevia",
   mondoDa: 95,
   tagli: [{ fino: T.a(0) + 0.15 }, { fino: T.a(1) + 0.15, fuoco: "figure", primoPiano: false }, { fino: T.su(2, "Con me") - 0.15, primoPiano: false }, { fino: T.su(2, "Buon prezzo") - 0.1, fuoco: "figure", primoPiano: false }, { fino: 99, primoPiano: false }],
@@ -48,4 +49,4 @@ export const regia: Regia = gira(T, {
     { da: [2180, 950, 0.82], a: [2160, 950, 0.86], morbida: true },
   ]), i.mondo),
   attori,
-}, { gesti: [{ chi: "zara", gesto: "allerta", su: "Due sagome", dopo: 0.7 }, { chi: "rocco", gesto: "imbarazzo", su: "non sagome", dopo: 0.5, forza: 0.8 }] });
+}, { gesti: [{ chi: "zara", gesto: "allerta", su: "Due sagome", dopo: 0.7 }, { chi: "rocco", gesto: "imbarazzo", su: "non sagome", dopo: 0.5, forza: 0.8 }] }), { quanto: 0.6 });

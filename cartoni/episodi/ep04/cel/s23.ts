@@ -48,7 +48,7 @@ export const regia = gira("s23", {
       pena: 0.5 * (1 - libero),
       bocca: i.bocca("rocco"),
     };
-    const rocco: Attore = { chi: "rocco", x: VARCO.x + 90, y: nellAcqua(pelo(PIENA), posa), posa };
+    const rocco: Attore = { chi: "rocco", x: VARCO.x + 90, y: nellAcqua(pelo(PIENA), posa), appoggia: false, posa };
     if (i.taglio.n === 1) return [rocco];
     const gioia = rampa(t, FUORI + 4.4, FUORI + 5.6);
     return [rocco, { chi: "zara", x: XZ, y: argine(XZ), posa: { ...zaraFerma(i, 1, [2.2, FUORI + 2.4]), testaPitch: -0.08, inPiedi: 1, coda: 0.3 + 0.3 * gioia, sorriso: 0.15 + 0.6 * gioia, orecchie: [-0.12, -0.12] } }];

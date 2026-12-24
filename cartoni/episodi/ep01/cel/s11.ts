@@ -5,6 +5,7 @@ import type { PosaZara } from "../../../cel/cast/zara/posa";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { dopoAttesa } from "../attese";
 import { CIELO, MONDO, TERRA, X_ZARA, ciglia, ombraZara, quando, rocco, zara } from "./incontro";
 import { luceDi, rigira } from "./rigiro";
@@ -57,7 +58,7 @@ function lei(i: Istante): { x: number; posa: PosaZara } {
   };
 }
 
-export const regia: Regia = rigira(dopoAttesa("s11", {
+export const regia: Regia = popola(rigira(dopoAttesa("s11", {
   luogo: "soglia",
   cielo: CIELO,
   mondoDa: MONDO - 10,
@@ -86,4 +87,4 @@ export const regia: Regia = rigira(dopoAttesa("s11", {
   },
 }), [
   { chi: "zara", gesto: "fierezza", su: "non le ascoltò", dopo: 0.5 },
-]);
+]));

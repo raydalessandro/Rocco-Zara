@@ -21,9 +21,11 @@ export interface DatiCanne {
   fronte?: number;
   /** da che parte va: 1 verso destra, −1 verso sinistra */
   verso?: number;
+  /** stanno nell'acqua: ognuna col suo riflesso e un cerchio al piede, così non sembrano sospese */
+  acqua?: boolean;
 }
 
-function canne(pn: Penna, { da, a, y, quante, seme, alte = 420, fronte, verso = 1 }: DatiCanne, f: Fotogramma): void {
+function canne(pn: Penna, { da, a, y, quante, seme, alte = 420, fronte, verso = 1, acqua = false }: DatiCanne, f: Fotogramma): void {
   const { c } = pn;
   const r = dado(seme);
   const t = f.mondo - f.t + f.q;
@@ -73,6 +75,31 @@ function canne(pn: Penna, { da, a, y, quante, seme, alte = 420, fronte, verso = 
       },
     });
     foglia(0.5, n.p < 0.5 ? -1 : 1, n.h * 0.36);
+    if (acqua && !rotta) {
+      // sotto il pelo dell'acqua resta il riflesso, che trema e si perde; il piede lo chiude un cerchio
+      c.save();
+      c.lineCap = "round";
+      for (let k = 0; k < 7; k++) {
+        const v = (k + 0.5) / 7;
+        c.globalAlpha = 0.7 * (1 - v) ** 1.3;
+        c.strokeStyle = mix(verde, "#3a4630", 0.55);
+        c.lineWidth = 10 - 3 * v;
+        const x = n.x - Math.sin(an * 0.25) * 90 * v + Math.sin(t * 1.9 + n.f + k * 1.3) * (1 + 4 * v);
+        c.beginPath();
+        c.moveTo(x, n.y + 8 + v * 92 - 5);
+        c.lineTo(x, n.y + 8 + v * 92 + 3);
+        c.stroke();
+      }
+      for (const [col, a, dy] of [["#2e3a34", 0.4, 2], ["#fff3d6", 0.5, 0]] as const) {
+        c.globalAlpha = a;
+        c.strokeStyle = col;
+        c.lineWidth = 2;
+        c.beginPath();
+        c.ellipse(n.x, n.y + 7 + dy, 15 + 3 * Math.sin(t * 1.1 + n.f), 4, 0, 0, Math.PI * 2);
+        c.stroke();
+      }
+      c.restore();
+    }
     // il pennacchio
     const P0 = lungo(0.93);
     const P1 = lungo(1);

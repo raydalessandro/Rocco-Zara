@@ -184,31 +184,39 @@ function conca(pn: Penna, x: number, y: number, r: number, acqua: number, t: num
   c.fillStyle = "rgba(74,60,62,.62)";
   c.fill(om, "evenodd");
   if (acqua > 0) {
-    // piena: tonda, precisa, chiara di cielo — una piccola luna per ogni segno
-    const k = 0.62 + 0.26 * acqua;
+    // piena: acqua trasparente. Sotto si vede ancora il fondo, più scuro; sopra c'è il cielo, chiaro da una parte sola
+    const k = 0.66 + 0.26 * acqua;
     c.globalAlpha = clamp(acqua * 1.6);
     const pelo = el(0, 3, k);
-    c.fillStyle = "#5f6f7e";
-    c.fill(el(0, 4.5, k + 0.045));
-    c.fillStyle = "#dbe6ea";
+    // la riga bagnata dove l'acqua tocca la pietra
+    c.fillStyle = "#4f493f";
+    c.fill(el(0, 4, k + 0.05));
+    c.fillStyle = "#6f6d63";
     c.fill(pelo);
     c.save();
     c.clip(pelo);
-    // l'orlo di pietra ci si specchia dentro: è questo che la fa liquida e non un sasso bianco
+    c.fillStyle = "rgba(48,54,58,.55)";
+    c.fill(el(L * r * 0.12, -ry * 0.1, k * 0.72));
+    const tr = Math.sin(t * 1.5 + n * 1.9);
+    // il cielo ci si specchia piatto, con un taglio netto: è questo che la fa acqua e non una biglia
+    c.fillStyle = "rgba(150,172,184,.5)";
+    c.fill(pelo);
+    const cielo = new Path2D();
+    cielo.ellipse(x - L * r * 0.3, y + ry * 0.36 + tr * 1.2, r * k * 0.98, ry * k * 0.8, -L * 0.25, 0, TAU);
+    c.fillStyle = "rgba(200,217,224,.68)";
+    c.fill(cielo);
+    // l'orlo di pietra si specchia dentro, e trema appena
     const riflesso = new Path2D();
     riflesso.rect(x - 2 * r, y - 2 * r, 4 * r, 4 * r);
-    riflesso.addPath(el(-L * r * 0.1, ry * 0.3 + Math.sin(t * 1.1 + n) * 1.5, k * 0.98));
-    c.fillStyle = "#8ea3b0";
+    riflesso.addPath(el(-L * r * 0.16, ry * 0.34 + tr * 1.5, k * 1.02));
+    c.fillStyle = "rgba(70,72,70,.6)";
     c.fill(riflesso, "evenodd");
-    const tr = Math.sin(t * 1.5 + n * 1.9);
-    for (const [q, h, w] of [[0.3, 0.42, 4.5], [0.05, 0.6, 3]]) {
-      const yy = y + ry * h + tr * 1.6;
-      tratto(c, [[x - r * (q + 0.32) , yy], [x - r * 0.1, yy + 5 + tr], [x + r * (q + 0.22), yy - 1]], w, "rgba(255,255,255,.9)");
-    }
-    c.fillStyle = "#ffffff";
-    c.beginPath();
-    c.ellipse(x + L * r * 0.3, y - ry * 0.08, r * 0.17, r * 0.07, L * 0.3, 0, TAU);
-    c.fill();
+    // un'increspatura sola, che segue il bordo in basso
+    const giro = Array.from({ length: 9 }, (_, i) => {
+      const q = Math.PI * (L > 0 ? lerp(0.56, 0.86, i / 8) : lerp(0.44, 0.14, i / 8));
+      return [x + Math.cos(q) * r * (k - 0.17), y + 3 + Math.sin(q) * ry * (k - 0.17) + tr * 0.8];
+    });
+    tratto(c, giro, 3.2, "rgba(246,250,250,.75)");
     c.restore();
     c.globalAlpha = 1;
   }
@@ -235,21 +243,13 @@ function pietra(pn: Penna, d: DatiPietra, f: Fotogramma): void {
     c.globalAlpha = 1;
   }
   if (bagnata > 0) {
+    // il bagnato è solo il colore più scuro: i trattini chiari sono dell'acqua, non della pietra
     c.save();
     c.clip(sagoma());
     c.globalCompositeOperation = "multiply";
     c.globalAlpha = bagnata * 0.55;
     c.fillStyle = "#8b8fa3";
     c.fillRect(0, 0, W, H);
-    c.globalCompositeOperation = "screen";
-    c.globalAlpha = bagnata * 0.5;
-    const r = dado(57);
-    for (let i = 0; i < 46; i++) {
-      const px = W / 2 + (r() * 2 - 1) * 860;
-      const py = H / 2 + (r() * 2 - 1) * 410;
-      const l = 24 + r() * 60;
-      tratto(c, [[px - l, py + 3], [px, py], [px + l, py + 4]], 3 + r() * 5, "#cfdcea");
-    }
     c.restore();
   }
   c.translate(W / 2, H / 2);

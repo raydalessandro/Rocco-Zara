@@ -5,6 +5,7 @@ import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { LUCI, mescolaLuce } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { dopoAttesa } from "../attese";
 import { quando } from "./incontro";
 import { DIETRO_LA_ROCCIA, vita, zara } from "./zara_sola";
@@ -28,7 +29,7 @@ function lei(i: Istante): PosaZara {
   return { ...base, collo: 0.35 + 0.1 * resta, testaYaw: lerp(0.62, 0.42, via), gx: lerp(0.5, -0.25, via), gy: lerp(-0.12, 0.35, via), pup: lerp(0.48, 0.62, resta), sorriso: 0.22 * resta, testaRoll: 0.05 * resta };
 }
 
-export const regia: Regia = rigira(dopoAttesa("s05", {
+export const regia: Regia = popola(rigira(dopoAttesa("s05", {
   luogo: "soglia_aperto",
   fondale: "tardoPomeriggio",
   cielo: 4,
@@ -50,4 +51,4 @@ export const regia: Regia = rigira(dopoAttesa("s05", {
 }), [
   { chi: "zara", gesto: "allerta", su: "Ne conosceva" },
   { chi: "zara", gesto: "dubbio", su: "E allora perché", dopo: 0.3 },
-]);
+]));

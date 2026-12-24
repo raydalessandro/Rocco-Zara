@@ -23,6 +23,9 @@ const BASE = 1150;
 export const PALO = { x: 2560, y: 1262, cima: 330 } as const;
 /** La pietra da cui parla la Leonessa: le zampe a `y`. */
 export const PEDANA = { x: 2560, y: 1212, largo: 560 } as const;
+/** I suoi due gradini: mezza larghezza di quello di sopra e di quello di sotto. */
+const ALTO = PEDANA.largo / 2 + 20;
+const BASSO = 380;
 const CASE: readonly Casa[] = [
   { x: 300, y: BASE, w: 640, h: 640, seme: 2301, porta: true, nodi: true },
   { x: 960, y: BASE, w: 560, h: 760, seme: 2303, porta: true, nodi: true, tinta: CALCE },
@@ -105,7 +108,12 @@ function pozzo(c: CanvasRenderingContext2D, l: NomeLuce): void {
 export const luogo: Luogo = {
   id: "forterocca_piazza",
   misura: { w: W, h: H, cx: 2700, cy: 900, z0: 0.66, zMin: 0.61 },
-  terra: (x) => (Math.abs(x - PEDANA.x) < PEDANA.largo / 2 ? PEDANA.y : TERRA),
+  terra: (x) => {
+    const d = Math.abs(x - PEDANA.x);
+    return d < ALTO ? PEDANA.y : d < BASSO ? PEDANA.y + 44 : TERRA;
+  },
+  // il selciato, i due gradini della pedana, e giù dall'altra parte
+  tratti: [-1e5, PEDANA.x - BASSO, PEDANA.x - ALTO, PEDANA.x + ALTO, PEDANA.x + BASSO].map((da, i, T) => ({ da, a: T[i + 1] ?? 1e5 })),
   strati: [
     ...fondoDeiMonti({ w: W, h: H, or: 600, alti: 480, seme: 7, nubi: 2 }),
     {

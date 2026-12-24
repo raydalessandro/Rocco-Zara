@@ -1,6 +1,7 @@
 // s01 · La sera del rito (p.1): sul nero cantano le rane; poi le Coppelle pulite, e i due che aspettano.
 import { camTra, perTaglio, respiro } from "../../../cel/motore/camera";
 import { rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { gira, type Attore, pausa, roccoFermo, scena, zaraFerma } from "./comune";
 
 const { b } = scena("s01");
@@ -9,7 +10,7 @@ const XZ = 1880;
 const XR = 2560;
 const Y = 1236;
 
-export const regia = gira("s01", {
+export const regia = popola(gira("s01", {
   luogo: "coppelle",
   cielo: 2,
   tagli: [{ fino: STACCO }, { fino: 99, sfuma: 1.2, primoPiano: false }],
@@ -34,4 +35,4 @@ export const regia = gira("s01", {
       { chi: "zara", x: XZ, y: Y, posa: { ...zaraFerma(i, 1, [7.7, 12.6]), inPiedi: 0, coda: 0, yaw: 0.6, testaYaw: 0.45 + 0.15 * su, testaPitch: 0.16 - 0.34 * su, gy: 0.45 - 0.9 * su, sorriso: 0.2 + 0.25 * su } },
     ];
   },
-});
+}), { quanto: 0.6 });

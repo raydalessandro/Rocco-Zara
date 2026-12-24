@@ -6,6 +6,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import { nellAcqua } from "../../../cel/cast/rocco/moto";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm, luceFilm } from "../../../film/colori";
 import { alPasso, lince, quando, rocco, soloSotto, va, zara } from "./comune";
 
@@ -32,7 +33,7 @@ function attori(i: Istante): Attore[] {
     zara(i, ZARA, Y, { yaw: -0.3, testaYaw: lerp(-0.5 + 1.0 * rampa(t, piccola - 1.2, piccola - 0.2) - 1.2 * rampa(t, piccola + 0.2, piccola + 1.2), -0.15, giu), testaPitch: 0.14 * giu, gx: 0, gy: 0.3 * giu, sorriso: 0.1 - 0.25 * giu, orecchie: [0.35 * giu, 0.35 * giu] }),
   ];
 }
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "rivalba_molo",
     fondale: fondaleFilm("ep03", "s03"),
@@ -49,4 +50,4 @@ export const regia: Regia = recita(
     ombre: (i) => attori(i).flatMap((a) => (a.chi === "rocco" ? [{ x: a.x + 40, y: MOLO.acqua + 8, a: 400, b: 24, forza: 0.7 }] : [])),
   },
   { gesti: [{ chi: "zara", gesto: "malinconia", su: "per ora, niente", dopo: 0.4 }] },
-);
+));

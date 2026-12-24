@@ -8,6 +8,7 @@ import type { Attore, Istante, OmbraATerra, Regia } from "../../../cel/motore/co
 import { camTra, respiro } from "../../../cel/motore/camera";
 import { LUCI } from "../../../cel/motore/luci";
 import { lerp, rampa } from "../../../cel/motore/numeri";
+import { popola } from "../../../cel/vita";
 import { ombraZara } from "./incontro";
 import { FINE, ombreLontane, vanno } from "./s25";
 import { att, roccoSta, zaraSta } from "./tempesta";
@@ -137,7 +138,7 @@ function ombre(i: Istante): OmbraATerra[] {
   ];
 }
 
-export const regia: Regia = rigira({
+export const regia: Regia = popola(rigira({
   luogo: "soglia_aperto",
   fondale: "tramonto",
   cielo: 3,
@@ -175,4 +176,4 @@ export const regia: Regia = rigira({
   meteo: () => ({ vento: 0.35, luccichii: 0.6 }),
   attori,
   ombre,
-});
+}));

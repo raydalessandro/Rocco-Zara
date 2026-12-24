@@ -1,4 +1,4 @@
-// s03 · Una voce nella fila (p.2): dalle schiene della fila esce una voce; poi le schiene si aprono, e c'è il tasso.
+// s03 · Una voce nella fila (p.2): dalle schiene della fila esce una voce; poi una schiena si sposta, e c'è il tasso.
 import { FALCATA_GIURATO } from "../../../cel/cast/giurato";
 import { GIUNTE } from "../../../cel/cast/tasso/gesti";
 import { quadro, taglio } from "../../../cel/inquadrature";
@@ -18,24 +18,21 @@ const Q = [
 ] as const;
 function attori(i: Istante): Attore[] {
   const { t } = i;
-  // le schiene si aprono: uno a sinistra, uno a destra
+  // una schiena sola copre il tasso: quando si sposta, lui c'è
   const via = va(t, alla(i, "per il bene") + 0.5, 1.9, 420);
   const guarda = t > alla(i, "ascoltava tutti");
   const lui = tasso(i, TASSO.x, TASSO.y, { yaw: 0.25, testaYaw: 0.2 + 0.25 * Math.sin(t * 0.9), mani: GIUNTE, sorriso: 0.6, gx: guarda ? 0.9 * Math.sin(t * 1.3) : 0.3, gy: guarda ? -0.35 : 0 });
   const fila = [
-    muto(i, 1640, 1262, { seme: 5, yaw: 1.1 }),
-    riccio(i, 1900, 1290, { seme: 1, yaw: 1, corda: 1 }),
+    muto(i, 1560, 1262, { seme: 5, yaw: 1.1 }),
+    riccio(i, 1790, 1290, { seme: 1, yaw: 1, corda: 1 }),
     muto(i, 2760, 1262, { seme: 3, yaw: -2.4 }),
   ];
   if (i.taglio.n === 3) return [rocco(i, 3000, 1330, { yaw: -0.85, testaYaw: -0.95, testaPitch: 0.1, gx: -0.5, gy: 0.25, sorriso: 0, orecchie: [0.1, 0.3] })];
   if (i.taglio.n === 2) return [...fila, lui];
   // la voce c'è già, chi parla non ancora
-  const schiene = [
-    muto(i, 2250 - via.d, 1370, { ...aPasso(via, -1.7, FALCATA_GIURATO), seme: 1 }),
-    muto(i, 2330 + via.d, 1400, { ...aPasso(via, 1.8, FALCATA_GIURATO), seme: 2 }),
-  ];
+  const schiena = muto(i, 2330 - via.d, 1385, { ...aPasso(via, -1.7, FALCATA_GIURATO), seme: 1 });
   const due = i.taglio.n === 0 ? [zara(i, 2990, 1450, { yaw: -2.4, testaYaw: -2.2 }), rocco(i, 3610, 1450, { yaw: -2.1, testaYaw: -1.9 })] : [];
-  return [...fila, ...(i.taglio.n === 0 ? [] : [lui]), ...schiene, ...due];
+  return [...fila, ...(i.taglio.n === 0 ? [] : [lui]), schiena, ...due];
 }
 export const regia: Regia = popola(recita(
   {
@@ -44,6 +41,7 @@ export const regia: Regia = popola(recita(
     cielo: 2,
     mondoDa: 130,
     peso: true,
+    terreno: true,
     tagli: [{ fino: 7.3, primoPiano: false }, { fino: 10.3, primoPiano: false }, taglio({ ...Q[2], fuoco: "figure" } as never, 13, { primoPiano: false }), { fino: 99, fuoco: "figure", primoPiano: false }],
     camera: (i) => respiro(perTaglio(i, Q as never), i.mondo),
     luce: (i) => luceFilm("ep05", "s03", i.t / i.durata),

@@ -4,6 +4,7 @@ import { perTaglio, respiro } from "../../../cel/motore/camera";
 import type { Istante, Regia } from "../../../cel/motore/contratti";
 import { lerp, rampa } from "../../../cel/motore/numeri";
 import { recita } from "../../../cel/recitazione";
+import { popola } from "../../../cel/vita";
 import { fondaleFilm } from "../../../film/colori";
 import { ANDATURA, att, brentaSta, centro, equipaggio, frase, inBarca, luceLago, roccoFermo, zaraSta } from "./vespro";
 
@@ -12,7 +13,7 @@ const spalle = (i: Istante) => inBarca(i, { x: X + 12 * i.t, y: ACQUA, yaw: 2.6 
 const fianco = (i: Istante) => inBarca(i, { x: X + ANDATURA * i.t, y: ACQUA });
 const diSpalle = (i: Istante) => i.taglio.n === 0;
 
-export const regia: Regia = recita(
+export const regia: Regia = popola(recita(
   {
     luogo: "vespro_largo",
     fondale: fondaleFilm("ep02", "s14"),
@@ -60,4 +61,4 @@ export const regia: Regia = recita(
       { chi: "zara", gesto: "capisce", su: "quella sbagliata", dopo: 0.6 },
     ],
   },
-);
+));
