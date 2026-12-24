@@ -129,7 +129,7 @@ export const regia: Regia = popola(recita(
       if (!aBordo(i)) {
         const r = lui(i);
         const brenta = att("brenta", b.posto(0.56, 0, 0), { ...B, yaw: 0.8, testaYaw: 0.95, testaPitch: -0.12, testaRoll: B.testaRoll! + 0.1 * rampa(i.t, 5.5, 6.2), gx: 0.4, gy: -0.2 });
-        return [brenta, lei(i), att("rocco", { x: r.x, y: Y - 4 }, r.posa, { scala: r.scala })];
+        return [brenta, lei(i), att("rocco", { x: r.x, y: Y - 18 }, r.posa, { scala: r.scala })];
       }
       // non si muove niente: solo gli occhi, e un orecchio
       const muove = frase(i, "Era il muoversi");
@@ -147,7 +147,7 @@ export const regia: Regia = popola(recita(
     ombre(i) {
       if (aBordo(i)) return [];
       const z = lei(i);
-      return [...ombraSotto(lui(i).x, Y - 4, YAW), ...(z.x > 1980 ? [ombraDi(z.x, Y + 8, 200)] : [])];
+      return [...ombraSotto(lui(i).x, Y - 18, YAW), ...(z.x > 1980 ? [ombraDi(z.x, Y + 8, 200)] : [])];
     },
   },
   {
