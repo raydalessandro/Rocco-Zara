@@ -51,11 +51,11 @@ export function tempi(ep: Episodio, id: string): Tempi {
   };
 }
 
-/** La regia com'è, più il peso, i volti e i colori del film (se la scena non ne vuole altri). Le battute senza ripresa stanno dove dice il copione. */
+/** La regia com'è, più il peso, le zampe sul terreno, i volti e i colori del film (se la scena non ne vuole altri). Le battute senza ripresa stanno dove dice il copione. */
 export function gira(T: Tempi, regia: Omit<Regia, "luce"> & Partial<Pick<Regia, "luce">>, recitazione?: Recitazione): Regia {
   const piene = (i: Istante): Battuta[] => T.battute.map((b) => (i.battute.some((v) => v.testo === b.testo) ? i.battute.find((v) => v.testo === b.testo)! : b));
   const conTutte = recita(
-    { peso: true, meteo: () => ({ vento: 0.3 }), fondale: fondaleFilm(T.ep, T.id), ...regia, luce: regia.luce ?? ((i) => luceFilm(T.ep, T.id, i.t / i.durata)) },
+    { peso: true, terreno: true, meteo: () => ({ vento: 0.3 }), fondale: fondaleFilm(T.ep, T.id), ...regia, luce: regia.luce ?? ((i) => luceFilm(T.ep, T.id, i.t / i.durata)) },
     recitazione,
   );
   return { ...conTutte, attori: (i) => conTutte.attori({ ...i, battute: piene(i) }) };

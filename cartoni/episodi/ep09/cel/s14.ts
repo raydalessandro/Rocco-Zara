@@ -23,8 +23,8 @@ function pozza(i: Istante): Attore[] {
   const salta = (f: number) => Math.max(0, Math.sin(i.t * 5.2 + f));
   const [a, b] = [salta(0), salta(Math.PI)];
   return [
-    bestia(i, "bufalo", 4170, luogo.terra(4170) - 70 * b, { seme: 0, cucciolo: 1, yaw: -0.8, testaYaw: -0.6, testaPitch: -0.12 * b, sorriso: 0.8, felice: 0.7, bocca: 0.35, collo: 0.3 }),
-    rocco(i, 3500, luogo.terra(3500) + 10 - 70 * a, { ...DA_PICCOLO, yaw: 0.8, testaYaw: 0.65, testaPitch: 0.08 - 0.16 * a, sorriso: 0.95, felice: 0.7, bocca: 0.4, zampaAlta: 0.7 * a, orecchie: [-0.15, -0.15] }),
+    bestia(i, "bufalo", 4170, luogo.terra(4170) - 70 * b, { seme: 0, cucciolo: 1, yaw: -0.8, testaYaw: -0.6, testaPitch: -0.12 * b, sorriso: 0.8, felice: 0.7, bocca: 0.35, collo: 0.3 }, { appoggia: b === 0 }),
+    rocco(i, 3500, luogo.terra(3500) + 10 - 70 * a, { ...DA_PICCOLO, yaw: 0.8, testaYaw: 0.65, testaPitch: 0.08 - 0.16 * a, sorriso: 0.95, felice: 0.7, bocca: 0.4, zampaAlta: 0.7 * a, orecchie: [-0.15, -0.15] }, { appoggia: a === 0 }),
   ];
 }
 function attori(i: Istante): Attore[] {
