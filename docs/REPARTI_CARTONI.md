@@ -71,7 +71,6 @@ Finito il 24/12/2026: dodici episodi, 78′34″, nei file del progetto in `film
 - **Rocco e Zara**: colori e segni da riportare sulle schede. → `cartoni-rocco`, `cartoni-zara`
 - **`ciglia`** sta in `ep01/cel/incontro.ts` e la importano ep02 ed ep03; `quando` è riscritta in ep01, ep02 ed ep04, oltre a
   quella di `cartoni/cel/recitazione/`. Da tenere una volta sola. → `cartoni-motore`
-- **Schede e banco per un altro film**: guardano solo i personaggi di questa storia, e senza di loro il cancello dei personaggi nuovi si passa a occhio. → `cartoni-motore`
 - **Alla prossima rigenerazione** 33 scene hanno un'impronta nuova ma la stessa immagine: si gira con `--confronta` (`docs/CEL.md`). → `cartoni-film`
 - **Recitazione**: `ciglio` lo disegnano solo Rocco, Zara, la Leonessa e l'orso; agli altri che parlano da vicino va aggiunto. → `cartoni-cast`
 - **Rane**: nel canneto di ep01 s15b si sentono soltanto; il pupazzo ora c'è. → `cartoni-regia`, al prossimo giro
