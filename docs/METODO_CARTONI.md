@@ -164,7 +164,7 @@ compresa. Il film più piccolo, `test/film_finto/`, si gira da solo a ogni `npm 
 3. **Gli agenti sono gli stessi**, più uno per ogni protagonista: si copia `cartoni-zara` e si cambiano nome, scheda e cartella. A tutti si dice qual è la storia: dove i
    documenti dicono `cartoni/cel/cast/`, `luoghi/`, `inserti/` o `cartoni/episodi/`, si lavora nella sua cartella.
 4. **Le voci**: i ruoli in `voce/voce.json`, i profili in `cast/voci.ts`, dentro la storia. Ray sceglie ascoltando.
-5. **Una scena di prova**: un protagonista, un luogo, un copione con due scene (`cartoni/render/nuovo.ts` fa lo scheletro dalla prosa). Si gira, si monta, si guarda.
+5. **Una scena di prova**: un protagonista guardato da ogni lato e firmato (`CEL`, «Un film nuovo»), un luogo, un copione con due scene (`cartoni/render/nuovo.ts` fa lo scheletro dalla prosa). Si gira, si monta, si guarda.
    Da qui vale «Come nasce un film».
 
 ### Che cosa resta, che cosa si rifà
@@ -182,12 +182,7 @@ episodio ha chiesto tra 7 e 25 pezzi nuovi, anche gli ultimi. Una storia che tor
 
 ### Dove oggi ci si ferma
 
-| Dove | Che cosa succede |
-|---|---|
-| `cartoni/cel/schede/` | mostra e firma solo i personaggi di questa storia: quelli nuovi si guardano con una pagina di prova loro |
-| `cartoni/cel/prove/giro/banco.ts` | vuole il prato `giro_prova`: per usarlo in un'altra storia lo si copia tra i suoi luoghi |
-| `.gitignore` | non copre `storie/<nome>/out/`: i video non si mettono in git |
-| sassi, legni e corpi di famiglia | sono ancora nelle cartelle di Rocco e Zara (`REPARTI`, «Debiti aperti») |
+Sassi, legni e corpi di famiglia sono ancora nelle cartelle di Rocco e Zara (`REPARTI`, «Debiti aperti»): si spostano tra gli attrezzi quando un film nuovo li chiede.
 
 E finora tutti i personaggi sono animali: persone con mani e vestiti vorrebbero un modo nuovo di disegnare le figure.
 
