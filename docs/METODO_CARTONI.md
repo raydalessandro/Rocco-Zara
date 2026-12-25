@@ -192,4 +192,4 @@ E finora tutti i personaggi sono animali: persone con mani e vestiti vorrebbero 
 ## Chi tiene in ordine questa pagina
 
 Cambia solo quando cambia il metodo, non a ogni episodio. A film finito si rilegge il `QUADERNO_CARTONI`: una lezione tornata due volte diventa
-una regola qui o, meglio, un controllo.
+una regola qui o, meglio, un controllo. La tiene in ordine `custode-evoluzione`; come il metodo e il motore sono cambiati nel tempo è in `docs/evoluzione/`.
