@@ -22,6 +22,8 @@
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --sonde [--scena s14]    non gira niente: dice dove una figura salta da un disegno all'altro, e le zampe che scivolano di più
 //   npx tsx cartoni/cel/gira.ts --episodio ep09 --scena s16 --dipinte   la versione a strati, anche se c'è quella sul set (episodi/<id>/volume/)
 //   npx tsx cartoni/cel/gira.ts --episodio ep01 --controlla [--scena s14]  non dipinge niente: fa i conti di ogni scena e dice se si può girare, con la sua impronta
+//   npx tsx cartoni/cel/gira.ts --episodio ep01 --misura 24 [--scena s23] [--contro <cartella>]   non fa video: quanto costa un fotogramma, e
+//                           se è uguale, byte per byte, a quello di una misura di prima (la cartella che ha lasciato, copiata da parte)
 //   --storia <cartella>     gira un altro film: la cartella coi suoi disegni e i suoi episodi (render/storia.ts)
 //   npx tsx cartoni/cel/gira.ts --prova cartoni/cel/cast/zara/prova.ts   una pagina di prova (con --foglio, --fermo…)
 //
@@ -469,6 +471,54 @@ async function unisci(v: string, wav: string, da: number, durata: number, uscita
   renameSync(tmp, uscita);
 }
 
+/** Quanti fotogrammi di fila in ogni gruppo di una misura: quello che si tiene da un fotogramma all'altro si vede solo di fila. */
+const DI_FILA = 8;
+/** I millisecondi da quando è partito il comando: si misura chi disegna, i disegni non lo sanno. */
+const orologio = () => process.uptime() * 1000;
+/** Quanto costa un fotogramma della scena, con un lavoratore solo; e se l'immagine è quella di una misura di prima. */
+async function misura(ep: string, s: Scena, regia: Regia): Promise<void> {
+  const tutti = await daDipingere(regia, s, 0, s.fotogrammi);
+  const js = await disegni(tutti);
+  const gruppi = Math.max(1, Math.round((numero("misura") ?? 24) / DI_FILA));
+  const scelti = [...new Set(Array.from({ length: gruppi }, (_, g) => Math.max(0, Math.floor(((g + 0.5) / gruppi) * tutti.length - DI_FILA / 2))).flatMap((da) => Array.from({ length: DI_FILA }, (_, i) => da + i)))].filter((i) => i < tutti.length);
+  const cartella = join(FUORI, "misure", `${ep}_${s.id}${AGGIUNTE}_${LARGA}`);
+  rmSync(cartella, { recursive: true, force: true });
+  mkdirSync(cartella, { recursive: true });
+  // per chi vuole guardarci dentro con un profilo
+  writeFileSync(join(cartella, "disegni.js"), js);
+  writeFileSync(join(cartella, "fotogrammi.json"), JSON.stringify(scelti.map((i) => tutti[i])));
+  const l = new Lavoratore();
+  const contro = arg("contro") && join(resolve(arg("contro")!), basename(cartella));
+  try {
+    const t0 = orologio();
+    await l.immagine(js, tutti[scelti[0]], LARGA); // apre Chromium e dipinge i fondali: si conta a parte
+    const apre = orologio() - t0;
+    const tempi: number[] = [];
+    const diversi: string[] = [];
+    for (const i of scelti) {
+      const t = orologio();
+      const jpg = await l.immagine(js, tutti[i], LARGA);
+      tempi.push(orologio() - t);
+      const file = `${String(i).padStart(5, "0")}.jpg`;
+      writeFileSync(join(cartella, file), jpg);
+      if (contro && !(existsSync(join(contro, file)) && readFileSync(join(contro, file)).equals(jpg))) diversi.push(file);
+    }
+    // lo stesso fotogramma dopo un altro taglio: se cambia, sotto traspare quello di prima, e due lavoratori danno due scene diverse
+    const sporchi: number[] = [];
+    for (let g = gruppi - 1; g >= 0; g--) {
+      const i = scelti[Math.min(g * DI_FILA, scelti.length - 1)];
+      if (!(await l.immagine(js, tutti[i], LARGA)).equals(readFileSync(join(cartella, `${String(i).padStart(5, "0")}.jpg`)))) sporchi.push(i);
+    }
+    const mediano = [...tempi].sort((a, b) => a - b)[Math.floor(tempi.length / 2)];
+    const media = tempi.reduce((a, b) => a + b, 0) / tempi.length;
+    const esito = contro ? (diversi.length ? `  DIVERSI ${diversi.length} su ${scelti.length}: ${diversi.slice(0, 4).join(" ")}` : `  uguali ${scelti.length} su ${scelti.length}`) : "";
+    console.log(`${ep} ${s.id}  ${media.toFixed(0)} ms a fotogramma (mediana ${mediano.toFixed(0)}, massimo ${Math.max(...tempi).toFixed(0)}), ${(apre / 1000).toFixed(1)} s per cominciare${esito}${sporchi.length ? `  RESTA QUALCOSA DEL FOTOGRAMMA PRIMA: ${sporchi.join(" ")}` : ""}`);
+    if (diversi.length || sporchi.length) process.exitCode = 1;
+  } finally {
+    await l.chiudi();
+  }
+}
+
 /** Dice dove una figura salta da un disegno all'altro e quali zampe scivolano, senza girare. */
 async function sonda(s: Scena, regia: Regia): Promise<void> {
   const ff = await daDipingere(regia, s, 0, s.fotogrammi);
@@ -559,6 +609,13 @@ async function guarda(ep: string): Promise<boolean> {
       console.log(`${ep} ${s.id}  ${ff.length} fotogrammi  ${impronta(await disegni(ff), JSON.stringify(ff))}`);
     }
     if (rotte) throw new Error(`${ep}: ${rotte} scene non si possono girare`);
+    return true;
+  }
+  if (flag("misura")) {
+    for (const s of mie) {
+      const regia = await regiaDi(ep, s);
+      if (regia) await misura(ep, s, regia);
+    }
     return true;
   }
   if (flag("zampe") || flag("sonde")) {

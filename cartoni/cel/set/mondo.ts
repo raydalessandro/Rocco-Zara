@@ -225,11 +225,21 @@ function gettaOmbre(c: C, corpi: Corpi, V: Proietta, getta: Getta, quota: number
   for (const { catene } of corpi)
     for (const L of catene)
       for (const [x, y, z, r] of L)
-        if (y + r >= quota && y - quota - r < 14)
-          S.fill(new Forma().poli(Array.from({ length: 14 }, (_, i) => {
+        if (y + r >= quota && y - quota - r < 14) {
+          const F = new Forma().poli(Array.from({ length: 14 }, (_, i) => {
             const q = V(x + Math.cos((i / 14) * TAU) * r * 1.12, quota, z + Math.sin((i / 14) * TAU) * r * 1.12);
             return [q.x * g, q.y * g];
-          })).p);
+          }));
+          // la sfocatura costa quanto la tela che vede: le basta quella attorno alla zampa
+          const [x0, y0, x1, y1] = [Math.floor(F.b[0]) - 20, Math.floor(F.b[1]) - 20, Math.ceil(F.b[2]) + 20, Math.ceil(F.b[3]) + 20];
+          if (x1 < 0 || y1 < 0 || x0 > w || y0 > 360) continue;
+          S.save();
+          S.beginPath();
+          S.rect(x0, y0, x1 - x0, y1 - y0);
+          S.clip();
+          S.fill(F.p);
+          S.restore();
+        }
   S.filter = "none";
   c.drawImage(S.canvas, 0, 0, 1920, 1080);
 }
@@ -300,6 +310,17 @@ function sasso(c: C, m: Masso, { o, sole, corpi }: Quadro3D): void {
 }
 
 
+/** Il terreno, punto per punto del quadro: il suo colore di giorno, quanta luce del fuoco ci arriva, se c'è; e riga per riga il velo e l'aria. */
+interface Campi {
+  col: Float64Array;
+  luce: Float64Array;
+  c: Uint8Array;
+  velato: Float64Array;
+  aria: Float64Array;
+  /** il colore dell'aria, colonna per colonna */
+  base: Float64Array;
+}
+
 /** Quanti gradini di luce hanno i ciuffi. */
 const LUCI = 10;
 
@@ -309,8 +330,15 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
   let lontano: Tessuto[] | undefined;
   let piante: Pianta[] | undefined;
   let base: number[] | undefined;
+  let campi: Campi | undefined;
   const orizzonteDipinto = () => (striscia ??= M.orizzonte());
   const inStriscia = (a: number) => (((a - M.inizio) / TAU) % 1 + 1) % 1;
+  /**
+   * Quello che cambia solo se si muove la camera: se la camera sta ferma non si rifà. Del cielo si tiene l'immagine; del terreno,
+   * che accanto a un fuoco cambia luce a ogni fotogramma, si tengono i conti di ogni punto. Conta la camera, non il fotogramma
+   * di prima: lo stesso quadro viene uguale da qualunque parte si cominci.
+   */
+  const fermo = { cielo: "", dipinto: undefined as C | undefined, conti: "", terra: "", tela: undefined as C | undefined };
   const accese = new Map<HTMLCanvasElement, HTMLCanvasElement[]>();
   const accesa = (img: HTMLCanvasElement, l: Lume, e: number): HTMLCanvasElement => {
     let v = accese.get(img);
@@ -318,6 +346,33 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
     const n = Math.round(clamp(e) * LUCI);
     return (v[n] ??= illumina(img, l, n / LUCI));
   };
+
+  /** La base e il cielo: ridipinti se la camera si è mossa, se no presi com'erano. `c` è tutta da coprire. */
+  function lassu(c: C, o: Obiettivo, su: number): void {
+    const { width: w, height: h } = c.canvas;
+    const chiave = [w, o.giro, o.lente, su].join();
+    const nuovo = (d: C) => {
+      d.fillStyle = M.base;
+      d.fillRect(0, 0, 1920, 1080);
+      cielo(d, o, su);
+    };
+    // la prima volta si dipinge al suo posto: se la camera gira, tenerne una copia non serve a nessuno
+    if (fermo.cielo !== chiave) {
+      fermo.cielo = chiave;
+      if (fermo.dipinto) fermo.dipinto.canvas.dataset.di = "";
+      return nuovo(c);
+    }
+    if (fermo.dipinto?.canvas.width !== w) fermo.dipinto = contesto(tela(w, h));
+    const D = fermo.dipinto!;
+    if (D.canvas.dataset.di !== chiave) {
+      aSchermo(D, () => nuovo(D));
+      D.canvas.dataset.di = chiave;
+    }
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.drawImage(D.canvas, 0, 0);
+    c.restore();
+  }
 
   function cielo(c: C, o: Obiettivo, su: number): void {
     const S = orizzonteDipinto();
@@ -354,28 +409,66 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
     }
     const w = 1120;
     const h = 630;
-    const t = aServizio("terra", w, h);
-    const I = t.createImageData(w, h);
-    const D = I.data;
+    const t = (fermo.tela ??= tela(w, h).getContext("2d", { willReadFrequently: true })!);
+    const camera = [o.giro, o.lontana, o.alta, o.mira, o.guarda, o.lente, lume && [lume.x, lume.z, lume.raggio]].join();
+    const chiave = lume ? JSON.stringify([camera, lume, Q.corpi]) : camera;
+    if (fermo.terra !== chiave) {
+      fermo.terra = chiave;
+      const q = 1920 / w;
+      const T = (campi ??= { col: new Float64Array(w * h * 3), luce: new Float64Array(w * h), c: new Uint8Array(w * h), velato: new Float64Array(h), aria: new Float64Array(h), base: new Float64Array(w * 3) });
+      if (fermo.conti !== camera) {
+        fermo.conti = camera;
+        conta(T, o, su, w, h, lume);
+      }
+      // dove i corpi fermano la luce del fuoco
+      let buio: Uint8ClampedArray | undefined;
+      if (lume) {
+        const B = aServizio("buio", w, h);
+        B.setTransform(1, 0, 0, 1, 0, 0);
+        B.clearRect(0, 0, w, h);
+        B.filter = "blur(5px)";
+        B.fill(sagomeInOmbra(Q.corpi, vista(o), dalLume(lume), 0, w / 1920));
+        B.filter = "none";
+        buio = B.getImageData(0, 0, w, h).data;
+      }
+      const I = t.createImageData(w, h);
+      const D = I.data;
+      for (let j = Math.max(0, Math.floor(su / q)); j < h; j++) {
+        const aria = T.aria[j];
+        for (let i = 0, k = j * w; i < w; i++, k++) {
+          if (!T.c[k]) continue;
+          const e = k * 4;
+          const acceso = lume && buio ? lume.forza * T.luce[k] * (1 - (0.92 * buio[e + 3]) / 255) : 0;
+          for (let n = 0; n < 3; n++) {
+            let col = T.col[k * 3 + n];
+            if (lume) col *= lume.buio[n] + lume.caldo[n] * acceso;
+            D[e + n] = lerp(col, T.base[i * 3 + n], aria);
+          }
+          D[e + 3] = T.velato[j];
+        }
+      }
+      t.putImageData(I, 0, 0);
+    }
+    c.drawImage(t.canvas, 0, 0, w, h, 0, 0, 1920, 1080);
+  }
+
+  /** Per ogni punto del quadro: che pezzo di terreno ci cade, di che colore, e quanta aria c'è in mezzo. Dipende solo dalla camera. */
+  function conta(T: Campi, o: Obiettivo, su: number, w: number, h: number, lume?: Lume): void {
+    const q = 1920 / w;
     const cs = Math.cos(o.giro);
     const sn = Math.sin(o.giro);
-    const q = 1920 / w;
-    // dove i corpi fermano la luce del fuoco
-    let buio: Uint8ClampedArray | undefined;
-    if (lume) {
-      const B = aServizio("buio", w, h);
-      B.setTransform(1, 0, 0, 1, 0, 0);
-      B.clearRect(0, 0, w, h);
-      B.filter = "blur(5px)";
-      B.fill(sagomeInOmbra(Q.corpi, vista(o), dalLume(lume), 0, w / 1920));
-      B.filter = "none";
-      buio = B.getImageData(0, 0, w, h).data;
+    T.c.fill(0);
+    // il colore dell'aria laggiù, fra un campione e l'altro: preso a gradini farebbe strisce in piedi
+    for (let i = 0; i < w; i++) {
+      const bu = inStriscia(direzione(o, (i + 0.5) * q)) * 256 + 255.5;
+      const b = ((bu | 0) % 256) * 4;
+      const b2 = (((bu | 0) + 1) % 256) * 4;
+      for (let n = 0; n < 3; n++) T.base[i * 3 + n] = lerp(base![b + n], base![b2 + n], bu % 1);
     }
-    const prende = (T: Tessuto[], x: number, z: number, passo: number, out: number[]): boolean => {
-      const m = T[0].m;
+    /** La grandezza del tessuto che va bene a quella distanza. */
+    const taglia = (V: Tessuto[], passo: number) => V[clamp(Math.floor(Math.log2(Math.max(1, (passo * V[0].n) / (2 * V[0].m)))), 0, V.length - 1)];
+    const prende = ({ px, n, m }: Tessuto, x: number, z: number, out: Float64Array): boolean => {
       if (Math.abs(x) > m - 8 || Math.abs(z) > m - 8) return false;
-      const l = clamp(Math.floor(Math.log2(Math.max(1, (passo * T[0].n) / (2 * m)))), 0, T.length - 1);
-      const { px, n } = T[l];
       const fx = ((x + m) / (2 * m)) * n - 0.5;
       const fz = ((z + m) / (2 * m)) * n - 0.5;
       const ix = clamp(fx | 0, 0, n - 2);
@@ -387,8 +480,8 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
       for (let j = 0; j < 3; j++) out[j] = (px[p + j] * (1 - ax) + px[p + 4 + j] * ax) * (1 - az) + (px[p2 + j] * (1 - ax) + px[p2 + 4 + j] * ax) * az;
       return true;
     };
-    const A = [0, 0, 0];
-    const B = [0, 0, 0];
+    const A = new Float64Array(3);
+    const B = new Float64Array(3);
     for (let j = Math.max(0, Math.floor(su / q)); j < h; j++) {
       const y = (j + 0.5) * q - su;
       if (y <= 0.5) continue;
@@ -396,38 +489,34 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
       const zv = o.lontana - d;
       const passo = (d / o.lente) * q;
       const lungo = (passo * d) / o.alta; // di quanto si allunga in profondità
+      const p = Math.sqrt(passo * lungo);
+      const qui = taglia(vicino!, p);
+      const laggiu = taglia(lontano!, p);
       // all'orizzonte la terra si scioglie nel dipinto, che lì sotto continua: niente riga
-      const velato = 255 * liscio(clamp(y / 90));
-      const aria = 1 - Math.exp(-Math.max(0, d - 1800) / 9000);
-      for (let i = 0; i < w; i++) {
-        const sx = (i + 0.5) * q;
-        const xv = ((sx - 960) * d) / o.lente;
+      T.velato[j] = 255 * liscio(clamp(y / 90));
+      T.aria[j] = 1 - Math.exp(-Math.max(0, d - 1800) / 9000);
+      for (let i = 0, k = j * w; i < w; i++, k++) {
+        const xv = (((i + 0.5) * q - 960) * d) / o.lente;
         const x = o.mira[0] + xv * cs + zv * sn;
         const z = o.mira[1] - xv * sn + zv * cs;
-        const p = Math.sqrt(passo * lungo);
         const v = clamp((2600 - Math.max(Math.abs(x), Math.abs(z))) / 500);
-        const ok = v > 0 && prende(vicino, x, z, p, A);
-        if ((!ok || v < 1) && !prende(lontano, clamp(x, -16900, 16900), clamp(z, -16900, 16900), p, B)) continue;
-        // il colore dell'aria laggiù, fra un campione e l'altro: preso a gradini farebbe strisce in piedi
-        const bu = inStriscia(direzione(o, sx)) * 256 + 255.5;
-        const b = ((bu | 0) % 256) * 4;
-        const b2 = (((bu | 0) + 1) % 256) * 4;
-        const bv = bu % 1;
-        const e = (j * w + i) * 4;
-        const acceso = lume && buio ? arriva(lume, x, z) * (1 - (0.92 * buio[e + 3]) / 255) : 0;
-        for (let n = 0; n < 3; n++) {
-          let col = ok ? (v < 1 ? lerp(B[n], A[n], v) : A[n]) : B[n];
-          if (lume) col *= lume.buio[n] + lume.caldo[n] * acceso;
-          D[e + n] = lerp(col, lerp(base[b + n], base[b2 + n], bv), aria);
-        }
-        D[e + 3] = velato;
+        const ok = v > 0 && prende(qui, x, z, A);
+        if ((!ok || v < 1) && !prende(laggiu, clamp(x, -16900, 16900), clamp(z, -16900, 16900), B)) continue;
+        for (let n = 0; n < 3; n++) T.col[k * 3 + n] = ok ? (v < 1 ? lerp(B[n], A[n], v) : A[n]) : B[n];
+        T.c[k] = 1;
+        if (lume) T.luce[k] = arriva({ ...lume, forza: 1 }, x, z);
       }
     }
-    t.putImageData(I, 0, 0);
-    c.drawImage(t.canvas, 0, 0, w, h, 0, 0, 1920, 1080);
   }
 
-  function visibili({ o, corpi, massi }: Quadro3D): Posata[] {
+  /** Le stesse piante servono dietro, in mezzo e davanti alle figure: si cercano una volta per quadro. */
+  let viste: { chiave: string; P: Posata[] } | undefined;
+  function visibili(Q: Quadro3D): readonly Posata[] {
+    const chiave = JSON.stringify([Q.o, Q.corpi, Q.massi]);
+    if (viste?.chiave !== chiave) viste = { chiave, P: cerca(Q) };
+    return viste.P;
+  }
+  function cerca({ o, corpi, massi }: Quadro3D): Posata[] {
     piante ??= M.piante();
     const V = vista(o);
     const figure = corpi.map((q) => V(q.x, 0, q.z).d);
@@ -504,9 +593,7 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
       const prima = Math.min(...Q.corpi.map((q) => V(q.x, 0, q.z).d));
       const oltre = (p: Posata) => p.d > prima + (p.p.sfuma ?? 700);
       const lontane = (B: C) => {
-        B.fillStyle = M.base;
-        B.fillRect(0, 0, 1920, 1080);
-        cielo(B, o, su);
+        lassu(B, o, su);
         suolo(B, Q, su);
         M.lontano?.(B, { V, Q }, f);
         for (const p of P) if (oltre(p)) pianta(B, p, f, Q);
@@ -515,8 +602,11 @@ export function creaMondo(M: Volume): { dietro(c: C, Q: Quadro3D, f: Fotogramma)
         if (Q.sfoca > 0.2) {
           const B = aServizio("fondo", 960, 540);
           aSchermo(B, () => lontane(B));
-          c.filter = `blur(${(Q.sfoca * c.canvas.width) / 1920}px)`;
+          // sfocando, i bordi diventano un poco trasparenti: sotto ci va lo stesso fondo, se no traspare il fotogramma di prima
+          const orlo = Math.ceil(3 * Q.sfoca);
+          for (const [x, y, w, h] of [[0, 0, 1920, orlo], [0, 1080 - orlo, 1920, orlo], [0, 0, orlo, 1080], [1920 - orlo, 0, orlo, 1080]]) c.drawImage(B.canvas, x / 2, y / 2, w / 2, h / 2, x, y, w, h);
           // un filo più grande: la sfocatura non deve scoprire i bordi
+          c.filter = `blur(${(Q.sfoca * c.canvas.width) / 1920}px)`;
           c.drawImage(B.canvas, -8, -4.5, 1936, 1089);
           c.filter = "none";
         } else lontane(c);
