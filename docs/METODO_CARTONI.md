@@ -155,6 +155,9 @@ passato il banco e il critico l'ha vista. Se manca una di queste cose esce la ve
 I motori sono gli stessi per ogni film: quale film girano lo dice la cartella della storia. Provato il 24/12/2026 con due personaggi e due episodi inventati, camera che gira
 compresa. Il film più piccolo, `test/film_finto/`, si gira da solo a ogni `npm run check`: se un motore torna a sapere di Rocco e Zara, lì si rompe.
 
+Le lezioni del primo film, nell'ordine in cui servono (scenografie, personaggi, movimenti, regia, giro), sono in `QUADERNO_CARTONI`, «Per il prossimo film, fase per fase».
+Ray ha scelto quest'ordine il 25/12/2026: una fase si chiude prima di aprire la dopo.
+
 ### Come si parte
 
 1. **Si copia `test/film_finto/` in `storie/<nome>/`** (stessa profondità, così gli import reggono) e si riempie `film/film.ts`: titolo, episodi, passaggi, cartella della

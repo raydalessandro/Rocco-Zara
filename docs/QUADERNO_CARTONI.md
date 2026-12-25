@@ -72,3 +72,52 @@ Che cosa resta e che cosa si rifà per un altro film: `docs/METODO_CARTONI.md`, 
   nuovo si accendono dal pilota.
 - **Provare un film finto trova i legami con la storia che a leggere non si vedono.** Il 24/12 ne sono usciti sette: per esempio un personaggio nuovo, sul
   set, veniva preso per Zara.
+
+## Per il prossimo film, fase per fase
+
+Ray, 25/12/2026, per la storia dopo questa: «prima di girare potremmo preparare bene le scenografie e i personaggi con più cura, poi i movimenti, e poi si fa regia e
+si gira […] mettiamo la cascata a monte». Il primo film dice perché: molti dei difetti trovati a episodi già girati erano nei disegni o negli strumenti, e correggerli
+ha fatto rigirare tutto. Qui ogni fase ha quello che va chiuso **prima** di passare alla dopo, e il difetto da cui viene.
+
+### 1. Scenografie
+
+- **Si decide subito quali luoghi si girano attorno.** I nostri circa 80 luoghi sono strati visti da un lato: per nove scene a 360 gradi si sono rifatti in volume.
+- **I limiti del set si provano prima di scriverci sopra**: in volume riescono bene prati, neve, pietre e buio; folle, case e acqua coi riflessi non ancora, e oltre 30 gradi
+  dall'alto le figure si sformano (`CINEPRESA`). Se la storia li chiede, sono lavoro di motore, da fare qui.
+- **Il suolo nasce col luogo**: sassi, gradini, passerelle e vuoti (`tratti`, `PESO`). Aggiunto dopo, le zampe volavano da un sasso all'altro.
+- **Il luogo si guarda dove finisce**: bordi, fine dell'acqua, rocce in primo piano, col movimento di camera più largo previsto (difetti L2, L4, O9).
+- **Con un personaggio dentro e in ogni luce prevista**: a volte l'alone del tramonto cancellava le figure (L1), e una pietra dietro una schiena diventa un paio d'ali (F5).
+- **Un oggetto si prova da ogni lato e in uso**: chi ci sale, chi lo prende, chi lo posa. La barca era bucata di spalle; lastra, cintura e corde comparivano da sole (F11, F18).
+
+### 2. Personaggi
+
+- **Fuori scena, dagli otto lati e in moto**, poi la firma. Quasi tutti i difetti stavano oltre il profilo o di spalle: Zara sembrava una rana, la marmotta non aveva occhi.
+- **Il banco del set per tutti, se si gira in 360**: da noi sono passati in quattro. Un pezzo che scatta sotto una camera che gira è l'unico sfarfallio rimasto.
+- **La zampa alzata è una posa a parte.** Piegata al gomito, non allungata: è tornata tre volte, e in Rocco c'è ancora (F6).
+- **Gli occhi in tutte le aperture e in primo piano**: mezzo chiusi e tenuti sembrano rabbia (V1, F23), con la brina sembrano denti (F14).
+- **Le misure l'uno accanto all'altro**, prima di dirigere: il corpo più grande decide quanto spazio serve attorno (qui, 800 punti).
+- **La causa si cerca nella famiglia.** Gli arti di Zara, di Brénta e della tartaruga erano lo stesso difetto, segnalato tre volte.
+
+### 3. Movimenti
+
+- **Passo, corsa, sedersi, voltarsi, prendere e posare** si provano sul suolo vero dei luoghi, con le sonde, prima che esista una scena.
+- **Sul set le zampe si tengono ferme nel mondo** (`piante`, in `cel/set/cammino.ts`), non con `peso: true`, che non va d'accordo con una camera che gira.
+- **La recitazione si applica prima di proiettare sullo schermo**: dopo, una camera che gira sembra una testa che si volta.
+- **Volti, peso, terreno, inerzia e vita accesi qui.** Da noi sono arrivati a metà film, e si è rifatto tutto.
+- **Manca un movimento in mezzo?** Si vede subito: il falco passava da ali chiuse ad aperte in un fotogramma (S7).
+
+### 4. Regia
+
+- **Prima le voci**, poi i tempi; gesti, tagli e suoni agganciati alle parole.
+- **Le teste si tengono lontane**, e due animali uguali non si sovrappongono: sembrano uno con due teste (I2, I5, I6).
+- **Nessuno compare o sparisce in un taglio**: chi entra viene da fuori (F8, F10, L3).
+- **Una dissolvenza vuole due quadri diversi**: fra due quasi uguali si vedono i doppi (F16). Uno stacco, almeno 30 gradi o un terzo di grandezza.
+- **Un'ombra scurisce anche la terra**, non solo chi ci sta sotto (F1).
+- **Il sentimento vuole almeno due secondi e mezzo** prima che si passi oltre (F3).
+
+### 5. Si gira
+
+- **Un pilota intero prima degli altri**, con la critica scritta: gli episodi senza critica sono quelli dove i difetti li ha trovati Ray.
+- **Un fotogramma sul set costa circa un terzo in più** di uno dipinto (0,29 s contro 0,22, a 1080p con tre lavoratori). Le prove si girano piccole, a pezzi.
+- **I disegni si congelano prima del giro in alta definizione.** Un attacco di zampa cambiato rigira ogni scena in cui compare.
+- **Un giro solo, su un commit solo, su più macchine**: così il film intero si è girato in una notte.
