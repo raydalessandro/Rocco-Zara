@@ -267,6 +267,27 @@ export class Palco {
     return [a, b, Math.max(0, Math.min(pw, Math.ceil(X(x1 + 1) + og)) - a), Math.max(0, Math.min(ph, Math.ceil(Y(y1 + 1) + og)) - b)];
   }
 
+  /** Il riquadro di quello che c'è su una tela, al pixel: fuori di lì è vuota. */
+  private occupa(c: CanvasRenderingContext2D): Riquadro {
+    const { width: w, height: h } = this.canvas;
+    const px = new Uint32Array(c.getImageData(0, 0, w, h).data.buffer);
+    const piena = (y: number) => {
+      for (let i = y * w, fine = i + w; i < fine; i++) if (px[i]) return true;
+      return false;
+    };
+    let [y0, y1] = [0, h - 1];
+    while (y0 < h && !piena(y0)) y0++;
+    if (y0 === h) return [0, 0, 0, 0];
+    while (!piena(y1)) y1--;
+    let [x0, x1] = [w, -1];
+    for (let y = y0; y <= y1; y++) {
+      const r = y * w;
+      for (let x = 0; x < x0; x++) if (px[r + x]) x0 = x;
+      for (let x = w - 1; x > x1; x--) if (px[r + x]) x1 = x;
+    }
+    return [x0, y0, x1 + 1 - x0, y1 + 1 - y0];
+  }
+
   private suolo(L: Luogo, x: number, y: number): Suolo {
     return (typeof L.suolo === "function" ? L.suolo(x, y) : L.suolo) ?? DURO;
   }
@@ -458,13 +479,13 @@ export class Palco {
   }
 
   /** La notte e il fuoco addosso alla figura, moltiplicati sui suoi colori. */
-  private lume({ da, a, tinte, accende }: NonNullable<Attore["lume"]>): void {
+  private lume({ da, a, tinte, accende }: NonNullable<Attore["lume"]>, dentro: (c: CanvasRenderingContext2D) => void): void {
     const { figura: F, filo: R } = this;
-    R.setTransform(1, 0, 0, 1, 0, 0);
+    dentro(R);
     R.globalCompositeOperation = "copy";
     R.drawImage(F.canvas, 0, 0);
-    R.globalCompositeOperation = "source-over";
-    F.save();
+    R.restore();
+    dentro(F);
     this.schermo(F);
     const passa = (come: GlobalCompositeOperation, colori: readonly string[]) => {
       const g = F.createLinearGradient(da, 0, a, 0);
@@ -488,7 +509,7 @@ export class Palco {
     const { figura: F, filo: R, X } = this;
     const { width: pw, height: ph } = this.canvas;
     // le passate sulla figura intera si fermano al suo riquadro
-    const dove = q?.dove ?? [0, 0, pw, ph];
+    const dove = q?.dove ?? this.occupa(F);
     if (!dove[2] || !dove[3]) return;
     const dentro = (c: CanvasRenderingContext2D) => {
       c.save();
@@ -502,7 +523,7 @@ export class Palco {
       this.addosso(a, p, q.alta, f, L, strati);
       F.restore();
     }
-    if (a.lume) this.lume(a.lume);
+    if (a.lume) this.lume(a.lume, dentro);
     this.schermo(F);
     if (a.ombraAddosso) {
       const o = a.ombraAddosso;

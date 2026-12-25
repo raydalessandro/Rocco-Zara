@@ -75,9 +75,19 @@ npx tsx cartoni/film/unisci.ts --da $D --uscita film.mp4
   fotogrammi al secondo e se l'immagine è uguale la tiene. Può sfuggirgli un cambio che dura meno di mezzo secondo: per la
   versione da consegnare si gira senza.
 
+**Quanto costa una scena, e se è rimasta uguale.** `--misura 24` non fa video: gira 24 fotogrammi, a gruppi di fila, e dice quanto ci mette
+uno. Dice anche se in un fotogramma resta qualcosa di quello prima (lo rifà dopo un altro taglio: deve venire identico). Per toccare il motore senza toccare l'immagine:
+
+```bash
+npm run cartone:cel -- --episodio ep09 --scena s16 --misura 24                   # prima
+cp -r cartoni/out/cel/misure /tmp/prima                                          # …si cambia il motore…
+npm run cartone:cel -- --episodio ep09 --scena s16 --misura 24 --contro /tmp/prima   # uguali 24 su 24, byte per byte
+```
+
 **Che cosa costa.** Quasi tutto il tempo è dipingere i pixel: ogni fotogramma si ridisegna da capo, e una tela grande usata
 come figura si copia intera (8 MB). Perciò chi disegna un pezzo usa `pezzo`, o una tela di servizio presa con `piccola(w, h)`,
-mai una sua grande come il quadro.
+mai una sua grande come il quadro. Una sfocatura (`filter`) costa quanto la tela che vede: prima si ritaglia attorno a quello che si sfoca.
+Sul set la camera sta ferma per buona parte dei tagli: cielo e terreno si rifanno solo quando si muove, e le passate su una figura si fermano al suo riquadro.
 
 ## Un film nuovo
 
