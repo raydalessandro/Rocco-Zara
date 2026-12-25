@@ -10,7 +10,7 @@
 
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
-| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso e `luci.ts`), `cartoni/cel/set/`, `cartoni/cel/prove/` (tranne i file di peso e luce), `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts,storia.ts}`, `docs/{CEL,METODO_CARTONI,REPARTI_CARTONI,STILE_CARTONI,QUADERNO_CARTONI}.md` |
+| Motore | `cartoni-motore` | `cartoni/cel/motore/` (tranne i tre file del peso e `luci.ts`), `cartoni/cel/set/`, `cartoni/cel/prove/` (tranne i file di peso e luce), `cartoni/cel/gira.ts`, `cartoni/motore/`, `cartoni/player/`, `cartoni/render/{gira.mjs,monta.ts,nuovo.ts,storia.ts}`, `docs/{CEL,STILE_CARTONI}.md` |
 | Peso | `cartoni-peso` | `cartoni/cel/motore/{peso,pianta,terreno}.ts`, `cartoni/cel/prove/{peso,terreno}.ts`, `docs/PESO.md` (come le figure stanno per terra) |
 | Luce | `cartoni-luce` | `cartoni/cel/motore/luci.ts`, `cartoni/cel/prove/luci.ts` (le luci di tutti; **quale** luce in quale scena è di `cartoni-film`) |
 | Personaggi | `cartoni-rocco` | `cartoni/cel/cast/rocco/` |
@@ -27,6 +27,12 @@
 | Reparto | Agente | Scrive solo in |
 |---|---|---|
 | Regia di film | `cartoni-film` | `cartoni/film/`, `docs/REGIA_FILM.md`, `docs/COLORI_FILM.md` (durate obiettivo, ritmo, colori e luce di ogni blocco, passaggi tra episodi: note, mai testi né scene) |
+
+**Osserva, senza girare:**
+
+| Reparto | Agente | Scrive solo in |
+|---|---|---|
+| Evoluzione | `custode-evoluzione` | `docs/evoluzione/`, `docs/CUSTODE_EVOLUZIONE.md`; tiene in ordine `docs/{METODO_CARTONI,REPARTI_CARTONI,QUADERNO_CARTONI}.md`, dove ognuno continua ad aggiungere i suoi debiti e le sue lezioni |
 
 **Girano ogni episodio:**
 

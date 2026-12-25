@@ -28,6 +28,7 @@ lavora chi deve lavorare" senza perdere allineamento tra front e back.
 | **cartografo** | ✅ | `saga/cartografia/`: pipeline py, geo pack, `zones/`, regni; `INDICE_LUOGHI.json` fonte unica; gemelli `geo_digest --check` + `geo_confini --check`; backward-compat sugli id | `cartografo.md` + `docs/CARTOGRAFO.md` |
 | **manutentore** | ✅ | giri di riordino: archivio (`docs/_archivio/`), referenze (`tools/verifica_referenze.py`, `npm run refs`), pannelli di stato (README/TODO/TEST_SPEC); classi A/B, zero perdita, mai comportamento | `manutentore.md` + `docs/MANUTENTORE.md` |
 | **cartoni-*** (diciassette agenti, quindici reparti) | ✅ saga | i cartoni nuovi: motore, peso, luce, vita dei luoghi, personaggi (rocco, zara, cast), luoghi, voci, musica, adattamento, inquadrature, regia, recitazione, critico, montaggio, regia di film; ognuno scrive solo nei suoi file | `cartoni-<reparto>.md` + `docs/METODO_CARTONI.md` (come si lavora) + `docs/REPARTI_CARTONI.md` (chi scrive dove) |
+| **custode-evoluzione** | ✅ | osserva come cambiano il motore dei cartoni e il metodo: `docs/evoluzione/` (genealogia, schede RZ, limiti, misure, decisioni, trasferibilità); tiene in ordine metodo, reparti e quaderno; mai codice né contratti | `custode-evoluzione.md` + `docs/CUSTODE_EVOLUZIONE.md` |
 | **animatore** | 🟡 prima versione · saga | `cartoni/{cast,luoghi,scene}/` e gli episodi già girati (ep01-ep04); il lavoro nuovo va ai reparti `cartoni-*` | `animatore.md` + `docs/ANIMATORE.md` |
 
 L'**orchestratrice** ora ha un file — `orchestratrice.md` + `docs/ORCHESTRAZIONE.md` — ma resta

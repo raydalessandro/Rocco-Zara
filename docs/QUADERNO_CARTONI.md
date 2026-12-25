@@ -1,6 +1,6 @@
 # QUADERNO_CARTONI.md — che cosa impariamo, episodio per episodio
 
-> Tenuto da `cartoni-motore`. Lo scopo di Ray (23/12/2026) è un **sistema di produzione** che si riusa cambiando solo il
+> Tenuto in ordine da `custode-evoluzione`. Lo scopo di Ray (23/12/2026) è un **sistema di produzione** che si riusa cambiando solo il
 > contenuto: «usiamo questa esperienza di Rocco e Zara per imparare». Qui stanno solo i fatti che servono a chi farà il
 > prossimo episodio o il prossimo film. A episodio finito: una riga in tabella e, se c'è, una lezione. Chi monta l'episodio la detta.
 
@@ -18,9 +18,9 @@
 | 08 | 29 | 7′02″ | Rocco, Zara, la Leonessa, l'orso col doppio passo, tasso, ricci, caprioli, il falco, la piazza e la porta di Forterocca | il Montanaro, le Pietre Incise, la salita in fila (`cel/fila.ts`), il cerchio attorno alla lastra (`cel/cerchio.ts`), il nodo delle creste | nel render unico del film | circa 5 ore di regia insieme a ep07, prima delle voci; all'arrivo delle voci un solo giro di riallineo, più 1 di correzioni sui fogli |
 | 09 | 21 | 6′09″ | Rocco, Zara, il mulo, i tempi sulle parole | l'Aperto e i guadi, il bufalo, il bue, il fuoco girato sul set (tre scene) | nel render unico del film | — |
 | 10 | 21 | 6′19″ | Rocco, Zara, i tempi sulle parole | l'Anguicorte in otto punti, Zolla, la Bissa, il Mastino, i dettagli dall'alto | nel render unico del film | — |
-| 11 | 20 | 5′20″ | l'Anguicorte, Rocco, Zara, i tempi sulle parole, i colori del film, i brani a tagli | Aspide e la fila delle scaglie, il mulo e lo stilo, un silenzio intero senza musica | circa 27′, più 4 di montaggio | regia sui tempi stimati, poi un giro sulle voci |
+| 11 | 21 | 5′20″ | l'Anguicorte, Rocco, Zara, i tempi sulle parole, i colori del film, i brani a tagli | Aspide e la fila delle scaglie, il mulo e lo stilo, un silenzio intero senza musica | circa 27′, più 4 di montaggio | regia sui tempi stimati, poi un giro sulle voci |
 | 12 | 23 | 6′26″ | Rocco, Zara, il falco, i tempi sulle parole, i colori del film, i brani a tagli, terreno e vita dei luoghi | il Mastino che carica (`cel/duello.ts`), il cerchio dall'alto, il bianco della terza carica, il Gran Fiume | nel render unico del film | regia sui tempi stimati, poi un giro sulle voci; 1 giro di correzioni della critica |
-| **Film** | 317 | 78′34″ | tutto | nove scene con la camera che gira | un giro solo, in otto parti su più macchine; la prima versione intera si è saltata | dal motore al film finito, meno di un giorno |
+| **Film** | 318, 311 senza le code | 78′34″ | tutto | nove scene con la camera che gira | un giro solo, in otto parti su più macchine; la prima versione intera si è saltata | dal motore al film finito, meno di un giorno |
 
 *Riusato* e *inventato* sono la misura che conta: se il sistema funziona, la seconda colonna si accorcia a ogni episodio. **Nel primo film non è successo**: contando
 personaggi, luoghi e oggetti mai usati prima, da ep01 a ep12 sono 21, 15, 7, 12, 25, 10, 16, 10, 15, 17, 12, 9. Gli strumenti si riusano; i regni no, perché ogni regno
